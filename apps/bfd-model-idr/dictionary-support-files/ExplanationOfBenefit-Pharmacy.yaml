@@ -26,6 +26,14 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.identifier
+    id: ExplanationOfBenefit.identifier:CLM-CNTL-NUM
+    sliceName: CLM-CNTL-NUM
+    pattern:
+      type: Identifier
+      detail:
+        system: "https://bluebutton.cms.gov/identifiers/CLM-CNTL-NUM"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_TYPE_CD
   appliesTo:
     - Pharmacy
@@ -41,6 +49,19 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.type.coding
+    id: ExplanationOfBenefit.type.coding:CLM-TYPE-CD
+    sliceName: CLM-TYPE-CD
+    slicing:
+      discriminator:
+        - type: value
+          path: system
+      rules: open
+    pattern:
+      type: Coding
+      detail:
+        system: "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-TYPE-CD"
 - inputPath: ExplanationOfBenefit-Pharmacy.EOB_TYPE
   appliesTo:
     - Pharmacy
@@ -295,6 +316,22 @@
     - Basis
     - Regular
     - CMS
+- inputPath: LineItemComponent.CLM_LINE_FROM_DT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  ccwMapping:
+    - SRVC_DT
+  cclfMapping:
+    - CCLF7.CLM_LINE_FROM_DT
+  sourceView: V2_MDCR_CLM_LINE
+  sourceColumn: CLM_LINE_FROM_DT
+  fhirPath: ExplanationOfBenefit.item.serviced
+  profiles:
+    - Basis
+    - Regular
+    - CMS
 - inputPath: LineItemComponent.CLM_LINE_NDC_CD
   appliesTo:
     - Pharmacy
@@ -376,6 +413,17 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_LIS_AMT').amount.value
   profiles:
     - CMS
+- inputPath: LineItemComponent.CLM_LINE_TROOP_TOT_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_TROOP_TOT_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_TROOP_TOT_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
 - inputPath: LineItemComponent.CLM_LINE_PLRO_AMT
   appliesTo:
     - Pharmacy
@@ -398,6 +446,61 @@
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_RPTD_MFTR_DSCNT_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_RPTD_MFTR_DSCNT_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
+- inputPath: LineItemComponent.CLM_LINE_INGRDNT_CST_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_INGRDNT_CST_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_INGRDNT_CST_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
+- inputPath: LineItemComponent.CLM_LINE_SRVC_CST_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_SRVC_CST_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_SRVC_CST_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
+- inputPath: LineItemComponent.CLM_LINE_SLS_TAX_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_SLS_TAX_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_SLS_TAX_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
+- inputPath: LineItemComponent.CLM_LINE_VCCN_ADMIN_FEE_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_VCCN_ADMIN_FEE_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_VCCN_ADMIN_FEE_AMT').amount.value
+  suppressInDD: true
+  profiles:
+    - CMS
+- inputPath: LineItemComponent.CLM_LINE_GRS_CVRD_CST_TOT_AMT
+  appliesTo:
+    - Pharmacy
+  sources:
+    - DDPS
+  sourceView: V2_MDCR_CLM_LINE_RX
+  sourceColumn: CLM_LINE_GRS_CVRD_CST_TOT_AMT
+  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_GRS_CVRD_CST_TOT_AMT').amount.value
   suppressInDD: true
   profiles:
     - CMS
