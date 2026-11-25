@@ -32,7 +32,7 @@ class FmlServerParityIT extends IntegrationTestBase {
   private static final Path FML_DIR =
       Path.of(System.getProperty("its.fml.input.dir", "../bfd-model-idr/out/claims"));
   private static final String CLAIM_ID = System.getProperty("its.fml.claim.id");
-  private static final String FML_FILE = "ExplanationOfBenefit.json";
+  private static final String FML_FILE = "fml-eob.json";
   private static final ObjectWriter WRITER =
       JsonMapper.builder()
           .nodeFactory(new SortingNodeFactory())
@@ -61,6 +61,8 @@ class FmlServerParityIT extends IntegrationTestBase {
             .withId(claimId)
             .withAdditionalHeader("IncludeTaxNumbers", "true")
             .execute();
+
+    // parse the FML EOB so that we can canonicalize it
     var fmlEob =
         FhirContext.forR4Cached()
             .newJsonParser()
@@ -71,7 +73,7 @@ class FmlServerParityIT extends IntegrationTestBase {
     var serverJson = canonicalize(serverEob);
     var fmlJson = canonicalize(fmlEob);
 
-    // results written out to the bfd-model-idr/out directory, bunched by claim ID
+    // results written out to the bfd-model-idr/out directory, grouped by claim ID
     var claimDir = FML_DIR.resolve(claimId);
     Files.writeString(claimDir.resolve("server-canonical.json"), serverJson);
     Files.writeString(claimDir.resolve("fml-canonical.json"), fmlJson);

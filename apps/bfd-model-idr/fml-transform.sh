@@ -1,40 +1,67 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2154 # argc variables are generated externally
 set -Eeuo pipefail
 
-# @option --clm-uniq-id!
-# @option --source-directory!
+# @option --clm-uniq-id
+# @flag   --generate
+# @option --patients=5
+# @option --input
+# @option --output!
 # @option --profile-type[=CMS|Basis|Regular]
-# @option --output-directory!
 eval "$(argc --argc-eval "$0" "$@")"
 
-cd "$(dirname "$(realpath "$0")")"
+script=$(realpath "$0")
+cd "$(dirname "$script")"
 
-clm_id=${argc_clm_uniq_id:?}
-out=${argc_output_directory:?}/$clm_id
+if [[ -n ${argc_generate:-} ]]; then
+	# test_samples2 is read recursively by the integration tests, so the server loads this data too
+	data=$(realpath ../bfd-pipeline-idr/test_samples2)/fml-parity
 
-# generate-eob-sample only takes one dir, so find the one with this claim
-# shellcheck disable=SC2154 # argc variables are generated externally
-clm_file=$(grep -rlE --include=SYNTHETIC_CLM.csv -- "(^|,)$clm_id(,|$)" "$argc_source_directory" | head -1 || true)
-[[ -n $clm_file ]] || {
-	echo "claim $clm_id not found in $argc_source_directory" >&2
+	# the generator always writes to out/, so copy the result over
+	rm -f out/SYNTHETIC_*.csv
+	uv run bfd-synthetic-generator/patient_generator.py --patients "$argc_patients" --claims
+	rm -rf "$data" "$argc_output"
+	mkdir -p "$data" "$argc_output"
+	cp out/SYNTHETIC_*.csv "$data"
+
+	# run this script again for each claim. the server only returns the latest version of a claim
+	for id in $(yq -p csv -oy --csv-auto-parse=false '.[] | select(.CLM_LTST_CLM_IND == "Y") | .CLM_UNIQ_ID' "$data/SYNTHETIC_CLM.csv"); do
+		"$script" --clm-uniq-id="$id" --input "$data" --output "$argc_output" --profile-type "$argc_profile_type" ||
+			echo "FML transform failed for claim $id"
+	done
+	exit 0
+fi
+
+if [[ -z ${argc_clm_uniq_id:-} || -z ${argc_input:-} ]]; then
+	echo "either --generate or both --clm-uniq-id and --input are required" >&2
 	exit 1
-}
-src=$(dirname "$clm_file")
-echo "using $src"
+fi
 
-rm -rf "$out" && mkdir -p "$out"
-uv run generate-eob-sample --clm-uniq-id "$clm_id" --source-directory "$src" --output-directory "$out"
-input=$(find "$out" -maxdepth 1 -name 'eob-*.json' | head -1)
+id=$argc_clm_uniq_id
+input=$argc_input
+output=$argc_output/$id
 
-resource="EOB - Base"
-[[ $(jq -r .resourceType "$input") == ExplanationOfBenefit-Pharmacy ]] && resource="EOB - Pharmacy"
+rm -rf "$output"
+mkdir -p "$output"
 
-# use the same provider history the server loads
-# shellcheck disable=SC2154
-SYNTHETIC_PRVDR_HSTRY=$src/SYNTHETIC_PRVDR_HSTRY.csv ./fhir-transform.sh \
+uv run generate-eob-sample --clm-uniq-id "$id" --source-directory "$input" --output-directory "$output"
+
+# generate-eob-sample names the file after the claim type (eob-outpatient-nch.json, eob-pharmacy.json, ...),
+# and the output dir only ever holds this one sample
+sample=$(find "$output" -maxdepth 1 -name 'eob-*.json' | head -1)
+
+# the generator sets resourceType to ExplanationOfBenefit-Pharmacy for part D claims.
+# every other claim type uses ExplanationOfBenefit-Base.map, so any of the non-pharmacy EOB
+# entries in resources.py works. Inpatient-NCH is just the one we pick. --input and --output
+# replace the entry's sample and output paths, so only its map is used.
+if [[ $(jq -r .resourceType "$sample") == ExplanationOfBenefit-Pharmacy ]]; then
+	resource="EOB - Pharmacy"
+else
+	resource="EOB - Base (Inpatient-NCH)"
+fi
+
+./fhir-transform.sh \
 	--resource "$resource" \
 	--profile-type "$argc_profile_type" \
-	--input "$input" \
-	--output "$out/ExplanationOfBenefit.json"
-
-echo "wrote $out/ExplanationOfBenefit.json"
+	--input "$sample" \
+	--output "$output/fml-eob.json"
