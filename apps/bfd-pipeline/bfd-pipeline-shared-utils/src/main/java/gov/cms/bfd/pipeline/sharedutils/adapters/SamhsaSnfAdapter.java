@@ -138,13 +138,13 @@ public class SamhsaSnfAdapter extends SamhsaAdapterBase<SNFClaim, SNFClaimLine> 
           SnfTag.builder()
               .claim(claim.getClaimId())
               .code(TagCode._42CFRPart2.toString())
-              .details(entries.get())
+              .details(new ArrayList<>(entries.get()))
               .build());
       tags.add(
           SnfTag.builder()
               .claim(claim.getClaimId())
               .code(TagCode.R.toString())
-              .details(entries.get())
+              .details(new ArrayList<>(entries.get()))
               .build());
       return SamhsaUtil.persistTags(Optional.of(tags), entityManager);
     }

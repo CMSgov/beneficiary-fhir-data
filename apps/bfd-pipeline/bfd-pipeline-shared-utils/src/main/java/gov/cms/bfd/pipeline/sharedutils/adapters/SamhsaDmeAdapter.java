@@ -87,13 +87,13 @@ public class SamhsaDmeAdapter extends SamhsaAdapterBase<DMEClaim, DMEClaimLine> 
           DmeTag.builder()
               .claim(claim.getClaimId())
               .code(TagCode._42CFRPart2.toString())
-              .details(entries.get())
+              .details(new ArrayList<>(entries.get()))
               .build());
       tags.add(
           DmeTag.builder()
               .claim(claim.getClaimId())
               .code(TagCode.R.toString())
-              .details(entries.get())
+              .details(new ArrayList<>(entries.get()))
               .build());
       return SamhsaUtil.persistTags(Optional.of(tags), entityManager);
     }

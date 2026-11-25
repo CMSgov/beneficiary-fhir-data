@@ -30,8 +30,6 @@
       }, {
         "code" : "search-type"
       } ],
-      "searchInclude" : [ "*", "Claim:mbi" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ],
       "searchParam" : [ {
         "name" : "_count",
         "type" : "string",
@@ -77,8 +75,6 @@
       }, {
         "code" : "search-type"
       } ],
-      "searchInclude" : [ "*", "ClaimResponse:mbi" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ],
       "searchParam" : [ {
         "name" : "_count",
         "type" : "string",
@@ -124,8 +120,6 @@
       }, {
         "code" : "read"
       } ],
-      "searchInclude" : [ "*", "Coverage:beneficiary" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ],
       "searchParam" : [ {
         "name" : "_count",
         "type" : "string",
@@ -155,8 +149,6 @@
       }, {
         "code" : "search-type"
       } ],
-      "searchInclude" : [ "*", "ExplanationOfBenefit:patient" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ],
       "searchParam" : [ {
         "name" : "_count",
         "type" : "string",
@@ -195,9 +187,7 @@
       "profile" : "http://hl7.org/fhir/StructureDefinition/OperationDefinition",
       "interaction" : [ {
         "code" : "read"
-      } ],
-      "searchInclude" : [ "*" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ]
+      } ]
     }, {
       "type" : "Patient",
       "profile" : "http://hl7.org/fhir/StructureDefinition/Patient",
@@ -206,8 +196,6 @@
       }, {
         "code" : "read"
       } ],
-      "searchInclude" : [ "*" ],
-      "searchRevInclude" : [ "Claim:mbi", "ClaimResponse:mbi", "Coverage:beneficiary", "ExplanationOfBenefit:patient" ],
       "searchParam" : [ {
         "name" : "_count",
         "type" : "string",

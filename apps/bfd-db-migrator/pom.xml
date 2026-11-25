@@ -13,6 +13,12 @@
     </description>
   <dependencies>
     <dependency>
+      <!-- Required by Hibernate 7 to discover entities in persistence.xml units used by tests. -->
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-scan-jandex</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <!-- contains the JPA entities for writing to the database -->
       <groupId>gov.cms.bfd</groupId>
       <artifactId>bfd-model-rda</artifactId>

@@ -53,8 +53,8 @@
     <module>report-aggregate</module>
   </modules>
   <properties>
-    <surefire.jvm.args />
-    <failsafe.jvm.args />
+    <surefire.jvm.args/>
+    <failsafe.jvm.args/>
     <!-- As specified in
         http://docs.codehaus.org/display/MAVENUSER/POM+Element+for+Source+File+Encoding,
             this property is used by many different plugins to specify the source file
@@ -117,15 +117,15 @@
     <aws-java-sdk-bom.version>2.52.0</aws-java-sdk-bom.version>
     <aws.crt.version>0.48.3</aws.crt.version>
     <aws-advanced-jdbc-wrapper.version>2.6.5</aws-advanced-jdbc-wrapper.version>
-    <spring-data-jpa.version>3.5.12</spring-data-jpa.version>
-    <spring-framework.version>6.2.19</spring-framework.version>
+    <spring-data-jpa.version>4.0.9</spring-data-jpa.version>
+    <spring-framework.version>7.0.11</spring-framework.version>
     <spring-retry.version>2.0.13</spring-retry.version>
-    <spring-boot.version>3.5.16</spring-boot.version>
-    <spring-cloud.version>4.3.0</spring-cloud.version>
-    <spring-cloud-aws.version>3.4.2</spring-cloud-aws.version>
-    <hibernate.version>6.6.53.Final</hibernate.version>
-    <junit.version>5.12.0</junit.version>
-    <junit.platform.version>1.12.0</junit.platform.version>
+    <spring-boot.version>4.0.10</spring-boot.version>
+    <spring-cloud.version>5.0.5</spring-cloud.version>
+    <spring-cloud-aws.version>4.1.1</spring-cloud-aws.version>
+    <hibernate.version>7.2.25.Final</hibernate.version>
+    <junit.version>6.0.3</junit.version>
+    <junit.platform.version>6.0.3</junit.platform.version>
     <javadoc.version>3.12.0</javadoc.version>
     <testcontainers.version>1.21.4</testcontainers.version>
     <testcontainers-ministack.version>0.1.5</testcontainers-ministack.version>
@@ -147,7 +147,7 @@
     <logback.json.classic.version>0.1.5</logback.json.classic.version>
     <mockito.version>5.23.0</mockito.version>
     <byte-buddy.version>1.18.11-jdk5</byte-buddy.version>
-    <rest-assured.version>5.5.1</rest-assured.version>
+    <rest-assured.version>6.3.0</rest-assured.version>
     <assertj.version>3.27.7</assertj.version>
     <system-lambda-version>1.2.1</system-lambda-version>
     <snowflake.version>4.3.4</snowflake.version>
@@ -170,19 +170,19 @@
     <reflections.version>0.10.2</reflections.version>
     <itextpdf.version>5.5.13.3</itextpdf.version>
     <auto-service.version>1.1.1</auto-service.version>
-    <hibernate.validator.version>8.0.3.Final</hibernate.validator.version>
-    <jakarta.el.version>4.0.2</jakarta.el.version>
+    <hibernate.validator.version>9.0.3.Final</hibernate.validator.version>
+    <expressly.version>6.0.0</expressly.version>
     <poi.version>5.4.0</poi.version>
     <javapoet.version>1.13.0</javapoet.version>
     <netty.version>4.1.138.Final</netty.version>
     <jetty.version>12.1.14</jetty.version>
-    <!-- Jetty 12.0.x line used by spring-boot-starter-jetty in bfd-server-ng. -->
-    <jetty-spring-boot.version>12.0.40</jetty-spring-boot.version>
+    <!-- Jetty 12.1.x line used by spring-boot-starter-jetty in bfd-server-ng. -->
+    <jetty-spring-boot.version>12.1.15</jetty-spring-boot.version>
     <org.apache.httpcomponents.httpclient.version>4.5.14</org.apache.httpcomponents.httpclient.version>
     <datasource-proxy.version>1.10</datasource-proxy.version>
     <cors.filter.version>1.0.1</cors.filter.version>
     <org.apache.spark.version>3.5.0</org.apache.spark.version>
-    <hapi-fhir.version>8.10.1</hapi-fhir.version>
+    <hapi-fhir.version>9.0.0</hapi-fhir.version>
     <thymeleaf.version>3.1.5.RELEASE</thymeleaf.version>
     <swagger-core.version>2.2.53</swagger-core.version>
     <swagger-ui.version>5.32.13</swagger-ui.version>
@@ -217,8 +217,8 @@
     <!-- Note: See gov.cms.bfd.model.rif.schema.DatabaseTestHelper for details
             on the default 'jdbc:bfd-test:' URL here. -->
     <its.db.url>jdbc:bfd-test:tc</its.db.url>
-    <its.db.username />
-    <its.db.password />
+    <its.db.username/>
+    <its.db.password/>
     <!-- Docker image used with testcontainers to provide a working database for testing. -->
     <!-- This has a default value in gov.cms.bfd.DatabaseTestUtils that must also be changed
         when changing this property. -->
@@ -255,7 +255,7 @@
     <!-- Additional image tag for images built by jib.  (e.g. release number or commit hash)-->
     <jib.tag>${project.version}</jib.tag>
     <!-- Optional image namespace. -->
-    <jib.namespace />
+    <jib.namespace/>
     <!-- Skip by default.  Override to allow images to be built. -->
     <jib.skip>true</jib.skip>
     <!-- Skip by default.  Override to let open api documents be generated. -->
@@ -287,8 +287,8 @@
     <antlr4.version>4.13.2</antlr4.version>
     <javax.annotation-api.version>1.3.2</javax.annotation-api.version>
     <!-- ensure compatibility with Spring Data JPA before updating this -->
-    <jakarta.persistence-api.version>3.1.0</jakarta.persistence-api.version>
-    <hibernate-commons-annotations.version>6.0.6.Final</hibernate-commons-annotations.version>
+    <jakarta.persistence-api.version>3.2.0</jakarta.persistence-api.version>
+    <hibernate-commons-annotations.version>7.0.3.Final</hibernate-commons-annotations.version>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -728,12 +728,18 @@
         <artifactId>hibernate-validator</artifactId>
         <version>${hibernate.validator.version}</version>
       </dependency>
+      <dependency>
+        <!-- Jakarta EL implementation required at runtime by hibernate-validator. -->
+        <groupId>org.glassfish.expressly</groupId>
+        <artifactId>expressly</artifactId>
+        <version>${expressly.version}</version>
+      </dependency>
       <!-- We lock down the versions of all the various Spring components that
                 child projects use, as incompatibility problems with Spring are common. -->
       <dependency>
         <!-- Lock & harmonize the versions of the various Spring Framework modules.
-                    We look to HAPI for a guide on what release series to use: ca.uhn.hapi.fhir:hapi-fhir-base:pom:6.1.3
-                    uses the 5.3.23 version of the Spring Framework. -->
+                    We look to HAPI for a guide on what release series to use: ca.uhn.hapi.fhir:hapi-fhir:pom:9.0.0
+                    uses the 7.0.x version of the Spring Framework. -->
         <groupId>org.springframework</groupId>
         <artifactId>spring-framework-bom</artifactId>
         <version>${spring-framework.version}</version>
@@ -788,6 +794,12 @@
       <dependency>
         <groupId>org.hibernate.orm</groupId>
         <artifactId>hibernate-core</artifactId>
+        <version>${hibernate.version}</version>
+      </dependency>
+      <dependency>
+        <!-- As of Hibernate 7, entity scanning of persistence.xml units requires this module. -->
+        <groupId>org.hibernate.orm</groupId>
+        <artifactId>hibernate-scan-jandex</artifactId>
         <version>${hibernate.version}</version>
       </dependency>
       <dependency>
