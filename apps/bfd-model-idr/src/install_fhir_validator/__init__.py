@@ -14,16 +14,20 @@ import click
     help="The validator cli version.",
     default="6.7.10",
 )
-def main(validator_cli_version: str) -> None:
-    jar_path = get_validator_jar_path()
+def main(validator_cli_version: str = "6.7.10") -> None:
+    install(validator_cli_version=validator_cli_version)
+
+
+def install(validator_cli_version: str = "6.7.10") -> None:
+    jar_path: Path = get_validator_jar_path()
 
     if jar_path.exists():
         print("validator_cli.jar exists. Exiting.")
         sys.exit(0)
 
-    url = f"https://github.com/hapifhir/org.hl7.fhir.core/releases/download/{validator_cli_version}/validator_cli.jar"
+    url: str = f"https://github.com/hapifhir/org.hl7.fhir.core/releases/download/{validator_cli_version}/validator_cli.jar"
     try:
-        urllib.request.urlretrieve(url, jar_path.resolve())
+        urllib.request.urlretrieve(url, filename=jar_path.resolve())
     except Exception as e:
         print(f"Error downloading the jar file: {e}", file=sys.stderr)
         sys.exit(1)
@@ -31,7 +35,7 @@ def main(validator_cli_version: str) -> None:
 
 def get_validator_jar_path() -> Path:
     try:
-        git_root = subprocess.check_output(
+        git_root: str = subprocess.check_output(
             ["git", "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.STDOUT
         ).strip()
     except subprocess.CalledProcessError as e:

@@ -24,7 +24,7 @@ from requests.models import Response
 
 from gen_structure_def.fhir_def import FHIRDefinitions
 from install_fhir_validator import get_validator_jar_path
-from install_fhir_validator import main as install_validator
+from install_fhir_validator import install as install_validator
 
 JSON_FILE_TYPE: str = ".json"
 
@@ -324,7 +324,7 @@ class StructureDefinitionGenerator:
         differential_path: Path,
     ) -> None:
         output_path: Path = Path(f"{self.output_directory}/{self.output_file_name}")
-        validator_jar_path = get_validator_jar_path()
+        validator_jar_path: Path = get_validator_jar_path()
         if not validator_jar_path.exists():
             install_validator()
         cmd: list[str] = [
