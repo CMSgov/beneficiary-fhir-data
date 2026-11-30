@@ -6,7 +6,7 @@
   "name" : "ExplanationOfBenefit-Outpatient-CMS",
   "title" : "ExplanationOfBenefit Outpatient Institutional CMS",
   "status" : "active",
-  "date" : "2026-11-30T15:35:37.531619Z",
+  "date" : "2026-11-30T16:03:05.777281Z",
   "description" : "This is the CMS Outpatient Institutional Profile.",
   "jurisdiction" : [{
     "coding" : [{
@@ -738,45 +738,6 @@
         "severity" : "error",
         "human" : "The contained provider must have a CLM_BLG_PRVDR_TAX_NUM identifier with a value.",
         "expression" : "$this.identifier.where(system='urn:oid:2.16.840.1.113883.4.4').value.exists()"
-      }],
-      "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "N/A"
-      }]
-    },
-    {
-      "id" : "ExplanationOfBenefit.contained:clmBlgPrvdrOscarNum",
-      "path" : "ExplanationOfBenefit.contained",
-      "sliceName" : "clmBlgPrvdrOscarNum",
-      "short" : "ExplanationOfBenefit-Base.CLM_BLG_PRVDR_OSCAR_NUM",
-      "definition" : "These resources do not have an independent existence apart from the resource that contains them - they cannot be identified independently, and nor can they have their own independent transaction scope.",
-      "comment" : "This should never be done when the content can be identified properly, as once identification is lost, it is extremely difficult (and context dependent) to restore it again. Contained resources may have profiles and tags In their meta elements, but SHALL NOT have security labels.",
-      "alias" : ["inline resources",
-      "anonymous resources",
-      "contained resources"],
-      "min" : 0,
-      "max" : "1",
-      "base" : {
-        "path" : "DomainResource.contained",
-        "min" : 0,
-        "max" : "*"
-      },
-      "type" : [{
-        "code" : "Resource"
-      }],
-      "constraint" : [{
-        "key" : "provider-clmBlgPrvdrOscarNum-1",
-        "severity" : "error",
-        "human" : "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
-        "expression" : "%context.id = %resource.provider.reference.substring(1)"
-      },
-      {
-        "key" : "provider-clmBlgPrvdrOscarNum-req",
-        "severity" : "error",
-        "human" : "The contained provider must have a CLM_BLG_PRVDR_TAX_NUM identifier with a value.",
-        "expression" : "$this.identifier.where(system='http://terminology.hl7.org/NamingSystem/CCN').value.exists()"
       }],
       "isModifier" : false,
       "isSummary" : false,
@@ -62242,26 +62203,6 @@
         "severity" : "error",
         "human" : "The contained provider must have a CLM_BLG_PRVDR_TAX_NUM identifier with a value.",
         "expression" : "$this.identifier.where(system='urn:oid:2.16.840.1.113883.4.4').value.exists()"
-      }]
-    },
-    {
-      "id" : "ExplanationOfBenefit.contained:clmBlgPrvdrOscarNum",
-      "path" : "ExplanationOfBenefit.contained",
-      "sliceName" : "clmBlgPrvdrOscarNum",
-      "short" : "ExplanationOfBenefit-Base.CLM_BLG_PRVDR_OSCAR_NUM",
-      "min" : 0,
-      "max" : "1",
-      "constraint" : [{
-        "key" : "provider-clmBlgPrvdrOscarNum-1",
-        "severity" : "error",
-        "human" : "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
-        "expression" : "%context.id = %resource.provider.reference.substring(1)"
-      },
-      {
-        "key" : "provider-clmBlgPrvdrOscarNum-req",
-        "severity" : "error",
-        "human" : "The contained provider must have a CLM_BLG_PRVDR_TAX_NUM identifier with a value.",
-        "expression" : "$this.identifier.where(system='http://terminology.hl7.org/NamingSystem/CCN').value.exists()"
       }]
     },
     {
