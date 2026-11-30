@@ -7,8 +7,10 @@ from locust import events, tag, task
 from locust.env import Environment
 
 from common import data, db_idr
-from common.bfd_user_base import BFDUserBase
+from common.bfd_user_base import BFDUserBase, set_comparisons_metadata_path
 from common.locust_utils import is_distributed, is_locust_master
+from common.task_utils import check_empty_collection
+from common.user_init_aware_load_shape import UserInitAwareLoadShape
 
 master_bene_sks: Collection[str] = []
 master_bene_sks_part_a: Collection[str] = []
@@ -30,6 +32,7 @@ def _(environment: Environment, **kwargs: dict[str, Any]) -> None:  # noqa: ARG0
     master_bene_sks = data.load_from_parsed_opts(
         environment.parsed_options,
         db_idr.get_regression_bene_sks,
+        use_table_sample=True,
         data_type_name="bene_ids",
     )
 
@@ -37,6 +40,7 @@ def _(environment: Environment, **kwargs: dict[str, Any]) -> None:  # noqa: ARG0
     master_bene_sks_part_a = data.load_from_parsed_opts(
         environment.parsed_options,
         db_idr.get_regression_current_part_a_bene_sks,
+        use_table_sample=True,
         data_type_name="bene_ids_part_a",
     )
 
@@ -44,6 +48,7 @@ def _(environment: Environment, **kwargs: dict[str, Any]) -> None:  # noqa: ARG0
     master_bene_sks_part_b = data.load_from_parsed_opts(
         environment.parsed_options,
         db_idr.get_regression_current_part_b_bene_sks,
+        use_table_sample=True,
         data_type_name="bene_ids_part_b",
     )
 
@@ -51,6 +56,7 @@ def _(environment: Environment, **kwargs: dict[str, Any]) -> None:  # noqa: ARG0
     master_bene_mbis = data.load_from_parsed_opts(
         environment.parsed_options,
         db_idr.get_regression_bene_mbis,
+        use_table_sample=True,
         data_type_name="bene_mbis",
     )
 
@@ -58,11 +64,19 @@ def _(environment: Environment, **kwargs: dict[str, Any]) -> None:  # noqa: ARG0
     master_claim_ids = data.load_from_parsed_opts(
         environment.parsed_options,
         db_idr.get_regression_claim_ids,
+        use_table_sample=True,
         data_type_name="claim_ids",
     )
 
 
 logger = logging.getLogger(__name__)
+
+
+set_comparisons_metadata_path("./config/regression_suites_compare_meta.json")
+
+
+class TestLoadShape(UserInitAwareLoadShape):
+    pass
 
 
 class RegressionV3User(BFDUserBase):
@@ -78,7 +92,7 @@ class RegressionV3User(BFDUserBase):
     LAST_UPDATED_FILTER: ClassVar = {"_lastUpdated": "gt2020-05-05"}
     SERVICE_DATE_RANGE: ClassVar = {"service-date": "ge2020-01-01"}
 
-    def __init__(self, *args: tuple, **kwargs: dict[str, Any]) -> None:
+    def __init__(self, *args: tuple[Any, ...], **kwargs: dict[str, Any]) -> None:
         super().__init__(*args, **kwargs)
         logger.info("Loaded %s bene_sks.", len(master_bene_sks))
         logger.info("Loaded %s bene_sks_part_a.", len(master_bene_sks_part_a))
@@ -86,11 +100,21 @@ class RegressionV3User(BFDUserBase):
         logger.info("Loaded %s bene_mbis.", len(master_bene_mbis))
         logger.info("Loaded %s claim_ids.", len(master_claim_ids))
 
-        self.bene_sks = itertools.cycle(list(master_bene_sks))
-        self.bene_sks_part_a = itertools.cycle(list(master_bene_sks_part_a))
-        self.bene_sks_part_b = itertools.cycle(list(master_bene_sks_part_b))
-        self.bene_mbis = itertools.cycle(list(master_bene_mbis))
-        self.claim_ids = itertools.cycle(list(master_claim_ids))
+        self.bene_sks: itertools.cycle[str] = check_empty_collection(
+            master_bene_sks, "master_bene_sks"
+        )
+        self.bene_sks_part_a: itertools.cycle[str] = check_empty_collection(
+            master_bene_sks_part_a, "master_bene_sks_part_a"
+        )
+        self.bene_sks_part_b: itertools.cycle[str] = check_empty_collection(
+            master_bene_sks_part_b, "master_bene_sks_part_b"
+        )
+        self.bene_mbis: itertools.cycle[str] = check_empty_collection(
+            master_bene_mbis, "master_bene_mbis"
+        )
+        self.claim_ids: itertools.cycle[str] = check_empty_collection(
+            master_claim_ids, "master_claim_ids"
+        )
 
     @tag("patient", "patient_read_id")
     @task

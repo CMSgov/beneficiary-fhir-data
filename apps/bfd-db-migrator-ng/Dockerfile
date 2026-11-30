@@ -1,4 +1,8 @@
-FROM docker.io/flyway/flyway:12.3.0@sha256:016aca729095ca0bfb1d4f92c4c81a6aff439de826bd05dad712fb0f948671d2
+FROM docker.io/flyway/flyway:13.12.0@sha256:3704e17c99e22adb8385552cdf8dd7fbc05ae6c420cb78215d9ac6cf1261a15c
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends --only-upgrade ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
 
 COPY ./migrations /app/migrations
 COPY ./callbacks /app/callbacks

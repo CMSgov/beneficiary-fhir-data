@@ -5,7 +5,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Generic, override
+from typing import override
 
 import psycopg
 import snowflake.connector
@@ -22,7 +22,7 @@ from .db_utils import get_connection_string
 from .load_partition import LoadPartition
 from .model.base_model import (
     DbType,
-    LoadMode,
+    IdrBaseModel,
     Source,
     T,
     format_date_opt,
@@ -42,11 +42,13 @@ class CsvFile:
         return ",".join(self.cols)
 
 
-# TODO: UP046 seems to cause issues with pyright
-class Extractor(ABC, Generic[T]):  # noqa: UP046
+class Extractor[T: IdrBaseModel](ABC):
     def __init__(self, cls: type[T], partition: LoadPartition) -> None:
         self.cls = cls
-        self.type_adapter = TypeAdapter(list[self.cls])
+        # cls is only known at runtime, so it can't be a static type expression
+        self.type_adapter: TypeAdapter[list[T]] = TypeAdapter(
+            list[cls]  # pyright: ignore[reportInvalidTypeForm]
+        )
         self.partition = partition
         self.cursor_execute_timer = Timer("cursor_execute", cls, partition)
         self.cursor_fetch_timer = Timer("cursor_fetch", cls, partition)
@@ -227,9 +229,9 @@ class DbExecutor(ABC):
 
 
 class PostgresExtractor(Extractor[T]):
-    def __init__(self, cls: type[T], partition: LoadPartition, load_mode: LoadMode) -> None:
+    def __init__(self, cls: type[T], partition: LoadPartition) -> None:
         super().__init__(cls, partition)
-        self.connection_string = get_connection_string(load_mode)
+        self.connection_string = get_connection_string()
         self.conn = psycopg.connect(self.connection_string)
 
     @override
@@ -243,6 +245,7 @@ class PostgresExtractor(Extractor[T]):
         params: dict[str, DbType],
     ) -> Iterator[list[T]]:
         logger.log(SQL_LOG_TYPE, sql)
+        logger.log(SQL_LOG_TYPE, params)
         batch_size = self._get_batch_size()
         with self.conn.cursor(row_factory=dict_row) as cur:
             cur.execute(sql, params)  # type: ignore
@@ -334,6 +337,7 @@ class SnowflakeExtractor(Extractor[T]):
     ) -> Iterator[list[T]]:
         cur = None
         logger.log(SQL_LOG_TYPE, sql)
+        logger.log(SQL_LOG_TYPE, params)
         try:
             self.cursor_execute_timer.start()
             cur = self.conn.cursor(DictCursor)

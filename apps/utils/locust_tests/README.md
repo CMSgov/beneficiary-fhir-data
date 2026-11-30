@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # BFD Loadtest
 
 ## Overview
@@ -21,11 +23,19 @@ The following test suites ([Locustfiles](https://docs.locust.io/en/stable/writin
 | Load Testing Suite         | `high_volume_suite.py`        | Used to exhibit distributed load on a target BFD Server to produce performance metrics under stress. Invoked by the `bfd-run-server-load` Jenkins pipeline job |
 | Load Testing Suite (POST)  | `high_volume_suite_post.py`   | Used to exhibit distributed load on a target BFD Server to produce performance metrics under stress using POST requests                                        |
 
+## v3 Tests
+
+To automatically run tests with the correct environment configuration
+
+```sh
+just regression-test --env test
+```
+
 ## Dependencies
 
 ### Installing Dependencies
 
-The Locust tests use the `uv` package manager to manage dependencies.
+The Locust tests use the `uv` package manager to manage dependencies. `apps/utils/locust_tests` is a member of the repository-wide `uv` workspace. Its dependencies are resolved from the repository root.
 
 1. Ensure `uv` is installed
 
@@ -33,7 +43,7 @@ The Locust tests use the `uv` package manager to manage dependencies.
    brew install uv
    ```
 
-2. (Not necessary, `uv run ...` does this automatically on first invocation) Sync dependencies
+2. Sync dependencies from the repository root. This step is not required because `uv run` resolves dependencies on first invocation.
 
    ```sh
    uv sync

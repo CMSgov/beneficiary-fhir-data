@@ -1,1 +1,1 @@
-FROM public.ecr.aws/datadog/agent@sha256:488d6e5ceb8fb874bd33091a2b6493502fe099eb414f87955fd5522e28c7e422
+FROM public.ecr.aws/datadog/agent:7.85.0@sha256:2c296582b259c8e5f924fceb613b7da56892b4f7de6b415dc1c6028970a7840a

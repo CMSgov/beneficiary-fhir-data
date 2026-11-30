@@ -24,7 +24,6 @@ locals {
 
   ecr_container_repositories = toset([
     # utility container image repositories
-    "bfd-platform-eft-sftp-outbound-transfer-lambda",
     "bfd-platform-pipeline-ccw-manifests-verifier-lambda",
     "bfd-platform-server-load-broker",
     "bfd-platform-server-load-controller",
@@ -36,6 +35,7 @@ locals {
     "bfd-platform-run-idr-pipeline",
     "bfd-platform-synthea-generation",
     "bfd-platform-idr-bfd-validator",
+    "bfd-platform-samhsa-regression",
     # base container image repositories
     "bfd-platform-base-python",
     "bfd-platform-base-java",
@@ -50,7 +50,11 @@ locals {
     "bfd-db-migrator",
     "bfd-pipeline-app",
     "bfd-server",
-    "bfd-server-ng"
+    "bfd-server-ng",
+    # local-only image repositories that exist
+    # to avoid errors when building all images
+    # in CI
+    "bfd-platform-migrator-synthetic",
   ])
 }
 

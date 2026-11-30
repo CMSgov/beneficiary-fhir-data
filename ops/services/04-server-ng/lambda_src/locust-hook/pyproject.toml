@@ -1,0 +1,5 @@
+[project]
+name = "server-ng-locust-hook"
+version = "1.0.0"
+requires-python = ">=3.14.3"
+dependencies = ["aws-lambda-powertools[all]", "boto3"]

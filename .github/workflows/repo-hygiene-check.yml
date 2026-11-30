@@ -15,7 +15,7 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
       - id: check
         run: |
           # If manually triggered, always run
@@ -45,7 +45,7 @@ jobs:
     name: Get Repolinter Config
     needs: check-first-run
     if: needs.check-first-run.outputs.should_run == 'true'
-    uses: DSACMS/repo-scaffolder/.github/workflows/extendJSONFile.yml@14e2a01482084da7bc1a5aac825e2f1ea23e8529 # main
+    uses: DSACMS/repo-scaffolder/.github/workflows/extendJSONFile.yml@172e445ce022d98d06b457ca03a0a5cb8e4b1dad # main
     with:
       url_to_json: "https://raw.githubusercontent.com/DSACMS/repo-scaffolder/main/tier3/%7B%7Bcookiecutter.project_slug%7D%7D/repolinter.json"
 
@@ -60,9 +60,9 @@ jobs:
     env:
       RAW_JSON: ${{ needs.resolve-repolinter-json.outputs.raw-json }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
       - run: echo $RAW_JSON > repolinter.json
-      - uses: DSACMS/repolinter-action@7869c7671df12b546c953dee3b756576f84d6522 # main
+      - uses: DSACMS/repolinter-actions@main
         with:
           config_file: "repolinter.json"
           output_type: "pull-request"

@@ -1,6 +1,6 @@
 *
 !pyproject.toml
 !uv.lock
-!app
-!app/main.py
-!app/__init__.py
+!.python-version
+!ops/services/04-idr-pipeline/lambda_src/consume-idr-events/pyproject.toml
+!ops/services/04-idr-pipeline/lambda_src/consume-idr-events/app/*.py

@@ -3,7 +3,7 @@ import itertools
 import operator
 from collections.abc import Awaitable, Callable, Iterator, Sequence
 from datetime import UTC, datetime
-from typing import Any, Generic, cast, override
+from typing import Any, cast, override
 
 import anyio
 import psycopg
@@ -63,7 +63,7 @@ class PostgresLoader:
         job_id: int,
     ) -> bool:
         async with psycopg_pool.AsyncConnectionPool(
-            conninfo=get_connection_string(load_mode),
+            conninfo=get_connection_string(),
             min_size=SETTINGS.per_batch_min_connections,
             max_size=SETTINGS.per_batch_max_connections,
             # Testing both psycopg and asyncpg by introducing a Timer for the statement that
@@ -74,7 +74,16 @@ class PostgresLoader:
             # increase the pool timeout or some partitions will fail to load. It does not seem to
             # matter whether we use a pool or not, either
             # TODO: Investigate pool timeout further so that this can be removed
-            timeout=600,
+            timeout=SETTINGS.postgres_connection_timeout,
+            # Params to send to libpq
+            # Attempt to prevent TLS connection errors setting better keepalive settings
+            # See https://www.cybertec-postgresql.com/en/tcp-keepalive-for-a-better-postgresql-experience/
+            kwargs={
+                "keepalives": 1,
+                "keepalives_idle": 60,
+                "keepalives_interval": 5,
+                "keepalives_count": 3,
+            },
         ) as pool:
             await pool.wait()
             loader_cls = FullSyncBatchLoader if model.should_delete_missing() else BatchLoader
@@ -92,7 +101,7 @@ class PostgresLoader:
             ).load()
 
 
-class BatchLoader(Generic[T]):  # noqa: UP046
+class BatchLoader[T: IdrBaseModel]:
     def __init__(
         self,
         fetch_results: Iterator[list[T]],
@@ -125,18 +134,19 @@ class BatchLoader(Generic[T]):  # noqa: UP046
         if last_updated_col:
             target_updated_date_table = self.model.last_updated_date_table()
             current_table = self.model.table()
-            if current_table == target_updated_date_table:
+            # avoid duplicate column operations with last_updated_col
+            if (
+                current_table == target_updated_date_table
+                and last_updated_col[0] not in self.meta_keys
+            ):
                 self.meta_keys.append(last_updated_col[0])
+
         self.cols_str = ", ".join(self.insert_cols)
         self.meta_keys_str = ", ".join(self.meta_keys)
         self.ordered_pkeys = model.ordered_pkeys()
         self.primary_keys_str = ", ".join(self.ordered_pkeys)
         update_set = [v for v in self.insert_cols if v not in self.ordered_pkeys]
         update_set_str = ", ".join([f"{v}=EXCLUDED.{v}" for v in update_set])
-        on_conflict_where_clause = (
-            f"WHERE ({', '.join(f't.{v}' for v in update_set)}) IS "
-            f"DISTINCT FROM ({', '.join(f'EXCLUDED.{v}' for v in update_set)})"
-        )
         self.npi_type_backfill_map = model.npi_type_backfill_compare_cols()
         self.npi_type_backfill_enabled = SETTINGS.enable_npi_type_backfill_compare and bool(
             self.npi_type_backfill_map
@@ -162,9 +172,9 @@ class BatchLoader(Generic[T]):  # noqa: UP046
             )
             npi_type_changed_clause = f"""
                 EXISTS (
-                        SELECT 1 
+                        SELECT 1
                         FROM "{{temp_tablename}}" tmp
-                        WHERE {pkey_join} 
+                        WHERE {pkey_join}
                         AND ({legacy_versus_real_npi_types_check})
                     )
             """
@@ -178,8 +188,8 @@ class BatchLoader(Generic[T]):  # noqa: UP046
 
             on_conflict_where_clause = f"""
                 WHERE (
-                    ({", ".join(f"t.{v}" for v in update_set)}) 
-                    IS DISTINCT FROM 
+                    ({", ".join(f"t.{v}" for v in update_set)})
+                    IS DISTINCT FROM
                     ({", ".join(f"EXCLUDED.{v}" for v in update_set)})
                 )
                 OR {npi_type_changed_clause}
@@ -395,7 +405,7 @@ class BatchLoader(Generic[T]):  # noqa: UP046
 
         if self.job_id != DEFAULT_JOB_ID:
             sql += """
-            ,max_run_ts = (SELECT MAX(last_ts) 
+            ,max_run_ts = (SELECT MAX(last_ts)
                          FROM idr.load_progress
                          WHERE job_id = %(job_id)s
                            AND table_name = %(table)s
@@ -421,7 +431,7 @@ class BatchLoader(Generic[T]):  # noqa: UP046
             """
             UPDATE idr.load_progress
             SET batch_complete_ts = NOW()
-            WHERE table_name = %(table)s AND batch_partition = %(batch_partition)s 
+            WHERE table_name = %(table)s AND batch_partition = %(batch_partition)s
                     AND job_id = %(job_id)s
             """,
             {"table": self.table, "batch_partition": self.partition.name, "job_id": self.job_id},
