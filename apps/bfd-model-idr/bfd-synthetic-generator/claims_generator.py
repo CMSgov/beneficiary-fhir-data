@@ -20,7 +20,7 @@ from claims_other import OtherGeneratorUtil
 from claims_pac import PacGeneratorUtil
 from claims_priorauth import PriorAuthGeneratorUtil
 from claims_static import DISPROPORTIONATE_AMOUNT_CLM_VAL_CD, INDIRECT_AMOUNT_CLM_VAL_CD
-from claims_util import four_part_key, match_line_num
+from claims_util import four_part_key, match_line_num, safe_int
 from constants import GeneratePacDataMode
 from generator_util import (
     GeneratorUtil,
@@ -233,17 +233,17 @@ def _generate_batch(
 
     cond_sgntr_mbr_per_cond_sgntr_sk = partition_rows(
         llist=existing[f.CLM_RLT_COND_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_RLT_COND_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_RLT_COND_SGNTR_SK, 0)),
     )
 
     ocrnc_sgntr_mbr_per_ocrnc_sk = partition_rows(
         llist=existing[f.CLM_OCRNC_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_OCRNC_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_OCRNC_SGNTR_SK, 0)),
     )
 
     rlt_ocrnc_sgntr_mbr_per_ocrnc_sk = partition_rows(
         llist=existing[f.CLM_RLT_OCRNC_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_RLT_OCRNC_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_RLT_OCRNC_SGNTR_SK, 0)),
     )
 
     rx_clm_line_per_clm_uniq_id = {
@@ -512,13 +512,13 @@ def _generate_batch(
                 f.CLM_FISS: as_list(clm_fiss_per_fpk.get(four_part_key(file_pac_clm))),
                 f.CLM_LCTN_HSTRY: as_list(clm_lctn_hstry_per_fpk.get(four_part_key(file_pac_clm))),
                 f.CLM_RLT_COND_SGNTR_MBR: cond_sgntr_mbr_per_cond_sgntr_sk.get(
-                    file_pac_clm[f.CLM_RLT_COND_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_RLT_COND_SGNTR_SK, 0)), []
                 ),
                 f.CLM_OCRNC_SGNTR_MBR: ocrnc_sgntr_mbr_per_ocrnc_sk.get(
-                    file_pac_clm[f.CLM_OCRNC_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_OCRNC_SGNTR_SK, 0)), []
                 ),
                 f.CLM_RLT_OCRNC_SGNTR_MBR: rlt_ocrnc_sgntr_mbr_per_ocrnc_sk.get(
-                    file_pac_clm[f.CLM_RLT_OCRNC_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_RLT_OCRNC_SGNTR_SK, 0)), []
                 ),
                 f.CLM_LINE: [
                     *as_list(rx_clm_line_per_clm_uniq_id.get(str(file_pac_clm[f.CLM_UNIQ_ID]))),
