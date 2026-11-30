@@ -166,6 +166,13 @@
     sliceName: npiNum
     type:
       - code: Practitioner
+    slicing:
+      id: ExplanationOfBenefit.contained
+      path: ExplanationOfBenefit.contained
+      discriminator:
+        - type: profile
+          path: $this
+      rules: open
     constraint:
       - key: provider-npi-provider-num-match-1
         severity: error
@@ -431,7 +438,6 @@
   profiles:
     - Regular
     - CMS
-  # need slicing here
   structureDef:
     id: ExplanationOfBenefit.total:clmOthrTpPdAmt.amount.value
     path: ExplanationOfBenefit.total.amount.value
@@ -1324,6 +1330,22 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information' and code='CLM_LINE_RX_NUM').exists()).value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmLineRxNum.value[x]
+    path: ExplanationOfBenefit.supportingInfo.value[x]
+    proceedingEd:
+      - id: ExplanationOfBenefit.supportingInfo:clmLineRxNum
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmLineRxNum
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmLineRxNum.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_LINE_RX_NUM
 - inputPath: LineItemComponent.CLM_LINE_NCVRD_PD_AMT
   appliesTo:
     - Pharmacy

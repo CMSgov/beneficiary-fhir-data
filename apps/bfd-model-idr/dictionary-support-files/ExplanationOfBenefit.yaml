@@ -8636,6 +8636,24 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_PBP_INCLSN_AMT').exists()).amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.adjudication:clmPbpInclsnAmt.amount.value
+    path: ExplanationOfBenefit.adjudication.amount.value
+    min: 0
+    max: "1"
+    proceedingEd:
+      - id: ExplanationOfBenefit.adjudication:clmPbpInclsnAmt
+        path: ExplanationOfBenefit.adjudication
+        min: 0
+        max: "1"
+        sliceName: clmPbpInclsnAmt
+      - id: ExplanationOfBenefit.adjudication:clmPbpInclsnAmt.category
+        path: ExplanationOfBenefit.adjudication.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication
+              code: CLM_PBP_INCLSN_AMT
 - inputPath: ExplanationOfBenefit-Base.CLM_PBP_RDCTN_AMT
   appliesTo:
     - HHA
@@ -8652,6 +8670,24 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_PBP_RDCTN_AMT').exists()).amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.adjudication:clmPbpRdctnAmt.amount.value
+    path: ExplanationOfBenefit.adjudication.amount.value
+    min: 0
+    max: "1"
+    proceedingEd:
+      - id: ExplanationOfBenefit.adjudication:clmPbpRdctnAmt
+        path: ExplanationOfBenefit.adjudication
+        min: 0
+        max: "1"
+        sliceName: clmPbpRdctnAmt
+      - id: ExplanationOfBenefit.adjudication:clmPbpRdctnAmt.category
+        path: ExplanationOfBenefit.adjudication.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication
+              code: CLM_PBP_RDCTN_AMT
 - inputPath: ExplanationOfBenefit-Base.CLM_OPRTNL_OUTLR_AMT
   appliesTo:
     - HHA
@@ -8666,6 +8702,24 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_OPRTNL_OUTLR_AMT').exists()).amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt.amount.value
+    path: ExplanationOfBenefit.adjudication.amount.value
+    min: 0
+    max: "1"
+    proceedingEd:
+      - id: ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt
+        path: ExplanationOfBenefit.adjudication
+        min: 0
+        max: "1"
+        sliceName: clmOprtnlOutlrAmt
+      - id: ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt.category
+        path: ExplanationOfBenefit.adjudication.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication
+              code: CLM_OPRTNL_OUTLR_AMT
 - inputPath: ExplanationOfBenefit-Base.CLM_MDCR_NEW_TECH_AMT
   appliesTo:
     - Inpatient
