@@ -53,5 +53,5 @@ data "aws_cloudwatch_log_group" "server_access" {
 }
 
 data "aws_cloudwatch_log_group" "server_messages" {
-  name = server_messages_log_group_name
+  name = local.server_messages_log_group_name
 }
