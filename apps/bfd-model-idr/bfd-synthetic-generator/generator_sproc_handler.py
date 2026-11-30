@@ -13,52 +13,46 @@ for path in (str(current_file_dir), str(package_root_dir)):
     if path not in sys.path:
         sys.path.append(path)
 
-from claims_generator import GeneratePacDataMode, generate  # noqa: E402
-from load_synthetic_output import BeneSkMode, SnowflakeWriter  # noqa: E402
+from claims_generator import generate  # noqa: E402
+from load_synthetic_output import SnowflakeWriter  # noqa: E402
 from patient_generator import load_inputs  # noqa: E402
+from shared_options import SnowflakeGeneratorOptions  # noqa: E402
 
 logger = logging.getLogger(__name__)
 
 
 def generate_synthetic_data(
     session: Session,
-    overwrite: str,
-    batch_size: int,
-    truncate: bool,
-    bene_sk_mode: str,
-    pac_gen: str,
-    samhsa: bool,
-    max_claims: int,
-    min_claims: int,
-    claims: bool,
-    patients: int,
-    force_ztm: bool,
+    raw_options: dict[str, str | int | bool | None],
 ) -> None:
+    options = SnowflakeGeneratorOptions.model_validate(raw_options)
     perf_start = time.perf_counter()
     db = (session.get_current_database() or "").replace('"', "")
     schema = (session.get_current_schema() or "").replace('"', "")
-    writer = SnowflakeWriter(session, db, schema, overwrite, truncate)
+    writer = SnowflakeWriter(session, db, schema, options.overwrite, options.truncate)
 
     # generate patient data
     load_inputs(
-        patients=patients,
-        force_ztm=force_ztm,
-        batch_size=batch_size,
-        truncate=truncate,
+        patients=options.patients,
+        force_ztm=options.force_ztm,
+        exclude_empty=options.exclude_empty,
+        bene_sk_mode=options.bene_sk_mode,
+        batch_size=options.batch_size,
+        truncate=options.truncate,
         writer=writer,
     )
 
     # generate claim data
-    if claims:
+    if options.claims:
         generate(
-            min_claims=min_claims,
-            max_claims=max_claims,
-            samhsa=samhsa,
-            pac_gen=GeneratePacDataMode[pac_gen],
-            bene_sk_mode=BeneSkMode[bene_sk_mode],
+            min_claims=options.min_claims,
+            max_claims=options.max_claims,
+            samhsa=options.samhsa,
+            pac_gen=options.pac_gen,
+            bene_sk_mode=options.bene_sk_mode,
             writer=writer,
-            truncate=truncate,
-            batch_size=batch_size,
+            truncate=options.truncate,
+            batch_size=options.batch_size,
         )
 
     duration = time.perf_counter() - perf_start

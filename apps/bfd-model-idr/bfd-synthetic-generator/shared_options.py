@@ -1,12 +1,37 @@
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 
 import click
 from constants import GeneratePacDataMode
 from load_synthetic_output import BeneSkMode
+from pydantic import BaseModel, model_validator
 
 _BATCH_SIZE = 50_000
+
+
+class SnowflakeGeneratorOptions(BaseModel):
+    overwrite: str | None = None
+    batch_size: int = _BATCH_SIZE
+    truncate: bool = False
+    bene_sk_mode: BeneSkMode = BeneSkMode.BENE_HSTRY
+    pac_gen: GeneratePacDataMode = GeneratePacDataMode.IF_NONE
+    samhsa: bool = True
+    max_claims: int = 5
+    min_claims: int = 5
+    exclude_empty: bool = True
+    claims: bool = False
+    patients: int = 0
+    force_ztm: bool = False
+
+    @model_validator(mode="after")
+    def _validate_claim_bounds(self) -> Self:
+        if self.min_claims > self.max_claims:
+            raise ValueError(
+                f"min claims value of {self.min_claims} is greater than"
+                f"max claims value of {self.max_claims}"
+            )
+        return self
 
 
 def ensure_directory_exists(
@@ -48,6 +73,17 @@ def common_options(function: Callable[..., Any]) -> Callable[..., Any]:
         show_default=True,
         help=(
             "Automatically generate claims after patient generation using the generated BENE_HSTRY"
+        ),
+    )(function)
+
+    function = click.option(
+        "--exclude-empty",
+        is_flag=True,
+        default=True,
+        show_default=True,
+        help=(
+            "Treat empty column values as non-existent and allow the generator to generate"
+            "new values"
         ),
     )(function)
 

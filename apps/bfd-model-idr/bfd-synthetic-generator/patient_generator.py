@@ -3,6 +3,8 @@ import logging
 import random
 import subprocess
 import sys
+from collections.abc import Iterator
+from itertools import chain
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +60,20 @@ available_given_names = [
     "Le Petit Prince",
 ]
 available_family_names = ["Erdapfel", "Heeler", "Coffee", "Jones", "Smith", "Sheep"]
+
+PATIENT_TABLES: tuple[str, ...] = (
+    BENE_MBI_ID,
+    BENE_STUS,
+    BENE_ENTLMT_RSN,
+    BENE_ENTLMT,
+    BENE_TP,
+    BENE_XREF,
+    BENE_DUAL,
+    BENE_MAPD_ENRLMT,
+    BENE_MAPD_ENRLMT_RX,
+    BENE_LIS_CMBND,
+)
+DEPENDENCY_TABLES: tuple[str, ...] = (BENE_HSTRY, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT)
 
 
 def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[RowAdapter]]) -> None:
@@ -141,6 +157,34 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
     logger.info("Finished regenerating/updating all files")
 
 
+def _get_new_patient_batches(
+    patients: int, batch_size: int
+) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
+
+    for i in range(0, patients, batch_size):
+        chunk = min(batch_size, patients - i)
+        yield [RowAdapter({}) for _ in range(chunk)], {}
+
+
+def _get_existing_patient_batches(
+    generator: GeneratorUtil,
+    writer: CsvWriter | SnowflakeWriter,
+    files: dict[str, list[RowAdapter]],
+    patient_tables: list[str],
+    batch_size: int,
+    bene_sk_mode: BeneSkMode,
+) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
+
+    for bene_sks in writer.get_bene_sks(
+        batch_size=batch_size, bene_sk_mode=bene_sk_mode, files=files
+    ):
+        existing = writer.get_patient_batch(bene_sks, patient_tables, files)
+        regenerate_static_tables(generator, existing)
+
+        mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[BENE_MBI_ID]}
+        yield existing[BENE_HSTRY], mbi_id_rows
+
+
 def load_inputs(
     patients: int,
     force_ztm: bool,
@@ -152,56 +196,41 @@ def load_inputs(
     bene_sk_mode: BeneSkMode = BeneSkMode.BENE_HSTRY,
 ) -> None:
 
-    files: dict[str, list[RowAdapter]] = {
-        BENE_HSTRY: [],
-        BENE_MBI_ID: [],
-        BENE_STUS: [],
-        BENE_ENTLMT_RSN: [],
-        BENE_ENTLMT: [],
-        BENE_TP: [],
-        BENE_XREF: [],
-        BENE_DUAL: [],
-        BENE_MAPD_ENRLMT: [],
-        BENE_MAPD_ENRLMT_RX: [],
-        BENE_LIS_CMBND: [],
-    }
-
-    patient_tables = list(files.keys())
-
-    dependency_files: dict[str, list[RowAdapter]] = {CNTRCT_PBP_NUM: [], CNTRCT_PBP_CNTCT: []}
-
     if truncate:
-        writer.truncate_tables([*patient_tables, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT])
+        writer.truncate_tables([*PATIENT_TABLES, *DEPENDENCY_TABLES])
 
-    generator: GeneratorUtil = GeneratorUtil(writer.id_gen)
+    generator = GeneratorUtil(writer.id_gen)
+    files = writer.load_files(
+        files={table: [] for table in PATIENT_TABLES}, paths=paths, exclude_empty=exclude_empty
+    )
+    dependency_files = writer.load_files(
+        files={table: [] for table in DEPENDENCY_TABLES}, paths=paths, exclude_empty=exclude_empty
+    )
 
-    files = writer.load_files(files=files, paths=paths or (), exclude_empty=exclude_empty)
-    dependency_files = writer.load_files(files=dependency_files, paths=paths or ())
-
+    # These contract tables are independent of batching since they're a fixed amount
+    # at least for now
     _generate_contracts(generator, writer, dependency_files)
 
-    if truncate or not paths:
-        # Generate new synthetic patients in batches
-        for i in range(0, patients, batch_size):
-            chunk = min(batch_size, patients - i)
-            _generate_patients_batch(
-                generator, [RowAdapter({}) for _ in range(chunk)], {}, force_ztm
-            )
-            generator.flush_batch(writer)
-    else:
-        # Regenerate existing data updates in batches
-        for bene_sks_batch in writer.get_bene_sks(
-            batch_size=batch_size, bene_sk_mode=bene_sk_mode, files=files
-        ):
-            existing = writer.get_patient_batch(bene_sks_batch, patient_tables, files)
-            regenerate_static_tables(generator, existing)
-            patient_rows: list[RowAdapter] = existing[BENE_HSTRY] + [
-                RowAdapter({}) for _ in range(patients)
-            ]
-            patient_mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[BENE_MBI_ID]}
+    # BENE_HSTRY is needed in files for BENE_SK lookup and batching for the CSV flow only
+    files[BENE_HSTRY] = dependency_files[BENE_HSTRY]
 
-            _generate_patients_batch(generator, patient_rows, patient_mbi_id_rows, force_ztm)
-            generator.flush_batch(writer)
+    generate_only_new_patients = patients > 0 and (truncate or not paths)
+    # In the regeneration flow, we want to be able to support adding new patient rows on top of the
+    # regenerated data as an option
+    batches = (
+        _get_new_patient_batches(patients, batch_size)
+        if generate_only_new_patients
+        else chain(
+            _get_existing_patient_batches(
+                generator, writer, files, list(PATIENT_TABLES), batch_size, bene_sk_mode
+            ),
+            _get_new_patient_batches(patients, batch_size),
+        )
+    )
+
+    for patient_rows, mbi_id_rows in batches:
+        _generate_patients_batch(generator, patient_rows, mbi_id_rows, force_ztm)
+        generator.flush_batch(writer)
 
     logger.info("Patient data generation complete!")
 
@@ -358,12 +387,6 @@ def _generate_contracts(
 
 @click.command(help="Generate synthetic patient data")
 @common_options
-@click.option(
-    "--exclude-empty/--no-exclude-empty",
-    default=True,
-    show_default=True,
-    help="Treat empty column values as non-existent and allow the generator to generate new values",
-)
 @click.option(
     "--out-dir",
     type=click.Path(file_okay=False, path_type=Path),

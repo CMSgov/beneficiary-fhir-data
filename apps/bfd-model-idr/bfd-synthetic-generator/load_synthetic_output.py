@@ -131,15 +131,6 @@ class OutputDestinationWriter(ABC):
     ) -> list[RowAdapter]: ...
 
     @abstractmethod
-    def get_provider_histories(self, files: dict[str, list[RowAdapter]]) -> list[RowAdapter]: ...
-
-    @abstractmethod
-    def get_cntrct_pbp_nums(
-        self,
-        files: dict[str, list[RowAdapter]],
-    ) -> list[dict[str, Any]]: ...
-
-    @abstractmethod
     def get_bene_sk_to_mbi(
         self,
         bene_sks: list[int],
@@ -318,6 +309,7 @@ class CsvWriter(OutputDestinationWriter):
         print("All files loaded")
         return files
 
+    @override
     def write_table(
         self,
         data: list[dict[str, Any]],
@@ -351,18 +343,6 @@ class CsvWriter(OutputDestinationWriter):
     ) -> list[RowAdapter]:
         return files[table_name]
 
-    def get_provider_histories(
-        self,
-        files: dict[str, list[RowAdapter]],
-    ) -> list[RowAdapter]:
-        return files[PRVDR_HSTRY]
-
-    def get_cntrct_pbp_nums(
-        self,
-        files: dict[str, list[RowAdapter]],
-    ) -> list[dict[str, Any]]:
-        return [row.kv for row in files[CNTRCT_PBP_NUM]]
-
     @override
     def get_bene_sks(
         self,
@@ -383,9 +363,7 @@ class CsvWriter(OutputDestinationWriter):
             else []
         )
         all_bene_sks = clm_bene_sks + bene_hstry_bene_sks  # We take the order of CLM first
-        ordered = list(OrderedDict.fromkeys(x for x in all_bene_sks))
-        for i in range(0, len(ordered), batch_size):
-            yield ordered[i : i + batch_size]
+        yield list(OrderedDict.fromkeys(all_bene_sks))
 
     @override
     def get_patient_batch(
@@ -396,6 +374,7 @@ class CsvWriter(OutputDestinationWriter):
     ) -> dict[str, list[RowAdapter]]:
         return files
 
+    @override
     def get_bene_sk_to_mbi(
         self,
         bene_sks: list[int],
@@ -414,6 +393,7 @@ class CsvWriter(OutputDestinationWriter):
             if row.get("BENE_MBI_ID") and int(row["BENE_SK"]) in bene_sks
         ]
 
+    @override
     def get_prior_auths(
         self,
         bene_sk_to_mbi: list[RowAdapter],
@@ -538,10 +518,11 @@ class SnowflakeWriter(OutputDestinationWriter):
         rows = [_row_values(row) for row in self._qualified_session_table(table_name).collect()]
         return [RowAdapter(row, loaded_from_file=True) for row in rows]
 
+    @override
     def get_bene_sk_to_mbi(
         self,
         bene_sks: list[int],
-        files: dict[str, list[RowAdapter]],  # noqa: ARG002
+        files: dict[str, list[RowAdapter]],
     ) -> list[RowAdapter]:
         rows = (
             self._qualified_session_table(BENE_HSTRY)
@@ -661,6 +642,7 @@ class SnowflakeWriter(OutputDestinationWriter):
 
         return result
 
+    @override
     def write_table(
         self,
         data: list[dict[str, Any]],
@@ -767,23 +749,11 @@ class SnowflakeWriter(OutputDestinationWriter):
         )
         logger.info(message)
 
-    def get_provider_histories(
-        self,
-        files: dict[str, list[RowAdapter]],
-    ) -> list[RowAdapter]:
-        return self.get_rows(PRVDR_HSTRY, files)
-
-    def get_cntrct_pbp_nums(
-        self,
-        files: dict[str, list[RowAdapter]],
-    ) -> list[dict[str, Any]]:
-        rows = self.get_rows(CNTRCT_PBP_NUM, files)
-        return [row.kv for row in rows]
-
+    @override
     def get_prior_auths(
         self,
         bene_sk_to_mbi: list[RowAdapter],
-        files: dict[str, list[RowAdapter]],  # noqa: ARG002
+        files: dict[str, list[RowAdapter]],
     ) -> list[RowAdapter]:
         if not bene_sk_to_mbi:
             return []

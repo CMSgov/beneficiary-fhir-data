@@ -39,6 +39,33 @@ from shared_options import common_options, ensure_directory_exists
 logger = logging.getLogger(__name__)
 
 _BATCH_SIZE = 50_000
+CLAIM_CHILD_TABLES = [
+    f.CLM_LINE,
+    f.CLM_LINE_DCMTN,
+    f.CLM_VAL,
+    f.CLM_DT_SGNTR,
+    f.CLM_PROD,
+    f.CLM_INSTNL,
+    f.CLM_LINE_INSTNL,
+    f.CLM_DCMTN,
+    f.CLM_LCTN_HSTRY,
+    f.CLM_FISS,
+    f.CLM_PRFNL,
+    f.CLM_LINE_PRFNL,
+    f.CLM_LINE_RX,
+    f.CLM_LINE_MCS,
+    f.CLM_LINE_FISS,
+    f.CLM_RLT_COND_SGNTR_MBR,
+    f.CLM_OCRNC_SGNTR_MBR,
+    f.CLM_RLT_OCRNC_SGNTR_MBR,
+]
+CLAIMS_TABLES = [f.CLM, f.CLM_ANSI_SGNTR, *CLAIM_CHILD_TABLES]
+DEPENDENCY_TABLES = [
+    f.BENE_HSTRY,
+    f.CNTRCT_PBP_NUM,
+    f.PRVDR_HSTRY,
+    f.PRAUC,
+]
 
 
 @click.command
@@ -95,45 +122,14 @@ def generate(
             f"min claims value of {min_claims} is greater than max claims value of {max_claims}"
         )
 
-    files: dict[str, list[RowAdapter]] = {
-        f.CLM: [],
-        f.CLM_LINE: [],
-        f.CLM_LINE_DCMTN: [],
-        f.CLM_VAL: [],
-        f.CLM_ANSI_SGNTR: [],
-        f.CLM_DT_SGNTR: [],
-        f.CLM_PROD: [],
-        f.CLM_INSTNL: [],
-        f.CLM_LINE_INSTNL: [],
-        f.CLM_DCMTN: [],
-        f.CLM_LCTN_HSTRY: [],
-        f.CLM_FISS: [],
-        f.CLM_PRFNL: [],
-        f.CLM_LINE_PRFNL: [],
-        f.CLM_LINE_RX: [],
-        f.CLM_LINE_MCS: [],
-        f.CLM_LINE_FISS: [],
-        f.CLM_RLT_COND_SGNTR_MBR: [],
-        f.CLM_OCRNC_SGNTR_MBR: [],
-        f.CLM_RLT_OCRNC_SGNTR_MBR: [],
-    }
-
-    claims_tables = list(files.keys())
-
     if truncate:
-        tables = [*claims_tables, f.PRVDR_HSTRY, f.PRAUC]
-        writer.truncate_tables(tables)
+        writer.truncate_tables([*CLAIMS_TABLES, f.PRVDR_HSTRY, f.PRAUC])
 
-    gen_utils = GeneratorUtil(writer.id_gen)
+    files = writer.load_files(
+        files={t: [] for t in (*CLAIMS_TABLES, *DEPENDENCY_TABLES)},
+        paths=paths or (),
+    )
 
-    dependency_files: dict[str, list[RowAdapter]] = {
-        f.BENE_HSTRY: [],
-        f.CNTRCT_PBP_NUM: [],
-        f.PRVDR_HSTRY: [],
-        f.PRAUC: [],
-    }
-
-    files = writer.load_files(files=files | dependency_files, paths=paths or ())
     if paths and (not files[f.BENE_HSTRY] and not files[f.CLM] and not files[f.CNTRCT_PBP_NUM]):
         print(
             f"{f.BENE_HSTRY} and {f.CNTRCT_PBP_NUM} and/or {f.CLM} must be provided for "
@@ -141,29 +137,16 @@ def generate(
         )
         sys.exit(1)
 
-    gen_utils.cntrct_pbp_num = writer.get_cntrct_pbp_nums(files)
+    gen_utils = GeneratorUtil(writer.id_gen)
+    gen_utils.cntrct_pbp_num = [row.kv for row in writer.get_rows(f.CNTRCT_PBP_NUM, files)]
 
-    other_util = OtherGeneratorUtil()
-    existing_providers = writer.get_provider_histories(files)
     generated_provider_histories, generated_type_1_npis, generated_type_2_npis = (
-        other_util.gen_provider_history(
-            amount=14,
-            gen_utils=gen_utils,
-            init_provider_historys=existing_providers,
-        )
+        _generate_batch_independent_tables(gen_utils, writer, files)
     )
-    gen_utils.export_table(generated_provider_histories, f.PRVDR_HSTRY, writer)
-
-    # This table is special in that its data is mostly static and read from a static file, so we
-    # don't need to do anything fancy with it
-    clm_ansi_sgntr_rows = other_util.gen_synthetic_clm_ansi_sgntr()
-    gen_utils.export_table(clm_ansi_sgntr_rows, f.CLM_ANSI_SGNTR, writer)
 
     adj_util = AdjudicatedGeneratorUtil(enable_samhsa=samhsa)
     pac_util = PacGeneratorUtil()
-    claim_child_tables = [
-        table for table in claims_tables if table not in (f.CLM, f.CLM_ANSI_SGNTR)
-    ]
+    pa_util = PriorAuthGeneratorUtil()
 
     # An operator could provide a BENE_HSTRY with new beneficiaries that have no corresponding CLMs,
     # so we need to resolve the unique union of BENE_SKs from both files here. Below we will check
@@ -172,7 +155,7 @@ def generate(
     # files, else there will be drift in the order of generated rows
     for bene_sks_batch in writer.get_bene_sks(batch_size, bene_sk_mode, files):
         existing_claims = writer.get_claims_batch(
-            bene_sks_batch, claim_child_tables, files, truncate
+            bene_sks_batch, CLAIM_CHILD_TABLES, files, truncate
         )
 
         out_tables = _generate_batch(
@@ -188,7 +171,10 @@ def generate(
             generated_type_2_npis,
         )
 
-        pa_util = PriorAuthGeneratorUtil()
+        # Prior auths are generated post batch since they aggregate across all generated
+        # CLM/CLM_LINE/CLM_LINE_DCMTN rows in the batch rather than per claim. We temporarily
+        # attach PRVDR_HSTRY and BENE_HSTRY (won't get exported) for provider info and and to be
+        # able to make the BENE_SK to MBI mappings since prior auth uses MBI not BENE_SK
         out_tables[f.PRVDR_HSTRY] = generated_provider_histories
         out_tables[f.BENE_HSTRY] = writer.get_bene_sk_to_mbi(bene_sks_batch, files)
         existing_prior_auths = writer.get_prior_auths(out_tables[f.BENE_HSTRY], files)
@@ -202,11 +188,32 @@ def generate(
         gen_utils.export_table(prior_auths, f.PRAUC, writer)
 
         for table_name, rows in out_tables.items():
-            if table_name == f.CLM_ANSI_SGNTR or table_name not in claims_tables:
-                continue
-            gen_utils.export_table(rows, table_name, writer)
+            if table_name in [f.CLM, *CLAIM_CHILD_TABLES]:
+                gen_utils.export_table(rows, table_name, writer)
 
     logger.info("Done generating synthetic claims/prior auth data for provided BENE_SKs")
+
+
+def _generate_batch_independent_tables(
+    gen_utils: GeneratorUtil,
+    writer: CsvWriter | SnowflakeWriter,
+    files: dict[str, list[RowAdapter]],
+) -> tuple[list[RowAdapter], list[str], list[str]]:
+    other_util = OtherGeneratorUtil()
+    existing_providers = writer.get_rows(f.PRVDR_HSTRY, files)
+    provider_histories, type_1_npis, type_2_npis = other_util.gen_provider_history(
+        amount=14,
+        gen_utils=gen_utils,
+        init_provider_historys=existing_providers,
+    )
+    gen_utils.export_table(provider_histories, f.PRVDR_HSTRY, writer)
+
+    # This table is special in that its data is mostly static and read from a static file, so we
+    # don't need to do anything fancy with it
+    clm_ansi_sgntr_rows = other_util.gen_synthetic_clm_ansi_sgntr()
+    gen_utils.export_table(clm_ansi_sgntr_rows, f.CLM_ANSI_SGNTR, writer)
+
+    return provider_histories, type_1_npis, type_2_npis
 
 
 def _generate_batch(

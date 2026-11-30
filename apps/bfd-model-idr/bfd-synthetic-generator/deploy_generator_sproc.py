@@ -1,25 +1,12 @@
 import sys
 import zipfile
-from enum import Enum
 from pathlib import Path
 from typing import Any, cast
 
 import click
-from shared_options import common_options
-from snowflake.snowpark.types import BooleanType, DataType, IntegerType, StringType, VariantType
+from shared_options import SnowflakeGeneratorOptions, common_options
+from snowflake.snowpark.types import VariantType
 from snowflake_session import create_snowflake_session
-
-
-def _get_snowpark_and_sql_types(param: click.Parameter) -> tuple[DataType, str]:
-    param_type = param.type
-
-    if isinstance(param_type, click.types.BoolParamType):
-        return BooleanType(), "BOOLEAN"
-    if isinstance(param_type, click.types.IntParamType):
-        return IntegerType(), "NUMBER"
-    if isinstance(param_type, (click.types.StringParamType, click.Choice)):
-        return StringType(), "VARCHAR"
-    return StringType(), "VARCHAR"
 
 
 def _zip_current_directory() -> str:
@@ -38,12 +25,12 @@ def _zip_current_directory() -> str:
 @click.command
 @common_options
 def main(**kwargs: Any) -> None:  # noqa: ANN401
-    min_claims: int = kwargs.get("min_claims", 0)
-    max_claims: int = kwargs.get("max_claims", 0)
+    options = SnowflakeGeneratorOptions.model_validate(kwargs)
 
-    if min_claims > max_claims:
+    if options.min_claims > options.max_claims:
         raise click.UsageError(
-            f"min claims value of {min_claims} is greater than max claims value of {max_claims}"
+            f"min claims value of {options.min_claims} is greater than"
+            f"max claims value of {options.max_claims}"
         )
 
     session = create_snowflake_session()
@@ -57,19 +44,6 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
         zip_file, f"@{db_name}.{schema_name}.generator_files_stage", auto_compress=False
     )
     print(f"Upload Status: {put_result[0].status}")
-
-    input_types = []
-    sql_input_types = []
-    ordered_inputs = []
-    for param in main.params:
-        snowpark_type, sql_string = _get_snowpark_and_sql_types(param)
-        input_types.append(snowpark_type)
-        sql_input_types.append(sql_string)
-        val = kwargs[param.name]
-        if isinstance(val, Enum):
-            ordered_inputs.append(val.value.upper())
-        else:
-            ordered_inputs.append(val)
 
     print("Creating/Updating stored procedure...")
     generator_sproc = session.sproc.register_from_file(
@@ -88,13 +62,11 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
             "faker",
             "pandas",
         ],
-        input_types=input_types,
+        input_types=[VariantType()],
     )
 
     # Set LOG_LEVEL so Snowflake can hook our logging into an event table
-    session.sql(f"""
-    ALTER PROCEDURE generate_synthetic_data({", ".join(sql_input_types)}) SET LOG_LEVEL = 'INFO';
-    """).collect()
+    session.sql("ALTER PROCEDURE generate_synthetic_data(VARIANT) SET LOG_LEVEL = 'INFO'").collect()
     event_table = f"{db_name}.CMS_VDM_VIEW_MDCR_PRD.procedure_event_table"
     session.sql(f"CREATE EVENT TABLE IF NOT EXISTS {event_table}").collect()
     session.sql(f"ALTER DATABASE {db_name} SET EVENT_TABLE = {event_table}").collect()
@@ -121,7 +93,9 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
         sys.exit(1)
 
     print("Running stored procedure to generate synthetic data...")
-    generator_sproc(*ordered_inputs)
+    # Snowpark can't handle Enum objects (BeneSkMode), only primitives so we use JSON primitives
+    # here so Snowpark can handle it as a VARIANT
+    generator_sproc(options.model_dump(mode="json"))
     print("Finished!")
 
 
