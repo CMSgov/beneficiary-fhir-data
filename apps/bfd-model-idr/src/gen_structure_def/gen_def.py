@@ -137,7 +137,7 @@ class StructureDefinitionGenerator:
                 version=self.version,
                 fhirVersion="4.0.1",
                 title=self.title,
-                date=cast(DateTimeType, datetime.now(UTC).isoformat()),
+                date=cast(DateTimeType, datetime.now(tz=UTC).isoformat()),
                 language="en",
                 baseDefinition=source_structure_def.url,
                 derivation="constraint",
@@ -312,7 +312,7 @@ class StructureDefinitionGenerator:
 
     def download_structure_definition(self, narrative_url: str, output_path: Path) -> None:
         """Convert an IG narrative page URL into its raw JSON canonical form and download it."""
-        json_url = narrative_url.replace("/en/", "/") + ".json"
+        json_url: str = narrative_url.replace("/en/", "/") + ".json"
         resp: Response = requests.get(url=json_url, headers={"Accept": "application/fhir+json"})
         resp.raise_for_status()
         output_path.write_text(data=resp.text, encoding="utf-8")
