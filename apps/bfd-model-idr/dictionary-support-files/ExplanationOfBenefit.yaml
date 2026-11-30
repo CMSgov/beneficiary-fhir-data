@@ -7334,7 +7334,7 @@
         patternCoding:
           system: https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication
           code: CLM_HIPPS_VBP_AMT
-- inputPath: ExplanationOfBenefit-Institutional-Base.CLM_INSTNL_LOW_VOL_PMT_AMT
+- inputPath: ExplanationOfBenefit-Base.CLM_INSTNL_LOW_VOL_PMT_AMT
   appliesTo:
     - Inpatient
   sources:
