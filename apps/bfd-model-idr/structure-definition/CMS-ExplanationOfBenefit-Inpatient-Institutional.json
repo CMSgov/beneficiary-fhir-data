@@ -6,7 +6,7 @@
   "name" : "ExplanationOfBenefit-Inpatient-CMS",
   "title" : "ExplanationOfBenefit Inpatient Institutional CMS",
   "status" : "active",
-  "date" : "2026-11-30T16:19:17.566877Z",
+  "date" : "2026-11-30T16:54:24.736633Z",
   "description" : "This is the CMS Inpatient Institutional Profile.",
   "jurisdiction" : [{
     "coding" : [{
@@ -74002,7 +74002,7 @@
     {
       "id" : "ExplanationOfBenefit.adjudication:clmInstnlLowVolPmtAmt.amount.value",
       "path" : "ExplanationOfBenefit.adjudication.amount.value",
-      "short" : "ExplanationOfBenefit-Institutional-Base.CLM_INSTNL_LOW_VOL_PMT_AMT",
+      "short" : "ExplanationOfBenefit-Base.CLM_INSTNL_LOW_VOL_PMT_AMT",
       "definition" : "Numerical value (with implicit precision).",
       "comment" : "Monetary values have their own rules for handling precision (refer to standard accounting text books).",
       "requirements" : "The amount of the currency. The value includes an implicit precision in the presentation of the value.",
@@ -85305,7 +85305,7 @@
     {
       "id" : "ExplanationOfBenefit.adjudication:clmInstnlLowVolPmtAmt.amount.value",
       "path" : "ExplanationOfBenefit.adjudication.amount.value",
-      "short" : "ExplanationOfBenefit-Institutional-Base.CLM_INSTNL_LOW_VOL_PMT_AMT",
+      "short" : "ExplanationOfBenefit-Base.CLM_INSTNL_LOW_VOL_PMT_AMT",
       "min" : 1,
       "max" : "1"
     },
