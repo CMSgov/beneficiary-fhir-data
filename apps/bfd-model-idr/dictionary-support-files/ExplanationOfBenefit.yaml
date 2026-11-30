@@ -7308,7 +7308,6 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_HIPPS_VBP_AMT')).amount.value
   profiles:
     - CMS
-- inputPath: ExplanationOfBenefit-Base.CLM_INSTNL_LOW_VOL_PMT_AMT
   structureDef:
     id: ExplanationOfBenefit.adjudication:clmHippsVbpAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
