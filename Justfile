@@ -381,6 +381,13 @@ Alternatively, use `--patients` to generate new patients.""")]
 [no-cd]
 patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="./out" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
 
+[arg("paths")]
+[arg("claims", long, value="1")]
+[arg("exclude-empty", long, value="1")]
+[arg("force-ztm", long, value="1")]
+[arg("out-dir", long)]
+[arg("overwrite", long)]
+[arg("patients", long, pattern="\\d*")]
 _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="./out" *paths:
     #!/usr/bin/env bash
     set -Eeuo pipefail
@@ -390,11 +397,6 @@ _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite
     out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
 
     source "$root/apps/utils/scripts/local-constants.sh"
-    export BFD_LOCAL_DB_ENDPOINT="$PGHOST"
-    export BFD_LOCAL_DB_PORT="$PGPORT"
-    export BFD_LOCAL_DB_NAME="$PGDATABASE"
-    export BFD_LOCAL_DB_USERNAME="$BFD_LOCAL_DB_USERNAME"
-    export BFD_LOCAL_DB_PASSWORD="$BFD_LOCAL_DB_PASSWORD"
 
     cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/patient_generator.py $paths \
         --out-dir "$out_dir" \
@@ -435,11 +437,6 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
     out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
 
     source "$root/apps/utils/scripts/local-constants.sh"
-    export BFD_LOCAL_DB_ENDPOINT="$PGHOST"
-    export BFD_LOCAL_DB_PORT="$PGPORT"
-    export BFD_LOCAL_DB_NAME="$PGDATABASE"
-    export BFD_LOCAL_DB_USERNAME="$BFD_LOCAL_DB_USERNAME"
-    export BFD_LOCAL_DB_PASSWORD="$BFD_LOCAL_DB_PASSWORD"
 
     cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/claims_generator.py $paths \
         --out-dir "$out_dir" \
@@ -539,11 +536,6 @@ _diff-synthetic-files source-directory target-directory:
     target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ target-directory }}")"
 
     source "$root/apps/utils/scripts/local-constants.sh"
-    export BFD_LOCAL_DB_ENDPOINT="$PGHOST"
-    export BFD_LOCAL_DB_PORT="$PGPORT"
-    export BFD_LOCAL_DB_NAME="$PGDATABASE"
-    export BFD_LOCAL_DB_USERNAME="$BFD_LOCAL_DB_USERNAME"
-    export BFD_LOCAL_DB_PASSWORD="$BFD_LOCAL_DB_PASSWORD"
 
     cd "$root/apps/bfd-model-idr"
     uv run bfd-synthetic-generator/diff-synthetic-files.py "$source" "$target"
@@ -558,11 +550,12 @@ verify-regeneration-idempotency: create-db create-mock-idr
 
     patients="100"
     claims="1"
+    root="{{ justfile_directory() }}"
     source_directory="apps/bfd-model-idr/temp-original-csvs"
     target_directory="apps/bfd-model-idr/temp-regenerated-csvs"
 
-    mkdir -p "$source_directory" "$target_directory"
+    mkdir -p "$root/$source_directory" "$root/$target_directory"
 
-    just _patient-generator "$patients" "$claims" "$source_directory"
-    just _patient-generator "$patients" "$claims" "$target_directory"
+    just _patient-generator --patients "$patients" --claims --out-dir "$source_directory"
+    just _patient-generator --claims --out-dir "$target_directory" "$source_directory"
     just _diff-synthetic-files "$source_directory" "$target_directory"
