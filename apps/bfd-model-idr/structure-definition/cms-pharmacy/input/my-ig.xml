@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ImplementationGuide xmlns="http://hl7.org/fhir">
+  <id value="my-ig"/>
+  <url value="http://example.org/fhir/ImplementationGuide/my-ig"/>
+  <version value="0.1.0"/>
+  <name value="MyIG"/>
+  <title value="My Pharmacy Implementation Guide"/>
+  <status value="draft"/>
+  <date value="2026-11-30"/>
+  <publisher value="CMS"/>
+  <contact>
+    <name value="CMS"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.cms.gov"/>
+    </telecom>
+  </contact>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="US"/>
+    </coding>
+  </jurisdiction>
+  <packageId value="example.fhir.myig"/>
+  <fhirVersion value="4.0.1"/>
+  <dependsOn id="carinbb">
+    <uri value="http://hl7.org/fhir/us/carin-bb/ImplementationGuide/hl7.fhir.us.carin-bb"/>
+    <packageId value="hl7.fhir.us.carin-bb"/>
+    <version value="2.2.0"/>
+  </dependsOn>
+  <definition>
+    <resource>
+      <reference>
+        <reference value="StructureDefinition/Pharmacy"/>
+      </reference>
+      <name value="Pharmacy Profile"/>
+    </resource>
+  </definition>
+</ImplementationGuide>
