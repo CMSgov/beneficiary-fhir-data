@@ -559,3 +559,7 @@ verify-regeneration-idempotency: create-db create-mock-idr
     just _patient-generator --patients "$patients" --claims --out-dir "$source_directory"
     just _patient-generator --claims --out-dir "$target_directory" "$source_directory"
     just _diff-synthetic-files "$source_directory" "$target_directory"
+
+    echo "Generated files can be found in:"
+    echo "  Original:    $root/$source_directory"
+    echo "  Regenerated: $root/$target_directory"
