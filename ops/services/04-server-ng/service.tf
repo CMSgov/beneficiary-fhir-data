@@ -137,9 +137,9 @@ resource "aws_ecs_task_definition" "server" {
       "tmp_log_router",
       "tmp_${local.service}",
       "datadog_run",
+      "datadog_opt_run",
       "datadog_tmp",
-      "datadog_etc",
-      "datadog_confd"
+      "datadog_etc"
     ]
     content {
       configure_at_launch = false
@@ -298,7 +298,12 @@ resource "aws_ecs_task_definition" "server" {
         ]
         readonlyRootFilesystem = true
         # Empty declarations reduce Terraform diff noise
-        dependsOn      = []
+        dependsOn = [
+          {
+            containerName = "datadog-agent"
+            condition     = "START"
+          }
+        ]
         systemControls = []
         volumesFrom    = []
       },
@@ -348,11 +353,7 @@ resource "aws_ecs_task_definition" "server" {
             # https://docs.datadoghq.com/tracing/configure_data_security/?tab=environmentvariables#telemetry-collection
             name  = "DD_APM_TELEMETRY_ENABLED"
             value = "false"
-          },
-          {
-            name  = "DD_PROFILING_ENABLED"
-            value = "true"
-          },
+          }
         ]
 
         secrets = [
@@ -388,6 +389,11 @@ resource "aws_ecs_task_definition" "server" {
             sourceVolume  = "datadog_run"
           },
           {
+            containerPath = "/opt/datadog-agent/run"
+            readOnly      = false
+            sourceVolume  = "datadog_opt_run"
+          },
+          {
             containerPath = "/tmp"
             readOnly      = false
             sourceVolume  = "datadog_tmp"
@@ -396,11 +402,6 @@ resource "aws_ecs_task_definition" "server" {
             containerPath = "/etc/datadog-agent"
             readOnly      = false
             sourceVolume  = "datadog_etc"
-          },
-          {
-            containerPath = "/etc/datadog-agent/conf.d"
-            readOnly      = false
-            sourceVolume  = "datadog_confd"
           }
         ]
 
