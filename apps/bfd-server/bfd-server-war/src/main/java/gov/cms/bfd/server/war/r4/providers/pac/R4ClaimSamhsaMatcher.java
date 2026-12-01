@@ -96,8 +96,7 @@ public final class R4ClaimSamhsaMatcher extends AbstractSamhsaMatcher<Claim> {
     return containsSamhsaIcdProcedureCode(adapter.getProcedure())
         || containsSamhsaIcdDiagnosisCode(adapter.getDiagnosis())
         || containsSamhsaLineItem(adapter.getItem())
-        || containsSamhsaSupportingInfo(adapter.getSupportingInfo())
-        || containsSamhsaNdcCode(adapter.getNdcCodings());
+        || containsSamhsaSupportingInfo(adapter.getSupportingInfo());
   }
 
   /** Additional valid coding system URL for backwards-compatibility. */

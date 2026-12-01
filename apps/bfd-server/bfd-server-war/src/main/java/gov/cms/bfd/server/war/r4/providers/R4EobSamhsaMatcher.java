@@ -96,12 +96,10 @@ public final class R4EobSamhsaMatcher extends AbstractSamhsaMatcher<ExplanationO
         containsSamhsa =
             containsSamhsa
                 || containsSamhsaIcdDiagnosisCode(adapter.getDiagnosis())
-                || containsSamhsaLineItem(adapter.getItem())
-                || containsSamhsaNdcCode(adapter.getNdcCodings());
-        break;
+                || containsSamhsaLineItem(adapter.getItem());
+      // fall-through intentional here
       case PDE:
-        // PDE claims are checked for SAMHSA NDC codes only.
-        containsSamhsa = containsSamhsaNdcCode(adapter.getNdcCodings());
+        // There are no SAMHSA fields in PDE claims
         break;
       default:
         throw new BadCodeMonkeyException("Unsupported claim type: " + claimType);
