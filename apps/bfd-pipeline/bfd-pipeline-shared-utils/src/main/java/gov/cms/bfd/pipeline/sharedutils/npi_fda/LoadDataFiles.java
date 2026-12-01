@@ -12,6 +12,7 @@ import java.sql.Date;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.concurrent.Callable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -158,7 +159,7 @@ public abstract class LoadDataFiles<TData> implements Callable<Integer> {
     } catch (NoResultException e) {
       return true;
     }
-    return LocalDate.now().isAfter(lastUpdated.plusDays(runInterval));
+    return LocalDate.now(ZoneId.systemDefault()).isAfter(lastUpdated.plusDays(runInterval));
   }
 
   /** Updates the lastUpdated Date. */
