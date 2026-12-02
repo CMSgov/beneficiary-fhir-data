@@ -15,6 +15,7 @@ import gov.cms.bfd.sharedutils.database.HikariDataSourceFactory;
 import java.io.Serializable;
 import java.net.URI;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -253,15 +254,37 @@ public class Configuration implements Serializable {
 
   private DatabaseOptions.AwsJdbcWrapperOptions getJdbcWrapperOptions() {
     final var wrapper = nonsensitive.db.wrapper;
-    return DatabaseOptions.AwsJdbcWrapperOptions.builder()
-        .basePresetCode(wrapper.basePreset)
-        .pluginsCsv(wrapper.pluginsCsv)
-        .clusterTopologyRefreshRateMs(wrapper.clusterTopologyRefreshRateMs)
-        .instanceStateMonitorRefreshRateMs(wrapper.instanceStateMonitorRefreshRateMs)
-        .build();
+
+    // Check if plugins are set
+    final boolean hasPlugins = wrapper.pluginsCsv != null && !wrapper.pluginsCsv.isBlank();
+    final var options =
+        DatabaseOptions.AwsJdbcWrapperOptions.builder()
+            .useCustomPreset(hasPlugins)
+            .hostSelectorStrategy(wrapper.hostSelectorStrategy)
+            .basePresetCode(wrapper.basePreset)
+            .pluginsCsv(wrapper.pluginsCsv)
+            .clusterTopologyRefreshRateMs(wrapper.clusterTopologyRefreshRateMs)
+            .instanceStateMonitorRefreshRateMs(wrapper.instanceStateMonitorRefreshRateMs)
+            .build();
+
+    // Fail on plugins that are unknown, make sure every plugin in the list has a
+    // corresponding factory in AwsJdbcWrapperOptions.
+    if (hasPlugins) {
+      final long configured =
+          Arrays.stream(wrapper.pluginsCsv.split(","))
+              .map(String::trim)
+              .filter(code -> !code.isEmpty())
+              .count();
+      if (options.getPlugins().size() != configured) {
+        throw new IllegalArgumentException(
+            "Unknown AWS JDBC Wrapper plugin in: " + wrapper.pluginsCsv);
+      }
+    }
+
+    return options;
   }
 
-  private DatabaseOptions getDatabaseOptions() {
+  DatabaseOptions getDatabaseOptions() {
     final var hikariOptions = getHikariOptions();
     final var jdbcWrapperOptions = getJdbcWrapperOptions();
     var jdbcOptions = getJdbcConfiguration();
@@ -341,7 +364,7 @@ public class Configuration implements Serializable {
       /** AWS JDBC wrapper configuration. */
       @Data
       public static class Wrapper {
-        private String pluginsCsv = "auroraConnectionTracker,failover,efm2";
+        private String pluginsCsv;
         private String hostSelectorStrategy = "roundRobin";
         private String basePreset = "E";
         private long clusterTopologyRefreshRateMs = Duration.ofSeconds(30).toMillis();
