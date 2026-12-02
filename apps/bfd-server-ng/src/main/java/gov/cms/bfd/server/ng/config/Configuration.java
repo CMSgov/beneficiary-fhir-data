@@ -367,7 +367,6 @@ public class Configuration implements Serializable {
         private String pluginsCsv;
         private String hostSelectorStrategy = "roundRobin";
         private String basePreset = "E";
-        private boolean useCustomPreset; // Added but unused
         private long clusterTopologyRefreshRateMs = Duration.ofSeconds(30).toMillis();
         private long instanceStateMonitorRefreshRateMs = Duration.ofSeconds(5).toMillis();
       }
