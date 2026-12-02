@@ -353,6 +353,11 @@ gen-structure-def source-directory="" output-directory="" delete-temp-files="tru
         {{ if delete-temp-files != "" { f"--delete-temp-files {{ delete-temp-files }}" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
+[doc("Downloads and unzips Fhir Structure Definitions")]
+[group('model')]
+download-fhir-def:
+    cd apps/bfd-model-idr/src/gen_structure_def && ./download-fhir-def.sh
+
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
 [arg("output-directory", long, help="Directory to save the output")]
