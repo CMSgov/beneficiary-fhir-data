@@ -61,6 +61,7 @@ available_given_names = [
 ]
 available_family_names = ["Erdapfel", "Heeler", "Coffee", "Jones", "Smith", "Sheep"]
 
+# NOTE: Add a table here if it's keyed by BENE_SK.
 PATIENT_TABLES: tuple[str, ...] = (
     BENE_MBI_ID,
     BENE_STUS,
@@ -73,6 +74,10 @@ PATIENT_TABLES: tuple[str, ...] = (
     BENE_MAPD_ENRLMT_RX,
     BENE_LIS_CMBND,
 )
+# NOTE: Add a table here if it's a reference table that needs to be loaded up front before patient
+# batching begins. For example, if regenerating CSV files then BENE_HSTRY is needed for
+# BENE_SK lookups. You can also add a table here if it's standalone like CNTRCT_PBP_NUM
+# and CNTRCT_PBP_CNTCT so they're independent of batching since they're a fixed amount.
 DEPENDENCY_TABLES: tuple[str, ...] = (BENE_HSTRY, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT)
 
 

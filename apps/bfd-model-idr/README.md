@@ -148,7 +148,7 @@ The patient generator creates synthetic beneficiary data with realistic but _syn
 #### Claims data - `claims_generator.py`
 
 > [!WARNING]
-> Either `SYNTHETIC_CLM.csv` or `SYNTHETIC_BENE_HSTRY.csv` **must** be provided as claims data generation requires an existing `BENE_SK` or `CLM` to generate/regenerate data. It is recommended that `SYNTHETIC_CNTRCT_PBP_NUM.csv` also be provided so new claims use the same generated contracts. If not provided, newly generated claims will instead use randomly selected contract nums and pbp nums. This may result in claims referencing contracts that do not exist in the generated contract tables.
+> Both `SYNTHETIC_BENE_HSTRY.csv` and `SYNTHETIC_CNTRCT_PBP_NUM.csv` must be provided when running the CSV flow, as claims and prior authorization generation require existing beneficiary (BENE_SK/MBI) and contract/PBP lookups. When regenerating, you must provide `SYNTHETIC_CLM.csv` and any related child claim tables to regenerate/update existing claims.
 
 To generate synthetic claims data, the `claims-generator` script is used.
 

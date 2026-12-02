@@ -353,27 +353,31 @@ generate-coverage-sample bene-sk parts="" source-directory="" output-directory="
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
 
-[arg("paths", help="""
-Paths to CSVs or directories including CSVs that will be regenerated/updated with new
-        columns. Updates are idempotent, meaning that passing in an existing table/CSV without
-        any new columns being added to the synthetic data generation will result in a
-        byte-identical output file. Take care to avoid providing a partial set of tables with
-        foreign key constraints (e.g. BENE_SK) without providing the root table as this could
-        result in broken output data""")]
-[arg("out-dir", long, help="Directory to write generated CSV files to")]
-[arg("overwrite", long, help="""Overwrites fields when regenerating synthetic data. For Snowflake flow should be comma separated
-TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT or SYNTHETIC_FILE_NAME.FIELD if CSV flow""")]
-[arg("claims", long, value="1", help="""If this is a regeneration flow, it will automatically regenerate claims after patient
-generation using the specified paths. If no paths were provided then it generates claims data from scratch only using the
-freshly generated BENE_HSTRY and CNTRCT_PBP_NUM""")]
-[arg("force-ztm", long, value="1", help="""
-Allow \"zero-to-many\" rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
-a file to be generated. This will introduce new rows for patients that previously had
-none. Useful if not all tables for a patient have been generated yet.""")]
-[arg("patients", long, pattern="\\d*", help="""Number of NEW patients to generate.
-Does not affect patients regenerated when a BENE_HSTRY file is provided""")]
-[arg("exclude-empty", long, value="1", help="""Treat empty column values as non-existent
-                        and allow the generator to generate new values""")]
+paths_help := """Paths to CSVs or directories including CSVs that will be regenerated/updated with new
+    columns. Updates are idempotent, meaning that passing in an existing table/CSV without
+    any new columns being added to the synthetic data generation will result in a
+    byte-identical output file. Take care to avoid providing a partial set of tables with
+    foreign key constraints (e.g. BENE_SK) without providing the root table as this could
+    result in broken output data"""
+out_dir_help := "Directory to write generated CSV files to"
+overwrite_help := """Overwrites fields when regenerating synthetic data. For Snowflake flow, use comma
+    separated TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT. For CSV flow, use SYNTHETIC_FILE_NAME.FIELD."""
+claims_help := """If this is a regeneration flow, it will automatically regenerate claims after patient
+    generation using the specified paths. If no paths were provided then it generates claims data from scratch only using the
+    freshly generated BENE_HSTRY and CNTRCT_PBP_NUM"""
+force_ztm_help := """Allow zero-to-many rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
+    a file to be generated. This will introduce new rows for patients that previously had none. Useful if not all tables
+    for a patient have been generated yet."""
+patients_help := """Number of NEW patients to generate. Does not affect patients regenerated when a BENE_HSTRY file is provided"""
+exclude_empty_help := """Treat empty column values as non-existent and allow the generator to generate new values"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
+[arg("patients", long, pattern="\\d*", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
 [doc("""Generates patient data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
@@ -406,22 +410,24 @@ _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite
         {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
         --overwrite "{{ overwrite }}"
 
-[arg("paths", help="Paths to a directory or specific CSV files to generate data from")]
-[arg("out-dir", long, help="Directory to write generated CSV files to")]
-[arg("overwrite", long, help="""Overwrites fields when regenerating synthetic data. For Snowflake flow should be comma separated
-TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT or SYNTHETIC_FILE_NAME.FIELD if CSV flow""")]
-[arg("samhsa", long, value="1", help="Enable or disable generation of SAMHSA-related data")]
-[arg("min-claims", long, pattern="\\d+", help="Minimum number of claims to generate per person")]
-[arg("max-claims", long, pattern="\\d+", help="Maximum number of claims to generate per person")]
-[arg("pac-gen", long, pattern="(no|if_none|always)", help="""
-"Generate new partially-adjudicated claims data based on choice. `no` will never generate
-pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
-`always` will force the generation always""")]
-[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help="""
-Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
-indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
-only from CLM. 'both' indicates loading from both
-""")]
+samhsa_help := "Enable or disable generation of SAMHSA-related data"
+min_claims_help := "Minimum number of claims to generate per person"
+max_claims_help := "Maximum number of claims to generate per person"
+bene_sk_mode_help := """Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
+    indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
+    only from CLM. 'both' indicates loading from both"""
+pac_gen_help := """Generate new partially-adjudicated claims data based on choice. `no` will never generate
+    pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
+    `always` will force the generation always"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
 [doc("""Generates claims data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, if no claims files are provided in `paths`, new ones will be generated from scratch.""")]
@@ -448,22 +454,22 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
         --overwrite "{{ overwrite }}"
 
 [arg("database", long, help="Optional database name override for testing purposes by bypassing AWS SSM")]
-[arg("overwrite", long, help="""Overwrites fields when regenerating synthetic data. For Snowflake flow should be comma separated
-TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT or SYNTHETIC_FILE_NAME.FIELD if CSV flow""")]
-[arg("claims", long, value="1", help="Generate claims after patient generation")]
-[arg("samhsa", long, value="1", help="Enable or disable generation of SAMHSA-related data")]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
 [arg("truncate", long, value="1", help="Truncate tables and generate from scratch instead of regenerating")]
-[arg("force-ztm", long, value="1", help="Allow zero-to-many rows to be generated for existing patients")]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
 [arg("env", long, pattern=env_pattern, help=env_help)]
-[arg("patients", long, pattern="\\d+", help="Number of NEW patients to generate")]
-[arg("min-claims", long, pattern="\\d+", help="Minimum number of claims to generate per patient")]
-[arg("max-claims", long, pattern="\\d+", help="Maximum number of claims to generate per patient")]
+[arg("patients", long, pattern="\\d+", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
 [arg("batch-size", long, pattern="\\d+", help="Batch size of benes and claims to process")]
-[arg("pac-gen", long, pattern="(no|if_none|always)", help="Partially-adjudicated claims generation mode")]
-[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help="Tables to read distinct BENE_SKs from when generating claims")]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
 [doc("Loads Snowflake synthetic credentials from SSM, then deploys and runs the synthetic generator stored procedure.")]
 [group('model')]
-deploy-generator-sproc env database="" patients="0" claims="" min-claims="5" max-claims="5" samhsa="" pac-gen="if_none" bene-sk-mode="both" force-ztm="" truncate="" batch-size="50000" overwrite="": sushi
+deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="" batch-size="50000" claims="" min-claims="5" max-claims="5" samhsa="" pac-gen="if_none" bene-sk-mode="both" force-ztm="" truncate="": sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
@@ -494,30 +500,6 @@ copy-synthetic-data env source target:
     cd ./apps/bfd-model-idr/bfd-synthetic-generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
         --source "{{ source }}" \
         --target "{{ target }}"
-
-[arg("users", long, help="Peak number of concurrent Locust users")]
-[arg("tablesample", long, help="Percent of table to sample")]
-[arg("headless", long, value="1", help="Run in headless mode (outputs in the terminal instead of the web UI)")]
-[arg("env", long, pattern=env_pattern, help=env_help)]
-[doc("Runs locust regression tests against the specified env")]
-[group('regression')]
-regression-test env users="1" tablesample="" headless="":
-    BFD_ENV="{{ env }}" apps/utils/locust_tests/regression.sh \
-        --users "{{ users }}" \
-        {{ if tablesample != "" { "--table-sample-percent " + tablesample } else { "" } }} \
-        {{ if headless != "" { "--headless" } else { "" } }}
-
-[arg("tablesample", long, help="Percent of the table to sample")]
-[arg("limit", long, pattern="\\d+", help="Limit of unique claim IDs (not necessarily beneficiaries) to return from queries")]
-[arg("concurrency", long, pattern="\\d+", help="Number of concurrent requests to make against the v3 Server")]
-[arg("env", long, pattern=env_local_pattern, help=env_help)]
-[doc("Runs SAMHSA regression tests against the specified env")]
-[group('regression')]
-samhsa-regression-test env tablesample="10" limit="300" concurrency="10":
-    BFD_ENV="{{ env }}" apps/utils/samhsa-regression-tests/regression.sh \
-        --tablesample "{{ tablesample }}" \
-        --limit "{{ limit }}" \
-        --concurrency "{{ concurrency }}"
 
 [arg("source-directory", help="Directory containing the original synthetic CSV files")]
 [arg("target-directory", help="Directory containing the regenerated CSV files to check")]
@@ -554,8 +536,6 @@ verify-regeneration-idempotency: create-db create-mock-idr
     source_directory="apps/bfd-model-idr/temp-original-csvs"
     target_directory="apps/bfd-model-idr/temp-regenerated-csvs"
 
-    mkdir -p "$root/$source_directory" "$root/$target_directory"
-
     just _patient-generator --patients "$patients" --claims --out-dir "$source_directory"
     just _patient-generator --claims --out-dir "$target_directory" "$source_directory"
     just _diff-synthetic-files "$source_directory" "$target_directory"
@@ -563,3 +543,27 @@ verify-regeneration-idempotency: create-db create-mock-idr
     echo "Generated files can be found in:"
     echo "  Original:    $root/$source_directory"
     echo "  Regenerated: $root/$target_directory"
+
+[arg("users", long, help="Peak number of concurrent Locust users")]
+[arg("tablesample", long, help="Percent of table to sample")]
+[arg("headless", long, value="1", help="Run in headless mode (outputs in the terminal instead of the web UI)")]
+[arg("env", long, pattern=env_pattern, help=env_help)]
+[doc("Runs locust regression tests against the specified env")]
+[group('regression')]
+regression-test env users="1" tablesample="" headless="":
+    BFD_ENV="{{ env }}" apps/utils/locust_tests/regression.sh \
+        --users "{{ users }}" \
+        {{ if tablesample != "" { "--table-sample-percent " + tablesample } else { "" } }} \
+        {{ if headless != "" { "--headless" } else { "" } }}
+
+[arg("tablesample", long, help="Percent of the table to sample")]
+[arg("limit", long, pattern="\\d+", help="Limit of unique claim IDs (not necessarily beneficiaries) to return from queries")]
+[arg("concurrency", long, pattern="\\d+", help="Number of concurrent requests to make against the v3 Server")]
+[arg("env", long, pattern=env_local_pattern, help=env_help)]
+[doc("Runs SAMHSA regression tests against the specified env")]
+[group('regression')]
+samhsa-regression-test env tablesample="10" limit="300" concurrency="10":
+    BFD_ENV="{{ env }}" apps/utils/samhsa-regression-tests/regression.sh \
+        --tablesample "{{ tablesample }}" \
+        --limit "{{ limit }}" \
+        --concurrency "{{ concurrency }}"

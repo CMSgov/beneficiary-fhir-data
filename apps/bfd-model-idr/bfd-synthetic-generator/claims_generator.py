@@ -39,6 +39,8 @@ from shared_options import common_options, ensure_directory_exists
 logger = logging.getLogger(__name__)
 
 _BATCH_SIZE = 50_000
+# Add a table here if a new table is a child of CLM that gets loaded in get_claims_batch,
+# and exported to a CSV or Snowflake table after each batch.
 CLAIM_CHILD_TABLES = [
     f.CLM_LINE,
     f.CLM_LINE_DCMTN,
@@ -59,7 +61,15 @@ CLAIM_CHILD_TABLES = [
     f.CLM_OCRNC_SGNTR_MBR,
     f.CLM_RLT_OCRNC_SGNTR_MBR,
 ]
+# These are all claim tables that need to be loaded up front and wiped on --truncate.
+# CLM_ANSI_SGNTR lives here instead of CLAIM_CHILD_TABLES since it's static and we don't
+# fetch it per batch in get_claims_batch and don't export it in the main loop.
 CLAIMS_TABLES = [f.CLM, f.CLM_ANSI_SGNTR, *CLAIM_CHILD_TABLES]
+# Add a table here if it's a reference table like BENE_HSTRY and CNTRCT_PBP_NUM needed just for
+# lookups that needs to be loaded from input paths (if this is a CSV flow) or read directly from
+# Snowflake (if this is a Snowflake flow). You can also add a table here if it's standalone like
+# PRAUC and PRVDR_HSTRY meaning it has its own custom read/export flow outside of get_claims_batch.
+# If the new table needs tp be wipe out on --truncate, add it to truncate_tables manually.
 DEPENDENCY_TABLES = [
     f.BENE_HSTRY,
     f.CNTRCT_PBP_NUM,
@@ -116,7 +126,8 @@ def generate(
     truncate: bool = False,
     batch_size: int = _BATCH_SIZE,
 ) -> None:
-    """Generate synthetic claims data. Provided file PATHS will be updated with new fields."""
+    # Generate synthetic claims data. For CSV flow, provided file PATHS will be updated with new
+    # fields. For Snowflake flow, tables with existing data will be updated with new fields.
     if min_claims > max_claims:
         raise click.UsageError(
             f"min claims value of {min_claims} is greater than max claims value of {max_claims}"
@@ -130,9 +141,9 @@ def generate(
         paths=paths or (),
     )
 
-    if paths and (not files[f.BENE_HSTRY] and not files[f.CLM] and not files[f.CNTRCT_PBP_NUM]):
+    if paths and (not files[f.BENE_HSTRY] or not files[f.CNTRCT_PBP_NUM]):
         print(
-            f"{f.BENE_HSTRY} and {f.CNTRCT_PBP_NUM} and/or {f.CLM} must be provided for "
+            f"{f.BENE_HSTRY} and {f.CNTRCT_PBP_NUM} must be provided for "
             f"claims data generation to proceed using the CSV flow."
         )
         sys.exit(1)
