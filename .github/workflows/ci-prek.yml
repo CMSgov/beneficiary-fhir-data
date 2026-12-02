@@ -23,13 +23,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install libxml2-utils
           ./hooks/install-java-format.sh
-      - uses: taiki-e/install-action@v2.90.6
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: taplo
-      - uses: taiki-e/install-action@v2.90.6
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: fd-find
-      - uses: taiki-e/install-action@v2.90.6
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: just
       - uses: opentofu/setup-opentofu@v2.0.2
