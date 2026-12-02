@@ -347,7 +347,7 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
 [arg("delete-temp-files", long, value="true", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def source-directory="" output-directory="" delete-temp-files="true" type="":
+gen-structure-def source-directory="" output-directory="" delete-temp-files="true" type="": install-model-dependencies
     cd apps/bfd-model-idr && uv run gen-structure-def \
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }} \

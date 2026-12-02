@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
@@ -23,8 +24,6 @@ from fhir.resources.R4B.structuredefinition import (
 from requests.models import Response
 
 from gen_structure_def.fhir_def import FHIRDefinitions
-from install_fhir_validator import get_validator_jar_path
-from install_fhir_validator import install as install_validator
 
 JSON_FILE_TYPE: str = ".json"
 
@@ -318,19 +317,29 @@ class StructureDefinitionGenerator:
         output_path.write_text(data=resp.text, encoding="utf-8")
         print(f"Downloaded: {json_url} -> {output_path}")
 
+    def get_validator_jar_path(self) -> Path:
+        try:
+            git_root: str = subprocess.check_output(
+                ["git", "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.STDOUT
+            ).strip()
+        except subprocess.CalledProcessError as e:
+            print(f"Error: Failed to find git repository root.\n{e.output}", file=sys.stderr)
+            sys.exit(1)
+
+        return Path(f"{git_root}/apps/bfd-model-idr/validator_cli.jar")
+
     def generate_snapshot(
         self,
         input_sd_path: Path,
         differential_path: Path,
     ) -> None:
         output_path: Path = Path(f"{self.output_directory}/{self.output_file_name}")
-        validator_jar_path: Path = get_validator_jar_path()
-        if not validator_jar_path.exists():
-            install_validator()
+        validator_jar_path: Path = self.get_validator_jar_path()
         cmd: list[str] = [
             "java",
             "-jar",
             str(validator_jar_path.resolve()),
+            "snapshot",
             str(
                 differential_path.resolve()
             ),  # existing profile, already has a snapshot — used as context
@@ -340,7 +349,6 @@ class StructureDefinitionGenerator:
             str(
                 input_sd_path.resolve()
             ),  # the one you're creating, differential only, no snapshot yet
-            "-snapshot",
             "-output",
             str(output_path.resolve()),
         ]
