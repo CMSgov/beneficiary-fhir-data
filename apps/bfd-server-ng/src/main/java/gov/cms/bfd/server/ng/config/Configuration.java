@@ -38,7 +38,17 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.providers.AwsRegionProvider;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
-/** Root configuration class. */
+/**
+ * Root Configuration Class for bfd-server-ng (v3).
+ *
+ * <p>Fields defined here bind from properties in SSM via the spring.config.import setting. Usually,
+ * this is found under /bfd/$env/server-ng?prefix=bfd. For example,
+ * /bfd/$env/server-ng/nonsensitive/db/werapper/plugins_csv ends up being bound to
+ * nonsenitive.db.wrapper.pluginsCsv via Spring magic.
+ *
+ * <p>Field names must conform! Renaming or removing a field breaks the Spring connection and can
+ * end up with null.
+ */
 @Data
 @ConfigurationProperties(prefix = "bfd")
 public class Configuration implements Serializable {
