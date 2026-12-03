@@ -207,9 +207,14 @@ class OutputDestinationWriter(ABC):
             else:
                 table_schema = self.basic_schema.get(table)
 
-            if table_schema and field in table_schema.primary_keys:
+            if not table_schema:
+                raise click.UsageError(f"{table} does not exist! Check your spelling")
+
+            if table_schema and (field in table_schema.primary_keys or field == "BENE_SK"):
+                # You shall not pass! We do not let BENE_SK get overwritten anywhere at all
                 raise click.UsageError(
-                    f"{qualified_field} cannot be overwritten since it's a primary key"
+                    f"{qualified_field} cannot be overwritten since it's a primary key or field is "
+                    "BENE_SK which is forbidden from being overwritten"
                 )
 
             fields_to_overwrite[table].add(field)
