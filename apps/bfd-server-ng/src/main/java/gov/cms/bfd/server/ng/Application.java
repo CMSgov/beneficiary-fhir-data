@@ -8,6 +8,8 @@ import gov.cms.bfd.server.ng.config.Configuration;
 import gov.cms.bfd.server.ng.log.AuditLogger;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.binder.jvm.ExecutorServiceMetrics;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import jakarta.servlet.Servlet;
 import java.time.Clock;
 import java.util.Map;
@@ -20,9 +22,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder;
-import org.springframework.boot.web.servlet.ServletComponentScan;
+import org.springframework.boot.web.server.servlet.context.ServletComponentScan;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.orm.jpa.SharedEntityManagerCreator;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
@@ -55,6 +58,19 @@ public class Application {
   @Bean
   public DataSource dataSource(Configuration configuration) {
     return configuration.createDataSource();
+  }
+
+  /**
+   * Exposes a transaction-aware shared {@link EntityManager} so it can be constructor-injected.
+   * Spring Data JPA registered this automatically prior to Spring Boot 4, but no longer does when
+   * the application has no Spring Data repository interfaces.
+   *
+   * @param entityManagerFactory entity manager factory
+   * @return shared entity manager
+   */
+  @Bean
+  public EntityManager entityManager(EntityManagerFactory entityManagerFactory) {
+    return SharedEntityManagerCreator.createSharedEntityManager(entityManagerFactory);
   }
 
   /**

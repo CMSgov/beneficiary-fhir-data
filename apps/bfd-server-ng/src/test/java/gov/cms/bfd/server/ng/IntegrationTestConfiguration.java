@@ -26,8 +26,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.ClassPathResource;
 import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.containers.wait.strategy.Wait;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
@@ -45,13 +45,13 @@ public class IntegrationTestConfiguration {
     return Clock.fixed(Instant.parse("2025-01-02T00:00:00Z"), ZoneId.of("UTC"));
   }
 
-  private static PostgreSQLContainer<?> postgresContainer;
+  private static PostgreSQLContainer postgresContainer;
   private static GenericContainer<?> dynamoDbContainer;
 
   @Bean
   @ServiceConnection
   @SuppressWarnings("resource")
-  public PostgreSQLContainer<?> postgres(Clock clock) throws IOException, InterruptedException {
+  public PostgreSQLContainer postgres(Clock clock) throws IOException, InterruptedException {
     synchronized (IntegrationTestConfiguration.class) {
       if (postgresContainer == null) {
         if (StringUtils.isNotBlank(System.getenv("PGPASSWORD"))
@@ -65,7 +65,7 @@ public class IntegrationTestConfiguration {
         var databaseImage = System.getProperty("its.testcontainer.db.image", "postgres:16");
 
         var container =
-            new PostgreSQLContainer<>(
+            new PostgreSQLContainer(
                     DockerImageName.parse(databaseImage).asCompatibleSubstituteFor("postgres"))
                 .withDatabaseName("testdb")
                 .withUsername("bfdtest")
@@ -98,7 +98,7 @@ public class IntegrationTestConfiguration {
     return postgresContainer;
   }
 
-  private void runMigrator(PostgreSQLContainer<?> container) {
+  private void runMigrator(PostgreSQLContainer container) {
     var flyway =
         Flyway.configure()
             .configuration(
@@ -120,7 +120,7 @@ public class IntegrationTestConfiguration {
     }
   }
 
-  private void runPython(PostgreSQLContainer<?> container, Instant date, String... args)
+  private void runPython(PostgreSQLContainer container, Instant date, String... args)
       throws IOException, InterruptedException {
     ProcessBuilder processBuilder = new ProcessBuilder(args);
     var env = processBuilder.environment();
