@@ -383,7 +383,7 @@ The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
 [group('model')]
 [no-cd]
-patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="out" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
+patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
 
 [arg("paths")]
 [arg("claims", long, value="1")]
@@ -392,14 +392,14 @@ patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite=
 [arg("out-dir", long)]
 [arg("overwrite", long)]
 [arg("patients", long, pattern="\\d*")]
-_patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="out" *paths:
+_patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths:
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     root="{{ justfile_directory() }}"
     paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
 
-    if [[ "{{ out-dir }}" == "out" ]]; then
+    if [[ "{{ out-dir }}" == "" ]]; then
         out_dir="$root/apps/bfd-model-idr/out"
     else
         out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
@@ -438,7 +438,7 @@ The `paths` argument can be used to add columns to existing files.
 Alternatively, if no claims files are provided in `paths`, new ones will be generated from scratch.""")]
 [group('model')]
 [no-cd]
-claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene-sk-mode="both" overwrite="" out-dir="out" *paths: sushi create-db create-mock-idr
+claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene-sk-mode="both" overwrite="" out-dir="" *paths: sushi create-db create-mock-idr
     #!/usr/bin/env bash
     set -Eeuo pipefail
     trap 'just remove-db' EXIT
@@ -446,7 +446,7 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
     root="{{ justfile_directory() }}"
     paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
 
-    if [[ "{{ out-dir }}" == "out" ]]; then
+    if [[ "{{ out-dir }}" == "" ]]; then
         out_dir="$root/apps/bfd-model-idr/out"
     else
         out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
