@@ -103,3 +103,23 @@ resource "aws_iam_role_policy_attachment" "samhsa_regression" {
   role       = one(aws_iam_role.samhsa_regression[*].name)
   policy_arn = each.value
 }
+
+resource "aws_iam_role" "samhsa_regression_scheduler" {
+  count = local.env == "prod" ? 1 : 0
+
+  name                  = "${local.samhsa_regression_lambda_full_name}-scheduler-role"
+  path                  = local.iam_path
+  description           = "Role for EventBridge Scheduler to invoke the ${local.samhsa_regression_lambda_full_name} Lambda"
+  assume_role_policy    = data.aws_iam_policy_document.service_assume_role["scheduler"].json
+  permissions_boundary  = local.permissions_boundary_arn
+  force_detach_policies = true
+}
+
+resource "aws_iam_role_policy_attachment" "samhsa_regression_scheduler" {
+  for_each = local.env == "prod" ? {
+    lambda = one(aws_iam_policy.samhsa_hook_lambda[*].arn)
+  } : {}
+
+  role       = one(aws_iam_role.samhsa_regression_scheduler[*].name)
+  policy_arn = each.value
+}
