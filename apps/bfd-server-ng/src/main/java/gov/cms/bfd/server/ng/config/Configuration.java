@@ -47,7 +47,7 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
  * nonsenitive.db.wrapper.pluginsCsv via Spring magic.
  *
  * <p>Field names must conform! Renaming or removing a field breaks the Spring connection and can
- * end up with null.
+ * end up with a default value or null, which will break things silently.
  */
 @Data
 @ConfigurationProperties(prefix = "bfd")

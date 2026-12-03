@@ -41,6 +41,7 @@ public class ConfigurationOptionsTest {
           "bfd.nonsensitive.db.wrapper.cluster_topology_refresh_rate_ms=10000",
           "bfd.nonsensitive.db.wrapper.instance_state_monitor_refresh_rate_ms=5000");
 
+  // Mimics how the context would be constructed and run
   private final ApplicationContextRunner runner =
       new ApplicationContextRunner()
           .withUserConfiguration(EnableConfiguration.class)
@@ -49,7 +50,7 @@ public class ConfigurationOptionsTest {
 
   /** Verify that prod SOPS values bind and produce the expected DatabaseOptions. */
   @Test
-  void verifyDatabaseOptionsBinding() {
+  void verifyConfigurationOptionBinding() {
     // singleNodeHostOverride must be first.
     var expectedPlugins =
         List.of(
@@ -86,7 +87,6 @@ public class ConfigurationOptionsTest {
             });
   }
 
-  /** Verify that a missing plugin list falls back to the base preset. */
   @Test
   void verifyMissingPluginsUsesBasePreset() {
     var properties =
@@ -109,11 +109,6 @@ public class ConfigurationOptionsTest {
             });
   }
 
-  /**
-   * Verify that an unknown plugin code fails.
-   *
-   * @param pluginsCsv plugin list containing an invalid code
-   */
   @ParameterizedTest
   @ValueSource(strings = {"failover2,Failover2", "singleNodeHostOverride,notAPlugin"})
   void verifyUnknownPluginCodeFails(String pluginsCsv) {
