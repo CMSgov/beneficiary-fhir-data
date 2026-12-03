@@ -15,4 +15,5 @@ def _run_subprocess(args: list[str]) -> None:
 
 
 def test_gen_dd_runs_successfully() -> None:
+    _run_subprocess(args=["../../hooks/install-fhir-validator.sh"])
     _run_subprocess(args=["uv", "run", "gen-structure-def"])
