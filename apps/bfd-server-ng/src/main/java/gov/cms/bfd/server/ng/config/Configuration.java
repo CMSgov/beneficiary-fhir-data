@@ -43,8 +43,8 @@ import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
  *
  * <p>Fields defined here bind from properties in SSM via the spring.config.import setting. Usually,
  * this is found under /bfd/$env/server-ng?prefix=bfd. For example,
- * /bfd/$env/server-ng/nonsensitive/db/werapper/plugins_csv ends up being bound to
- * nonsenitive.db.wrapper.pluginsCsv via Spring magic.
+ * /bfd/$env/server-ng/nonsensitive/db/wrapper/plugins_csv ends up being bound to
+ * nonsensitive.db.wrapper.pluginsCsv via Spring magic.
  *
  * <p>Field names must conform! Renaming or removing a field breaks the Spring connection and can
  * end up with a default value or null, which will break things silently.
@@ -56,9 +56,7 @@ public class Configuration implements Serializable {
   private static final String LOCAL_ENV = "local";
   private static final String FORCE_DYNAMO_LOG = "FORCE_DYNAMO_LOG";
 
-  /**
-   * Identifies which Spring profiles indicate that the server is being run on a local machinzze.
-   */
+  /** Identifies which Spring profiles indicate that the server is being run on a local machine. */
   private static final List<String> ALLOWED_LOCAL_PROFILES =
       List.of(LOCAL_ENV, "sql-profile", "structured-log");
 
