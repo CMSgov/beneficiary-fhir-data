@@ -123,6 +123,7 @@ resource "aws_ecs_task_definition" "server" {
   execution_role_arn       = aws_iam_role.execution_role.arn
   task_role_arn            = aws_iam_role.service_role.arn
   track_latest             = false
+  pid_mode                 = "task"
 
   network_mode = "awsvpc"
   cpu          = local.server_cpu
@@ -353,6 +354,10 @@ resource "aws_ecs_task_definition" "server" {
             # https://docs.datadoghq.com/tracing/configure_data_security/?tab=environmentvariables#telemetry-collection
             name  = "DD_APM_TELEMETRY_ENABLED"
             value = "false"
+          },
+          {
+            name  = "DD_PROCESS_AGENT_PROCESS_COLLECTION_ENABLED"
+            value = "true"
           }
         ]
 
