@@ -788,6 +788,7 @@ def transform_default_hipps_code(value: str | None) -> str:
     return value
 
 
+# Note: idr_updt_ts is always null
 OCRNC_SGNTR_OUTER_SELECT_COLS: str = f"""
             clm_ocrnc_sgntr_sk,
             MAX(CASE WHEN clm_ocrnc_span_cd = '{NON_COVERED_STAY_CD}'
