@@ -71,7 +71,13 @@ from id_generators import (
     expand_parts,
 )
 from row_adapter import RowAdapter, RowValue
-from schema_utils import TABLE_OVERRIDES, TableSchema, fetch_schemas, get_table_name_from_file_name
+from schema_utils import (
+    IDR_SCHEMAS,
+    TABLE_OVERRIDES,
+    TableSchema,
+    fetch_schemas,
+    get_table_name_from_file_name,
+)
 from snowflake.snowpark import Column, DataFrame, Session, Table
 from snowflake.snowpark.functions import col, when_matched, when_not_matched
 from snowflake.snowpark.functions import hash as snowpark_hash
@@ -210,11 +216,17 @@ class OutputDestinationWriter(ABC):
             if not table_schema:
                 raise click.UsageError(f"{table} does not exist! Check your spelling")
 
-            if table_schema and (field in table_schema.primary_keys or field == "BENE_SK"):
+            if field in table_schema.primary_keys or field == "BENE_SK":
                 # You shall not pass! We do not let BENE_SK get overwritten anywhere at all
                 raise click.UsageError(
                     f"{qualified_field} cannot be overwritten since it's a primary key or field is "
                     "BENE_SK which is forbidden from being overwritten"
+                )
+
+            if field not in table_schema.columns:
+                raise click.UsageError(
+                    f"{qualified_field} cannot be overwritten since the field does not exist on "
+                    "the table"
                 )
 
             fields_to_overwrite[table].add(field)
@@ -454,7 +466,7 @@ class SnowflakeWriter(OutputDestinationWriter):
 
     @override
     def fetch_basic_schema(self) -> dict[str, TableSchema]:
-        pks_by_table: defaultdict[str, TableSchema] = defaultdict(TableSchema)
+        schema_by_table: defaultdict[str, TableSchema] = defaultdict(TableSchema)
 
         self.session.sql(f'SHOW PRIMARY KEYS IN DATABASE "{self.database}"').collect()
         pks_by_table_rows = self.session.sql(
@@ -468,9 +480,21 @@ class SnowflakeWriter(OutputDestinationWriter):
             row_dict = _row_values(row)
             table_name = str(row_dict["table_name"])
             column_name = str(row_dict["column_name"])
-            pks_by_table[table_name].primary_keys.append(column_name)
+            schema_by_table[table_name].primary_keys.append(column_name)
 
-        return dict(pks_by_table)
+        schemas = ", ".join(f"'{s.upper()}'" for s in IDR_SCHEMAS)
+        columns_by_table_rows = self.session.sql(
+            f"SELECT TABLE_NAME, COLUMN_NAME FROM {self.database}.information_schema.columns "
+            + f"WHERE TABLE_SCHEMA in ({schemas})"
+        ).collect()
+
+        for row in columns_by_table_rows:
+            row_dict = _row_values(row)
+            table_name = str(row_dict["TABLE_NAME"])
+            column_name = str(row_dict["COLUMN_NAME"])
+            schema_by_table[table_name].columns.append(column_name)
+
+        return dict(schema_by_table)
 
     def resolve_target_table(self, table_name: str) -> tuple[str, str, str]:
         resolved_name = get_table_name_from_file_name(table_name)
