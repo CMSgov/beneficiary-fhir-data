@@ -237,6 +237,7 @@ run-backfill-pipeline:
 [doc("installs npm dependencies for the model project")]
 [group('model')]
 install-model-dependencies:
+    ./hooks/install-fhir-validator.sh
     cd ./apps/bfd-model-idr && npm install
 
 [doc("Compiles sushi files")]
@@ -248,7 +249,7 @@ sushi: install-model-dependencies
 [group('model')]
 start-matchbox:
     @echo "Starting matchbox. Run 'just matchbox-logs' to see log output\n"
-    cd ./apps/bfd-model-idr && docker-compose up -d
+    cd ./apps/bfd-model-idr && docker-compose up -d --build
 
 [doc("Waits for matchbox to be ready")]
 [group('model')]
@@ -299,7 +300,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 conformance-test resource="" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./fhir-transform.sh --resource "{{ resource }}" \
+    cd ./apps/bfd-model-idr && ./conformance-test.sh --resource "{{ resource }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [doc("Generates the v3 data dictionary")]
@@ -339,6 +340,24 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
         --bene-sk "{{ bene-sk }}" \
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+
+[arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
+[arg("source-directory", long, help="Directory to find data dictionary files")]
+[arg("output-directory", long, help="Directory to save the output")]
+[arg("delete-temp-files", long, value="true", help="Boolean to delete temp files for debugging.")]
+[doc("Generates CMS Profile Structure Definitions")]
+[group('model')]
+gen-structure-def source-directory="" output-directory="" delete-temp-files="true" type="": install-model-dependencies
+    cd apps/bfd-model-idr && uv run gen-structure-def \
+        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
+        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }} \
+        {{ if delete-temp-files != "" { f"--delete-temp-files {{ delete-temp-files }}" } else { "" } }} \
+        {{ if type != "" { f"--type {{ type }}" } else { "" } }}
+
+[doc("Downloads and unzips Fhir Structure Definitions")]
+[group('model')]
+download-fhir-def:
+    cd apps/bfd-model-idr/src/gen_structure_def && ./download-fhir-def.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
