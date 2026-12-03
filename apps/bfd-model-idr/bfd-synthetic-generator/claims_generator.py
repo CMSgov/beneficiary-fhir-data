@@ -21,7 +21,7 @@ from claims_other import OtherGeneratorUtil
 from claims_pac import PacGeneratorUtil
 from claims_priorauth import PriorAuthGeneratorUtil
 from claims_static import DISPROPORTIONATE_AMOUNT_CLM_VAL_CD, INDIRECT_AMOUNT_CLM_VAL_CD
-from claims_util import four_part_key, match_line_num
+from claims_util import four_part_key, match_line_num, safe_int
 from constants import GeneratePacDataMode
 from generator_util import (
     GeneratorUtil,
@@ -137,10 +137,7 @@ class _ClaimsFile(StrEnum):
             f.CLM_PRSBNG_PRVDR_GNRC_ID_NUM,
             f.PRVDR_SRVC_ID_QLFYR_CD,
             f.PRVDR_PRSBNG_ID_QLFYR_CD,
-            f.PRVDR_SRVC_PRVDR_NPI_NUM,
             f.CLM_PD_DT,
-            f.PRVDR_PRSCRBNG_PRVDR_NPI_NUM,
-            f.CLM_PRNT_CNTL_NUM,  # TODO: not generated yet
             f.CLM_SBMT_FRMT_CD,
             f.CLM_SBMTR_CNTRCT_NUM,
             f.CLM_SBMTR_CNTRCT_PBP_NUM,
@@ -401,7 +398,6 @@ class _ClaimsFile(StrEnum):
             f.CLM_LINE_GRS_ABOVE_THRSHLD_AMT,
             f.CLM_LINE_GRS_BLW_THRSHLD_AMT,
             f.CLM_LINE_LIS_AMT,
-            f.CLM_LINE_TROOP_TOT_AMT,
             f.CLM_LINE_PLRO_AMT,
             f.CLM_RPTD_MFTR_DSCNT_AMT,
             f.CLM_LINE_INGRDNT_CST_AMT,
@@ -409,9 +405,6 @@ class _ClaimsFile(StrEnum):
             f.CLM_LINE_SRVC_CST_AMT,
             f.CLM_LINE_SLS_TAX_AMT,
             f.CLM_PRCNG_EXCPTN_CD,
-            f.CLM_CMS_CALCD_MFTR_DSCNT_AMT,
-            f.CLM_LINE_REBT_PASSTHRU_POS_AMT,
-            f.CLM_PHRMCY_PRICE_DSCNT_AT_POS_AMT,
             f.CLM_LINE_RPTD_GAP_DSCNT_AMT,
             f.IDR_INSRT_TS,
             f.IDR_UPDT_TS,
@@ -467,11 +460,9 @@ class _ClaimsFile(StrEnum):
             f.CLM_LINE_ANSTHSA_UNIT_CNT,
             f.CLM_LINE_SRVC_UNIT_QTY,
             f.CLM_LINE_REV_CTR_CD,
-            f.CLM_LINE_BENE_PMT_AMT,
             f.CLM_LINE_BENE_PD_AMT,
             f.CLM_LINE_ALOWD_CHRG_AMT,
             f.CLM_LINE_SBMT_CHRG_AMT,
-            f.CLM_LINE_CVRD_PD_AMT,
             f.CLM_LINE_BLOOD_DDCTBL_AMT,
             f.CLM_LINE_MDCR_DDCTBL_AMT,
             f.CLM_LINE_PRVDR_PMT_AMT,
@@ -493,10 +484,7 @@ class _ClaimsFile(StrEnum):
             f.PRVDR_RNDRNG_PRVDR_NPI_NUM,
             f.CLM_RNDRG_PRVDR_NPI_NUM,
             f.CLM_LINE_PMD_UNIQ_TRKNG_NUM,
-            f.CLM_LINE_NCVRD_PD_AMT,
             f.CLM_LINE_RX_NUM,
-            f.CLM_LINE_GRS_CVRD_CST_TOT_AMT,
-            f.CLM_LINE_OTHR_TP_PD_AMT,
             f.CLM_LINE_BNFT_ENHNCMT_1_CD,
             f.CLM_LINE_BNFT_ENHNCMT_2_CD,
             f.CLM_LINE_BNFT_ENHNCMT_3_CD,
@@ -511,6 +499,7 @@ class _ClaimsFile(StrEnum):
             f.GEO_RNDRG_SSA_STATE_CD,
             f.IDR_INSRT_TS,
             f.IDR_UPDT_TS,
+            f.CLM_FAC_PRVDR_OSCAR_NUM,
         ],
     )
     CLM_PRFNL = (
@@ -929,17 +918,17 @@ def _generate_batch(
 
     cond_sgntr_mbr_per_cond_sgntr_sk = partition_rows(
         llist=existing[f.CLM_RLT_COND_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_RLT_COND_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_RLT_COND_SGNTR_SK, 0)),
     )
 
     ocrnc_sgntr_mbr_per_ocrnc_sk = partition_rows(
         llist=existing[f.CLM_OCRNC_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_OCRNC_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_OCRNC_SGNTR_SK, 0)),
     )
 
     rlt_ocrnc_sgntr_mbr_per_ocrnc_sk = partition_rows(
         llist=existing[f.CLM_RLT_OCRNC_SGNTR_MBR],
-        part_by=lambda x: x[f.CLM_RLT_OCRNC_SGNTR_SK],
+        part_by=lambda x: safe_int(x.get(f.CLM_RLT_OCRNC_SGNTR_SK, 0)),
     )
 
     rx_clm_line_per_clm_uniq_id = {
@@ -1208,13 +1197,13 @@ def _generate_batch(
                 f.CLM_FISS: as_list(clm_fiss_per_fpk.get(four_part_key(file_pac_clm))),
                 f.CLM_LCTN_HSTRY: as_list(clm_lctn_hstry_per_fpk.get(four_part_key(file_pac_clm))),
                 f.CLM_RLT_COND_SGNTR_MBR: cond_sgntr_mbr_per_cond_sgntr_sk.get(
-                    file_pac_clm[f.CLM_RLT_COND_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_RLT_COND_SGNTR_SK, 0)), []
                 ),
                 f.CLM_OCRNC_SGNTR_MBR: ocrnc_sgntr_mbr_per_ocrnc_sk.get(
-                    file_pac_clm[f.CLM_OCRNC_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_OCRNC_SGNTR_SK, 0)), []
                 ),
                 f.CLM_RLT_OCRNC_SGNTR_MBR: rlt_ocrnc_sgntr_mbr_per_ocrnc_sk.get(
-                    file_pac_clm[f.CLM_RLT_OCRNC_SGNTR_SK], []
+                    safe_int(file_pac_clm.get(f.CLM_RLT_OCRNC_SGNTR_SK, 0)), []
                 ),
                 f.CLM_LINE: [
                     *as_list(rx_clm_line_per_clm_uniq_id.get(str(file_pac_clm[f.CLM_UNIQ_ID]))),
