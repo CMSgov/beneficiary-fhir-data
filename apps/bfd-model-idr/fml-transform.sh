@@ -23,6 +23,7 @@ if [[ -n ${argc_generate:-} ]]; then
 	rm -rf "$data" "$argc_output"
 	mkdir -p "$data" "$argc_output"
 	cp out/SYNTHETIC_*.csv "$data"
+	rm "$data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
 
 	# run this script again for each claim. the server only returns the latest version of a claim
 	for id in $(yq -p csv -oy --csv-auto-parse=false '.[] | select(.CLM_LTST_CLM_IND == "Y") | .CLM_UNIQ_ID' "$data/SYNTHETIC_CLM.csv"); do
