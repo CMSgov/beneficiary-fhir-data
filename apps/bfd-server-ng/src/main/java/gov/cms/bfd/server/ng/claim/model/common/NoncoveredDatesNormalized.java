@@ -52,18 +52,18 @@ public class NoncoveredDatesNormalized {
                 Stream.of(
                         s.getFirst()
                             .map(
-                                d ->
+                                from ->
                                     buildComponent(
                                         supportingInfoFactory,
                                         BlueButtonSupportingInfoCategory.CLM_NCVRD_FROM_DT,
-                                        d)),
+                                        from)),
                         s.getLast()
                             .map(
-                                d ->
+                                thru ->
                                     buildComponent(
                                         supportingInfoFactory,
                                         BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT,
-                                        d)))
+                                        thru)))
                     .flatMap(Optional::stream)
                     .toList())
         .orElseGet(List::of);
