@@ -1,6 +1,11 @@
 package gov.cms.bfd.server.ng;
 
-import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.*;
+import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.ADMITTING;
+import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.BASE_DIAGNOSIS_CODE;
+import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.DIAGNOSIS_E_CODE;
+import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.DIAGNOSIS_R_CODE;
+import static gov.cms.bfd.server.ng.claim.model.common.ClaimDiagnosisType.PRINCIPAL;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -19,18 +24,28 @@ import gov.cms.bfd.server.ng.audit.AuditEventRepository;
 import gov.cms.bfd.server.ng.beneficiary.model.Beneficiary;
 import gov.cms.bfd.server.ng.claim.EobProfile;
 import gov.cms.bfd.server.ng.claim.EobProfileType;
+import gov.cms.bfd.server.ng.claim.model.common.BlueButtonSupportingInfoCategory;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimFinalAction;
 import gov.cms.bfd.server.ng.claim.model.common.MetaSourceSk;
 import gov.cms.bfd.server.ng.config.Configuration;
 import gov.cms.bfd.server.ng.util.SystemUrls;
 import jakarta.persistence.EntityManager;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import org.hl7.fhir.instance.model.api.IBaseResource;
-import org.hl7.fhir.r4.model.*;
+import org.hl7.fhir.r4.model.Bundle;
+import org.hl7.fhir.r4.model.Coding;
+import org.hl7.fhir.r4.model.Coverage;
+import org.hl7.fhir.r4.model.DomainResource;
+import org.hl7.fhir.r4.model.ExplanationOfBenefit;
+import org.hl7.fhir.r4.model.Extension;
+import org.hl7.fhir.r4.model.Money;
+import org.hl7.fhir.r4.model.Patient;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -265,6 +280,24 @@ public class IntegrationTestBase {
       var value = money.getValue();
       var scale = value.scale();
       assertTrue(scale <= 2);
+    }
+  }
+
+  protected void validateOcrnc(ExplanationOfBenefit eob, String fromOrThru, Date target) {
+    Predicate<ExplanationOfBenefit.SupportingInformationComponent> isNcvrdFromOrThru =
+        si ->
+            si.getCategory()
+                    .getCodingFirstRep()
+                    .getCode()
+                    .equalsIgnoreCase(BlueButtonSupportingInfoCategory.CLM_NCVRD_FROM_DT.name())
+                || si.getCategory()
+                    .getCodingFirstRep()
+                    .getCode()
+                    .equalsIgnoreCase(BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT.name());
+    for (var si : eob.getSupportingInfo().stream().filter(isNcvrdFromOrThru).toList()) {
+      if (si.getCategory().getCodingFirstRep().getCode().equalsIgnoreCase(fromOrThru)) {
+        assertEquals(si.getTimingDateType().getValue(), target);
+      }
     }
   }
 
