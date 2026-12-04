@@ -67,6 +67,14 @@ class EobReadIT extends IntegrationTestBase {
     expectFhir().toMatchSnapshot(eob);
   }
 
+  /*
+  * * both present win over later thru
+    clm_dt_sgntr: 322823692140 (missing thru)
+    ocrnc_sgntr: -030450810
+        -- winner has both present, ocrnc
+            -- from: 1970-01-01 thru: 2021-10-04
+    clm_uniq_id: 1071939711294
+  * */
   @Test
   void eobReadValidateOcrncLogic1() {
     var eob = eobRead().withId(CLAIM_ID_OCRNC_1).execute();
@@ -80,6 +88,14 @@ class EobReadIT extends IntegrationTestBase {
     expectFhir().toMatchSnapshot(eob);
   }
 
+  /*
+  * * assuming both-present: later thru wins
+    clm_dt_sgntr: 322823692141
+        -- 10-04 thru >  10-03 thru
+        -- from: 10-03, thru 10-04
+    ocrnc_sgntr: -785106626
+    clm_uniq_id: 1071939711295
+  * */
   @Test
   void eobReadValidateOcrncLogic2() {
     var eob = eobRead().withId(CLAIM_ID_OCRNC_2).execute();
@@ -93,6 +109,14 @@ class EobReadIT extends IntegrationTestBase {
     expectFhir().toMatchSnapshot(eob);
   }
 
+  /*
+  * * assuming both-present, same thru: later from wins
+      clm_dt_sgntr_sk: 322823692142
+      ocrnc_sgntr_sk: -544235252
+          -- winner because 10-03 from > 10-02 from
+          -- from 10-03, thru 10-03
+      clm_uniq_id: 1071939711296
+  * */
   @Test
   void eobReadValidateOcrncLogic3() {
     var eob = eobRead().withId(CLAIM_ID_OCRNC_3).execute();
