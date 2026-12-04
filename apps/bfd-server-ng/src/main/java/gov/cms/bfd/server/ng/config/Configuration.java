@@ -264,7 +264,7 @@ public class Configuration implements Serializable {
     final var wrapper = nonsensitive.db.wrapper;
 
     // Check if plugins are set
-    final boolean hasPlugins = wrapper.pluginsCsv != null && !wrapper.pluginsCsv.isBlank();
+    final var hasPlugins = wrapper.pluginsCsv != null && !wrapper.pluginsCsv.isBlank();
     final var options =
         DatabaseOptions.AwsJdbcWrapperOptions.builder()
             .useCustomPreset(hasPlugins)
