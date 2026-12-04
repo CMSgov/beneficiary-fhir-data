@@ -294,11 +294,14 @@ public class IntegrationTestBase {
                     .getCodingFirstRep()
                     .getCode()
                     .equalsIgnoreCase(BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT.name());
-    for (var si : eob.getSupportingInfo().stream().filter(isNcvrdFromOrThru).toList()) {
-      if (si.getCategory().getCodingFirstRep().getCode().equalsIgnoreCase(fromOrThru)) {
-        assertEquals(si.getTimingDateType().getValue(), target);
-      }
-    }
+    eob.getSupportingInfo().stream()
+        .filter(isNcvrdFromOrThru)
+        .forEach(
+            si -> {
+              if (si.getCategory().getCodingFirstRep().getCode().equalsIgnoreCase(fromOrThru)) {
+                assertEquals(si.getTimingDateType().getValue(), target);
+              }
+            });
   }
 
   public record PatientMatchTestAuditRecord(
