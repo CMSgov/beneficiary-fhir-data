@@ -34,3 +34,5 @@ data/*
 temp_packages/*
 node_modules
 bfd-synthetic-generator.zip
+temp-original-csvs/*
+temp-regenerated-csvs/*
