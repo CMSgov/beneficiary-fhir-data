@@ -8,10 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import ca.uhn.fhir.rest.gclient.IReadTyped;
 import ca.uhn.fhir.rest.server.exceptions.InvalidRequestException;
 import ca.uhn.fhir.rest.server.exceptions.ResourceNotFoundException;
+import gov.cms.bfd.server.ng.claim.model.common.BlueButtonSupportingInfoCategory;
 import gov.cms.bfd.server.ng.claim.model.professional.entities.ClaimProfessionalCmsNch;
 import gov.cms.bfd.server.ng.eob.EobResourceProvider;
 import io.restassured.RestAssured;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.Map;
+import org.assertj.core.util.DateUtil;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -61,6 +64,45 @@ class EobReadIT extends IntegrationTestBase {
     var eob = eobRead().withId(CLAIM_ID_PHASE_2).execute();
     assertFalse(eob.isEmpty());
     assertEquals("PARTIAL", eob.getOutcome().name());
+    expectFhir().toMatchSnapshot(eob);
+  }
+
+  @Test
+  void eobReadValidateOcrncLogic1() {
+    var eob = eobRead().withId(CLAIM_ID_OCRNC_1).execute();
+    assertFalse(eob.isEmpty());
+    validateOcrnc(
+        eob,
+        Map.of(
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_FROM_DT.name(), DateUtil.parse("1970-01-01"),
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT.name(),
+                DateUtil.parse("2021-10-04")));
+    expectFhir().toMatchSnapshot(eob);
+  }
+
+  @Test
+  void eobReadValidateOcrncLogic2() {
+    var eob = eobRead().withId(CLAIM_ID_OCRNC_2).execute();
+    assertFalse(eob.isEmpty());
+    validateOcrnc(
+        eob,
+        Map.of(
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_FROM_DT.name(), DateUtil.parse("2021-10-03"),
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT.name(),
+                DateUtil.parse("2021-10-04")));
+    expectFhir().toMatchSnapshot(eob);
+  }
+
+  @Test
+  void eobReadValidateOcrncLogic3() {
+    var eob = eobRead().withId(CLAIM_ID_OCRNC_3).execute();
+    assertFalse(eob.isEmpty());
+    validateOcrnc(
+        eob,
+        Map.of(
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_FROM_DT.name(), DateUtil.parse("2021-10-03"),
+            BlueButtonSupportingInfoCategory.CLM_NCVRD_THRU_DT.name(),
+                DateUtil.parse("2021-10-03")));
     expectFhir().toMatchSnapshot(eob);
   }
 

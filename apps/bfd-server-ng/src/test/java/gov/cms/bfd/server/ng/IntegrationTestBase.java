@@ -110,7 +110,9 @@ public class IntegrationTestBase {
   protected static final String BENE_WITH_PRIOR_AUTH = "794471559";
 
   protected static final String CLAIM_ID_ADJUDICATED_ICD_9 = "1071939711294";
+  protected static final String CLAIM_ID_OCRNC_1 = CLAIM_ID_ADJUDICATED_ICD_9;
   protected static final String CLAIM_ID_ADJUDICATED = "1071939711295";
+  protected static final String CLAIM_ID_OCRNC_2 = CLAIM_ID_ADJUDICATED;
   protected static final String CLAIM_ID_PHASE_1 = "1071939711297";
   protected static final String CLAIM_ID_PHASE_2 = "1071939711298";
   protected static final String CLAIM_ID_RX = "5213363418309";
@@ -120,6 +122,7 @@ public class IntegrationTestBase {
   protected static final String CLAIM_ID_RX_ORGANIZATION = "1409088853940";
   protected static final String CLAIM_ID_PROFESSIONAL_NON_LATEST = "3351266481404";
   protected static final String CLAIM_ID_INSTITUTIONAL = "1071939711296";
+  protected static final String CLAIM_ID_OCRNC_3 = CLAIM_ID_INSTITUTIONAL;
 
   protected static final String CLAIM_LINE_NDC_CODE = "00409189001";
 
@@ -283,7 +286,7 @@ public class IntegrationTestBase {
     }
   }
 
-  protected void validateOcrnc(ExplanationOfBenefit eob, String fromOrThru, Date target) {
+  protected void validateOcrnc(ExplanationOfBenefit eob, Map<String, Date> args) {
     Predicate<ExplanationOfBenefit.SupportingInformationComponent> isNcvrdFromOrThru =
         si ->
             si.getCategory()
@@ -298,8 +301,13 @@ public class IntegrationTestBase {
         .filter(isNcvrdFromOrThru)
         .forEach(
             si -> {
-              if (si.getCategory().getCodingFirstRep().getCode().equalsIgnoreCase(fromOrThru)) {
-                assertEquals(si.getTimingDateType().getValue(), target);
+              for (var item : args.entrySet()) {
+                if (si.getCategory()
+                    .getCodingFirstRep()
+                    .getCode()
+                    .equalsIgnoreCase(item.getKey())) {
+                  assertEquals(item.getValue(), si.getTimingDateType().getValue());
+                }
               }
             });
   }
