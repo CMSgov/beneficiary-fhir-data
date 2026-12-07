@@ -86,7 +86,17 @@ public class ClaimAsyncService {
         String.format(
             """
              %s
-             WHERE b.xrefSk = :beneSk
+             WHERE c.beneSk in (
+                SELECT beneSk FROM (
+                  SELECT bene.beneSk AS beneSk,
+                        ROW_NUMBER() OVER (
+                            PARTITION BY bene.beneSk
+                            ORDER BY bene.effectiveTimestamp DESC
+                        ) AS rn
+                        FROM Beneficiary bene
+                        WHERE bene.xrefSk = :beneSk
+                ) WHERE rn = 1
+              )
              %s
             """,
             baseQuery, whereClause);

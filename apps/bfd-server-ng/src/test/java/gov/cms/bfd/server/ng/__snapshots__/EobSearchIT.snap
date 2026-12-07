@@ -55,8 +55,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[GET_WITH_SEARCH_profil
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -93,7 +92,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[GET_WITH_SEARCH_profil
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -307,8 +306,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[GET_profile_pharmacy_b
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -345,7 +343,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[GET_profile_pharmacy_b
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -559,8 +557,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[POST_profile_pharmacy_
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -597,7 +594,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdAndProfile[POST_profile_pharmacy_
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -859,8 +856,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -897,7 +893,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -1280,7 +1276,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -1421,7 +1417,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -1491,8 +1487,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET_WITH_SEARCH
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -1529,7 +1524,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET_WITH_SEARCH
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -1912,7 +1907,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET_WITH_SEARCH
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -2053,7 +2048,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[GET_WITH_SEARCH
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -2123,8 +2118,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[POST]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -2161,7 +2155,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[POST]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -2544,7 +2538,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[POST]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -2685,7 +2679,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleAndSource[POST]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -3418,8 +3412,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -3456,7 +3449,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -3839,7 +3832,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -3980,7 +3973,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -4713,8 +4706,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET_WITH_SEARCH
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -4751,7 +4743,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET_WITH_SEARCH
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -5134,7 +5126,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET_WITH_SEARCH
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -5275,7 +5267,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[GET_WITH_SEARCH
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -6008,8 +6000,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[POST]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -6046,7 +6037,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[POST]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -6429,7 +6420,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[POST]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -6570,7 +6561,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultipleDuplicate[POST]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -7303,8 +7294,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -7341,7 +7331,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -7724,7 +7714,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -7865,7 +7855,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -8598,8 +8588,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET_WITH_SEARCH]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -8636,7 +8625,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET_WITH_SEARCH]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -9019,7 +9008,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET_WITH_SEARCH]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -9160,7 +9149,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[GET_WITH_SEARCH]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -9893,8 +9882,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[POST]=[
           "value": "1548226988"
         } ],
         "name": [ {
-          "family": "Garcia",
-          "given": [ "Indiana" ]
+          "family": "Garcia"
         } ]
       } ],
       "identifier": [ {
@@ -9931,7 +9919,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[POST]=[
       },
       "billablePeriod": {
         "start": "2018-08-12",
-        "end": "2018-08-21"
+        "end": "2018-08-12"
       },
       "created": "2025-10-31T00:00:00+00:00",
       "provider": {
@@ -10314,7 +10302,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[POST]=[
             } ]
           },
           "amount": {
-            "value": 2256829.86,
+            "value": 2256829.87,
             "currency": "USD"
           }
         }, {
@@ -10455,7 +10443,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByIdMultiple[POST]=[
           } ]
         },
         "amount": {
-          "value": 2256829.86,
+          "value": 2256829.87,
           "currency": "USD"
         }
       } ],
@@ -11494,6 +11482,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -13196,6 +13187,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET_WITH_SEARCH]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -14898,6 +14892,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[POST]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -17492,7 +17489,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -18887,6 +18884,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -20566,6 +20566,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -21760,6 +21763,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -23066,6 +23073,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -23780,7 +23791,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -27444,7 +27455,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -29874,7 +29885,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_BASIS
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -31269,6 +31280,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -32948,6 +32962,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -34142,6 +34159,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -35448,6 +35469,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -36162,7 +36187,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -39826,7 +39851,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_REGUL
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -42256,7 +42281,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_BASI
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -43651,6 +43676,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -45330,6 +45358,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -46524,6 +46555,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -47830,6 +47865,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -48544,7 +48583,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -52208,7 +52247,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_REGU
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -53749,6 +53788,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset0]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -55452,6 +55494,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset1]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -58379,7 +58424,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientMixedProfiles[GET_WITH_SEARC
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -61228,7 +61273,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientMixedProfiles[GET_profile_mi
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -64077,7 +64122,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientMixedProfiles[POST_profile_m
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -65642,6 +65687,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -67321,6 +67369,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -68515,6 +68566,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -69821,6 +69876,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -70535,7 +70594,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -72795,6 +72854,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -74474,6 +74536,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -75668,6 +75733,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -76974,6 +77043,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -77688,7 +77761,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -79948,6 +80021,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -81627,6 +81703,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -82821,6 +82900,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -84127,6 +84210,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -84841,7 +84928,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -87117,6 +87204,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -88796,6 +88886,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -89488,7 +89581,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -90120,7 +90213,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -91254,6 +91347,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -92560,6 +92657,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -94241,6 +94342,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -95920,6 +96024,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -96612,7 +96719,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -97244,7 +97351,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_DDPS]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -98378,6 +98485,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -99684,6 +99795,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -101365,6 +101480,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -103044,6 +103162,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -103736,7 +103857,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -104368,7 +104489,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_DDPS]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -105502,6 +105623,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -106808,6 +106933,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -108473,6 +108602,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -110152,6 +110284,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -110844,7 +110979,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -112409,6 +112544,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -114088,6 +114226,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -115372,6 +115513,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -116086,7 +116231,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -118362,6 +118507,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -120041,6 +120189,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -121325,6 +121476,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -122039,7 +122194,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -123958,6 +124113,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTagFinalAc
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -125385,7 +125544,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_DDPS]=
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -126519,6 +126678,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -127825,6 +127988,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -130185,6 +130352,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -131864,6 +132034,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -132556,7 +132729,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -134121,6 +134294,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -135800,6 +135976,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -137084,6 +137263,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -137798,7 +137981,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -140074,6 +140257,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -141753,6 +141939,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -143037,6 +143226,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -143751,7 +143944,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -145670,6 +145863,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTagFinalActionAndShare
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -147097,7 +147294,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_DDPS]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -148231,6 +148428,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -149537,6 +149738,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -151897,6 +152102,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -153576,6 +153784,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -154268,7 +154479,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -155833,6 +156044,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -157512,6 +157726,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -158796,6 +159013,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -159510,7 +159731,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -161786,6 +162007,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -163465,6 +163689,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -164749,6 +164976,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -165463,7 +165694,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -167382,6 +167613,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTagFinalActionAndShar
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -168809,7 +169044,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_DDPS]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -169943,6 +170178,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -171249,6 +171488,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -173604,6 +173847,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -174798,6 +175044,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -176104,6 +176354,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -177769,6 +178023,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -179448,6 +179705,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -180642,6 +180902,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -181948,6 +182212,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -183613,6 +183881,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -185292,6 +185563,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -186486,6 +186760,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -187792,6 +188070,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -188506,7 +188788,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -190761,6 +191043,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -191955,6 +192240,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -193261,6 +193550,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -194926,6 +195219,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -196605,6 +196901,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -197799,6 +198098,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -199105,6 +199408,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -200770,6 +201077,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -202449,6 +202759,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -203643,6 +203956,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -204949,6 +205266,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -205663,7 +205984,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
@@ -207918,6 +208239,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -209112,6 +209436,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -210418,6 +210746,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -212083,6 +212415,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -213762,6 +214097,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -214956,6 +215294,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -216262,6 +216604,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -217927,6 +218273,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "2"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T764"
         } ],
         "sequence": 1,
         "revenue": {
@@ -219606,6 +219955,9 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
             "code": "13"
           }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T432"
         } ],
         "sequence": 1,
         "informationSequence": [ 3 ],
@@ -220800,6 +221152,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T324"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -222106,6 +222462,10 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         }
       } ],
       "item": [ {
+        "extension": [ {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+          "valueString": "-T564"
+        } ],
         "sequence": 1,
         "revenue": {
           "coding": [ {
@@ -222820,7 +223180,7 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
       },
       "billablePeriod": {
         "start": "2025-08-10",
-        "end": "2025-08-12"
+        "end": "2025-08-10"
       },
       "created": "2025-11-12T00:00:00+00:00",
       "provider": {
