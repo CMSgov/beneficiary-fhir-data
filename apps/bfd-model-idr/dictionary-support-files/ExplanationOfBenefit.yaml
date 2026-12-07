@@ -6699,7 +6699,7 @@
   profiles:
     - CMS
   structureDef:
-    id: ExplanationOfBenefit.item.adjudication:clmLineclmLinePrfnlDmePriceAmtmercScrnSvgsAmt.amount.value
+    id: ExplanationOfBenefit.item.adjudication:clmLinePrfnlDmePriceAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
     proceedingEd:
@@ -6754,26 +6754,26 @@
     - Regular
     - CMS
   structureDef:
-    id: ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.code
+    id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
     proceedingEd:
-      - id: ExplanationOfBenefit.supportingInfo:clmClnclTrilNum
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd
         path: ExplanationOfBenefit.supportingInfo
-        sliceName: clmClnclTrilNum
+        sliceName: clmAdjstmtTypeCd
         min: 0
         max: "1"
-      - id: ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.category
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category
         path: ExplanationOfBenefit.supportingInfo.category
         min: 1
         patternCodeableConcept:
           coding:
             - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
               code: CLM_ADJSTMT_TYPE_CD
-      - id: ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code
         path: ExplanationOfBenefit.supportingInfo.code
         min: 1
-      - id: ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding
         path: ExplanationOfBenefit.supportingInfo.code.coding
         min: 1
 - inputPath: ExplanationOfBenefit-Base.CLM_BENE_INTRST_PD_AMT

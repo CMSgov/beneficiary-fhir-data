@@ -234,10 +234,15 @@ idr-bfd-validator env:
 run-backfill-pipeline:
     cd ./ops/services/04-idr-pipeline && ./run-backfill.sh
 
+[doc("installs fhir validator jar to model project")]
+[group('model')]
+install-fhir-validator:
+    ./hooks/install-fhir-validator.sh
+
 [doc("installs npm dependencies for the model project")]
 [group('model')]
 install-model-dependencies:
-    ./hooks/install-fhir-validator.sh
+    just install-fhir-validator
     cd ./apps/bfd-model-idr && npm install
 
 [doc("Compiles sushi files")]
@@ -344,14 +349,12 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
 [arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
 [arg("source-directory", long, help="Directory to find data dictionary files")]
 [arg("output-directory", long, help="Directory to save the output")]
-[arg("delete-temp-files", long, value="true", help="Boolean to delete temp files for debugging.")]
+[arg("keep-tmp-files", long, value="false", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def source-directory="" output-directory="" delete-temp-files="true" type="": install-model-dependencies
-    cd apps/bfd-model-idr && uv run gen-structure-def \
-        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
-        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }} \
-        {{ if delete-temp-files != "" { f"--delete-temp-files {{ delete-temp-files }}" } else { "" } }} \
+gen-structure-def source-directory="" output-directory="" keep-tmp-files="false" type="": install-model-dependencies
+    cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
+        {{ if keep-tmp-files == "true" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
 [doc("Downloads and unzips Fhir Structure Definitions")]
