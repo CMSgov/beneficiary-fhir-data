@@ -179,6 +179,7 @@
     <!-- Jetty 12.1.x line used by spring-boot-starter-jetty in bfd-server-ng. -->
     <jetty-spring-boot.version>12.1.15</jetty-spring-boot.version>
     <org.apache.httpcomponents.httpclient.version>4.5.14</org.apache.httpcomponents.httpclient.version>
+    <httpcore5.version>5.4.4</httpcore5.version>
     <datasource-proxy.version>1.10</datasource-proxy.version>
     <cors.filter.version>1.0.1</cors.filter.version>
     <org.apache.spark.version>3.5.0</org.apache.spark.version>
@@ -376,6 +377,18 @@
         <groupId>org.apache.httpcomponents.client5</groupId>
         <artifactId>httpclient5</artifactId>
         <version>5.6.4</version>
+      </dependency>
+      <!-- Align httpcore5 with httpclient5 5.6.x (built on httpcore5 5.4.x); the Spring Boot BOM
+           imported by bfd-server-ng otherwise downgrades it to a vulnerable 5.3.x release. -->
+      <dependency>
+        <groupId>org.apache.httpcomponents.core5</groupId>
+        <artifactId>httpcore5</artifactId>
+        <version>${httpcore5.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.httpcomponents.core5</groupId>
+        <artifactId>httpcore5-h2</artifactId>
+        <version>${httpcore5.version}</version>
       </dependency>
       <!-- Fix for CVE-2026-89425 and CVE-2026-89407 (jackson-core 2.x), transitive via jackson-databind -->
       <dependency>
