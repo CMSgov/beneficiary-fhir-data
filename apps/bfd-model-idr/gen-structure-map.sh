@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-
+# shellcheck disable=SC2154 # argc variables are generated externally
 set -Eeuo pipefail
 
 # @option	--type=''
@@ -23,7 +23,6 @@ fi
 
 (
 	cd "$SCRIPT_DIR"
-	# shellcheck disable=SC2154 # argc variables are generated externally
 	choice="$(uv run resources.py --type "$argc_type")"
 	map="$(echo "$choice" | jq -r ".map")"
 	resource="$(echo "$choice" | jq -r ".resource")"
@@ -32,7 +31,6 @@ fi
 	map_name="${filename%.*}"
 
 	compiled_map_path="StructureMaps/BFD-$map_name-StructureMap.json"
-	# shellcheck disable=SC2154
 	java -jar validator_cli.jar -version 4.0.1 -ig "$map" -compile "$resource" \
 		-output "$compiled_map_path" -tx "$MATCHBOX_SERVER/tx"
 
