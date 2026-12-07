@@ -1,10 +1,6 @@
 import json
-import subprocess
-import sys
-import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
-from subprocess import CompletedProcess
 from typing import Any, cast
 
 import requests
@@ -25,57 +21,45 @@ from requests.models import Response
 
 from gen_structure_def.fhir_def import FHIRDefinitions
 
-JSON_FILE_TYPE: str = ".json"
-
 
 class StructureDefinitionGenerator:
     def __init__(
         self,
-        source_directory: str,
-        output_directory: str,
+        source_yaml: str,
+        differential_file: str,
         url: str,
         profile: str,
-        source_yaml: str,
         title: str,
         version: str,
         name: str,
         description: str,
         base_definition: str,
         resource_type: str,
-        output_file_name: str,
         applies_to: list[str],
+        sources: list[str],
     ) -> None:
-        self.source_directory: str = source_directory
-        self.output_directory: str = output_directory
+        self.source_yaml: str = source_yaml
+        self.differential_file: str = differential_file
         self.url: str = url
         self.profile: str = profile
-        self.source_yaml: str = source_yaml
         self.title: str = title
         self.version: str = version
         self.name: str = name
         self.description: str = description
         self.base_definition: str = base_definition
         self.resource_type: str = resource_type
-        self.output_file_name: str = output_file_name
         self.applies_to: list[str] = applies_to
-        self.sources: list[str] = []
-
-    @property
-    def delete_tmp_files(self) -> bool:
-        return self._delete_tmp_files
-
-    @delete_tmp_files.setter
-    def delete_tmp_files(self, value: bool) -> None:
-        self._delete_tmp_files: bool = value
+        self.sources: list[str] = sources
 
     def run(self) -> None:
         """Generate StructureDefinition Resource."""
         print(f"Title: {self.title}")
-        print(f"Source Directory: {self.source_directory}")
-        print(f"Target Directory: {self.output_directory}")
-        print(f"File: {self.output_file_name}")
+        print(f"Source YAML: {self.source_yaml}")
+        print(f"Differential File: {self.differential_file}")
+        print(f"Applies To: {', '.join(str(item) for item in self.applies_to)}")
+        print(f"Sources: {', '.join(str(item) for item in self.sources)}")
 
-        yaml_path: Path = Path(f"{self.source_directory}/{self.source_yaml}")
+        yaml_path: Path = Path(f"{self.source_yaml}")
         with yaml_path.open(mode="r", encoding="utf-8") as f:
             yaml_data: list[Any] = yaml.safe_load(stream=f)
 
@@ -94,74 +78,58 @@ class StructureDefinitionGenerator:
             )
         ]
 
-        output_dir: Path = Path(self.output_directory)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        with (
-            tempfile.NamedTemporaryFile(
-                mode="w", suffix=JSON_FILE_TYPE, delete=self.delete_tmp_files, dir=output_dir
-            ) as sd_json_file,
-            tempfile.NamedTemporaryFile(
-                mode="w", suffix=JSON_FILE_TYPE, delete=self.delete_tmp_files, dir=output_dir
-            ) as differential_file,
-        ):
-            sd_json_path: Path = Path(sd_json_file.name)
-            self.download_structure_definition(
-                narrative_url=self.base_definition,
-                output_path=sd_json_path,
+        sd_json_path: Path = Path(self.base_definition)
+
+        source_structure_def: StructureDefinition = StructureDefinition.model_construct(
+            **json.loads(s=sd_json_path.read_text(encoding="UTF-8"))
+        )
+
+        elements: list[ElementDefinition] = []
+        slicing_added: set[Any] = set[Any]()
+        for node in data:
+            self.process_node(
+                node=node,
+                elements=elements,
+                slicing_added=slicing_added,
             )
 
-            source_structure_def: StructureDefinition = StructureDefinition.model_construct(
-                **json.loads(s=sd_json_path.read_text(encoding="UTF-8"))
-            )
-
-            elements: list[ElementDefinition] = []
-            slicing_added: set[Any] = set[Any]()
-            for node in data:
-                self.process_node(
-                    node=node,
-                    elements=elements,
-                    slicing_added=slicing_added,
+        structure_def: StructureDefinition = StructureDefinition(
+            url=self.url,
+            name=self.name,
+            status="active",
+            kind="resource",
+            abstract=False,
+            type="ExplanationOfBenefit",
+            differential=StructureDefinitionDifferential(
+                element=self.sort_elements(elements=elements)
+            ),
+            version=self.version,
+            fhirVersion="4.0.1",
+            title=self.title,
+            date=cast(DateTimeType, datetime.now(tz=UTC).isoformat()),
+            language="en",
+            baseDefinition=source_structure_def.url,
+            derivation="constraint",
+            jurisdiction=[
+                CodeableConcept(
+                    coding=[
+                        Coding(
+                            system="urn:iso:std:iso:3166",
+                            code="US",
+                            display="United States of America",
+                        )
+                    ]
                 )
+            ],
+            description=self.description,
+        )
 
-            structure_def: StructureDefinition = StructureDefinition(
-                url=self.url,
-                name=self.name,
-                status="active",
-                kind="resource",
-                abstract=False,
-                type="ExplanationOfBenefit",
-                differential=StructureDefinitionDifferential(
-                    element=self.sort_elements(elements=elements)
-                ),
-                version=self.version,
-                fhirVersion="4.0.1",
-                title=self.title,
-                date=cast(DateTimeType, datetime.now(tz=UTC).isoformat()),
-                language="en",
-                baseDefinition=source_structure_def.url,
-                derivation="constraint",
-                jurisdiction=[
-                    CodeableConcept(
-                        coding=[
-                            Coding(
-                                system="urn:iso:std:iso:3166",
-                                code="US",
-                                display="United States of America",
-                            )
-                        ]
-                    )
-                ],
-                description=self.description,
-            )
+        differential_file_path: Path = Path(self.differential_file)
+        differential_file_path.write_text(
+            data=structure_def.model_dump_json(indent=2), encoding="UTF-8"
+        )
 
-            differential_file.write(structure_def.model_dump_json(indent=2))
-            differential_file.flush()
-
-            self.generate_snapshot(
-                input_sd_path=sd_json_path, differential_path=Path(differential_file.name)
-            )
-
-        print(f"Successfully generated sample JSON: {self.output_file_name}")
+        print(f"Successfully generated sample JSON: {self.differential_file}")
 
     def process_node(
         self, node: dict[str, Any], elements: list[ElementDefinition], slicing_added: set[Any]
@@ -316,53 +284,6 @@ class StructureDefinitionGenerator:
         resp.raise_for_status()
         output_path.write_text(data=resp.text, encoding="utf-8")
         print(f"Downloaded: {json_url} -> {output_path}")
-
-    def get_validator_jar_path(self) -> Path:
-        try:
-            git_root: str = subprocess.check_output(
-                ["git", "rev-parse", "--show-toplevel"], text=True, stderr=subprocess.STDOUT
-            ).strip()
-        except subprocess.CalledProcessError as e:
-            print(f"Error: Failed to find git repository root.\n{e.output}", file=sys.stderr)
-            sys.exit(1)
-
-        return Path(f"{git_root}/apps/bfd-model-idr/validator_cli.jar")
-
-    def generate_snapshot(
-        self,
-        input_sd_path: Path,
-        differential_path: Path,
-    ) -> None:
-        output_path: Path = Path(f"{self.output_directory}/{self.output_file_name}")
-        validator_jar_path: Path = self.get_validator_jar_path()
-        cmd: list[str] = [
-            "java",
-            "-jar",
-            str(validator_jar_path.resolve()),
-            "snapshot",
-            str(
-                differential_path.resolve()
-            ),  # existing profile, already has a snapshot — used as context
-            "-tx",
-            "n/a",
-            "-ig",
-            str(
-                input_sd_path.resolve()
-            ),  # the one you're creating, differential only, no snapshot yet
-            "-output",
-            str(output_path.resolve()),
-        ]
-        print(f"Running: {' '.join(cmd)}")
-        result: CompletedProcess[str] = subprocess.run(
-            cmd, check=False, capture_output=True, text=True
-        )
-
-        if result.returncode != 0:
-            print(result.stdout)
-            print(result.stderr)
-            raise RuntimeError(f"Snapshot generation failed (exit {result.returncode})")
-
-        print(f"Snapshot written to: {output_path}")
 
 
 def get_field(el: object, field: str) -> object | None:

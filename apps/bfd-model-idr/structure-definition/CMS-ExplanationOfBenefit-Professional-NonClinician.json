@@ -4,10 +4,10 @@
   "url" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Professional-NonClinician",
   "version" : "2.2.0",
   "name" : "ExplanationOfBenefit-Professional-NonClinician-CMS",
-  "title" : "ExplanationOfBenefit Professional Non Clinician CMS",
+  "title" : "ExplanationOfBenefit Professional Non Clinician Institutional CMS",
   "status" : "active",
-  "date" : "2026-12-02T23:35:54.019384Z",
-  "description" : "This is the CMS Professional Non Clinician Profile.",
+  "date" : "2026-12-07T19:31:54.753279Z",
+  "description" : "This is the CMS Professional Non Clinician Institutional Profile.",
   "jurisdiction" : [{
     "coding" : [{
       "system" : "urn:iso:std:iso:3166",
@@ -17974,9 +17974,9 @@
       }
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd",
       "path" : "ExplanationOfBenefit.supportingInfo",
-      "sliceName" : "clmClnclTrilNum",
+      "sliceName" : "clmAdjstmtTypeCd",
       "short" : "Supporting information",
       "definition" : "Additional information codes regarding exceptions, special considerations, the condition, situation, prior or concurrent issues.",
       "comment" : "Defines data elements not available in the base EOB resource",
@@ -18004,7 +18004,7 @@
       "isSummary" : false
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.id",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.id",
       "path" : "ExplanationOfBenefit.supportingInfo.id",
       "representation" : ["xmlAttr"],
       "short" : "Unique id for inter-element referencing",
@@ -18031,7 +18031,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.extension",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.extension",
       "path" : "ExplanationOfBenefit.supportingInfo.extension",
       "short" : "Additional content defined by implementations",
       "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
@@ -18072,7 +18072,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.modifierExtension",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.modifierExtension",
       "path" : "ExplanationOfBenefit.supportingInfo.modifierExtension",
       "short" : "Extensions that cannot be ignored even if unrecognized",
       "definition" : "May be used to represent additional information that is not part of the basic definition of the element and that modifies the understanding of the element in which it is contained and/or the understanding of the containing element's descendants. Usually modifier elements provide negation or qualification. To make the use of extensions safe and manageable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension. Applications processing a resource are required to check for modifier extensions.\n\nModifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).",
@@ -18116,7 +18116,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.sequence",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.sequence",
       "path" : "ExplanationOfBenefit.supportingInfo.sequence",
       "short" : "Information instance identifier",
       "definition" : "A number to uniquely identify supporting information entries.",
@@ -18144,7 +18144,7 @@
       "isSummary" : false
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.category",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category",
       "path" : "ExplanationOfBenefit.supportingInfo.category",
       "short" : "Classification of the supplied information",
       "definition" : "The general class of the information supplied: information; exception; accident, employment; onset, etc.",
@@ -18182,7 +18182,7 @@
       }
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code",
       "path" : "ExplanationOfBenefit.supportingInfo.code",
       "short" : "Type of information",
       "definition" : "System and code pertaining to the specific information regarding special conditions relating to the setting, treatment or patient  for which care is sought.",
@@ -18219,7 +18219,7 @@
       }
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.id",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.id",
       "path" : "ExplanationOfBenefit.supportingInfo.code.id",
       "representation" : ["xmlAttr"],
       "short" : "Unique id for inter-element referencing",
@@ -18246,7 +18246,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.extension",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.extension",
       "path" : "ExplanationOfBenefit.supportingInfo.code.extension",
       "slicing" : {
         "discriminator" : [{
@@ -18295,7 +18295,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding",
       "short" : "Code defined by a terminology system",
       "definition" : "A reference to a code defined by a terminology system.",
@@ -18335,7 +18335,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.id",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.id",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.id",
       "representation" : ["xmlAttr"],
       "short" : "Unique id for inter-element referencing",
@@ -18362,7 +18362,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.extension",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.extension",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.extension",
       "slicing" : {
         "discriminator" : [{
@@ -18411,7 +18411,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.system",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.system",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.system",
       "short" : "Identity of the terminology system",
       "definition" : "The identification of the code system that defines the meaning of the symbol in the code.",
@@ -18451,7 +18451,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.version",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.version",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.version",
       "short" : "Version of the system - if relevant",
       "definition" : "The version of the code system which was used when choosing this code. Note that a well-maintained code system does not need the version reported, because the meaning of codes is consistent across versions. However this cannot consistently be assured, and when the meaning is not guaranteed to be consistent, the version SHOULD be exchanged.",
@@ -18490,7 +18490,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.code",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.code",
       "short" : "ExplanationOfBenefit-Base.CLM_ADJSTMT_TYPE_CD",
       "definition" : "A symbol in syntax defined by the system. The symbol may be a predefined code or an expression in a syntax defined by the coding system (e.g. post-coordination).",
@@ -18529,7 +18529,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.display",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.display",
       "extension" : [{
         "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-translatable",
         "valueBoolean" : true
@@ -18572,7 +18572,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.userSelected",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.userSelected",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.userSelected",
       "short" : "If this coding was chosen directly by the user",
       "definition" : "Indicates that this coding was chosen by a user directly - e.g. off a pick list of available items (codes or displays).",
@@ -18612,7 +18612,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.text",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.text",
       "extension" : [{
         "url" : "http://hl7.org/fhir/StructureDefinition/elementdefinition-translatable",
         "valueBoolean" : true
@@ -18656,7 +18656,7 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.timing[x]",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.timing[x]",
       "path" : "ExplanationOfBenefit.supportingInfo.timing[x]",
       "short" : "When it occurred",
       "definition" : "The date when or period to which this information refers.",
@@ -18685,7 +18685,7 @@
       "isSummary" : false
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.value[x]",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.value[x]",
       "path" : "ExplanationOfBenefit.supportingInfo.value[x]",
       "short" : "Data to be provided",
       "definition" : "Additional data or information such as resources, documents, images etc. including references to the data or the actual inclusion of the data.",
@@ -18726,7 +18726,7 @@
       "isSummary" : false
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.reason",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.reason",
       "path" : "ExplanationOfBenefit.supportingInfo.reason",
       "short" : "Explanation for the information",
       "definition" : "Provides the reason in the situation where a reason code is required in addition to the content.",
@@ -55578,14 +55578,14 @@
       }]
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd",
       "path" : "ExplanationOfBenefit.supportingInfo",
-      "sliceName" : "clmClnclTrilNum",
+      "sliceName" : "clmAdjstmtTypeCd",
       "min" : 0,
       "max" : "1"
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.category",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category",
       "path" : "ExplanationOfBenefit.supportingInfo.category",
       "min" : 1,
       "patternCodeableConcept" : {
@@ -55596,17 +55596,17 @@
       }
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code",
       "path" : "ExplanationOfBenefit.supportingInfo.code",
       "min" : 1
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding",
       "min" : 1
     },
     {
-      "id" : "ExplanationOfBenefit.supportingInfo:clmClnclTrilNum.code.coding.code",
+      "id" : "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code",
       "path" : "ExplanationOfBenefit.supportingInfo.code.coding.code",
       "short" : "ExplanationOfBenefit-Base.CLM_ADJSTMT_TYPE_CD",
       "min" : 1,
