@@ -2,11 +2,16 @@
 
 set -Eeuo pipefail
 
+# @option	--type=''
+# @flag 	--keep-tmp-files
+eval "$(argc --argc-eval "$0" "$@")"
+
 SCRIPT_DIR="$(path=$(realpath "$0") && dirname "$path")"
 VERSION="2.2.0"
 RESOURCE_TYPE="ExplanationOfBenefit"
 DELETE_TMP_FILES=true
-TYPE=""
+[[ -n "${argc_keep_tmp_files:-}" ]] && DELETE_TMP_FILES=false
+TYPE="${argc_type:-}"
 TMP_DIRS=()
 
 # Map of --type value -> generator function name.
@@ -18,15 +23,6 @@ declare -A GENERATORS=(
 	[outpatient - non - clinician]=generate_outpatient_non_clinician
 )
 
-usage() {
-	local valid_types
-	valid_types="$(
-		IFS=,
-		echo "${!GENERATORS[*]}"
-	)"
-	echo "Usage: $0 [--delete-tmp-files] [--type <${valid_types}>]" >&2
-}
-
 cleanup_tmp_dirs() {
 	if [[ "$DELETE_TMP_FILES" == true ]]; then
 		local dir
@@ -37,33 +33,6 @@ cleanup_tmp_dirs() {
 	fi
 }
 trap cleanup_tmp_dirs EXIT
-
-while [[ $# -gt 0 ]]; do
-	case "$1" in
-	--keep-tmp-files)
-		DELETE_TMP_FILES=false
-		shift
-		;;
-	--type)
-		if [[ $# -lt 2 ]]; then
-			echo "Error: --type requires a value" >&2
-			usage
-			exit 1
-		fi
-		TYPE="$2"
-		shift 2
-		;;
-	-h | --help)
-		usage
-		exit 0
-		;;
-	*)
-		echo "Unknown option: $1" >&2
-		usage
-		exit 1
-		;;
-	esac
-done
 
 if [[ -n "$TYPE" && -z "${GENERATORS[$TYPE]+x}" ]]; then
 	echo "Error: unknown type '$TYPE'" >&2
