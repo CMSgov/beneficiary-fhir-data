@@ -384,86 +384,133 @@ generate-coverage-sample bene-sk parts="" source-directory="" output-directory="
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
 
-[arg("paths", help="""
-Paths to CSVs or directories including CSVs that will be regenerated/updated with new
-        columns. Updates are idempotent, meaning that passing in an existing table/CSV without
-        any new columns being added to the synthetic data generation will result in a
-        byte-identical output file. Take care to avoid providing a partial set of tables with
-        foreign key constraints (e.g. BENE_SK) without providing the root table as this could
-        result in broken output data""")]
-[arg("claims", long, value="1", help="""Automatically generate claims after patient generation using
-the generated BENE_HSTRY""")]
-[arg("force-ztm", long, value="1", help="""
-Allow \"zero-to-many\" rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
-a file to be generated. This will introduce new rows for patients that previously had
-none. Useful if not all tables for a patient have been generated yet.""")]
-[arg("patients", long, pattern="\\d*", help="""Number of NEW patients to generate.
-Does not affect patients regenerated when a BENE_HSTRY file is provided""")]
-[arg("exclude-empty", long, value="1", help="""Treat empty column values as non-existent
-                        and allow the generator to generate new values""")]
+paths_help := """Paths to CSVs or directories including CSVs that will be regenerated/updated with new
+    columns. Updates are idempotent, meaning that passing in an existing table/CSV without
+    any new columns being added to the synthetic data generation will result in a
+    byte-identical output file. Take care to avoid providing a partial set of tables with
+    foreign key constraints (e.g. BENE_SK) without providing the root table as this could
+    result in broken output data"""
+out_dir_help := "Directory to write generated CSV files to"
+overwrite_help := """Overwrites fields when regenerating synthetic data. For Snowflake flow, use comma
+    separated TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT. For CSV flow, use SYNTHETIC_FILE_NAME.FIELD."""
+claims_help := """If this is a regeneration flow, it will automatically regenerate claims after patient
+    generation using the specified paths. If no paths were provided then it generates claims data from scratch only using the
+    freshly generated BENE_HSTRY and CNTRCT_PBP_NUM"""
+force_ztm_help := """Allow zero-to-many rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
+    a file to be generated. This will introduce new rows for patients that previously had none. Useful if not all tables
+    for a patient have been generated yet."""
+patients_help := """Number of NEW patients to generate. Does not affect patients regenerated when a BENE_HSTRY file is provided"""
+exclude_empty_help := """Treat empty column values as non-existent and allow the generator to generate new values"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
+[arg("patients", long, pattern="\\d*", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
 [doc("""Generates patient data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
 [group('model')]
 [no-cd]
-patient-generator patients="" claims="" exclude-empty="" force-ztm="" *paths:
+patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
+
+[arg("paths")]
+[arg("claims", long, value="1")]
+[arg("exclude-empty", long, value="1")]
+[arg("force-ztm", long, value="1")]
+[arg("out-dir", long)]
+[arg("overwrite", long)]
+[arg("patients", long, pattern="\\d*")]
+_patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths:
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    root="$(git rev-parse --show-toplevel)"
+    root="{{ justfile_directory() }}"
     paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
+
+    if [[ "{{ out-dir }}" == "" ]]; then
+        out_dir="$root/apps/bfd-model-idr/out"
+    else
+        out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
     cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/patient_generator.py $paths \
+        --out-dir "$out_dir" \
         {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
         {{ if claims == "1" { "--claims" } else { "" } }} \
         {{ if exclude-empty == "1" { "--exclude-empty" } else { "" } }} \
-        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }}
+        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
+        --overwrite "{{ overwrite }}"
 
-[arg("paths", help="Paths to a directory or specific CSV files to generate data from")]
-[arg("samhsa", long, value="1", help="Enable or disable generation of SAMHSA-related data")]
-[arg("min-claims", long, pattern="\\d+", help="Minimum number of claims to generate per person")]
-[arg("max-claims", long, pattern="\\d+", help="Maximum number of claims to generate per person")]
-[arg("pac-gen", long, pattern="(no|if_none|always)", help="""
-"Generate new partially-adjudicated claims data based on choice. `no` will never generate
-pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
-`always` will force the generation always""")]
-[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help="""
-Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
-indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
-only from CLM. 'both' indicates loading from both
-""")]
+samhsa_help := "Enable or disable generation of SAMHSA-related data"
+min_claims_help := "Minimum number of claims to generate per person"
+max_claims_help := "Maximum number of claims to generate per person"
+bene_sk_mode_help := """Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
+    indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
+    only from CLM. 'both' indicates loading from both"""
+pac_gen_help := """Generate new partially-adjudicated claims data based on choice. `no` will never generate
+    pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
+    `always` will force the generation always"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
 [doc("""Generates claims data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, if no claims files are provided in `paths`, new ones will be generated from scratch.""")]
 [group('model')]
 [no-cd]
-claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene-sk-mode="both" *paths: sushi
+claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene-sk-mode="both" overwrite="" out-dir="" *paths: sushi create-db create-mock-idr
     #!/usr/bin/env bash
     set -Eeuo pipefail
+    trap 'just remove-db' EXIT
 
-    root="$(git rev-parse --show-toplevel)"
+    root="{{ justfile_directory() }}"
     paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
+
+    if [[ "{{ out-dir }}" == "" ]]; then
+        out_dir="$root/apps/bfd-model-idr/out"
+    else
+        out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
     cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/claims_generator.py $paths \
+        --out-dir "$out_dir" \
         --bene-sk-mode "{{ bene-sk-mode }}" \
         {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
         --max-claims "{{ max-claims }}" \
         --min-claims "{{ min-claims }}" \
-        --pac-gen "{{ pac-gen }}"
+        --pac-gen "{{ pac-gen }}" \
+        --overwrite "{{ overwrite }}"
 
 [arg("database", long, help="Optional database name override for testing purposes by bypassing AWS SSM")]
-[arg("claims", long, value="1", help="Generate claims after patient generation")]
-[arg("samhsa", long, value="1", help="Enable or disable generation of SAMHSA-related data")]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
 [arg("truncate", long, value="1", help="Truncate tables and generate from scratch instead of regenerating")]
-[arg("force-ztm", long, value="1", help="Allow zero-to-many rows to be generated for existing patients")]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
 [arg("env", long, pattern=env_pattern, help=env_help)]
-[arg("patients", long, pattern="\\d+", help="Number of NEW patients to generate")]
-[arg("min-claims", long, pattern="\\d+", help="Minimum number of claims to generate per patient")]
-[arg("max-claims", long, pattern="\\d+", help="Maximum number of claims to generate per patient")]
+[arg("patients", long, pattern="\\d+", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
 [arg("batch-size", long, pattern="\\d+", help="Batch size of benes and claims to process")]
-[arg("pac-gen", long, pattern="(no|if_none|always)", help="Partially-adjudicated claims generation mode")]
-[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help="Tables to read distinct BENE_SKs from when generating claims")]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
 [doc("Loads Snowflake synthetic credentials from SSM, then deploys and runs the synthetic generator stored procedure.")]
 [group('model')]
-deploy-generator-sproc env database="" patients="0" claims="" min-claims="5" max-claims="5" samhsa="" pac-gen="if_none" bene-sk-mode="both" force-ztm="" truncate="" batch-size="50000": sushi
+deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="" batch-size="50000" claims="" min-claims="5" max-claims="5" samhsa="" pac-gen="if_none" bene-sk-mode="both" force-ztm="" truncate="": sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
@@ -482,7 +529,61 @@ deploy-generator-sproc env database="" patients="0" claims="" min-claims="5" max
         --bene-sk-mode "{{ bene-sk-mode }}" \
         {{ if truncate == "1" { "--truncate" } else { "" } }} \
         --batch-size "{{ batch-size }}" \
-        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }}
+        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
+        --overwrite "{{ overwrite }}"
+
+[arg("source", long, help="Database to clone from e.g. BFD_TEST")]
+[arg("target", long, help="Database to clone to create or replace e.g. BFD_SANDBOX")]
+[arg("env", long, pattern=env_pattern, help=env_help)]
+[doc("Copy over all data from one synthetic database environment to the specified environments")]
+[group('model')]
+copy-synthetic-data env source target:
+    cd ./apps/bfd-model-idr/bfd-synthetic-generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
+        --source "{{ source }}" \
+        --target "{{ target }}"
+
+[arg("source-directory", help="Directory containing the original synthetic CSV files")]
+[arg("target-directory", help="Directory containing the regenerated CSV files to check")]
+[doc("Diffs the original and regenerated synthetic CSV files to detect mismatches")]
+[group('model')]
+[no-cd]
+diff-synthetic-files source-directory target-directory: create-db create-mock-idr (_diff-synthetic-files source-directory target-directory)
+
+_diff-synthetic-files source-directory target-directory:
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    source="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ source-directory }}")"
+    target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ target-directory }}")"
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "$source" "$target"
+
+[doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
+regenerating them, and running the diff script all in one command.""")]
+[group('model')]
+[no-cd]
+verify-regeneration-idempotency: create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    patients="100"
+    claims="1"
+    root="{{ justfile_directory() }}"
+    source_directory="apps/bfd-model-idr/temp-original-csvs"
+    target_directory="apps/bfd-model-idr/temp-regenerated-csvs"
+
+    just _patient-generator --patients "$patients" --claims --out-dir "$source_directory"
+    just _patient-generator --claims --out-dir "$target_directory" "$source_directory"
+    just _diff-synthetic-files "$source_directory" "$target_directory"
+
+    echo "Generated files can be found in:"
+    echo "  Original:    $root/$source_directory"
+    echo "  Regenerated: $root/$target_directory"
 
 [arg("users", long, help="Peak number of concurrent Locust users")]
 [arg("tablesample", long, help="Percent of table to sample")]
