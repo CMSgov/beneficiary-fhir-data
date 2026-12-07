@@ -3,6 +3,8 @@ import logging
 import random
 import subprocess
 import sys
+from collections.abc import Iterator
+from itertools import chain
 from pathlib import Path
 from typing import Any
 
@@ -26,22 +28,21 @@ from constants import (
 from faker import Faker
 from generator_util import (
     GeneratorUtil,
-    adapters_to_dicts,
-    load_file_dict,
     output_table_contains_by_bene_sk,
     probability,
 )
-from id_generators import IdGenerator, RandomIdGenerator, SequentialIdGenerator, load_id_state
-from load_synthetic_output import CsvWriter, SnowflakeWriter
+from load_synthetic_output import (
+    BeneSkMode,
+    CsvWriter,
+    OutputDestinationWriter,
+    SnowflakeWriter,
+)
 from row_adapter import RowAdapter
-from shared_options import common_options
+from shared_options import common_options, ensure_directory_exists
 
 logger = logging.getLogger(__name__)
 
 fake = Faker()
-
-_BATCH_SIZE = 50_000
-
 
 available_given_names = [
     "Alex",
@@ -59,6 +60,25 @@ available_given_names = [
     "Le Petit Prince",
 ]
 available_family_names = ["Erdapfel", "Heeler", "Coffee", "Jones", "Smith", "Sheep"]
+
+# NOTE: Add a table here if it's keyed by BENE_SK.
+PATIENT_TABLES: tuple[str, ...] = (
+    BENE_MBI_ID,
+    BENE_STUS,
+    BENE_ENTLMT_RSN,
+    BENE_ENTLMT,
+    BENE_TP,
+    BENE_XREF,
+    BENE_DUAL,
+    BENE_MAPD_ENRLMT,
+    BENE_MAPD_ENRLMT_RX,
+    BENE_LIS_CMBND,
+)
+# NOTE: Add a table here if it's a reference table that needs to be loaded up front before patient
+# batching begins. For example, if regenerating CSV files then BENE_HSTRY is needed for
+# BENE_SK lookups. You can also add a table here if it's standalone like CNTRCT_PBP_NUM
+# and CNTRCT_PBP_CNTCT so they're independent of batching since they're a fixed amount.
+DEPENDENCY_TABLES: tuple[str, ...] = (BENE_HSTRY, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT)
 
 
 def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[RowAdapter]]) -> None:
@@ -142,126 +162,80 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
     logger.info("Finished regenerating/updating all files")
 
 
+def _get_new_patient_batches(
+    patients: int, batch_size: int
+) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
+
+    for i in range(0, patients, batch_size):
+        chunk = min(batch_size, patients - i)
+        yield [RowAdapter({}) for _ in range(chunk)], {}
+
+
+def _get_existing_patient_batches(
+    generator: GeneratorUtil,
+    writer: CsvWriter | SnowflakeWriter,
+    files: dict[str, list[RowAdapter]],
+    patient_tables: list[str],
+    batch_size: int,
+    bene_sk_mode: BeneSkMode,
+) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
+
+    for bene_sks in writer.get_bene_sks(
+        batch_size=batch_size, bene_sk_mode=bene_sk_mode, files=files
+    ):
+        existing = writer.get_patient_batch(bene_sks, patient_tables, files)
+        regenerate_static_tables(generator, existing)
+
+        mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[BENE_MBI_ID]}
+        yield existing[BENE_HSTRY], mbi_id_rows
+
+
 def load_inputs(
     patients: int,
     force_ztm: bool,
     batch_size: int,
     truncate: bool,
+    writer: CsvWriter | SnowflakeWriter,
     paths: tuple[Path, ...] = (),
     exclude_empty: bool = False,
-    writer: CsvWriter | SnowflakeWriter | None = None,
+    bene_sk_mode: BeneSkMode = BeneSkMode.BENE_HSTRY,
 ) -> None:
-    if writer is None:
-        writer = CsvWriter()
-
-    if isinstance(writer, SnowflakeWriter):
-        _handle_snowflake_flow(writer, patients, force_ztm, batch_size, truncate)
-    else:
-        _handle_csv_flow(writer, paths, patients, force_ztm, exclude_empty)
-
-
-def _handle_csv_flow(
-    writer: CsvWriter, paths: tuple[Path, ...], patients: int, force_ztm: bool, exclude_empty: bool
-) -> None:
-    generator: GeneratorUtil = GeneratorUtil(id_gen=RandomIdGenerator())
-
-    csv_tables = [
-        BENE_HSTRY,
-        BENE_MBI_ID,
-        BENE_STUS,
-        BENE_ENTLMT_RSN,
-        BENE_ENTLMT,
-        BENE_TP,
-        BENE_XREF,
-        BENE_DUAL,
-        BENE_MAPD_ENRLMT,
-        BENE_MAPD_ENRLMT_RX,
-        BENE_LIS_CMBND,
-        CNTRCT_PBP_NUM,
-        CNTRCT_PBP_CNTCT,
-    ]
-
-    files: dict[str, list[RowAdapter]] = {table: [] for table in csv_tables}
-    load_file_dict(files=files, paths=paths, exclude_empty=exclude_empty)
-
-    generator.gen_contract_plan(
-        amount=10,
-        init_contract_pbp_nums=files[CNTRCT_PBP_NUM],
-        init_contract_pbp_contacts=files[CNTRCT_PBP_CNTCT],
-    )
-
-    if any(files.values()):
-        regenerate_static_tables(generator, files)
-
-    num_existing = len(files[BENE_HSTRY])
-    num_new = int(patients)
-    if num_existing == 0 and num_new == 0:
-        print(f"No {BENE_HSTRY}.csv provided or --patients arg specified")
-        sys.exit(1)
-
-    log_messages: list[str] = []
-    if num_existing:
-        log_messages.append(f"regenerating {num_existing} existing patients")
-    if num_new > 0:
-        log_messages.append(f"generating {num_new} new patients")
-    logger.info(f"{', and '.join(log_messages)}...".capitalize())
-
-    patient_rows: list[RowAdapter] = files[BENE_HSTRY] + [RowAdapter({}) for _ in range(num_new)]
-    patient_mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in files[BENE_MBI_ID]}
-
-    _generate_patients_batch(generator, patient_rows, patient_mbi_id_rows, force_ztm)
-    generator.save_output_files(writer)
-
-
-def _handle_snowflake_flow(
-    writer: SnowflakeWriter,
-    patients: int,
-    force_ztm: bool,
-    batch_size: int,
-    truncate: bool,
-) -> None:
-    patient_tables = [
-        BENE_MBI_ID,
-        BENE_STUS,
-        BENE_ENTLMT_RSN,
-        BENE_ENTLMT,
-        BENE_TP,
-        BENE_XREF,
-        BENE_DUAL,
-        BENE_MAPD_ENRLMT,
-        BENE_MAPD_ENRLMT_RX,
-        BENE_LIS_CMBND,
-    ]
 
     if truncate:
-        writer.truncate_tables([*patient_tables, BENE_HSTRY, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT])
+        writer.truncate_tables([*PATIENT_TABLES, *DEPENDENCY_TABLES])
 
-    id_state = load_id_state(writer, truncate)
-    id_gen: IdGenerator = SequentialIdGenerator(id_state)
-    generator: GeneratorUtil = GeneratorUtil(id_gen=id_gen)
+    generator = GeneratorUtil(writer.id_gen)
+    files = writer.load_files(
+        files={table: [] for table in PATIENT_TABLES}, paths=paths, exclude_empty=exclude_empty
+    )
+    dependency_files = writer.load_files(
+        files={table: [] for table in DEPENDENCY_TABLES}, paths=paths, exclude_empty=exclude_empty
+    )
 
-    _generate_contracts(generator, writer)
+    # These contract tables are independent of batching since they're a fixed amount
+    # at least for now
+    _generate_contracts(generator, writer, dependency_files)
 
-    # Regenerate existing data updates in batches
-    if not truncate:
-        for bene_sks_batch in writer.get_bene_sks(batch_size=batch_size):
-            existing = writer.get_patient_batch(bene_sks_batch, patient_tables)
-            regenerate_static_tables(generator, existing)
-            patient_mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[BENE_MBI_ID]}
+    # BENE_HSTRY is needed in files for BENE_SK lookup and batching for the CSV flow only
+    files[BENE_HSTRY] = dependency_files[BENE_HSTRY]
 
-            _generate_patients_batch(
-                generator, existing[BENE_HSTRY], patient_mbi_id_rows, force_ztm
-            )
-            generator.flush_batch(writer)
-    else:
-        # Generate new synthetic patients in batches
-        num_new_patients = int(patients)
-        for i in range(0, num_new_patients, batch_size):
-            chunk = min(batch_size, num_new_patients - i)
-            _generate_patients_batch(
-                generator, [RowAdapter({}) for _ in range(chunk)], {}, force_ztm
-            )
-            generator.flush_batch(writer)
+    generate_only_new_patients = patients > 0 and (truncate or not paths)
+    # In the regeneration flow, we want to be able to support adding new patient rows on top of the
+    # regenerated data as an option
+    batches = (
+        _get_new_patient_batches(patients, batch_size)
+        if generate_only_new_patients
+        else chain(
+            _get_existing_patient_batches(
+                generator, writer, files, list(PATIENT_TABLES), batch_size, bene_sk_mode
+            ),
+            _get_new_patient_batches(patients, batch_size),
+        )
+    )
+
+    for patient_rows, mbi_id_rows in batches:
+        _generate_patients_batch(generator, patient_rows, mbi_id_rows, force_ztm)
+        generator.flush_batch(writer)
 
     logger.info("Patient data generation complete!")
 
@@ -395,23 +369,22 @@ def _generate_patients_batch(
 
 
 def _generate_contracts(
-    generator: GeneratorUtil, writer: SnowflakeWriter, amount: int = 10
+    generator: GeneratorUtil,
+    writer: OutputDestinationWriter,
+    files: dict[str, list[RowAdapter]],
+    amount: int = 10,
 ) -> None:
-    existing_contracts = [
-        RowAdapter(row, loaded_from_file=True) for row in writer.get_rows(CNTRCT_PBP_NUM)
-    ]
-    existing_contacts = [
-        RowAdapter(row, loaded_from_file=True) for row in writer.get_rows(CNTRCT_PBP_CNTCT)
-    ]
+    existing_contracts = writer.get_rows(CNTRCT_PBP_NUM, files)
+    existing_contacts = writer.get_rows(CNTRCT_PBP_CNTCT, files)
     contract_pbp_nums, contract_pbp_contacts = generator.gen_contract_plan(
         amount=amount,
         init_contract_pbp_nums=existing_contracts,
         init_contract_pbp_contacts=existing_contacts,
     )
-    generator.export_table(adapters_to_dicts(contract_pbp_nums), CNTRCT_PBP_NUM, writer=writer)
+    generator.export_table(contract_pbp_nums, CNTRCT_PBP_NUM, writer=writer)
 
     generator.export_table(
-        adapters_to_dicts(contract_pbp_contacts),
+        contract_pbp_contacts,
         CNTRCT_PBP_CNTCT,
         writer=writer,
     )
@@ -420,20 +393,25 @@ def _generate_contracts(
 @click.command(help="Generate synthetic patient data")
 @common_options
 @click.option(
-    "--exclude-empty/--no-exclude-empty",
-    default=True,
+    "--out-dir",
+    type=click.Path(file_okay=False, path_type=Path),
+    default=Path("./out"),
     show_default=True,
-    help="Treat empty column values as non-existent and allow the generator to generate new values",
+    callback=ensure_directory_exists,
+    help="Directory to write generated CSV files to.",
 )
 @click.argument("paths", nargs=-1, type=click.Path(exists=True))
 def main(
     patients: int,
     claims: bool,
     exclude_empty: bool,
+    bene_sk_mode: BeneSkMode,
     force_ztm: bool,
     truncate: bool,
     batch_size: int,
     paths: tuple[Path, ...],
+    out_dir: Path,
+    overwrite: str | None = None,
     **kwargs: Any,  # noqa: ANN401, ARG001
 ) -> None:
     load_inputs(
@@ -443,7 +421,8 @@ def main(
         truncate=truncate,
         paths=paths,
         exclude_empty=exclude_empty,
-        writer=None,
+        bene_sk_mode=bene_sk_mode,
+        writer=CsvWriter(out_dir=out_dir, overwrite_fields=overwrite),
     )
 
     if claims:
@@ -452,15 +431,29 @@ def main(
             current_dir = Path(__file__).resolve().parent
             claims_generator = str(current_dir / "claims_generator.py")
 
-            # Only for CSV flow does this call claims_generator.py with the generated
-            # SYNTHETIC_BENE_HSTRY and SYNTHETIC_CNTRCT_PBP_NUM to prevent disconnected claims from
+            # If input paths were provided then this is a regeneration so we pass the paths directly
+            # to claims_generator so it can regenerate existing claims.
+            # If no paths were provided then we're generating data from scratch so pass only the
+            # freshly generated BENE_HSTRY and CNTRCT_PBP_NUM to prevent disconnected claims from
             # benes and disconeccted contracts from claims
+            input_paths = (
+                [str(p) for p in paths]
+                if paths
+                else [
+                    str(out_dir / f"{BENE_HSTRY}.csv"),
+                    str(out_dir / f"{CNTRCT_PBP_NUM}.csv"),
+                ]
+            )
+
             claims_args = [
                 sys.executable,
                 claims_generator,
-                f"out/{BENE_HSTRY}.csv",
-                f"out/{CNTRCT_PBP_NUM}.csv",
+                "--out-dir",
+                str(out_dir),
+                *input_paths,
             ]
+            if overwrite:
+                claims_args.extend(["--overwrite", overwrite])
 
             subprocess.run(
                 args=claims_args,
