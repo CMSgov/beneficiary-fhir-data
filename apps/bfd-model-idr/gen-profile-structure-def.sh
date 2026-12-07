@@ -126,7 +126,7 @@ run_generator() {
 		--resource-type "$RESOURCE_TYPE" \
 		--url "$url" \
 		"${applies_to_args[@]}" \
-		"${source_args[@]}" >/dev/tty 2>&1
+		"${source_args[@]}"
 
 	if ! generate_snapshot "$ig_file" "$diff_file" "$target_file"; then
 		echo "Could not generate snapshot; aborting." >&2
