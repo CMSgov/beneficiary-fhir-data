@@ -6,7 +6,7 @@ set -Eeuo pipefail
 # @flag   --generate
 # @option --patients=5
 # @option --input
-# @option --output!
+# @option --output
 # @option --profile-type[=CMS|Basis|Regular]
 eval "$(argc --argc-eval "$0" "$@")"
 
@@ -14,7 +14,7 @@ script=$(realpath "$0")
 cd "$(dirname "$script")"
 
 if [[ -n ${argc_generate:-} ]]; then
-	# test_samples2 is read recursively by the integration tests, so the server loads this data too
+	# test_samples2 is read recursively by integration test base, so the server loads this data too! fun
 	data=$(realpath ../bfd-pipeline-idr/test_samples2)/fml-parity
 
 	# the generator always writes to out/, so copy the result over
@@ -23,6 +23,9 @@ if [[ -n ${argc_generate:-} ]]; then
 	rm -rf "$data" "$argc_output"
 	mkdir -p "$data" "$argc_output"
 	cp out/SYNTHETIC_*.csv "$data"
+
+	# we don't want to regenerate this because it already exists in test_samples2, and it'll break our tests if they're
+	# duplicated
 	rm "$data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
 
 	# run this script again for each claim. the server only returns the latest version of a claim
@@ -47,14 +50,10 @@ mkdir -p "$output"
 
 uv run generate-eob-sample --clm-uniq-id "$id" --source-directory "$input" --output-directory "$output"
 
-# generate-eob-sample names the file after the claim type (eob-outpatient-nch.json, eob-pharmacy.json, ...),
-# and the output dir only ever holds this one sample
+# generate-eob-sample names the file after the claim type and the output dir only ever holds this one sample
 sample=$(find "$output" -maxdepth 1 -name 'eob-*.json' | head -1)
 
-# the generator sets resourceType to ExplanationOfBenefit-Pharmacy for part D claims.
-# every other claim type uses ExplanationOfBenefit-Base.map, so any of the non-pharmacy EOB
-# entries in resources.py works. Inpatient-NCH is just the one we pick. --input and --output
-# replace the entry's sample and output paths, so only its map is used.
+# part D uses the pharmacy map, all other claim types share EOB-Base.map and we just use inpatient-nch because its first
 if [[ $(jq -r .resourceType "$sample") == ExplanationOfBenefit-Pharmacy ]]; then
 	resource="EOB - Pharmacy"
 else

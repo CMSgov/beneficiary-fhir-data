@@ -308,11 +308,11 @@ Profiles affect the elements returned in the resource""")]
 [group('model')]
 fml-transform clm-uniq-id="" generate="" patients="5" input="apps/bfd-pipeline-idr/test_samples2" output="apps/bfd-model-idr/out/claims" profile-type="CMS": upload-sushi
     ./apps/bfd-model-idr/fml-transform.sh \
-        {{ if clm-uniq-id != "" { f"--clm-uniq-id={{ clm-uniq-id }}" } else { "" } }} \
+        {{ if input != "" { f"--input {{ input }}" } else { "" } }} \
+        {{ if output != "" { f"--output {{ output }}" } else { "" } }} \
+        --clm-uniq-id="{{ clm-uniq-id }}" \
         {{ if generate == "1" { "--generate" } else { "" } }} \
         --patients "{{ patients }}" \
-        --input "$(realpath "{{ input }}")" \
-        --output "$(mkdir -p "{{ output }}" && realpath "{{ output }}")" \
         --profile-type "{{ profile-type }}"
 
 [arg("clm-uniq-id", long, help="Claim ID to compare. Compares every claim in the FML output if not set")]
