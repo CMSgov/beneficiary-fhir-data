@@ -61,12 +61,12 @@ public class Application {
   }
 
   /**
-   * Exposes a transaction-aware shared {@link EntityManager} so it can be constructor-injected.
-   * Spring Data JPA registered this automatically prior to Spring Boot 4, but no longer does when
-   * the application has no Spring Data repository interfaces.
-   *
-   * @param entityManagerFactory entity manager factory
-   * @return shared entity manager
+   * Registers a transaction-aware shared {@link EntityManager} bean so our {@code @Repository}
+   * classes can receive it via constructor injection (Lombok's {@code @AllArgsConstructor} includes
+   * their {@code @PersistenceContext} field). Spring Data JPA 3.x registered this bean
+   * automatically; Spring Data JPA 4 no longer does (spring-data-jpa#3926), relying instead on
+   * Spring Framework 7 resolving {@code EntityManager} from the {@code EntityManagerFactory}
+   * factory bean, which did not satisfy our startup wiring.
    */
   @Bean
   public EntityManager entityManager(EntityManagerFactory entityManagerFactory) {
