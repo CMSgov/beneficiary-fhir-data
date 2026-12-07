@@ -42,6 +42,8 @@ def test_pharmacy_successfully() -> None:
         sources=["DDPS"],
     )
     generator.run()
+    ig_file.unlink(missing_ok=True)
+    diff_file.unlink(missing_ok=True)
 
 
 def test_inpatient_successfully() -> None:
@@ -71,6 +73,8 @@ def test_inpatient_successfully() -> None:
         sources=["NCH", "FISS"],
     )
     generator.run()
+    ig_file.unlink(missing_ok=True)
+    diff_file.unlink(missing_ok=True)
 
 
 def test_outpatient_successfully() -> None:
@@ -100,6 +104,8 @@ def test_outpatient_successfully() -> None:
         sources=["NCH", "FISS"],
     )
     generator.run()
+    ig_file.unlink(missing_ok=True)
+    diff_file.unlink(missing_ok=True)
 
 
 def test_outpatient_non_clinician_successfully() -> None:
@@ -129,3 +135,5 @@ def test_outpatient_non_clinician_successfully() -> None:
         sources=["NCH", "MCS", "VMS"],
     )
     generator.run()
+    ig_file.unlink(missing_ok=True)
+    diff_file.unlink(missing_ok=True)

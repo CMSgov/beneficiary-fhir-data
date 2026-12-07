@@ -347,14 +347,12 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
 
 [arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
-[arg("source-directory", long, help="Directory to find data dictionary files")]
-[arg("output-directory", long, help="Directory to save the output")]
-[arg("keep-tmp-files", long, value="false", help="Boolean to delete temp files for debugging.")]
+[arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def source-directory="" output-directory="" keep-tmp-files="false" type="": install-model-dependencies
+gen-structure-def type="" *keepfiles:
     cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
-        {{ if keep-tmp-files == "true" { f"--keep-tmp-files" } else { "" } }} \
+        {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
 [doc("Downloads and unzips Fhir Structure Definitions")]
