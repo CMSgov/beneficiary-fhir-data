@@ -78,11 +78,10 @@ module "log_group_log_router_messages" {
 }
 
 module "log_group_datadog_agent_messages" {
-  source             = "../../terraform-modules/general/high-retention-log-group"
-  name               = "/aws/ecs/${data.aws_ecs_cluster.main.cluster_name}/${local.service}/datadog_agent/messages"
-  kms_key_id         = local.env_key_arn
-  log_retention_days = local.ten_year_retention_days
-  skip_destroy       = true
+  source       = "../../terraform-modules/general/high-retention-log-group"
+  name         = "/aws/ecs/${data.aws_ecs_cluster.main.cluster_name}/${local.service}/datadog_agent/messages"
+  kms_key_id   = local.env_key_arn
+  skip_destroy = true
 }
 
 module "log_group_service_connect_messages" {
