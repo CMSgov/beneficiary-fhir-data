@@ -6,7 +6,7 @@
   "name" : "ExplanationOfBenefit-Outpatient-CMS",
   "title" : "ExplanationOfBenefit Outpatient Institutional CMS",
   "status" : "active",
-  "date" : "2026-12-07T19:31:44.585283Z",
+  "date" : "2026-12-07T19:52:23.115122Z",
   "description" : "This is the CMS Outpatient Institutional Profile.",
   "jurisdiction" : [{
     "coding" : [{

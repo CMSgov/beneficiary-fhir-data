@@ -94,7 +94,6 @@ def main(
     sources: list[str],
     url: str,
 ) -> None:
-    print(f"DEBUG before class: applies_to={applies_to!r} type={type(applies_to)}")
     generator: StructureDefinitionGenerator = StructureDefinitionGenerator(
         source_yaml=source_yaml,
         differential_file=differential_file,
