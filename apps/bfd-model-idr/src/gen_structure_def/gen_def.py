@@ -172,22 +172,14 @@ class StructureDefinitionGenerator:
             isSummary=struct_def_data.get("isSummary") or None,
             mustSupport=struct_def_data.get("mustSupport") or None,
             sliceName=struct_def_data.get("sliceName") or None,
+            type=type_node,
+            constraint=constraint,
+            mapping=mapping,
+            binding=binding,
         )
 
         if pattern:
             setattr(el, f"pattern{pattern.get('type')}", pattern.get("detail"))
-
-        if type_node:
-            el.type = type_node
-
-        if constraint:
-            el.constraint = constraint
-
-        if mapping:
-            el.mapping = mapping
-
-        if binding:
-            el.binding = binding
 
         elements.append(el)
 
