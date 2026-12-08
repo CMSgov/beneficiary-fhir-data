@@ -254,7 +254,8 @@ sushi: install-model-dependencies
 [group('model')]
 start-matchbox:
     @echo "Starting matchbox. Run 'just matchbox-logs' to see log output\n"
-    cd ./apps/bfd-model-idr && docker build . -t setup-matchbox:latest && docker compose up -d
+    docker build -f ./apps/bfd-model-idr/Dockerfile -t setup-matchbox:latest .
+    cd ./apps/bfd-model-idr && docker compose up -d
 
 [doc("Waits for matchbox to be ready")]
 [group('model')]

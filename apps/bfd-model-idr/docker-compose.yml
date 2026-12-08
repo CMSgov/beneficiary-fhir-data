@@ -36,16 +36,11 @@ services:
       - ./:/config/
   matchbox-setup:
     image: setup-matchbox:latest
-    volumes:
-      - ./:/app
-    working_dir: /app
+    working_dir: /apps/bfd-model-idr
     depends_on:
       matchbox:
         condition: service_healthy
-    environment:
-      - UV_PYTHON=3.15.2
-      - UV_PROJECT_ENVIRONMENT=/tmp/.venv
-    command: uv run setup_matchbox.py --url http://matchbox:8080/matchboxv3/fhir
+    command: uv run --no-sync setup_matchbox.py --url http://matchbox:8080/matchboxv3/fhir
   matchbox-db:
     image: postgres:17.7-alpine@sha256:bb377b7239d2774ac8cc76f481596ce96c5a6b5e9d141f6d0a0ee371a6e7c0f2
     container_name: matchbox-db
