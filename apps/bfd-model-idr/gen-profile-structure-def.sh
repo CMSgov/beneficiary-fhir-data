@@ -59,7 +59,7 @@ generate_snapshot() {
 	echo "Running: java -jar $validator_jar_path snapshot $differential_path -tx n/a -ig $input_sd_path -output $output_path"
 
 	java -jar "$validator_jar_path" snapshot "$differential_path" \
-		-tx n/a -ig "$input_sd_path" -output "$output_path"
+		-tx "$MATCHBOX_SERVER/tx" -ig "$input_sd_path" -ig "$SCRIPT_DIR/sushi/fsh-generated/resources" -output "$output_path" -ssrf-protection-enabled false
 
 	echo "Snapshot written to: $output_path"
 }

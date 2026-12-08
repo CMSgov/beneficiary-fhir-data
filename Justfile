@@ -350,7 +350,13 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def type="" *keepfiles: install-fhir-validator
+gen-structure-def type="" *keepfiles: upload-sushi
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    root="{{ justfile_directory() }}"
+    echo "root: $root"
+    source "$root/apps/utils/scripts/local-constants.sh"
     cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
