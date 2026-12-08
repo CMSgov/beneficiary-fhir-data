@@ -34,20 +34,9 @@ cleanup_tmp_dirs() {
 }
 trap cleanup_tmp_dirs EXIT
 
-if [[ -n "$TYPE" && -z "${GENERATORS[$TYPE]+x}" ]]; then
-	echo "Error: unknown type '$TYPE'" >&2
-	usage
-	exit 1
-fi
-
 download_structure_definition() {
 	local narrative_url="$1"
 	local output_path="$2"
-
-	if [[ -z "$narrative_url" || -z "$output_path" ]]; then
-		echo "Usage: download_structure_definition <narrative_url> <output_path>" >&2
-		return 1
-	fi
 
 	local json_url="${narrative_url/\/en\//\/}.json"
 
@@ -71,12 +60,6 @@ generate_snapshot() {
 
 	java -jar "$validator_jar_path" snapshot "$differential_path" \
 		-tx n/a -ig "$input_sd_path" -output "$output_path"
-
-	local rc=$?
-	if [ "$rc" -ne 0 ]; then
-		echo "Snapshot generation failed (exit $rc)" >&2
-		return 1
-	fi
 
 	echo "Snapshot written to: $output_path"
 }
