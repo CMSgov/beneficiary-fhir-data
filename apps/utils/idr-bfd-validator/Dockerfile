@@ -8,7 +8,7 @@ FROM bfd-platform-base-python:${base_version} AS deps
 # TODO: Remove git when loguru is no longer installed from GitHub directly
 USER root
 RUN dnf -y install git && \
-  dnf install -y clang gcc-c++ lld && \
+  dnf install -y clang && \
   dnf -y clean all && \
   rm -rf /var/cache
 USER nonroot
