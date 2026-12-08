@@ -35,9 +35,7 @@ services:
     volumes:
       - ./:/config/
   matchbox-setup:
-    build:
-      context: ../..
-      dockerfile: apps/bfd-model-idr/Dockerfile
+    image: setup-matchbox:latest
     volumes:
       - ./:/app
     working_dir: /app
