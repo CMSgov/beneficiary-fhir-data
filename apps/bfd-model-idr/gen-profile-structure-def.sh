@@ -185,8 +185,6 @@ generate_outpatient_non_clinician() {
 		sources
 }
 
-just install-fhir-validator
-
 if [[ -n "$TYPE" ]]; then
 	"${GENERATORS[$TYPE]}"
 else
