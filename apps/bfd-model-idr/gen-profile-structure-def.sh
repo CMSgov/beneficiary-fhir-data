@@ -20,7 +20,7 @@ declare -A GENERATORS=(
 	[pharmacy]=generate_pharmacy
 	[inpatient]=generate_inpatient
 	[outpatient]=generate_outpatient
-	[outpatient - non - clinician]=generate_outpatient_non_clinician
+	[outpatient_non_clinician]=generate_outpatient_non_clinician
 )
 
 cleanup_tmp_dirs() {
