@@ -27,6 +27,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.hl7.fhir.dstu3.model.Coding;
 import org.hl7.fhir.dstu3.model.ExplanationOfBenefit;
+import org.hl7.fhir.dstu3.model.Extension;
 import org.hl7.fhir.exceptions.FHIRException;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -69,6 +70,9 @@ public final class Stu3EobSamhsaMatcherTest {
 
   /** The SAMHSA DRG code. */
   public static final String SAMPLE_SAMHSA_DRG_CODE = "895";
+
+  /** The SAMHSA NDC code. */
+  public static final String SAMPLE_SAMHSA_NDC_CODE = "54868503400";
 
   /** The DRG reference url. */
   private static final String DRG =
@@ -821,6 +825,45 @@ public final class Stu3EobSamhsaMatcherTest {
           .addCoding()
           .setSystem(Stu3EobSamhsaMatcherTest.DRG)
           .setCode(SAMPLE_SAMHSA_DRG_CODE);
+
+      assertTrue(matcher.test(sampleEob));
+    }
+
+    /**
+     * Verifies that claims containing SAMHSA NDC codes are filtered.
+     *
+     * @throws IOException the io exception
+     */
+    @Test
+    public void matchClaimsByNdc() throws IOException {
+      Stu3EobSamhsaMatcher matcher = new Stu3EobSamhsaMatcher(false);
+
+      for (ClaimType claimType : List.of(ClaimType.CARRIER, ClaimType.DME)) {
+        ExplanationOfBenefit sampleEob = getSampleAClaim(claimType);
+
+        assertFalse(matcher.test(sampleEob));
+
+        Coding ndcCoding = new Coding(TransformerConstants.CODING_NDC, "99999999999", null);
+
+        sampleEob
+            .getItemFirstRep()
+            .addExtension(new Extension(TransformerConstants.CODING_NDC, ndcCoding));
+
+        assertFalse(matcher.test(sampleEob));
+
+        ndcCoding.setCode(SAMPLE_SAMHSA_NDC_CODE);
+
+        assertTrue(matcher.test(sampleEob));
+      }
+
+      ExplanationOfBenefit sampleEob = getSampleAClaim(ClaimType.PDE);
+      Coding sampleEobService = sampleEob.getItemFirstRep().getService().getCodingFirstRep();
+
+      sampleEobService.setSystem(TransformerConstants.CODING_NDC).setCode("99999999999");
+
+      assertFalse(matcher.test(sampleEob));
+
+      sampleEobService.setCode(SAMPLE_SAMHSA_NDC_CODE);
 
       assertTrue(matcher.test(sampleEob));
     }

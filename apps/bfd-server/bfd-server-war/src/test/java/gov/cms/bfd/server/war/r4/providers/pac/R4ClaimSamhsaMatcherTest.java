@@ -1,5 +1,6 @@
 package gov.cms.bfd.server.war.r4.providers.pac;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -8,12 +9,14 @@ import static org.mockito.Mockito.when;
 
 import gov.cms.bfd.model.rda.entities.RdaFissClaim;
 import gov.cms.bfd.model.rda.entities.RdaMcsClaim;
+import gov.cms.bfd.server.war.commons.TransformerConstants;
 import gov.cms.bfd.server.war.r4.providers.pac.common.ClaimWithSecurityTags;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.hl7.fhir.r4.model.Claim;
+import org.hl7.fhir.r4.model.Coding;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -77,5 +80,36 @@ public class R4ClaimSamhsaMatcherTest {
     boolean hasNoSamhsa = samhsaMatcher.hasNoSamhsaData(claim);
 
     assertTrue(hasNoSamhsa);
+  }
+
+  /** Tests SAMHSA filtering for FISS and MCS claims containing NDC codes. */
+  @Test
+  public void testHasNoSamhsaDataWhenClaimResponseWithNdc() {
+    RdaMcsClaim mcsClaim = mock(RdaMcsClaim.class);
+    RdaFissClaim fissClaim = mock(RdaFissClaim.class);
+
+    Set<String> tags = new HashSet<>();
+    ClaimWithSecurityTags<?> mcs = new ClaimWithSecurityTags<>(mcsClaim, tags);
+    ClaimWithSecurityTags<?> fiss = new ClaimWithSecurityTags<>(fissClaim, tags);
+
+    Claim ndcClaim = new Claim();
+    Coding ndcCoding =
+        ndcClaim
+            .addItem()
+            .addDetail()
+            .getProductOrService()
+            .addCoding()
+            .setSystem(TransformerConstants.CODING_NDC)
+            .setCode("99999999999");
+
+    when(mockClaim.getItem()).thenReturn(ndcClaim.getItem());
+
+    assertTrue(samhsaMatcher.hasNoSamhsaData(mcs));
+    assertTrue(samhsaMatcher.hasNoSamhsaData(fiss));
+
+    ndcCoding.setCode("54868503400");
+
+    assertFalse(samhsaMatcher.hasNoSamhsaData(mcs));
+    assertFalse(samhsaMatcher.hasNoSamhsaData(fiss));
   }
 }

@@ -1076,6 +1076,7 @@ public class AbstractSamhsaMatcherTest {
             new HashSet<>(),
             new HashSet<>(),
             new HashSet<>(),
+            new HashSet<>(),
             new HashSet<>());
 
     Coding mockCoding = mock(Coding.class);
@@ -1083,6 +1084,48 @@ public class AbstractSamhsaMatcherTest {
     doReturn(code).when(mockCoding).getCode();
 
     assertEquals(expectedResult, mockSamhsaMatcher.isSamhsaCptCode(mockCoding), errorMessage);
+  }
+
+  /**
+   * Data method for the ndcCodingTest. Used automatically via the MethodSource annotation.
+   *
+   * @return the data for the test
+   */
+  public static Stream<Arguments> ndcCodingTest() {
+    return Stream.of(
+        arguments(null, false, "Null code incorrectly filtered"),
+        arguments("54868503400", true, "Samhsa NDC code not correctly filtered"),
+        arguments("54868-5034-00", true, "Hyphenated NDC code not correctly filtered"),
+        arguments("00258400000", true, "NDC code with leading zeroes not correctly filtered"),
+        arguments("00258-4000-00", true, "Hyphenated NDC code not correctly filtered"),
+        arguments("99999999999", false, "Non-samhsa code incorrectly filtered"));
+  }
+
+  /**
+   * Parameterized tests for {@link AbstractSamhsaMatcher#isSamhsaNdcCode(Coding)}.
+   *
+   * @param code the code to test
+   * @param expectedResult the expected result
+   * @param errorMessage the error message if a test fails
+   */
+  @ParameterizedTest(name = "{index}: Code(\"{0}\"), Expected(\"{1}\")")
+  @MethodSource
+  public void ndcCodingTest(String code, boolean expectedResult, String errorMessage) {
+    MockSamhsaMatcher mockSamhsaMatcher =
+        new MockSamhsaMatcher(
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            Set.of("54868503400", "00258400000"));
+
+    Coding mockCoding = mock(Coding.class);
+
+    doReturn(code).when(mockCoding).getCode();
+
+    assertEquals(expectedResult, mockSamhsaMatcher.isSamhsaNdcCode(mockCoding), errorMessage);
   }
 
   /**
@@ -1156,6 +1199,11 @@ public class AbstractSamhsaMatcherTest {
             (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaDrgCode,
             "Samhsa DRG code evaluated incorrectly"),
         arguments(
+            "ndcCodes",
+            TransformerConstants.CODING_NDC,
+            (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaNdcCode,
+            "Samhsa NDC code evaluated incorrectly"),
+        arguments(
             "icd9DiagnosisCodes",
             IcdCode.CODING_SYSTEM_ICD_9,
             (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaIcd9Diagnosis,
@@ -1219,6 +1267,7 @@ public class AbstractSamhsaMatcherTest {
         "icd10DiagnosisCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     Set<String> icd10DiagnosisCodes =
         "icd10ProcedureCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
+    Set<String> ndcCodes = "ndcCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     MockSamhsaMatcher mockSamhsaMatcher =
         new MockSamhsaMatcher(
             cptCodes,
@@ -1226,7 +1275,8 @@ public class AbstractSamhsaMatcherTest {
             icd9ProcedureCodes,
             icd9DiagnosisCodes,
             icd10DiagnosisCodes,
-            icd10ProcedureCodes);
+            icd10ProcedureCodes,
+            ndcCodes);
 
     assertTrue(method.apply(mockSamhsaMatcher, mockCoding), errorMessage);
   }
@@ -1244,6 +1294,20 @@ public class AbstractSamhsaMatcherTest {
 
     assertEquals(expected, actual.size());
     assertTrue(actual.contains("G0533"));
+  }
+
+  /**
+   * Test to see that {@link AbstractSamhsaMatcher#resourceCsvColumnToList(String, String)} pulls
+   * the expected column data from the given file.
+   */
+  @Test
+  public void testNumberOfNdcCodesReturned() {
+    int expected = 20;
+    List<String> actual =
+        AbstractSamhsaMatcher.resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "NDC");
+
+    assertEquals(expected, actual.size());
+    assertTrue(actual.contains("54868-5034-00"));
   }
 
   /**

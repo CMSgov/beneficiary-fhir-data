@@ -6,6 +6,8 @@ import gov.cms.bfd.server.war.adapters.DiagnosisComponent;
 import gov.cms.bfd.server.war.adapters.FhirResource;
 import gov.cms.bfd.server.war.adapters.ItemComponent;
 import gov.cms.bfd.server.war.adapters.ProcedureComponent;
+import gov.cms.bfd.server.war.commons.TransformerConstants;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.hl7.fhir.dstu3.model.ExplanationOfBenefit;
@@ -48,6 +50,18 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
   @Override
   public List<ItemComponent> getItem() {
     return eob.getItem().stream().map(ItemComponentAdapter::new).collect(Collectors.toList());
+  }
+
+  /**
+   * Gets the NDC codings associated with the explanation of benefit.
+   *
+   * @return the list of NDC codings
+   */
+  public List<Coding> getNdcCodings() {
+    return eob.getItem().stream()
+        .map(ItemComponentAdapter::new)
+        .flatMap(item -> item.getNdcCodings().stream())
+        .collect(Collectors.toList());
   }
 
   /** Adapter for creating stu3 FHIR procedure components. */
@@ -125,6 +139,35 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
     @Override
     public CodeableConcept getProductOrService() {
       return new CodeableConceptAdapter(itemComponent.getService());
+    }
+
+    /**
+     * Gets the NDC codings associated with the item component.
+     *
+     * @return the list of NDC codings
+     */
+    public List<Coding> getNdcCodings() {
+      List<Coding> ndcCodings = new ArrayList<>();
+
+      org.hl7.fhir.dstu3.model.CodeableConcept service = itemComponent.getService();
+
+      if (service != null) {
+        service.getCoding().stream()
+            .filter(coding -> TransformerConstants.CODING_NDC.equals(coding.getSystem()))
+            .map(CodingAdapter::new)
+            .forEach(ndcCodings::add);
+      }
+
+      itemComponent
+          .getExtensionsByUrl(TransformerConstants.CODING_NDC)
+          .forEach(
+              extension -> {
+                if (extension.getValue() instanceof org.hl7.fhir.dstu3.model.Coding coding) {
+                  ndcCodings.add(new CodingAdapter(coding));
+                }
+              });
+
+      return ndcCodings;
     }
   }
 

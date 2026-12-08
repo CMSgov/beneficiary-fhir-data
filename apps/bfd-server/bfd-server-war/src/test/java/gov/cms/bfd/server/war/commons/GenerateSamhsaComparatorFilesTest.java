@@ -40,6 +40,11 @@ public class GenerateSamhsaComparatorFilesTest {
             .stream()
             .map(AbstractSamhsaMatcher::normalizeHcpcsCode)
             .toList();
+    List<String> ndcCodes =
+        AbstractSamhsaMatcher.resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "NDC")
+            .stream()
+            .map(AbstractSamhsaMatcher::normalizeNdcCode)
+            .toList();
     List<String> icd9ProcedureCodes =
         AbstractSamhsaMatcher.resourceCsvColumnToList(
                 "samhsa-related-codes/codes-icd-9-procedure.csv", "ICD-9-CM")
@@ -67,6 +72,7 @@ public class GenerateSamhsaComparatorFilesTest {
 
     assertThat(drgCodes, is(not(empty())));
     assertThat(cptCodes, is(not(empty())));
+    assertThat(ndcCodes, is(not(empty())));
     assertThat(icd9ProcedureCodes, is(not(empty())));
     assertThat(icd9DiagnosisCodes, is(not(empty())));
     assertThat(icd10ProcedureCodes, is(not(empty())));
@@ -83,6 +89,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.CARRIER,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -93,6 +100,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.DME,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -103,6 +111,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.HHA,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -113,6 +122,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.HOSPICE,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -123,6 +133,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.INPATIENT,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -133,6 +144,7 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.OUTPATIENT,
             drgCodes,
             cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -143,6 +155,18 @@ public class GenerateSamhsaComparatorFilesTest {
             ClaimType.SNF,
             drgCodes,
             cptCodes,
+            ndcCodes,
+            icd9ProcedureCodes,
+            icd10ProcedureCodes,
+            icd9DiagnosisCodes,
+            icd10DiagnosisCodes,
+            claimId);
+    claimId =
+        createSamhsaSampleFile(
+            ClaimType.PDE,
+            drgCodes,
+            cptCodes,
+            ndcCodes,
             icd9ProcedureCodes,
             icd10ProcedureCodes,
             icd9DiagnosisCodes,
@@ -156,6 +180,7 @@ public class GenerateSamhsaComparatorFilesTest {
    * @param claimType the claimtype to create the file for
    * @param drgCodes the list of DRG codes from the codes file
    * @param cptCodes the list of CPT codes from the codes file
+   * @param ndcCodes the list of NDC codes from the codes file
    * @param icd9ProcedureCodes the list of ICD9 procedure codes from the codes file
    * @param icd10ProcedureCodes the list of ICD10 procedure codes from the codes file
    * @param icd9DiagnosisCodes the list of ICD9 diagnosis codes from the codes file
@@ -167,6 +192,7 @@ public class GenerateSamhsaComparatorFilesTest {
       ClaimType claimType,
       List<String> drgCodes,
       List<String> cptCodes,
+      List<String> ndcCodes,
       List<String> icd9ProcedureCodes,
       List<String> icd10ProcedureCodes,
       List<String> icd9DiagnosisCodes,
@@ -199,6 +225,10 @@ public class GenerateSamhsaComparatorFilesTest {
         // Uses HCPCS_CD
         String sampleCarrierCptLine = setSubColumns(sampleCarrierLine, header, "HCPCS_CD");
         newClaimId = addLines(lines, newClaimId, cptCodes, sampleCarrierCptLine);
+
+        // Uses LINE_NDC_CD
+        String sampleCarrierNdcLine = setSubColumns(sampleCarrierLine, header, "LINE_NDC_CD");
+        newClaimId = addLines(lines, newClaimId, ndcCodes, sampleCarrierNdcLine);
         break;
       case DME:
         header =
@@ -221,6 +251,11 @@ public class GenerateSamhsaComparatorFilesTest {
         // Uses HCPCS_CD
         String sampleDmeCptLine = setSubColumns(sampleDmeLine, header, "HCPCS_CD");
         newClaimId = addLines(lines, newClaimId, cptCodes, sampleDmeCptLine);
+
+        // Uses LINE_NDC_CD
+        String sampleDmeNdcLine =
+            setSubColumns(sampleDmeLine.replace("|G0137|", "|92999|"), header, "LINE_NDC_CD");
+        newClaimId = addLines(lines, newClaimId, ndcCodes, sampleDmeNdcLine);
         break;
       case HHA:
         header =
@@ -333,7 +368,6 @@ public class GenerateSamhsaComparatorFilesTest {
         // Uses ICD_DGNS_CD
         String sampleSnfIcd9Line =
             setSubColumns(sampleSnfLine, header, "ICD_DGNS_CD1", true, false);
-        ;
         newClaimId = addLines(lines, newClaimId, icd9DiagnosisCodes, sampleSnfIcd9Line);
 
         // Uses ICD_DGNS_CD
@@ -358,8 +392,16 @@ public class GenerateSamhsaComparatorFilesTest {
         newClaimId = addLines(lines, newClaimId, icd10ProcedureCodes, sampleSnfProc10Line);
         break;
       case PDE:
-        throw new IllegalArgumentException(
-            "PDE does not contain SAMHSA data; use the existing sample A PDE file");
+        // TODO: Let's get back to this.
+        header =
+            "DML_IND|PDE_ID|CLM_GRP_ID|FINAL_ACTION|BENE_ID|SRVC_DT|PD_DT|SRVC_PRVDR_ID_QLFYR_CD|SRVC_PRVDR_ID|PRSCRBR_ID_QLFYR_CD|PRSCRBR_ID|RX_SRVC_RFRNC_NUM|PROD_SRVC_ID|PLAN_CNTRCT_REC_ID|PLAN_PBP_REC_NUM|CMPND_CD|DAW_PROD_SLCTN_CD|QTY_DSPNSD_NUM|DAYS_SUPLY_NUM|FILL_NUM|DSPNSNG_STUS_CD|DRUG_CVRG_STUS_CD|ADJSTMT_DLTN_CD|NSTD_FRMT_CD|PRCNG_EXCPTN_CD|CTSTRPHC_CVRG_CD|GDC_BLW_OOPT_AMT|GDC_ABV_OOPT_AMT|PTNT_PAY_AMT|OTHR_TROOP_AMT|LICS_AMT|PLRO_AMT|CVRD_D_PLAN_PD_AMT|NCVRD_PLAN_PD_AMT|TOT_RX_CST_AMT|RX_ORGN_CD|RPTD_GAP_DSCNT_NUM|BRND_GNRC_CD|PHRMCY_SRVC_TYPE_CD|PTNT_RSDNC_CD|SUBMSN_CLR_CD";
+        String samplePdeLine =
+            "INSERT|89|900|F|567834|12-MAY-2015|27-MAY-2015|01|1023011079|01|1750384806|799999|000000000|H9999|020|1|0|60|30|3|P|C|A|X|M|C|995.34|15.25|235.85|17.30|122.23|42.42|126.99|17.98|550.00|3|317.22|G|01|02|08|";
+
+        // Uses PROD_SRVC_ID
+        String samplePdeNdcLine = setSubColumns(samplePdeLine, header, "PROD_SRVC_ID");
+        newClaimId = addLines(lines, newClaimId, ndcCodes, samplePdeNdcLine);
+        break;
       default:
         throw new IllegalStateException("Unexpected value: " + claimType);
     }
