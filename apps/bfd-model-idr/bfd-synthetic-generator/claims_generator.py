@@ -280,7 +280,7 @@ def _generate_batch(
         part_by=four_part_key,
     )
     value_code_per_fpk: dict[str, dict[str, RowAdapter]] = {}
-    for value_code in ALL_CLM_VAL_CDS:
+    for value_code in sorted(ALL_CLM_VAL_CDS):
         value_code_per_fpk[value_code] = {
             four_part_key(x): x for x in existing[f.CLM_VAL] if x.get(f.CLM_VAL_CD) == value_code
         }
@@ -423,7 +423,7 @@ def _generate_batch(
                 case 60:
                     applicable_clm_val_cds = INPATIENT_CLM_VAL_CDS
                 case _:
-                    applicable_clm_val_cds = ALL_CLM_VAL_CDS
+                    applicable_clm_val_cds = []
 
             for sqnc_num, value_code in enumerate(applicable_clm_val_cds, start=1):
                 clm_val_row = adj_util.gen_clm_val(
