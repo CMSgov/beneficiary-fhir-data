@@ -15,6 +15,7 @@ import gov.cms.bfd.sharedutils.database.HikariDataSourceFactory;
 import java.io.Serializable;
 import java.net.URI;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,7 +38,17 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.providers.AwsRegionProvider;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 
-/** Root configuration class. */
+/**
+ * Root Configuration Class for bfd-server-ng (v3).
+ *
+ * <p>Fields defined here bind from properties in SSM via the spring.config.import setting. Usually,
+ * this is found under /bfd/$env/server-ng?prefix=bfd. For example,
+ * /bfd/$env/server-ng/nonsensitive/db/wrapper/plugins_csv ends up being bound to
+ * nonsensitive.db.wrapper.pluginsCsv via Spring magic.
+ *
+ * <p>Field names must conform! Renaming or removing a field breaks the Spring connection and can
+ * end up with a default value or null, which will break things silently.
+ */
 @Data
 @ConfigurationProperties(prefix = "bfd")
 public class Configuration implements Serializable {
@@ -45,9 +56,7 @@ public class Configuration implements Serializable {
   private static final String LOCAL_ENV = "local";
   private static final String FORCE_DYNAMO_LOG = "FORCE_DYNAMO_LOG";
 
-  /**
-   * Identifies which Spring profiles indicate that the server is being run on a local machinzze.
-   */
+  /** Identifies which Spring profiles indicate that the server is being run on a local machine. */
   private static final List<String> ALLOWED_LOCAL_PROFILES =
       List.of(LOCAL_ENV, "sql-profile", "structured-log");
 
@@ -253,15 +262,37 @@ public class Configuration implements Serializable {
 
   private DatabaseOptions.AwsJdbcWrapperOptions getJdbcWrapperOptions() {
     final var wrapper = nonsensitive.db.wrapper;
-    return DatabaseOptions.AwsJdbcWrapperOptions.builder()
-        .basePresetCode(wrapper.basePreset)
-        .pluginsCsv(wrapper.pluginsCsv)
-        .clusterTopologyRefreshRateMs(wrapper.clusterTopologyRefreshRateMs)
-        .instanceStateMonitorRefreshRateMs(wrapper.instanceStateMonitorRefreshRateMs)
-        .build();
+
+    // Check if plugins are set
+    final var hasPlugins = wrapper.pluginsCsv != null && !wrapper.pluginsCsv.isBlank();
+    final var options =
+        DatabaseOptions.AwsJdbcWrapperOptions.builder()
+            .useCustomPreset(hasPlugins)
+            .hostSelectorStrategy(wrapper.hostSelectorStrategy)
+            .basePresetCode(wrapper.basePreset)
+            .pluginsCsv(wrapper.pluginsCsv)
+            .clusterTopologyRefreshRateMs(wrapper.clusterTopologyRefreshRateMs)
+            .instanceStateMonitorRefreshRateMs(wrapper.instanceStateMonitorRefreshRateMs)
+            .build();
+
+    // Fail on plugins that are unknown, make sure every plugin in the list has a
+    // corresponding factory in AwsJdbcWrapperOptions.
+    if (hasPlugins) {
+      final long configured =
+          Arrays.stream(wrapper.pluginsCsv.split(","))
+              .map(String::trim)
+              .filter(code -> !code.isEmpty())
+              .count();
+      if (options.getPlugins().size() != configured) {
+        throw new IllegalArgumentException(
+            "Unknown AWS JDBC Wrapper plugin in: " + wrapper.pluginsCsv);
+      }
+    }
+
+    return options;
   }
 
-  private DatabaseOptions getDatabaseOptions() {
+  DatabaseOptions getDatabaseOptions() {
     final var hikariOptions = getHikariOptions();
     final var jdbcWrapperOptions = getJdbcWrapperOptions();
     var jdbcOptions = getJdbcConfiguration();
@@ -341,7 +372,7 @@ public class Configuration implements Serializable {
       /** AWS JDBC wrapper configuration. */
       @Data
       public static class Wrapper {
-        private String pluginsCsv = "auroraConnectionTracker,failover,efm2";
+        private String pluginsCsv;
         private String hostSelectorStrategy = "roundRobin";
         private String basePreset = "E";
         private long clusterTopologyRefreshRateMs = Duration.ofSeconds(30).toMillis();
