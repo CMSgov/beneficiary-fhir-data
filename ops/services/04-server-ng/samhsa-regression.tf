@@ -50,14 +50,14 @@ resource "aws_scheduler_schedule" "samhsa_regression" {
   count      = local.env == "prod" ? 1 : 0
   depends_on = [aws_iam_role_policy_attachment.samhsa_regression_scheduler]
 
-  name       = "${local.samhsa_regression_lambda_full_name}-every-5-minutes"
+  name       = "${local.samhsa_regression_lambda_full_name}-every-1-hour"
   group_name = one(aws_scheduler_schedule_group.samhsa_regression[*].name)
 
   flexible_time_window {
     mode = "OFF"
   }
 
-  schedule_expression = "rate(5 minutes)"
+  schedule_expression = "rate(1 hour)"
 
   target {
     arn      = one(aws_lambda_function.samhsa_regression[*].arn)
