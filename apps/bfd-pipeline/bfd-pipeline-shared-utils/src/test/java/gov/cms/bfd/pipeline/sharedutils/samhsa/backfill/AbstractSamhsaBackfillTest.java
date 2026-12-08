@@ -108,7 +108,42 @@ public class AbstractSamhsaBackfillTest {
     backfill.setSamhsaUtil(mockSamhsaUtil);
     backfill.executeQueryLoop(manager);
     verify(mockQuery, times(1)).getResultList();
+    @SuppressWarnings("unchecked")
+    ArgumentCaptor<Optional<LocalDate[]>> datesCaptor = ArgumentCaptor.forClass(Optional.class);
     verify(mockSamhsaUtil, times(1))
-        .processCodeList(any(), any(), any(), any(), any(), any(), any(), any());
+        .processCodeList(any(), any(), any(), any(), datesCaptor.capture(), any(), any(), any());
+    LocalDate[] dates = datesCaptor.getValue().orElseThrow();
+    Assertions.assertEquals(LocalDate.of(1970, 1, 1), dates[0]);
+    Assertions.assertEquals(LocalDate.of(1970, 1, 1), dates[1]);
+  }
+
+  /**
+   * Verifies that a claim whose from/to date columns are null is processed without error and that
+   * the null dates are passed through to {@link SamhsaUtil}, which applies its own defaults.
+   */
+  @Test
+  public void testQueryLoopWithNullDates() throws Exception {
+    List<Object[]> rows = new ArrayList<>();
+    // claim_id, from_date (null), to_date (null), 3 diagnosis code columns
+    rows.add(new Object[] {"12345", null, null, "code1", "code2", "code3"});
+    when(mockQuery.getResultList()).thenReturn(rows);
+
+    AbstractSamhsaBackfill backfill =
+        new RDASamhsaBackfill(
+            transactionManagerMock, 100000, 900l, RDASamhsaBackfill.RDA_TABLES.FISS_CLAIMS);
+    backfill.setLastClaimId(Optional.empty());
+    backfill.setTotalProcessedInInterval(0L);
+    backfill.setStartTime(Instant.now().minus(1000, ChronoUnit.SECONDS));
+    backfill.setSamhsaUtil(mockSamhsaUtil);
+
+    Assertions.assertDoesNotThrow(() -> backfill.executeQueryLoop(manager));
+
+    @SuppressWarnings("unchecked")
+    ArgumentCaptor<Optional<LocalDate[]>> datesCaptor = ArgumentCaptor.forClass(Optional.class);
+    verify(mockSamhsaUtil, times(1))
+        .processCodeList(any(), any(), any(), any(), datesCaptor.capture(), any(), any(), any());
+    LocalDate[] dates = datesCaptor.getValue().orElseThrow();
+    Assertions.assertNull(dates[0]);
+    Assertions.assertNull(dates[1]);
   }
 }
