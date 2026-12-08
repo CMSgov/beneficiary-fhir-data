@@ -52,11 +52,8 @@ class FHIRDefinitions:
         cur_path: str,
         type_chain: set[str],
         depth: int,
-        max_depth: int,
         out: list[str],
     ) -> None:
-        if depth > max_depth:
-            return
         for child in children_index.get(def_path, []):
             self.__expand_child(
                 children_index=children_index,
@@ -64,7 +61,6 @@ class FHIRDefinitions:
                 cur_path=cur_path,
                 type_chain=type_chain,
                 depth=depth,
-                max_depth=max_depth,
                 out=out,
             )
 
@@ -75,7 +71,6 @@ class FHIRDefinitions:
         cur_path: str,
         type_chain: set[str],
         depth: int,
-        max_depth: int,
         out: list[str],
     ) -> None:
         segment = child["path"].rsplit(".", 1)[-1]
@@ -93,7 +88,6 @@ class FHIRDefinitions:
                     cur_path=child_cur_path,
                     type_chain=type_chain | {ref},
                     depth=depth + 1,
-                    max_depth=max_depth,
                     out=out,
                 )
             return
@@ -109,7 +103,6 @@ class FHIRDefinitions:
                 cur_path=child_cur_path,
                 type_chain=type_chain,
                 depth=depth + 1,
-                max_depth=max_depth,
                 out=out,
             )
             return
@@ -126,7 +119,6 @@ class FHIRDefinitions:
                 is_choice=is_choice,
                 type_chain=type_chain,
                 depth=depth,
-                max_depth=max_depth,
                 out=out,
             )
 
@@ -139,7 +131,6 @@ class FHIRDefinitions:
         is_choice: bool,
         type_chain: set[str],
         depth: int,
-        max_depth: int,
         out: list[str],
     ) -> None:
         code = type.get("code", "")
@@ -158,7 +149,12 @@ class FHIRDefinitions:
             # same snapshot, under child["path"], not in a separate
             # type definition.
             self.__expand_children(
-                children_index, child["path"], child_cur_path, type_chain, depth + 1, max_depth, out
+                children_index=children_index,
+                def_path=child["path"],
+                cur_path=child_cur_path,
+                type_chain=type_chain,
+                depth=depth + 1,
+                out=out,
             )
             return
 
@@ -180,11 +176,10 @@ class FHIRDefinitions:
             cur_path=child_cur_path,
             type_chain=type_chain | {code},
             depth=depth + 1,
-            max_depth=max_depth,
             out=out,
         )
 
-    def expand_type_paths(self, resource_type: str, max_depth: int = 8) -> list[str]:
+    def expand_type_paths(self, resource_type: str) -> list[str]:
         """List resource_type paths in definition order, expanding referenced types in place."""
         elements: list[dict[str, str]] | None = self.__elements_for(type_name=resource_type)
         if elements is None:
@@ -199,7 +194,6 @@ class FHIRDefinitions:
             cur_path=root_path,
             type_chain=set[str]({resource_type}),
             depth=0,
-            max_depth=max_depth,
             out=out,
         )
         # Multiple choice-type branches (e.g. CodeableConcept and Reference
