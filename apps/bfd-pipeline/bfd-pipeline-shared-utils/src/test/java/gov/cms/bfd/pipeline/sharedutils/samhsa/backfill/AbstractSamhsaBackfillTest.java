@@ -122,7 +122,7 @@ public class AbstractSamhsaBackfillTest {
    * the null dates are passed through to {@link SamhsaUtil}, which applies its own defaults.
    */
   @Test
-  public void testQueryLoopWithNullDates() throws Exception {
+  public void testQueryLoopWithNullDates() {
     List<Object[]> rows = new ArrayList<>();
     // claim_id, from_date (null), to_date (null), 3 diagnosis code columns
     rows.add(new Object[] {"12345", null, null, "code1", "code2", "code3"});
