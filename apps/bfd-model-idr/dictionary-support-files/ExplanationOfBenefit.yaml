@@ -77,7 +77,7 @@
           path: system
       rules: open
       ordered: false
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.meta.tag
         path: ExplanationOfBenefit.meta.tag:finalAction
         sliceName: finalAction
@@ -401,7 +401,7 @@
     min: 1
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmIdrLdDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmIdrLdDt
@@ -613,7 +613,7 @@
     path: ExplanationOfBenefit.supportingInfo.code.coding
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmQueryCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmQueryCd
@@ -648,7 +648,7 @@
     id: "ExplanationOfBenefit.total:clmNcvrdChrgAmt.amount.value"
     path: ExplanationOfBenefit.total.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: "ExplanationOfBenefit.total:clmNcvrdChrgAmt"
         path: ExplanationOfBenefit.total
         sliceName: clmNcvrdChrgAmt
@@ -715,7 +715,7 @@
     id: "ExplanationOfBenefit.total:clmMdcrDdctblAmt.amount.value"
     path: ExplanationOfBenefit.total.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: "ExplanationOfBenefit.total:clmMdcrDdctblAmt"
         path: ExplanationOfBenefit.total
         sliceName: clmMdcrDdctblAmt
@@ -779,7 +779,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNrlnRicCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNrlnRicCd
@@ -806,7 +806,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmOpSrvcTypeCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmOpSrvcTypeCd
@@ -834,7 +834,7 @@
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmOprtnlDsprtntAmt
         path: ExplanationOfBenefit.adjudication
         min: 0
@@ -866,7 +866,7 @@
     id: ExplanationOfBenefit.adjudication:clmOprtnlImeAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmOprtnlImeAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmOprtnlImeAmt
@@ -911,7 +911,7 @@
     min: 1
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmCmsProcDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmCmsProcDt
@@ -952,7 +952,7 @@
     id: ExplanationOfBenefit.payment.amount.value
     path: ExplanationOfBenefit.payment.amount.value
     min: 1
-  proceedingEd:
+  proceedingElementDefinition:
     - id: ExplanationOfBenefit.payment
       path: ExplanationOfBenefit.payment
       min: 1
@@ -999,7 +999,7 @@
         - type: pattern
           path: role
       rules: open
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:attending
         path: ExplanationOfBenefit.careTeam
         sliceName: attending
@@ -1047,7 +1047,7 @@
       detail:
         coding:
           - code: otheroperating
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:otheroperating
         path: ExplanationOfBenefit.careTeam
         sliceName: otheroperating
@@ -1172,7 +1172,7 @@
     id: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept.coding.code
     path: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept.coding.code
     min: 0
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept
         path: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept
         min: 0
@@ -1535,7 +1535,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineSbmtChrgAmt
@@ -1611,7 +1611,7 @@
     id: ExplanationOfBenefit.item.sequence
     path: ExplanationOfBenefit.item.sequence
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       id: ExplanationOfBenefit.item
       path: ExplanationOfBenefit.item
       min: 1
@@ -1646,7 +1646,7 @@
     id: ExplanationOfBenefit.item.productOrService.coding:dar.code
     path: ExplanationOfBenefit.item.productOrService.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.productOrService
         path: ExplanationOfBenefit.item.productOrService
         min: 1
@@ -1712,7 +1712,7 @@
     id: ExplanationOfBenefit.item.productOrService.coding:hipps.code
     path: ExplanationOfBenefit.item.productOrService.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.productOrService.coding:hipps
         path: ExplanationOfBenefit.item.productOrService.coding
         sliceName: hipps
@@ -1748,7 +1748,7 @@
     id: ExplanationOfBenefit.item.productOrService.coding:ndc.code
     path: ExplanationOfBenefit.item.productOrService.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.productOrService.coding:ndc
         path: ExplanationOfBenefit.item.productOrService.coding
         sliceName: ndc
@@ -2100,7 +2100,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineInstnlRateAmt
@@ -2265,7 +2265,7 @@
   structureDef:
     id: ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication.reason.coding:ansiRsnCd.code
     path: ExplanationOfBenefit.item.adjudication.reason.coding.code
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication
         path: ExplanationOfBenefit.item.adjudication
         sliceName: ansiRsnCdAdjudication
@@ -2311,7 +2311,7 @@
   structureDef:
     id: ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication.reason.coding:ansiGrpCd.code
     path: ExplanationOfBenefit.item.adjudication.reason.coding.code
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication
         path: ExplanationOfBenefit.item.adjudication
         sliceName: ansiGrpCdAdjudication
@@ -2357,7 +2357,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineNcvrdChrgAmt
@@ -2408,7 +2408,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLinePrvdrPmtAmt
@@ -2454,7 +2454,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineBenePmtAmt
@@ -2506,7 +2506,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineBenePdAmt
@@ -2561,7 +2561,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineCvrdPdAmt
@@ -2631,7 +2631,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineMdcrDdctblAmt
@@ -2677,7 +2677,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineInstnlAdjstdAmt
@@ -2723,7 +2723,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineInstnlRdcdAmt
@@ -2769,7 +2769,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineInstnlMsp1PdAmt
@@ -2815,7 +2815,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineInstnlMsp2PdAmt
@@ -2933,7 +2933,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:admissionType.code.coding:clmAdmsnTypeCd.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:admissionType
         path: ExplanationOfBenefit.supportingInfo
         sliceName: admissionType
@@ -2992,7 +2992,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmSubmsnDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmSubmsnDt
@@ -3033,7 +3033,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:dischargeStatus.code.coding:benePtntStusCd.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:dischargeStatus
         path: ExplanationOfBenefit.supportingInfo
         sliceName: dischargeStatus
@@ -3085,7 +3085,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:drgCode.code.coding:msDrg.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:drgCode
         path: ExplanationOfBenefit.supportingInfo
         sliceName: drgCode
@@ -3134,7 +3134,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty.valueQuantity.value
     path: ExplanationOfBenefit.supportingInfo.valueQuantity.value
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmBloodPtFrnshQty
@@ -3172,7 +3172,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrInstnlMcoPdSw
@@ -3216,7 +3216,7 @@
     short: ExplanationOfBenefit-Base.CLM_IP_ADMSN_SRC_CD
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:pointOfOrigin
         path: ExplanationOfBenefit.supportingInfo
         sliceName: pointOfOrigin
@@ -3268,7 +3268,7 @@
     id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:nubcTypeOfBill.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:typeBill
         path: ExplanationOfBenefit.supportingInfo
         sliceName: typeBill
@@ -3325,7 +3325,7 @@
     id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFacTypeCd.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFacTypeCd
         path: ExplanationOfBenefit.supportingInfo.code.coding
         sliceName: clmBillFacTypeCd
@@ -3360,7 +3360,7 @@
     id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillClsfctnCd.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillClsfctnCd
         path: ExplanationOfBenefit.supportingInfo.code.coding
         sliceName: clmBillClsfctnCd
@@ -3395,7 +3395,7 @@
     id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFreqCd.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFreqCd
         path: ExplanationOfBenefit.supportingInfo.code.coding
         sliceName: clmBillFreqCd
@@ -3428,7 +3428,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNchWklyProcDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNchWklyProcDt
@@ -3462,7 +3462,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNcvrdFromDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNcvrdFromDt
@@ -3496,7 +3496,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNcvrdThruDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNcvrdThruDt
@@ -3532,7 +3532,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmQlfyStayFromDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmQlfyStayFromDt
@@ -3568,7 +3568,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmQlfyStayThruDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmQlfyStayThruDt
@@ -3602,7 +3602,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmActvCareThruDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmActvCareThruDt
@@ -3637,7 +3637,7 @@
     max: "1"
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrExhstdDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrExhstdDt
@@ -3673,7 +3673,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmFiActnCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmFiActnCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmFiActnCd
@@ -3709,7 +3709,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmMdcrIpLrdUseCnt.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrIpLrdUseCnt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrIpLrdUseCnt
@@ -3742,7 +3742,7 @@
     id: ExplanationOfBenefit.adjudication:clmHippsUncompdCareAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmHippsUncompdCareAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmHippsUncompdCareAmt
@@ -3781,7 +3781,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmInstnlMdcrCoinsDayCnt.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmInstnlMdcrCoinsDayCnt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmInstnlMdcrCoinsDayCnt
@@ -3821,7 +3821,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmDispCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmDispCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmDispCd
@@ -3869,7 +3869,7 @@
     id: ExplanationOfBenefit.adjudication:clmSbmtChrgAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmSbmtChrgAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmSbmtChrgAmt
@@ -3908,7 +3908,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmInstnlNcvrdDayCnt.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmInstnlNcvrdDayCnt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmInstnlNcvrdDayCnt
@@ -3941,7 +3941,7 @@
     id: ExplanationOfBenefit.adjudication:clmInstnlPerDiemAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmInstnlPerDiemAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmInstnlPerDiemAmt
@@ -3987,7 +3987,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrNpmtRsnCd
@@ -4023,7 +4023,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmMdcrIpPpsDrgWtNum.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrIpPpsDrgWtNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrIpPpsDrgWtNum
@@ -4056,7 +4056,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsDsprprtntAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsDsprprtntAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsDsprprtntAmt
@@ -4096,7 +4096,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsExcptnAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsExcptnAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsExcptnAmt
@@ -4136,7 +4136,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlFspAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlFspAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsCptlFspAmt
@@ -4178,7 +4178,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlImeAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlImeAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsCptlImeAmt
@@ -4218,7 +4218,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsOutlierAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsOutlierAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsOutlierAmt
@@ -4258,7 +4258,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlHrmlsAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlHrmlsAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsCptlHrmlsAmt
@@ -4299,7 +4299,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmPpsIndCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmPpsIndCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmPpsIndCd
@@ -4353,7 +4353,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlTotAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpPpsCptlTotAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpPpsCptlTotAmt
@@ -4391,7 +4391,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmInstnlCvrdDayCnt.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmInstnlCvrdDayCnt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmInstnlCvrdDayCnt
@@ -4434,7 +4434,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmCntrctrNum.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmCntrctrNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmCntrctrNum
@@ -4478,7 +4478,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.code.coding:clmNchPrmryPyrCdCode.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
         - id: ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd
           path: ExplanationOfBenefit.supportingInfo
           sliceName: clmNchPrmryPyrCd
@@ -4529,7 +4529,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrInstnlPrmryPyrAmt
@@ -4575,7 +4575,7 @@
       detail:
         coding:
           - code: rendering
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:rendering
         path: ExplanationOfBenefit.careTeam
         sliceName: rendering
@@ -4630,7 +4630,7 @@
           path: role
       rules: open
       ordered: false
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:rendering
         path: ExplanationOfBenefit.careTeam
         sliceName: rendering
@@ -4666,7 +4666,7 @@
     id: ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmInstnlPrfnlAmt
@@ -4709,7 +4709,7 @@
     id: ExplanationOfBenefit.adjudication:clmBloodLbltyAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBloodLbltyAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBloodLbltyAmt
@@ -4750,7 +4750,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIpBeneDdctblAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpBeneDdctblAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpBeneDdctblAmt
@@ -4796,7 +4796,7 @@
     id: "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.amount.value"
     path: ExplanationOfBenefit.total.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt"
         path: ExplanationOfBenefit.total
         sliceName: clmMdcrCoinsrncAmt
@@ -4869,7 +4869,7 @@
       detail:
         coding:
           - code: supervisor
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:supervisor
         path: ExplanationOfBenefit.careTeam
         sliceName: supervisor
@@ -4904,7 +4904,7 @@
     id: ExplanationOfBenefit.adjudication:clmInstnlDrgOutlierAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmInstnlDrgOutlierAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmInstnlDrgOutlierAmt
@@ -4995,7 +4995,7 @@
     id: ExplanationOfBenefit.adjudication:clmBenePdAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBenePdAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBenePdAmt
@@ -5040,7 +5040,7 @@
     id: "ExplanationOfBenefit.total:clmPrvdrPmtAmt.amount.value"
     path: ExplanationOfBenefit.total.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: "ExplanationOfBenefit.total:clmPrvdrPmtAmt"
         path: ExplanationOfBenefit.total
         sliceName: clmPrvdrPmtAmt
@@ -5101,7 +5101,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmRevDscntIndCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmRevDscntIndCd
@@ -5139,7 +5139,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmOtafOneIndCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmOtafOneIndCd
@@ -5178,7 +5178,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmRevPackgIndCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmRevPackgIndCd
@@ -5217,7 +5217,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmRevPmtMthdCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmRevPmtMthdCd
@@ -5256,7 +5256,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmRevCntrStusCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmRevCntrStusCd
@@ -5301,7 +5301,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmHhaLupIndCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmHhaLupIndCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmHhaLupIndCd
@@ -5349,7 +5349,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmMdcrHhaTotVisitCnt.valueString
     path: ExplanationOfBenefit.supportingInfo.valueString
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrHhaTotVisitCnt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrHhaTotVisitCnt
@@ -5384,7 +5384,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmAudtTrlStusCd
@@ -5428,7 +5428,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmPdStusCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmPdStusCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmPdStusCd
@@ -5481,7 +5481,7 @@
       detail:
         coding:
           - code: referring
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:referring
         path: ExplanationOfBenefit.careTeam
         sliceName: referring
@@ -5518,7 +5518,7 @@
     id: ExplanationOfBenefit.adjudication:clmAlowdChrgAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmAlowdChrgAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmAlowdChrgAmt
@@ -5558,7 +5558,7 @@
     id: ExplanationOfBenefit.adjudication:clmBenePmtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBenePmtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBenePmtAmt
@@ -5633,7 +5633,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:dgnsDrgOutlierCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: dgnsDrgOutlierCd
@@ -5663,7 +5663,7 @@
     max: "1"
     type:
       - code: decimal
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmLineAnsthsaUnitCnt
         path: ExplanationOfBenefit.item.extension
         sliceName: clmLineAnsthsaUnitCnt
@@ -5696,7 +5696,7 @@
     max: "1"
     type:
       - code: Identifier
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrvdrTaxNum
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrvdrTaxNum
@@ -5726,7 +5726,7 @@
     max: "1"
     type:
       - code: string
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmLineRxNum
         path: ExplanationOfBenefit.item.extension
         sliceName: clmLineRxNum
@@ -5768,7 +5768,7 @@
       - Outpatient
     id: ExplanationOfBenefit.item.serviced[x]:servicedPeriod.start
     path: ExplanationOfBenefit.item.serviced[x].start
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.serviced[x]:servicedPeriod
         path: ExplanationOfBenefit.item.serviced[x]
         sliceName: servicedPeriod
@@ -5794,7 +5794,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineMdcrCoinsrncAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineMdcrCoinsrncAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineMdcrCoinsrncAmt
@@ -5843,7 +5843,7 @@
     id: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept.coding.code
     path: ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept.coding.code
     min: 0
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.diagnosis
         path: ExplanationOfBenefit.diagnosis
         min: 1
@@ -5928,7 +5928,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmRndrgPrvdrPrtcptgCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmRndrgPrvdrPrtcptgCd
@@ -5966,7 +5966,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrvdrTypeCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrvdrTypeCd
@@ -6003,7 +6003,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmCarrPmtDnlCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmCarrPmtDnlCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmCarrPmtDnlCd
@@ -6041,7 +6041,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrPrfnlPrmryPyrAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrPrfnlPrmryPyrAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrPrfnlPrmryPyrAmt
@@ -6082,7 +6082,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmMdcrPrfnlPrvdrAsgnmtSw.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrPrfnlPrvdrAsgnmtSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrPrfnlPrvdrAsgnmtSw
@@ -6139,7 +6139,7 @@
       - code: Reference
         targetProfile:
           - http://hl7.org/fhir/StructureDefinition/Observation
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineHctHgbRsltNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineHctHgbRsltNum
@@ -6198,7 +6198,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmBenePrmryPyrPdAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmBenePrmryPyrPdAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmBenePrmryPyrPdAmt
@@ -6243,7 +6243,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmMtusIndCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmMtusIndCd
@@ -6279,7 +6279,7 @@
     path: ExplanationOfBenefit.item.extension.value[x]
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmLinePrfnlMtusCnt
         path: ExplanationOfBenefit.item.extension
         sliceName: clmLinePrfnlMtusCnt
@@ -6311,7 +6311,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrcngLcltyCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrcngLcltyCd
@@ -6345,7 +6345,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPhysnAstntCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPhysnAstntCd
@@ -6382,7 +6382,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmLineCarrHpsaScrctyCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmLineCarrHpsaScrctyCd
@@ -6420,7 +6420,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrmryPyrCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrmryPyrCd
@@ -6459,7 +6459,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmFedTypeSrvcCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmFedTypeSrvcCd
@@ -6495,7 +6495,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPmt80100Cd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPmt80100Cd
@@ -6533,7 +6533,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrcsgIndCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrcsgIndCd
@@ -6572,7 +6572,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmSrvcDdctblSw
         path: ExplanationOfBenefit.item.extension
         sliceName: clmSrvcDdctblSw
@@ -6610,7 +6610,7 @@
     path: ExplanationOfBenefit.item.extension.value.code
     min: 1
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.extension:clmPrvdrSpcltyCd
         path: ExplanationOfBenefit.item.extension
         sliceName: clmPrvdrSpcltyCd
@@ -6643,7 +6643,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLineDmercScrnSvgsAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineDmercScrnSvgsAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineDmercScrnSvgsAmt
@@ -6702,7 +6702,7 @@
     id: ExplanationOfBenefit.item.adjudication:clmLinePrfnlDmePriceAmt.amount.value
     path: ExplanationOfBenefit.item.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLinePrfnlDmePriceAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLinePrfnlDmePriceAmt
@@ -6757,7 +6757,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmAdjstmtTypeCd
@@ -6792,7 +6792,7 @@
     id: ExplanationOfBenefit.adjudication:clmBeneIntrstPdAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBeneIntrstPdAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBeneIntrstPdAmt
@@ -6834,7 +6834,7 @@
     id: ExplanationOfBenefit.adjudication:clmBenePmtCoinsrncAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBenePmtCoinsrncAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBenePmtCoinsrncAmt
@@ -6872,7 +6872,7 @@
     id: ExplanationOfBenefit.adjudication:clmBloodChrgAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmBloodChrgAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmBloodChrgAmt
@@ -6924,7 +6924,7 @@
     id: ExplanationOfBenefit.adjudication:clmCobPtntRespAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmCobPtntRespAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmCobPtntRespAmt
@@ -6961,7 +6961,7 @@
     id: ExplanationOfBenefit.adjudication:clmOthrTpPdAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmOthrTpPdAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmOthrTpPdAmt
@@ -7005,7 +7005,7 @@
     id: ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmPrvdrIntrstPdAmt
@@ -7047,7 +7047,7 @@
     id: ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmPrvdrOtafAmt
@@ -7086,7 +7086,7 @@
     id: ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmPrvdrRmngDueAmt
@@ -7124,7 +7124,7 @@
     id: ExplanationOfBenefit.adjudication:clmTotCntrctlAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmTotCntrctlAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmTotCntrctlAmt
@@ -7162,7 +7162,7 @@
     id: ExplanationOfBenefit.adjudication:clmFinlStdzdPymtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmFinlStdzdPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmFinlStdzdPymtAmt
@@ -7199,7 +7199,7 @@
     id: ExplanationOfBenefit.adjudication:clmHacRdctnPymtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmHacRdctnPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmHacRdctnPymtAmt
@@ -7236,7 +7236,7 @@
     id: ExplanationOfBenefit.adjudication:clmHippsModelBndldPymtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmHippsModelBndldPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmHippsModelBndldPymtAmt
@@ -7274,7 +7274,7 @@
     id: ExplanationOfBenefit.adjudication:clmHippsReadmsnRdctnAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmHippsReadmsnRdctnAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmHippsReadmsnRdctnAmt
@@ -7312,7 +7312,7 @@
     id: ExplanationOfBenefit.adjudication:clmHippsVbpAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmHippsVbpAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmHippsVbpAmt
@@ -7350,7 +7350,7 @@
     id: ExplanationOfBenefit.adjudication:clmInstnlLowVolPmtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmInstnlLowVolPmtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmInstnlLowVolPmtAmt
@@ -7387,7 +7387,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrIp1stYrRateAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIp1stYrRateAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIp1stYrRateAmt
@@ -7420,7 +7420,7 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_MDCR_IP_SCND_YR_RATE_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrIpScndYrRateAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrIpScndYrRateAmt
@@ -7454,7 +7454,7 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_PPS_MD_WVR_STDZD_VAL_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPpsMdWvrStdzdValAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmPpsMdWvrStdzdValAmt
@@ -7487,7 +7487,7 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_SITE_NTRL_CST_BSD_PYMT_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmSiteNtrlCstBsdPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmSiteNtrlCstBsdPymtAmt
@@ -7520,7 +7520,7 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_SITE_NTRL_IP_PPS_PYMT_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmSiteNtrlIpPpsPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmSiteNtrlIpPpsPymtAmt
@@ -7553,7 +7553,7 @@
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_SS_OUTLIER_STD_PYMT_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmSsOutlierStdPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmSsOutlierStdPymtAmt
@@ -7591,7 +7591,7 @@
     id: ExplanationOfBenefit.adjudication:clmPrvdrAcntRcvblOfstAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPrvdrAcntRcvblOfstAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmPrvdrAcntRcvblOfstAmt
@@ -7629,7 +7629,7 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_OTAF_AMT')).amount.value
   profiles:
     - CMS
-  proceedingEd:
+  proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmLineOtafAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmLineOtafAmt
@@ -7675,7 +7675,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmRltCondCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmRltCondCd
@@ -7703,7 +7703,7 @@
     id: ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmLineAddOnPymtAmt
@@ -7739,7 +7739,7 @@
     id: ExplanationOfBenefit.adjudication:clmLineNonEhrRdctnAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmLineNonEhrRdctnAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmLineNonEhrRdctnAmt
@@ -7780,7 +7780,7 @@
     id: ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmRevCntrTdapaAmt
@@ -7817,7 +7817,7 @@
     id: ExplanationOfBenefit.adjudication:clmLineCarrClnclChrgAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
         - id: ExplanationOfBenefit.adjudication:clmLineCarrClnclChrgAmt
           path: ExplanationOfBenefit.adjudication
           sliceName: clmLineCarrClnclChrgAmt
@@ -7854,7 +7854,7 @@
     id: ExplanationOfBenefit.adjudication:clmLineCarrPsychOtLmtAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
         - id: ExplanationOfBenefit.adjudication:clmLineCarrPsychOtLmtAmt
           path: ExplanationOfBenefit.adjudication
           sliceName: clmLineCarrPsychOtLmtAmt
@@ -7893,7 +7893,7 @@
     id: ExplanationOfBenefit.adjudication:clmLinePrfnlIntrstAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
         - id: ExplanationOfBenefit.adjudication:clmLinePrfnlIntrstAmt
           path: ExplanationOfBenefit.adjudication
           sliceName: clmLinePrfnlIntrstAmt
@@ -7932,7 +7932,7 @@
     id: ExplanationOfBenefit.adjudication:clmMdcrPrmryPyrAlowdAmt.amount.value
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmMdcrPrmryPyrAlowdAmt
         path: ExplanationOfBenefit.adjudication
         sliceName: clmMdcrPrmryPyrAlowdAmt
@@ -7972,7 +7972,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmMdcrNchPtntStusIndCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmMdcrNchPtntStusIndCd
@@ -7999,7 +7999,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLinePmdUniqTrkngNum.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLinePmdUniqTrkngNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLinePmdUniqTrkngNum
@@ -8050,7 +8050,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmBnftEnhncmtCd.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmBnftEnhncmtCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmBnftEnhncmtCd
@@ -8155,7 +8155,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmNgacoPbpmtSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNgacoPbpmtSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNgacoPbpmtSw
@@ -8188,7 +8188,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmNgacoPdschrgHcbsSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNgacoPdschrgHcbsSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNgacoPdschrgHcbsSw
@@ -8221,7 +8221,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmNgacoSnfWvrSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNgacoSnfWvrSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNgacoSnfWvrSw
@@ -8254,7 +8254,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmNgacoTlhlthSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNgacoTlhlthSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNgacoTlhlthSw
@@ -8287,7 +8287,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmNgacoCptatnSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmNgacoCptatnSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmNgacoCptatnSw
@@ -8320,7 +8320,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmAcoCareMgmtHcbsSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmAcoCareMgmtHcbsSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmAcoCareMgmtHcbsSw
@@ -8349,7 +8349,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineNgacoPbpmtSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineNgacoPbpmtSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineNgacoPbpmtSw
@@ -8378,7 +8378,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineNgacoPdschrgHcbsSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineNgacoPdschrgHcbsSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineNgacoPdschrgHcbsSw
@@ -8407,7 +8407,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineNgacoSnfWvrSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineNgacoSnfWvrSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineNgacoSnfWvrSw
@@ -8436,7 +8436,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineNgacoTlhlthSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineNgacoTlhlthSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineNgacoTlhlthSw
@@ -8465,7 +8465,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineNgacoCptatnSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineNgacoCptatnSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineNgacoCptatnSw
@@ -8494,7 +8494,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineAcoCareMgmtHcbsSw.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineAcoCareMgmtHcbsSw
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineAcoCareMgmtHcbsSw
@@ -8598,7 +8598,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:prvdrFacFipsStCd.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:prvdrFacFipsStCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: prvdrFacFipsStCd
@@ -8628,7 +8628,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:rndrgPrvdrFipsStCd.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:rndrgPrvdrFipsStCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: rndrgPrvdrFipsStCd
@@ -8662,7 +8662,7 @@
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPbpInclsnAmt
         path: ExplanationOfBenefit.adjudication
         min: 0
@@ -8696,7 +8696,7 @@
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmPbpRdctnAmt
         path: ExplanationOfBenefit.adjudication
         min: 0
@@ -8728,7 +8728,7 @@
     path: ExplanationOfBenefit.adjudication.amount.value
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt
         path: ExplanationOfBenefit.adjudication
         min: 0

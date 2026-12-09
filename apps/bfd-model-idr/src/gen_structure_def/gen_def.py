@@ -163,8 +163,8 @@ class StructureDefinitionGenerator:
                 slicing=slicing, path=path, elements=elements, slicing_added=slicing_added
             )
 
-        if struct_def_data.get("proceedingEd"):
-            elements.extend(struct_def_data.get("proceedingEd"))
+        if struct_def_data.get("proceedingElementDefinition"):
+            elements.extend(struct_def_data.get("proceedingElementDefinition"))
 
         el: ElementDefinition = ElementDefinition(
             path=path,
