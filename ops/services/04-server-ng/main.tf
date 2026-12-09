@@ -2,7 +2,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
+      version = "~> 6"
     }
   }
 }
@@ -11,6 +11,7 @@ module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
   service              = local.service
+  ssm_hierarchy_roots  = ["bfd", "bcda"]
   relative_module_root = "ops/services/04-server-ng"
   subnet_layers        = ["public", "private"]
 }
