@@ -1,12 +1,13 @@
 {
   "resourceType" : "StructureDefinition",
+  "id" : "cms-eob-pharmacy",
   "language" : "en",
   "url" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Pharmacy",
   "version" : "2.2.0",
   "name" : "ExplanationOfBenefit-Pharmacy-CMS",
   "title" : "ExplanationOfBenefit Pharmacy CMS",
   "status" : "active",
-  "date" : "2026-12-07T19:52:30.919766Z",
+  "date" : "2026-12-09T17:04:06.575538Z",
   "description" : "This is the CMS Pharmacy Profile.",
   "jurisdiction" : [{
     "coding" : [{

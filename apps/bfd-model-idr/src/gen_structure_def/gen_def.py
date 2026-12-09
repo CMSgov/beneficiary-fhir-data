@@ -25,6 +25,7 @@ from gen_structure_def.fhir_def import FHIRDefinitions
 class StructureDefinitionGenerator:
     def __init__(
         self,
+        id: str,
         source_yaml: str,
         differential_file: str,
         url: str,
@@ -38,6 +39,7 @@ class StructureDefinitionGenerator:
         applies_to: list[str],
         sources: list[str],
     ) -> None:
+        self.id: str = id
         self.source_yaml: str = source_yaml
         self.differential_file: str = differential_file
         self.url: str = url
@@ -94,6 +96,7 @@ class StructureDefinitionGenerator:
             )
 
         structure_def: StructureDefinition = StructureDefinition(
+            id=self.id,
             url=self.url,
             name=self.name,
             status="active",

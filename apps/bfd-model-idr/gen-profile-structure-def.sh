@@ -81,6 +81,7 @@ run_generator() {
 	local url="$8"
 	local -n applies_to="$9"
 	local -n source="${10}"
+	local id="${11}"
 
 	local ig_file="$tmp_dir/ig.json"
 	local diff_file="$tmp_dir/diff.json"
@@ -109,11 +110,16 @@ run_generator() {
 		--resource-type "$RESOURCE_TYPE" \
 		--url "$url" \
 		"${applies_to_args[@]}" \
-		"${source_args[@]}"
+		"${source_args[@]}" \
+		--id "$id"
 
 	if ! generate_snapshot "$ig_file" "$diff_file" "$target_file"; then
 		echo "Could not generate snapshot; aborting." >&2
 		exit 1
+	else
+		local diff_file_name="$SCRIPT_DIR/structure-definition/${output_file%.json}-Differential.json"
+		echo "Copying differential to $diff_file_name"
+		cp "$diff_file" "$diff_file_name"
 	fi
 }
 
@@ -131,7 +137,8 @@ generate_pharmacy() {
 		"CMS-ExplanationOfBenefit-Pharmacy.json" \
 		"https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Pharmacy" \
 		applies \
-		sources
+		sources \
+		"cms-eob-pharmacy"
 }
 
 generate_inpatient() {
@@ -148,7 +155,8 @@ generate_inpatient() {
 		"CMS-ExplanationOfBenefit-Inpatient-Institutional.json" \
 		"https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Inpatient-Institutional" \
 		applies \
-		sources
+		sources \
+		"cms-eob-inpatient-institutional"
 }
 
 generate_outpatient() {
@@ -165,7 +173,8 @@ generate_outpatient() {
 		"CMS-ExplanationOfBenefit-Outpatient-Institutional.json" \
 		"https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Outpatient-Institutional" \
 		applies \
-		sources
+		sources \
+		"cms-eob-outpatient-institutional"
 }
 
 generate_outpatient_non_clinician() {
@@ -182,7 +191,8 @@ generate_outpatient_non_clinician() {
 		"CMS-ExplanationOfBenefit-Professional-NonClinician.json" \
 		"https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Professional-NonClinician" \
 		applies \
-		sources
+		sources \
+		"cms-eob-professional-non-clinician"
 }
 
 if [[ -n "$TYPE" ]]; then
