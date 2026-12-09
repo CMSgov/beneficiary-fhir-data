@@ -239,7 +239,7 @@
       type: Coding
       detail:
         system: http://bluebutton.cms.gov/fhir/CodeSystem/PRVDR-ID-QLFYR-CD
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.careTeam:prescribing
         path: ExplanationOfBenefit.careTeam
         sliceName: prescribing
@@ -320,7 +320,7 @@
     min: 1
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmCmsProcDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmCmsProcDt
@@ -352,7 +352,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmSbmtFrmtCd
@@ -410,7 +410,7 @@
           path: category
       rules: open
       ordered: false
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.total:clmOthrTpPdAmt
         path: ExplanationOfBenefit.total
         min: 0
@@ -435,7 +435,7 @@
     path: ExplanationOfBenefit.supportingInfo.value[x]
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmSbmtrCntrctNum
@@ -468,7 +468,7 @@
     path: ExplanationOfBenefit.supportingInfo.value[x]
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmSbmtrCntrctPbpNum
@@ -510,7 +510,7 @@
     id: ExplanationOfBenefit.item.sequence
     path: ExplanationOfBenefit.item.sequence
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       id: ExplanationOfBenefit.item
       path: ExplanationOfBenefit.item
       min: 1
@@ -537,7 +537,7 @@
     binding:
       strength: preferred
       valueSet: http://hl7.org/fhir/sid/ndc
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item:ndcPrdOrSer.productOrService.coding
         path: ExplanationOfBenefit.item.productOrService.coding
         binding:
@@ -617,7 +617,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: CLM_LINE_GRS_ABOVE_THRSHLD_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineGrsAboveThrshldAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineGrsAboveThrshldAmt
@@ -647,7 +647,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: CLM_LINE_GRS_BLW_THRSHLD_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineGrsBlwThrshldAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineGrsBlwThrshldAmt
@@ -677,7 +677,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: CLM_LINE_LIS_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineLisAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineLisAmt
@@ -707,7 +707,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: CLM_LINE_PLRO_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLinePlroAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLinePlroAmt
@@ -750,7 +750,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: CLM_LINE_RPTD_GAP_DSCNT_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:clmLineRptdGapDscntAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: clmLineRptdGapDscntAmt
@@ -781,7 +781,7 @@
         coding:
           - system: http://terminology.hl7.org/CodeSystem/adjudication
             code: TOT_RX_CST_AMT
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.item.adjudication:totRxCstAmt
         path: ExplanationOfBenefit.item.adjudication
         sliceName: totRxCstAmt
@@ -835,7 +835,7 @@
     path: ExplanationOfBenefit.supportingInfo.code.coding
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmPhrmcySrvcTypeCd
@@ -897,7 +897,7 @@
     path: ExplanationOfBenefit.supportingInfo.code
     min: 0
     max: "1"
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmPtntRsdncCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmPtntRsdncCd
@@ -927,7 +927,7 @@
     binding:
       strength: preferred
       valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-LTC-DSPNSNG-MTHD-CD
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLtcDspnsngMthdCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLtcDspnsngMthdCd
@@ -1017,7 +1017,7 @@
     binding:
       strength: preferred
       valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DRUG-CVRG-STUS-CD
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmDrugCvrgStusCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmDrugCvrgStusCd
@@ -1044,7 +1044,7 @@
     binding:
       strength: preferred
       valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CTSTRPHC-CVRG-IND-CD
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmCtstrphcCvrgIndCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmCtstrphcCvrgIndCd
@@ -1071,7 +1071,7 @@
     id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code
     path: ExplanationOfBenefit.supportingInfo.code.coding.code
     min: 1
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmAdjstmtTypeCd
@@ -1113,7 +1113,7 @@
     binding:
       strength: preferred
       valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DSPNSNG-STUS-CD'
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmDspnsngStusCd
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmDspnsngStusCd
@@ -1145,7 +1145,7 @@
       ordered: false
     type:
       - code: date
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmIdrLdDt
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmIdrLdDt
@@ -1176,7 +1176,7 @@
   structureDef:
     id: ExplanationOfBenefit.supportingInfo:clmLineRxNum.value[x]
     path: ExplanationOfBenefit.supportingInfo.value[x]
-    proceedingEd:
+    proceedingElementDefinition:
       - id: ExplanationOfBenefit.supportingInfo:clmLineRxNum
         path: ExplanationOfBenefit.supportingInfo
         sliceName: clmLineRxNum
