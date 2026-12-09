@@ -3,10 +3,10 @@ import string
 from datetime import date, timedelta
 from typing import Any
 
-import constants as f
-from claims_util import four_part_key
-from generator_util import GeneratorUtil, partition_rows, probability
-from row_adapter import RowAdapter
+import bfd_synthetic_generator.constants as f
+from bfd_synthetic_generator.claims_util import four_part_key
+from bfd_synthetic_generator.generator_util import GeneratorUtil, partition_rows, probability
+from bfd_synthetic_generator.row_adapter import RowAdapter
 
 PA_INDS = [
     "H004",
@@ -193,7 +193,7 @@ class PriorAuthGeneratorUtil:
         init_prior_auth: list[RowAdapter],
     ) -> list[RowAdapter]:
         # Map BENE_SK to BENE_MBI_ID
-        bene_sk_to_mbi = {}
+        bene_sk_to_mbi: dict[str, str] = {}
         for row in out_tables[f.BENE_HSTRY]:
             sk, mbi = str(row["BENE_SK"]), row.get("BENE_MBI_ID")
             if mbi and (row.get("IDR_LTST_TRANS_FLG") == "Y" or sk not in bene_sk_to_mbi):
@@ -210,8 +210,8 @@ class PriorAuthGeneratorUtil:
             return bene_sk_to_mbi.get(str(bene_sk)) if bene_sk else None
 
         # Collect unique (mbi, utn) combinations from lines
-        utn_combos = {}
-        lines_to_scan = []
+        utn_combos: dict[tuple[str, str], dict[str, Any]] = {}
+        lines_to_scan: list[tuple[RowAdapter, str]] = []
         for line in out_tables[f.CLM_LINE]:
             utn = line.get(f.CLM_LINE_PMD_UNIQ_TRKNG_NUM) or line.get(f.CLM_LINE_PA_UNIQ_TRKNG_NUM)
             if utn and str(utn).strip():

@@ -13,7 +13,12 @@ from daff import (  # pyright: ignore[reportMissingTypeStubs]
     TableDiff,
     TerminalDiffRender,
 )
-from schema_utils import TableSchema, fetch_schemas, get_table_name_from_file_name
+
+from bfd_synthetic_generator.schema_utils import (
+    TableSchema,
+    fetch_schemas,
+    get_table_name_from_file_name,
+)
 
 
 def _load_csv_to_daff(file_path: Path) -> PythonTableView:

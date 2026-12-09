@@ -13,10 +13,10 @@ for path in (str(current_file_dir), str(package_root_dir)):
     if path not in sys.path:
         sys.path.append(path)
 
-from claims_generator import generate  # noqa: E402
-from load_synthetic_output import SnowflakeWriter  # noqa: E402
-from patient_generator import load_inputs  # noqa: E402
-from shared_options import SnowflakeGeneratorOptions  # noqa: E402
+from bfd_synthetic_generator.claims_generator import generate  # noqa: E402
+from bfd_synthetic_generator.load_synthetic_output import SnowflakeWriter  # noqa: E402
+from bfd_synthetic_generator.patient_generator import load_inputs  # noqa: E402
+from bfd_synthetic_generator.shared_options import SnowflakeGeneratorOptions  # noqa: E402
 
 logger = logging.getLogger(__name__)
 

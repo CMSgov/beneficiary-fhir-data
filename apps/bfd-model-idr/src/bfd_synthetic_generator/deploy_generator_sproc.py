@@ -4,21 +4,40 @@ from pathlib import Path
 from typing import Any, cast
 
 import click
-from shared_options import SnowflakeGeneratorOptions, common_options
-from snowflake.snowpark.types import VariantType
-from snowflake_session import create_snowflake_session
+
+from bfd_synthetic_generator.shared_options import SnowflakeGeneratorOptions, common_options
+from bfd_synthetic_generator.snowflake_session import create_snowflake_session
 
 
 def _zip_current_directory() -> str:
     current_dir = Path(__file__).resolve().parent
-    parent_dir = current_dir.parent
-    output_zip_path = parent_dir / f"{current_dir.name}.zip"
+    src_dir = current_dir.parent
+    project_dir = src_dir.parent
+    apps_dir = project_dir.parent
+
+    idr_model_dir = src_dir / "idr_model"
+    security_labels_path = apps_dir / "bfd-server-ng/src/main/resources/security_labels.yml"
+    sushi_dir = project_dir / "sushi/fsh-generated/resources"
+    ansi_sgntr_path = project_dir / "sample-data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
+    output_zip_path = project_dir / f"{current_dir.name}.zip"
 
     with zipfile.ZipFile(output_zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-        for root, _, files in current_dir.walk(follow_symlinks=True):
+        for pkg_dir in (current_dir, idr_model_dir):
+            for root, _, files in pkg_dir.walk():
+                for file in files:
+                    full_path = Path(root) / file
+                    zipf.write(full_path, full_path.relative_to(src_dir).as_posix())
+
+        zipf.write(security_labels_path, f"{current_dir.name}/security_labels.yml")
+        zipf.write(ansi_sgntr_path, f"{current_dir.name}/SYNTHETIC_CLM_ANSI_SGNTR.csv")
+
+        for root, _, files in sushi_dir.walk():
             for file in files:
                 full_path = Path(root) / file
-                zipf.write(full_path, full_path.relative_to(parent_dir))
+                zipf.write(
+                    full_path,
+                    f"{current_dir.name}/{full_path.relative_to(project_dir).as_posix()}",
+                )
     return str(output_zip_path)
 
 
@@ -46,24 +65,25 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
     print(f"Upload Status: {put_result[0].status}")
 
     print("Creating/Updating stored procedure...")
-    generator_sproc = session.sproc.register_from_file(
-        file_path=f"@{db_name}.{schema_name}.generator_files_stage/bfd-synthetic-generator.zip",
-        func_name="generator_sproc_handler.generate_synthetic_data",
-        return_type=VariantType(),
-        name="generate_synthetic_data",
-        is_permanent=True,
-        stage_location=f"@{db_name}.{schema_name}.generator_files_stage",
-        replace=True,
-        packages=[
-            "snowflake-snowpark-python",
-            "click",
-            "tqdm",
-            "pydantic",
-            "faker",
-            "pandas",
-        ],
-        input_types=[VariantType()],
-    )
+    # Pin to Snowflake's latest supported Python runtime 3.14.xw
+    session.sql(f"""
+        CREATE OR REPLACE PROCEDURE {db_name}.{schema_name}.generate_synthetic_data(options VARIANT)
+        RETURNS VARIANT
+        LANGUAGE PYTHON
+        VOLATILE
+        RUNTIME_VERSION = '3.14'
+        IMPORTS = ('@{db_name}.{schema_name}.generator_files_stage/bfd_synthetic_generator.zip')
+        PACKAGES = (
+            'snowflake-snowpark-python',
+            'click',
+            'tqdm',
+            'pydantic',
+            'faker',
+            'pandas'
+        )
+        HANDLER = 'bfd_synthetic_generator.generator_sproc_handler.generate_synthetic_data'
+        EXECUTE AS OWNER
+    """).collect()
 
     # Set LOG_LEVEL so Snowflake can hook our logging into an event table
     session.sql("ALTER PROCEDURE generate_synthetic_data(VARIANT) SET LOG_LEVEL = 'INFO'").collect()
@@ -95,7 +115,10 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
     print("Running stored procedure to generate synthetic data...")
     # Snowpark can't handle Enum objects (BeneSkMode), only primitives so we use JSON primitives
     # here so Snowpark can handle it as a VARIANT
-    generator_sproc(options.model_dump(mode="json"))
+    session.call(
+        f"{db_name}.{schema_name}.generate_synthetic_data",
+        options.model_dump(mode="json"),
+    )
     print("Finished!")
 
 

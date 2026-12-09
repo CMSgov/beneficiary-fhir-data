@@ -13,7 +13,11 @@ from datetime import date, timedelta
 from typing import Any
 
 import tqdm
-from constants import (
+from dateutil.parser import parse
+from dateutil.relativedelta import relativedelta
+from faker import Faker
+
+from bfd_synthetic_generator.constants import (
     BENE_DUAL,
     BENE_ENTLMT,
     BENE_ENTLMT_RSN,
@@ -26,13 +30,10 @@ from constants import (
     BENE_TP,
     BENE_XREF,
 )
-from dateutil.parser import parse
-from dateutil.relativedelta import relativedelta
-from faker import Faker
-from id_generators import IdGenerator, RandomIdGenerator
-from load_synthetic_output import OutputDestinationWriter
-from row_adapter import RowAdapter
-from utils import ROOT
+from bfd_synthetic_generator.id_generators import IdGenerator, RandomIdGenerator
+from bfd_synthetic_generator.load_synthetic_output import OutputDestinationWriter
+from bfd_synthetic_generator.row_adapter import RowAdapter
+from bfd_synthetic_generator.utils import ROOT, SUSHI_PATH
 
 AVAIL_PBP_NUMS = ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010"]
 AVAIL_CONTRACT_NUMS = [
@@ -172,7 +173,7 @@ class GeneratorUtil:
         self.load_code_systems()
 
     def load_code_systems(self) -> None:
-        resources_dir = ROOT / "sushi/fsh-generated/resources"
+        resources_dir = SUSHI_PATH / "fsh-generated/resources"
         if not resources_dir.exists():
             raise FileNotFoundError(f"{resources_dir} not found; run 'npm run sushi-build'")
 

@@ -10,7 +10,9 @@ from typing import Any
 
 import click
 import tqdm
-from constants import (
+from faker import Faker
+
+from bfd_synthetic_generator.constants import (
     BENE_DUAL,
     BENE_ENTLMT,
     BENE_ENTLMT_RSN,
@@ -25,20 +27,19 @@ from constants import (
     CNTRCT_PBP_CNTCT,
     CNTRCT_PBP_NUM,
 )
-from faker import Faker
-from generator_util import (
+from bfd_synthetic_generator.generator_util import (
     GeneratorUtil,
     output_table_contains_by_bene_sk,
     probability,
 )
-from load_synthetic_output import (
+from bfd_synthetic_generator.load_synthetic_output import (
     BeneSkMode,
     CsvWriter,
     OutputDestinationWriter,
     SnowflakeWriter,
 )
-from row_adapter import RowAdapter
-from shared_options import common_options, ensure_directory_exists
+from bfd_synthetic_generator.row_adapter import RowAdapter
+from bfd_synthetic_generator.shared_options import common_options, ensure_directory_exists
 
 logger = logging.getLogger(__name__)
 
@@ -165,7 +166,6 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
 def _get_new_patient_batches(
     patients: int, batch_size: int
 ) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
-
     for i in range(0, patients, batch_size):
         chunk = min(batch_size, patients - i)
         yield [RowAdapter({}) for _ in range(chunk)], {}
@@ -179,7 +179,6 @@ def _get_existing_patient_batches(
     batch_size: int,
     bene_sk_mode: BeneSkMode,
 ) -> Iterator[tuple[list[RowAdapter], dict[str, dict[str, Any]]]]:
-
     for bene_sks in writer.get_bene_sks(
         batch_size=batch_size, bene_sk_mode=bene_sk_mode, files=files
     ):
@@ -200,7 +199,6 @@ def load_inputs(
     exclude_empty: bool = False,
     bene_sk_mode: BeneSkMode = BeneSkMode.BENE_HSTRY,
 ) -> None:
-
     if truncate:
         writer.truncate_tables([*PATIENT_TABLES, *DEPENDENCY_TABLES])
 

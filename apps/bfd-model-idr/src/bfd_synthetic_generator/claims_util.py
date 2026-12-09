@@ -1,10 +1,11 @@
 import random
 from datetime import date, datetime
 
-import constants as f
-from claims_static import NOW
 from faker import Faker
-from row_adapter import RowAdapter
+
+import bfd_synthetic_generator.constants as f
+from bfd_synthetic_generator.claims_static import NOW
+from bfd_synthetic_generator.row_adapter import RowAdapter
 
 _faker = Faker()
 

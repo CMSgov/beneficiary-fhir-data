@@ -1,8 +1,6 @@
 #ignore artifacts from FHIR Mapping Language
 StructureMaps/*
 !StructureMaps/.gitkeep
-batched_out/*
-!batched_out/.gitkeep
 # out-test/ (no *) makes / trailing slash, covering all levels of out-test
 out-test/
 # out, and exclusions from out
@@ -33,6 +31,6 @@ ReferenceTables/source-to-target-mappings
 data/*
 temp_packages/*
 node_modules
-bfd-synthetic-generator.zip
+bfd_synthetic_generator.zip
 temp-original-csvs/*
 temp-regenerated-csvs/*

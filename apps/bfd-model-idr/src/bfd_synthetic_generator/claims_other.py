@@ -2,9 +2,11 @@ import random
 from datetime import date, datetime
 from typing import Any
 
-import constants as f
 import pandas as pd
-from claims_static import (
+from faker import Faker
+
+from bfd_synthetic_generator import constants as f
+from bfd_synthetic_generator.claims_static import (
     AVAILABLE_FAMILY_NAMES,
     AVAILABLE_GIVEN_NAMES,
     AVAILABLE_PROVIDER_LEGAL_NAMES,
@@ -13,10 +15,9 @@ from claims_static import (
     AVAILABLE_PROVIDER_TYPE_CODES,
     NOW,
 )
-from faker import Faker
-from generator_util import GeneratorUtil, probability
-from row_adapter import RowAdapter
-from utils import ROOT
+from bfd_synthetic_generator.generator_util import GeneratorUtil, probability
+from bfd_synthetic_generator.row_adapter import RowAdapter
+from bfd_synthetic_generator.utils import SYNTHETIC_CLM_ANSI_SGNTR_PATH
 
 _faker = Faker()
 
@@ -52,7 +53,7 @@ class OtherGeneratorUtil:
             obj[f.META_LST_UPDT_SK] = 0
 
     def gen_synthetic_clm_ansi_sgntr(self) -> list[RowAdapter]:
-        with (ROOT / "SYNTHETIC_CLM_ANSI_SGNTR.csv").open("rb") as file_stream:
+        with SYNTHETIC_CLM_ANSI_SGNTR_PATH.open("rb") as file_stream:
             csv_df = pd.read_csv(file_stream, dtype=str, na_filter=False)
 
         clm_ansi_sgntr: list[dict[str, Any]] = csv_df.to_dict(orient="records")  # type: ignore

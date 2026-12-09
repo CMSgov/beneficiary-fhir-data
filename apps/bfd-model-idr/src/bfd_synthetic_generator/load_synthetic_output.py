@@ -17,7 +17,13 @@ from typing import Any, cast, override
 import click
 import pandas as pd
 import tqdm
-from constants import (
+from snowflake.snowpark import Column, DataFrame, Session, Table
+from snowflake.snowpark.functions import col, when_matched, when_not_matched  # pyright: ignore[reportUnknownVariableType]
+from snowflake.snowpark.functions import hash as snowpark_hash  # pyright: ignore[reportUnknownVariableType]
+from snowflake.snowpark.row import Row
+from snowflake.snowpark.table import WhenNotMatchedClause
+
+from bfd_synthetic_generator.constants import (
     BENE_DUAL,
     BENE_ENTLMT,
     BENE_ENTLMT_RSN,
@@ -62,7 +68,7 @@ from constants import (
     PRAUC,
     PRVDR_HSTRY,
 )
-from id_generators import (
+from bfd_synthetic_generator.id_generators import (
     MBI_ALPHABETS,
     RandomIdGenerator,
     SequentialIdGenerator,
@@ -70,20 +76,15 @@ from id_generators import (
     decode_identifier,
     expand_parts,
 )
-from row_adapter import RowAdapter, RowValue
-from schema_utils import (
+from bfd_synthetic_generator.row_adapter import RowAdapter, RowValue
+from bfd_synthetic_generator.schema_utils import (
     IDR_SCHEMAS,
     TABLE_OVERRIDES,
     TableSchema,
     fetch_schemas,
     get_table_name_from_file_name,
 )
-from snowflake.snowpark import Column, DataFrame, Session, Table
-from snowflake.snowpark.functions import col, when_matched, when_not_matched
-from snowflake.snowpark.functions import hash as snowpark_hash
-from snowflake.snowpark.row import Row
-from snowflake.snowpark.table import WhenNotMatchedClause
-from utils import parse_input
+from bfd_synthetic_generator.utils import parse_input
 
 logger = logging.getLogger(__name__)
 
@@ -260,7 +261,6 @@ class CsvWriter(OutputDestinationWriter):
         paths: Sequence[str | Path],
         exclude_empty: bool = False,
     ) -> dict[str, list[RowAdapter]]:
-
         file_paths = set(
             itertools.chain.from_iterable(
                 [
@@ -342,8 +342,8 @@ class CsvWriter(OutputDestinationWriter):
 
         for column in df.columns:
             if df[column].dtype == "float64":
-                df[column] = df[column].apply(
-                    lambda x: str(int(x)) if isinstance(x, (int, float)) and not pd.isna(x) else ""
+                df[column] = (
+                    df[column].fillna(0).astype(int).astype(str).where(df[column].notna(), "")
                 )
 
         out_path = self.out_dir / f"{table_name}.csv"
@@ -440,7 +440,7 @@ class CsvWriter(OutputDestinationWriter):
 
 
 def _row_values(row: Row) -> dict[str, RowValue]:
-    return cast("dict[str, RowValue]", row.as_dict())
+    return cast("dict[str, RowValue]", row.as_dict())  # pyright: ignore[reportUnknownMemberType]
 
 
 def _join_expression(target: Table, source: Table, primary_keys: list[str]) -> Column:
@@ -458,7 +458,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         truncate: bool = False,
     ) -> None:
         super().__init__(overwrite_fields=overwrite_fields)
-        self.session = session
+        self.session: Session = session
         self.database = database
         self.schema = schema
         self.id_state = self.load_id_state(truncate)
@@ -509,7 +509,7 @@ class SnowflakeWriter(OutputDestinationWriter):
 
     def _qualified_session_table(self, table_name: str) -> DataFrame | Table:
         qualified_table_name = self.qualified_table(table_name)
-        table = self.session.table(qualified_table_name)
+        table = self.session.table(qualified_table_name)  # pyright: ignore[reportUnknownMemberType]
         # If fields need to be overwritten, drop them from the query so they aren't fetched. This
         # allows us to generate specified fields from scratch during a regeneration.
         resolved_table_name = get_table_name_from_file_name(table_name)
@@ -581,11 +581,11 @@ class SnowflakeWriter(OutputDestinationWriter):
         files: dict[str, list[RowAdapter]],
     ) -> dict[str, list[RowAdapter]]:
         bene_hstry_df = self._qualified_session_table(BENE_HSTRY).filter(
-            col("BENE_SK").isin(bene_sks)
+            col("BENE_SK").isin(bene_sks)  # pyright: ignore[reportUnknownMemberType]
         )
         result: dict[str, list[RowAdapter]] = {
             BENE_HSTRY: [
-                RowAdapter(r.as_dict(), loaded_from_file=True) for r in bene_hstry_df.collect()
+                RowAdapter(_row_values(r), loaded_from_file=True) for r in bene_hstry_df.collect()
             ]
         }
         mbi_ids_df = (
@@ -620,41 +620,42 @@ class SnowflakeWriter(OutputDestinationWriter):
         # Dumping bene_sks into a transient table to take advantage of scaling with a join
         temp_table = f"{self.database}.{self.schema}.TEMP_BATCH_KEYS"
         self.session.sql(f"DROP TABLE IF EXISTS {temp_table}").collect()
-        bene_df = self.session.create_dataframe([[b] for b in bene_sks], schema=["BENE_SK"])
+        bene_df = self.session.create_dataframe([[b] for b in bene_sks], schema=["BENE_SK"])  # pyright: ignore[reportUnknownMemberType]
         bene_df.write.mode("overwrite").save_as_table(temp_table, table_type="transient")
-        temp_keys_df = self.session.table(temp_table)
-        clm_df = self._qualified_session_table(CLM).join(temp_keys_df, on="BENE_SK")
+        temp_keys_df = self.session.table(temp_table)  # pyright: ignore[reportUnknownMemberType]
+        clm_df = self._qualified_session_table(CLM).join(temp_keys_df, on="BENE_SK")  # pyright: ignore[reportUnknownMemberType]
 
-        key_dfs = {
-            KeyRelation.FOUR_PART_KEY: clm_df.select(
+        key_dfs: dict[KeyRelation, Any] = {
+            KeyRelation.FOUR_PART_KEY: clm_df.select(  # pyright: ignore[reportUnknownMemberType]
                 "GEO_BENE_SK", "CLM_DT_SGNTR_SK", "CLM_TYPE_CD", "CLM_NUM_SK"
             ).cache_result(),
-            KeyRelation.CLM_UNIQ_ID: clm_df.select("CLM_UNIQ_ID").distinct().cache_result(),
-            KeyRelation.CLM_RLT_COND_SGNTR_SK: clm_df.select("CLM_RLT_COND_SGNTR_SK")
+            KeyRelation.CLM_UNIQ_ID: clm_df.select("CLM_UNIQ_ID").distinct().cache_result(),  # pyright: ignore[reportUnknownMemberType]
+            KeyRelation.CLM_RLT_COND_SGNTR_SK: clm_df.select("CLM_RLT_COND_SGNTR_SK")  # pyright: ignore[reportUnknownMemberType]
             .filter(col("CLM_RLT_COND_SGNTR_SK").is_not_null())
             .distinct()
             .cache_result(),
-            KeyRelation.CLM_DT_SGNTR_SK: clm_df.select("CLM_DT_SGNTR_SK").distinct().cache_result(),
-            KeyRelation.CLM_RLT_OCRNC_SGNTR_SK: clm_df.select("CLM_RLT_OCRNC_SGNTR_SK")
+            KeyRelation.CLM_DT_SGNTR_SK: clm_df.select("CLM_DT_SGNTR_SK").distinct().cache_result(),  # pyright: ignore[reportUnknownMemberType]
+            KeyRelation.CLM_RLT_OCRNC_SGNTR_SK: clm_df.select("CLM_RLT_OCRNC_SGNTR_SK")  # pyright: ignore[reportUnknownMemberType]
             .distinct()
             .cache_result(),
-            KeyRelation.CLM_OCRNC_SGNTR_SK: clm_df.select("CLM_OCRNC_SGNTR_SK")
+            KeyRelation.CLM_OCRNC_SGNTR_SK: clm_df.select("CLM_OCRNC_SGNTR_SK")  # pyright: ignore[reportUnknownMemberType]
             .distinct()
             .cache_result(),
         }
 
         result: dict[str, list[RowAdapter]] = {}
         result[CLM] = [
-            RowAdapter(row.as_dict(), loaded_from_file=True) for row in clm_df.to_local_iterator()
+            RowAdapter(_row_values(row), loaded_from_file=True)
+            for row in clm_df.to_local_iterator()
         ]
 
         def fetch_table_data(table_name: str) -> tuple[str, list[RowAdapter]]:
             key_df = key_dfs[_TABLE_RELATIONS[table_name]]
-            joined = self._qualified_session_table(table_name).join(
+            joined = self._qualified_session_table(table_name).join(  # pyright: ignore[reportUnknownMemberType]
                 key_df, using_columns=list(key_df.columns)
             )
             return table_name, [
-                RowAdapter(row.as_dict(), loaded_from_file=True)
+                RowAdapter(_row_values(row), loaded_from_file=True)
                 for row in joined.to_local_iterator()
             ]
 
@@ -664,7 +665,7 @@ class SnowflakeWriter(OutputDestinationWriter):
                 table_name, adapter_list = future.result()
                 result[table_name] = adapter_list
 
-        self.session.table(temp_table).drop_table()
+        self.session.table(temp_table).drop_table()  # pyright: ignore[reportUnknownMemberType]
 
         duration = time.perf_counter() - perf_start
         logger.info("Took %.3f seconds to fetch existing claims", duration)
@@ -683,7 +684,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         perf_start = time.perf_counter()
         resolved_table_name, database, schema = self.resolve_target_table(table_name)
         qualified_table = f"{database}.{schema}.{resolved_table_name}"
-        target = self.session.table(qualified_table)
+        target = self.session.table(qualified_table)  # pyright: ignore[reportUnknownMemberType]
         columns = target.schema.names
 
         csv_buffer = io.StringIO()
@@ -745,7 +746,7 @@ class SnowflakeWriter(OutputDestinationWriter):
 
         join_expr = _join_expression(target, source, pks)
 
-        merge_clauses = []
+        merge_clauses: list[Any] = []
 
         if update_cols:
             target_hash = snowpark_hash(*[target[c] for c in update_cols])
@@ -753,7 +754,7 @@ class SnowflakeWriter(OutputDestinationWriter):
             change_condition = target_hash != source_hash
 
             merge_clauses.append(
-                when_matched(change_condition).update({c: source[c] for c in update_cols})
+                when_matched(change_condition).update({c: source[c] for c in update_cols})  # pyright: ignore[reportUnknownMemberType]
             )
 
         merge_clauses.append(
@@ -770,7 +771,7 @@ class SnowflakeWriter(OutputDestinationWriter):
             merge_clauses,
         )
 
-        self.session.table(staging_table_name).drop_table()
+        self.session.table(staging_table_name).drop_table()  # pyright: ignore[reportUnknownMemberType]
         duration = time.perf_counter() - perf_start
         message = (
             f"Wrote to {resolved_table_name} in {duration:.3f} seconds: "
@@ -790,16 +791,16 @@ class SnowflakeWriter(OutputDestinationWriter):
         mbis = {row["BENE_MBI_ID"] for row in bene_sk_to_mbi}
         temp_table = f"{self.database}.{self.schema}.TEMP_BATCH_MBIS"
         self.session.sql(f"DROP TABLE IF EXISTS {temp_table}").collect()
-        bene_df = self.session.create_dataframe([[m] for m in mbis], schema=["MBI_NUM"])
+        bene_df = self.session.create_dataframe([[m] for m in mbis], schema=["MBI_NUM"])  # pyright: ignore[reportUnknownMemberType]
         bene_df.write.mode("overwrite").save_as_table(temp_table, table_type="transient")
         rows = (
             self._qualified_session_table(PRAUC)
-            .join(self.session.table(temp_table), on="MBI_NUM")
+            .join(self.session.table(temp_table), on="MBI_NUM")  # pyright: ignore[reportUnknownMemberType]
             .collect()
         )
-        self.session.table(temp_table).drop_table()
+        self.session.table(temp_table).drop_table()  # pyright: ignore[reportUnknownMemberType]
 
-        return [RowAdapter(row.as_dict(), loaded_from_file=True) for row in rows]
+        return [RowAdapter(_row_values(row), loaded_from_file=True) for row in rows]
 
     @override
     def truncate_tables(self, table_names: Iterable[str]) -> None:

@@ -2,9 +2,10 @@ import random
 from datetime import date, datetime
 
 import yaml
-from generator_util import probability
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
-from utils import ROOT
+
+from bfd_synthetic_generator.generator_util import probability
+from bfd_synthetic_generator.utils import SECURITY_LABELS_PATH
 
 
 class SecurityLabelModel(BaseModel):
@@ -20,7 +21,7 @@ class SecurityLabelModel(BaseModel):
         return self.code.replace(".", "")
 
 
-yaml_data = yaml.safe_load((ROOT / "security_labels.yml").read_text(encoding="utf-8"))
+yaml_data = yaml.safe_load(SECURITY_LABELS_PATH.read_text(encoding="utf-8"))
 SECURITY_LABELS = TypeAdapter(list[SecurityLabelModel]).validate_python(yaml_data, by_alias=True)
 
 

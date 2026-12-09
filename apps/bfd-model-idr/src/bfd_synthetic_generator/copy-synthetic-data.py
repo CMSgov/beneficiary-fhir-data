@@ -1,11 +1,12 @@
 from typing import cast
 
 import click
-from row_adapter import RowValue
 from snowflake.snowpark import Session
 from snowflake.snowpark.row import Row
-from snowflake_session import create_snowflake_session
-from utils import parse_input
+
+from bfd_synthetic_generator.row_adapter import RowValue
+from bfd_synthetic_generator.snowflake_session import create_snowflake_session
+from bfd_synthetic_generator.utils import parse_input
 
 
 def _database_exists(session: Session, database: str) -> bool:

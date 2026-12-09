@@ -2,9 +2,8 @@ import random
 import string
 from collections.abc import Callable
 
-import constants as f
-from claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
-from claims_static import (
+import bfd_synthetic_generator.constants as f
+from bfd_synthetic_generator.claims_static import (
     TARGET_OCRNC_SPAN_CODES,
     TARGET_RLT_COND_CODES,
     TARGET_RLT_OCRNC_CODES,
@@ -12,9 +11,14 @@ from claims_static import (
     gen_clm_val_ansi_grp_cd,
     gen_clm_val_ansi_rsn_cd,
 )
-from claims_util import add_meta_timestamps, four_part_key, get_ric_cd_for_clm_type_cd
-from generator_util import GeneratorUtil
-from row_adapter import RowAdapter
+from bfd_synthetic_generator.claims_util import (
+    add_meta_timestamps,
+    four_part_key,
+    get_ric_cd_for_clm_type_cd,
+)
+from bfd_synthetic_generator.generator_util import GeneratorUtil
+from bfd_synthetic_generator.row_adapter import RowAdapter
+from idr_model.claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
 
 
 class PacGeneratorUtil:

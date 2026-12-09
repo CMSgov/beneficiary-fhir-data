@@ -34,6 +34,7 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = [
   "idr_model",
+  "bfd_synthetic_generator",
   "generate_eob_sample",
   "generate_bene_sample",
   "gen_dd",

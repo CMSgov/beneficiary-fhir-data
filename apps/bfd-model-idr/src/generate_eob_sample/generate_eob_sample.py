@@ -325,7 +325,6 @@ class SampleGenerator:
         claim_row: dict[str, str],
         destination_file_name: str,
     ) -> Result:
-
         prod_lines = self.read_prod_lines(claim_row)
 
         diagnoses_lines = [

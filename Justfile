@@ -407,7 +407,7 @@ _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/patient_generator.py $paths \
+    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/patient_generator.py $paths \
         --out-dir "$out_dir" \
         {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
         {{ if claims == "1" { "--claims" } else { "" } }} \
@@ -454,7 +454,7 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/claims_generator.py $paths \
+    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/claims_generator.py $paths \
         --out-dir "$out_dir" \
         --bene-sk-mode "{{ bene-sk-mode }}" \
         {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
@@ -488,7 +488,7 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
     {{ if database != "" { "export IDR_DATABASE=\"" + database + "\"" } else { "" } }}
     source "$root/apps/utils/scripts/load-idr-credentials.sh" synthetic
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/deploy_generator_sproc.py \
+    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/deploy_generator_sproc.py \
         --patients "{{ patients }}" \
         {{ if claims == "1" { "--claims" } else { "" } }} \
         --min-claims "{{ min-claims }}" \
@@ -507,7 +507,7 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
 [doc("Copy over all data from one synthetic database environment to the specified environments")]
 [group('model')]
 copy-synthetic-data env source target:
-    cd ./apps/bfd-model-idr/bfd-synthetic-generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
+    cd ./apps/bfd-model-idr/src/bfd_synthetic_generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
         --source "{{ source }}" \
         --target "{{ target }}"
 
@@ -529,8 +529,8 @@ _diff-synthetic-files source-directory target-directory:
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr"
-    uv run bfd-synthetic-generator/diff-synthetic-files.py "$source" "$target"
+    cd "$root/apps/bfd-model-idr/src"
+    uv run bfd_synthetic_generator/diff-synthetic-files.py "$source" "$target"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]

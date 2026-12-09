@@ -1,8 +1,8 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from constants import CLM_RLT_OCRNC_SGNTR_MBR, PRAUC
-from settings import SETTINGS
+from bfd_synthetic_generator.constants import CLM_RLT_OCRNC_SGNTR_MBR, PRAUC
+from bfd_synthetic_generator.settings import SETTINGS
 
 SYNTHETIC_PREFIX = "SYNTHETIC"
 TABLE_PREFIX = "V2_MDCR"

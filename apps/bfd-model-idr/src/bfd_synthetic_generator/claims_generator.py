@@ -6,35 +6,39 @@ from pathlib import Path
 from typing import Any
 
 import click
-import constants as f
 import tqdm
-from claim_type_codes import (
+
+import bfd_synthetic_generator.constants as f
+from bfd_synthetic_generator.claims_adj import AdjudicatedGeneratorUtil
+from bfd_synthetic_generator.claims_other import OtherGeneratorUtil
+from bfd_synthetic_generator.claims_pac import PacGeneratorUtil
+from bfd_synthetic_generator.claims_priorauth import PriorAuthGeneratorUtil
+from bfd_synthetic_generator.claims_static import (
+    DISPROPORTIONATE_AMOUNT_CLM_VAL_CD,
+    INDIRECT_AMOUNT_CLM_VAL_CD,
+)
+from bfd_synthetic_generator.claims_util import four_part_key, match_line_num, safe_int
+from bfd_synthetic_generator.constants import GeneratePacDataMode
+from bfd_synthetic_generator.generator_util import (
+    GeneratorUtil,
+    as_list,
+    partition_rows,
+    probability,
+)
+from bfd_synthetic_generator.load_synthetic_output import (
+    BeneSkMode,
+    CsvWriter,
+    SnowflakeWriter,
+)
+from bfd_synthetic_generator.row_adapter import RowAdapter
+from bfd_synthetic_generator.shared_options import common_options, ensure_directory_exists
+from idr_model.claim_type_codes import (
     FISS_SS_CDS,
     INSTITUTIONAL_CDS,
     MCS_SS_CDS,
     PHARMACY_CDS,
     PROFESSIONAL_CDS,
 )
-from claims_adj import AdjudicatedGeneratorUtil
-from claims_other import OtherGeneratorUtil
-from claims_pac import PacGeneratorUtil
-from claims_priorauth import PriorAuthGeneratorUtil
-from claims_static import DISPROPORTIONATE_AMOUNT_CLM_VAL_CD, INDIRECT_AMOUNT_CLM_VAL_CD
-from claims_util import four_part_key, match_line_num, safe_int
-from constants import GeneratePacDataMode
-from generator_util import (
-    GeneratorUtil,
-    as_list,
-    partition_rows,
-    probability,
-)
-from load_synthetic_output import (
-    BeneSkMode,
-    CsvWriter,
-    SnowflakeWriter,
-)
-from row_adapter import RowAdapter
-from shared_options import common_options, ensure_directory_exists
 
 logger = logging.getLogger(__name__)
 

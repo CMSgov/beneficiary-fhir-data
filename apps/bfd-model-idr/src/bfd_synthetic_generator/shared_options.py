@@ -3,9 +3,10 @@ from pathlib import Path
 from typing import Any, Self
 
 import click
-from constants import GeneratePacDataMode
-from load_synthetic_output import BeneSkMode
 from pydantic import BaseModel, model_validator
+
+from bfd_synthetic_generator.constants import GeneratePacDataMode
+from bfd_synthetic_generator.load_synthetic_output import BeneSkMode
 
 _BATCH_SIZE = 50_000
 
