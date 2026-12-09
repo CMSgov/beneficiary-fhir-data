@@ -1,0 +1,3211 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cms-eob-outpatient-institutional",
+  "language": "en",
+  "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Outpatient-Institutional",
+  "version": "2.2.0",
+  "name": "ExplanationOfBenefit-Outpatient-CMS",
+  "title": "ExplanationOfBenefit Outpatient Institutional CMS",
+  "status": "active",
+  "date": "2026-12-09T17:03:58.501348Z",
+  "description": "This is the CMS Outpatient Institutional Profile.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US",
+          "display": "United States of America"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "ExplanationOfBenefit",
+  "baseDefinition": "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "ExplanationOfBenefit.meta.source",
+        "path": "ExplanationOfBenefit.meta.source",
+        "short": "ExplanationOfBenefit-Base.META_SRC_SK",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.meta.tag",
+        "path": "ExplanationOfBenefit.meta.tag",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.meta.tag:systemType",
+        "path": "ExplanationOfBenefit.meta.tag",
+        "sliceName": "systemType",
+        "short": "ExplanationOfBenefit-Base.CLM_SRC_ID",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.contained",
+        "path": "ExplanationOfBenefit.contained",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.contained:prvdrBlgPrvdrNpiNum",
+        "path": "ExplanationOfBenefit.contained",
+        "sliceName": "prvdrBlgPrvdrNpiNum",
+        "short": "ExplanationOfBenefit-Base.PRVDR_BLG_PRVDR_NPI_NUM",
+        "min": 0,
+        "max": "1",
+        "constraint": [
+          {
+            "key": "provider-blg-provider-num-match-1",
+            "severity": "error",
+            "human": "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
+            "expression": "%context.id = %resource.provider.reference.substring(1)"
+          },
+          {
+            "key": "provider-blg-provider-num-req",
+            "severity": "error",
+            "human": "The contained provider Practitioner must have a PRVDR_BLG_PRVDR_NPI_NUM identifier with a value.",
+            "expression": "$this.identifier.where(system='http://hl7.org/fhir/sid/us-npi').value.exists()"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.contained:clmBlgPrvdrZip5Cd",
+        "path": "ExplanationOfBenefit.contained",
+        "sliceName": "clmBlgPrvdrZip5Cd",
+        "short": "ExplanationOfBenefit-Base.CLM_BLG_PRVDR_ZIP5_CD",
+        "min": 0,
+        "max": "1",
+        "constraint": [
+          {
+            "key": "provider-blg-provider-zip-match-1",
+            "severity": "error",
+            "human": "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
+            "expression": "%context.id = %resource.provider.reference.substring(1)"
+          },
+          {
+            "key": "provider-blg-provider-num-req",
+            "severity": "error",
+            "human": "The contained provider Practitioner must have a PRVDR_BLG_PRVDR_NPI_NUM identifier with a value.",
+            "expression": "$this.address.postalCode.exists()"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.contained:clmBlgPrvdrTaxNum",
+        "path": "ExplanationOfBenefit.contained",
+        "sliceName": "clmBlgPrvdrTaxNum",
+        "short": "Provider.CLM_BLG_PRVDR_TAX_NUM",
+        "min": 0,
+        "max": "1",
+        "constraint": [
+          {
+            "key": "provider-blg-tax-num-match-1",
+            "severity": "error",
+            "human": "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
+            "expression": "%context.id = %resource.provider.reference.substring(1)"
+          },
+          {
+            "key": "provider-blg-tax-num-req",
+            "severity": "error",
+            "human": "The contained provider must have a CLM_BLG_PRVDR_TAX_NUM identifier with a value.",
+            "expression": "$this.identifier.where(system='urn:oid:2.16.840.1.113883.4.4').value.exists()"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.identifier:CLM-CNTL-NUM",
+        "path": "ExplanationOfBenefit.identifier",
+        "sliceName": "CLM-CNTL-NUM",
+        "short": "ExplanationOfBenefit-Base.CLM_CNTL_NUM",
+        "min": 0,
+        "max": "1",
+        "patternIdentifier": {
+          "system": "https://bluebutton.cms.gov/identifiers/CLM-CNTL-NUM"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding",
+        "path": "ExplanationOfBenefit.type.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding:clmTypeCd",
+        "path": "ExplanationOfBenefit.type.coding",
+        "sliceName": "clmTypeCd",
+        "short": "ExplanationOfBenefit-Base.CLM_TYPE_CD",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-TYPE-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding:eobType",
+        "path": "ExplanationOfBenefit.type.coding",
+        "sliceName": "eobType",
+        "short": "ExplanationOfBenefit-Base.EOB_TYPE",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/EOB-TYPE"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.billablePeriod.start",
+        "path": "ExplanationOfBenefit.billablePeriod.start",
+        "short": "ExplanationOfBenefit-Base.CLM_FROM_DT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.billablePeriod.end",
+        "path": "ExplanationOfBenefit.billablePeriod.end",
+        "short": "ExplanationOfBenefit-Base.CLM_THRU_DT",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.created",
+        "path": "ExplanationOfBenefit.created",
+        "short": "ExplanationOfBenefit-Base.CLM_EFCTV_DT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.related",
+        "path": "ExplanationOfBenefit.related",
+        "slicing": {
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam",
+        "path": "ExplanationOfBenefit.careTeam",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "role"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:attending",
+        "path": "ExplanationOfBenefit.careTeam",
+        "sliceName": "attending",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:attending.provider",
+        "path": "ExplanationOfBenefit.careTeam.provider",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:attending.provider.identifier",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:attending.provider.identifier.value",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier.value",
+        "short": "ExplanationOfBenefit-Base.PRVDR_ATNDG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:attending.role",
+        "path": "ExplanationOfBenefit.careTeam.role",
+        "short": "ExplanationOfBenefit-Base.PRVDR_ATNDG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "code": "attending"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:otheroperating",
+        "path": "ExplanationOfBenefit.careTeam",
+        "sliceName": "otheroperating",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:otheroperating.provider",
+        "path": "ExplanationOfBenefit.careTeam.provider",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:otheroperating.provider.identifier",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:otheroperating.provider.identifier.value",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier.value",
+        "short": "ExplanationOfBenefit-Base.PRVDR_OPRTG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:otheroperating.role",
+        "path": "ExplanationOfBenefit.careTeam.role",
+        "short": "ExplanationOfBenefit-Base.PRVDR_OPRTG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "code": "otheroperating"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:supervisor",
+        "path": "ExplanationOfBenefit.careTeam",
+        "sliceName": "supervisor",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:supervisor.provider",
+        "path": "ExplanationOfBenefit.careTeam.provider",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:supervisor.provider.identifier",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:supervisor.provider.identifier.value",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier.value",
+        "short": "ExplanationOfBenefit-Base.PRVDR_OTHR_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:supervisor.role",
+        "path": "ExplanationOfBenefit.careTeam.role",
+        "short": "ExplanationOfBenefit-Base.PRVDR_OTHR_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "code": "supervisor"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:referring",
+        "path": "ExplanationOfBenefit.careTeam",
+        "sliceName": "referring",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:referring.provider",
+        "path": "ExplanationOfBenefit.careTeam.provider",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:referring.provider.identifier",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:referring.provider.identifier.value",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier.value",
+        "short": "ExplanationOfBenefit-Base.PRVDR_RFRG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:referring.role",
+        "path": "ExplanationOfBenefit.careTeam.role",
+        "short": "ExplanationOfBenefit-Base.PRVDR_RFRG_PRVDR_NPI_NUM",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "code": "referring"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmIdrLdDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_IDR_LD_DT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_IDR_LD_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmQueryCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmQueryCd",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmQueryCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_QUERY_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmQueryCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "short": "ExplanationOfBenefit-Base.CLM_QUERY_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNrlnRicCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNrlnRicCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNrlnRicCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "ExplanationOfBenefit-Base.CLM_NRLN_RIC_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmOpSrvcTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmOpSrvcTypeCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmOpSrvcTypeCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_OP_SRVC_TYPE_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-OP-SRVC-TYPE-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmCmsProcDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_CMS_PROC_DT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_CMS_PROC_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "admissionType",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+              "code": "admtype"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType.code.coding:clmAdmsnTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "clmAdmsnTypeCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-ADMSN-TYPE-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:admissionType.code.coding:clmAdmsnTypeCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_ADMSN_TYPE_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSubmsnDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmSubmsnDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSubmsnDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+              "code": "clmrecvddate"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSubmsnDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_SUBMSN_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "dischargeStatus",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+              "code": "discharge-status"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus.code.coding:benePtntStusCd",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "benePtntStusCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/BENE-PTNT-STUS-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:dischargeStatus.code.coding:benePtntStusCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.BENE_PTNT_STUS_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmBloodPtFrnshQty",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_BLOOD_PT_FRNSH_QTY"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty.valueQuantity",
+        "path": "ExplanationOfBenefit.supportingInfo.valueQuantity",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBloodPtFrnshQty.valueQuantity.value",
+        "path": "ExplanationOfBenefit.supportingInfo.valueQuantity.value",
+        "short": "ExplanationOfBenefit-Base.CLM_BLOOD_PT_FRNSH_QTY",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmMdcrInstnlMcoPdSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_MDCR_INSTNL_MCO_PD_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrInstnlMcoPdSw.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_MDCR_INSTNL_MCO_PD_SW",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "typeBill",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+              "code": "typeofbill"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:nubcTypeOfBill",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "nubcTypeOfBill",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://www.nubc.org/CodeSystem/TypeOfBill"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:nubcTypeOfBill.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "SupportingInfoComponent.TYPE_OF_BILL_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFacTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "clmBillFacTypeCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-BILL-FAC-TYPE-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFacTypeCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_BILL_FAC_TYPE_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillClsfctnCd",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "clmBillClsfctnCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-BILL-CLSFCTN-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillClsfctnCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_BILL_CLSFCTN_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFreqCd",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "clmBillFreqCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-BILL-FREQ-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:typeBill.code.coding:clmBillFreqCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_BILL_FREQ_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchWklyProcDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNchWklyProcDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchWklyProcDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NCH_WKLY_PROC_DT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchWklyProcDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NCH_WKLY_PROC_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmFiActnCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmFiActnCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmFiActnCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_FI_ACTN_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmFiActnCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmFiActnCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmFiActnCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_FI_ACTN_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDispCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmDispCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDispCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_DISP_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDispCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDispCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDispCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_DISP_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmMdcrNpmtRsnCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_MDCR_NPMT_RSN_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmMdcrNpmtRsnCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_MDCR_NPMT_RSN_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPpsIndCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmPpsIndCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPpsIndCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_PPS_IND_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPpsIndCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPpsIndCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPpsIndCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "SupportingInfoComponent.CLM_PPS_IND",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCntrctrNum",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmCntrctrNum",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCntrctrNum.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_CNTRCTR_NUM"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCntrctrNum.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCntrctrNum.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCntrctrNum.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_CNTRCTR_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNchPrmryPyrCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NCH_PRMRY_PYR_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.code.coding:clmNchPrmryPyrCdCode",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "sliceName": "clmNchPrmryPyrCdCode",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-PRMRY-PYR-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNchPrmryPyrCd.code.coding:clmNchPrmryPyrCdCode.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_NCH_PRMRY_PYR_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmAudtTrlStusCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_AUDT_TRL_STUS_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAudtTrlStusCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_AUDT_TRL_STUS_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPdStusCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmPdStusCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPdStusCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_PD_STUS_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPdStusCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPdStusCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPdStusCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_PD_STUS_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmAdjstmtTypeCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_ADJSTMT_TYPE_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Base.CLM_ADJSTMT_TYPE_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmRltCondCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmRltCondCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmRltCondCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "ExplanationOfBenefit-Base.CLM_RLT_COND_SGNTR_SK",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-RLT-COND-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLinePmdUniqTrkngNum",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmLinePmdUniqTrkngNum",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLinePmdUniqTrkngNum.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_LINE_PMD_UNIQ_TRKNG_NUM"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLinePmdUniqTrkngNum.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "LineItemComponent.CLM_LINE_PMD_UNIQ_TRKNG_NUM",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBnftEnhncmtCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmBnftEnhncmtCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBnftEnhncmtCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_BNFT_ENHNCMT_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmBnftEnhncmtCd.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_BNFT_ENHNCMT_1_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPbpmtSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNgacoPbpmtSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPbpmtSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NGACO_PBPMT_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPbpmtSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NGACO_PBPMT_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPdschrgHcbsSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNgacoPdschrgHcbsSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPdschrgHcbsSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NGACO_PDSCHRG_HCBS_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoPdschrgHcbsSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NGACO_PDSCHRG_HCBS_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoSnfWvrSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNgacoSnfWvrSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoSnfWvrSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NGACO_SNF_WVR_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoSnfWvrSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NGACO_SNF_WVR_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoTlhlthSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNgacoTlhlthSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoTlhlthSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NGACO_TLHLTH_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoTlhlthSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NGACO_TLHLTH_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoCptatnSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmNgacoCptatnSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoCptatnSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_NGACO_CPTATN_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmNgacoCptatnSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_NGACO_CPTATN_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAcoCareMgmtHcbsSw",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmAcoCareMgmtHcbsSw",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAcoCareMgmtHcbsSw.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_ACO_CARE_MGMT_HCBS_SW"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAcoCareMgmtHcbsSw.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.CLM_ACO_CARE_MGMT_HCBS_SW",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:prvdrFacFipsStCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "prvdrFacFipsStCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:prvdrFacFipsStCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "PRVDR_FAC_FIPS_ST_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:prvdrFacFipsStCd.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Base.GEO_BLG_SSA_STATE_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept",
+        "path": "ExplanationOfBenefit.diagnosis.diagnosisCodeableConcept",
+        "min": 0
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevDscntIndCd",
+        "path": "ExplanationOfBenefit.item.extension",
+        "sliceName": "clmRevDscntIndCd",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-DSCNT-IND-CD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevDscntIndCd.value[x]",
+        "path": "ExplanationOfBenefit.item.extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevDscntIndCd.value.code",
+        "path": "ExplanationOfBenefit.item.extension.value.code",
+        "short": "LineItemComponent.CLM_REV_DSCNT_IND_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmOtafOneIndCd",
+        "path": "ExplanationOfBenefit.item.extension",
+        "sliceName": "clmOtafOneIndCd",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-OTAF-ONE-IND-CD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmOtafOneIndCd.value[x]",
+        "path": "ExplanationOfBenefit.item.extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmOtafOneIndCd.value.code",
+        "path": "ExplanationOfBenefit.item.extension.value.code",
+        "short": "LineItemComponent.CLM_OTAF_ONE_IND_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPackgIndCd",
+        "path": "ExplanationOfBenefit.item.extension",
+        "sliceName": "clmRevPackgIndCd",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PACKG-IND-CD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPackgIndCd.value[x]",
+        "path": "ExplanationOfBenefit.item.extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPackgIndCd.value.code",
+        "path": "ExplanationOfBenefit.item.extension.value.code",
+        "short": "LineItemComponent.CLM_REV_PACKG_IND_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd",
+        "path": "ExplanationOfBenefit.item.extension",
+        "sliceName": "clmRevPmtMthdCd",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PMT-MTHD-CD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd.value[x]",
+        "path": "ExplanationOfBenefit.item.extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd.value.code",
+        "path": "ExplanationOfBenefit.item.extension.value.code",
+        "short": "LineItemComponent.CLM_REV_PMT_MTHD_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevCntrStusCd",
+        "path": "ExplanationOfBenefit.item.extension",
+        "sliceName": "clmRevCntrStusCd",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-CNTR-STUS-CD"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevCntrStusCd.value[x]",
+        "path": "ExplanationOfBenefit.item.extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "Coding"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.extension:clmRevCntrStusCd.value.code",
+        "path": "ExplanationOfBenefit.item.extension.value.code",
+        "short": "LineItemComponent.CLM_REV_CNTR_STUS_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.sequence",
+        "path": "ExplanationOfBenefit.item.sequence",
+        "short": "LineItemComponent.CLM_LINE_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.revenue.coding",
+        "path": "ExplanationOfBenefit.item.revenue.coding",
+        "slicing": {
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.revenue.coding:clmRevCntrCd.code",
+        "path": "ExplanationOfBenefit.item.revenue.coding.code",
+        "short": "LineItemComponent.CLM_LINE_REV_CTR_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService",
+        "path": "ExplanationOfBenefit.item.productOrService",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:cpt",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "sliceName": "cpt",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://www.ama-assn.org/go/cpt"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:cpt.code",
+        "path": "ExplanationOfBenefit.item.productOrService.coding.code",
+        "short": "ExplanationOfBenefit-Base.HCPCS_CD (CPT)",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:hcpcs",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "sliceName": "hcpcs",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:hcpcs.code",
+        "path": "ExplanationOfBenefit.item.productOrService.coding.code",
+        "short": "ExplanationOfBenefit-Base.HCPCS_CD (HCPCS)",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:dar",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "sliceName": "dar",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://terminology.hl7.org/CodeSystem/data-absent-reason"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:dar.code",
+        "path": "ExplanationOfBenefit.item.productOrService.coding.code",
+        "short": "LineItemComponent.CLM_LINE_HCPCS_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:hipps",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "sliceName": "hipps",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/ProspMedicareFeeSvcPmtGen/HIPPSCodes"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:hipps.code",
+        "path": "ExplanationOfBenefit.item.productOrService.coding.code",
+        "short": "LineItemComponent.CLM_REV_APC_HIPPS_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:ndc",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "sliceName": "ndc",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://hl7.org/fhir/sid/ndc"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.productOrService.coding:ndc.code",
+        "path": "ExplanationOfBenefit.item.productOrService.coding.code",
+        "short": "LineItemComponent.CLM_LINE_NDC_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.modifier.coding.code",
+        "path": "ExplanationOfBenefit.item.modifier.coding.code",
+        "short": "LineItemComponent.HCPCS_1_MDFR_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.servicedDate",
+        "path": "ExplanationOfBenefit.item.servicedDate",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_REV_CTR_DT",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.item.quantity.value",
+        "path": "ExplanationOfBenefit.item.quantity.value",
+        "short": "LineItemComponent.CLM_LINE_SRVC_UNIT_QTY",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineSbmtChrgAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt.category.coding:clmLineSbmtChrgAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineSbmtChrgAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_SBMT_CHRG_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineSbmtChrgAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_SBMT_CHRG_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineInstnlRateAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt.category.coding:clmLineInstnlRateAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineInstnlRateAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_INSTNL_RATE_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRateAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_RATE_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "ansiRsnCdAdjudication",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication.reason",
+        "path": "ExplanationOfBenefit.item.adjudication.reason",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication.reason.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication.reason.coding:ansiRsnCd",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding",
+        "sliceName": "ansiRsnCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-RSN-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiRsnCdAdjudication.reason.coding:ansiRsnCd.code",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding.code",
+        "short": "LineItemComponent.CLM_4_REV_CNTR_ANSI_RSN_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "ansiGrpCdAdjudication",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication.reason",
+        "path": "ExplanationOfBenefit.item.adjudication.reason",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication.reason.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication.reason.coding:ansiGrpCd",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding",
+        "sliceName": "ansiGrpCd",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-GRP-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:ansiGrpCdAdjudication.reason.coding:ansiGrpCd.code",
+        "path": "ExplanationOfBenefit.item.adjudication.reason.coding.code",
+        "short": "LineItemComponent.CLM_4_REV_CNTR_ANSI_GRP_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineNcvrdChrgAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt.category.coding:clmLineNcvrdChrgAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineNcvrdChrgAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_NCVRD_CHRG_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineNcvrdChrgAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_NCVRD_CHRG_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLinePrvdrPmtAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt.category.coding:clmLinePrvdrPmtAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLinePrvdrPmtAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_PRVDR_PMT_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePrvdrPmtAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_PRVDR_PMT_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineBenePmtAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt.category.coding:clmLineBenePmtAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineBenePmtAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_BENE_PMT_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePmtAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_BENE_PMT_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineBenePdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt.category.coding:clmLineBenePdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineBenePdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_BENE_PMT_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineBenePdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_BENE_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineCvrdPdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt.category.coding:clmLineCvrdPdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineCvrdPdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_CVRD_PD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineCvrdPdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_CVRD_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineMdcrDdctblAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt.category.coding:clmLineMdcrDdctblAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineMdcrDdctblAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_MDCR_DDCTBL_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineMdcrDdctblAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_MDCR_DDCTBL_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineInstnlAdjstdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt.category.coding:clmLineInstnlAdjstdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineInstnlAdjstdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_INSTNL_ADJSTD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlAdjstdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_ADJSTD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineInstnlRdcdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt.category.coding:clmLineInstnlRdcdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineInstnlRdcdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_INSTNL_RDCD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlRdcdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_RDCD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineInstnlMsp1PdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt.category.coding:clmLineInstnlMsp1PdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineInstnlMsp1PdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_INSTNL_MSP1_PD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp1PdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_MSP1_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineInstnlMsp2PdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt.category.coding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt.category.coding:clmLineInstnlMsp2PdAmtCoding",
+        "path": "ExplanationOfBenefit.item.adjudication.category.coding",
+        "sliceName": "clmLineInstnlMsp2PdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_INSTNL_MSP2_PD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt.amount",
+        "path": "ExplanationOfBenefit.item.adjudication.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineInstnlMsp2PdAmt.amount.value",
+        "path": "ExplanationOfBenefit.item.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_INSTNL_MSP2_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.detail:ndc.quantity.value",
+        "path": "ExplanationOfBenefit.item.detail.quantity.value",
+        "short": "LineItemComponent.CLM_LINE_NDC_QTY",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.detail:ndc.quantity.code",
+        "path": "ExplanationOfBenefit.item.detail.quantity.code",
+        "short": "LineItemComponent.CLM_LINE_NDC_QTY_QLFYR_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlImeAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmOprtnlImeAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlImeAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlImeAmt.category.coding:clmOprtnlImeAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmOprtnlImeAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_OPRTNL_IME_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlImeAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_OPRTNL_IME_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmSbmtChrgAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmSbmtChrgAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmSbmtChrgAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmSbmtChrgAmt.category.coding:clmSbmtChrgAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmSbmtChrgAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_SBMT_CHRG_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmSbmtChrgAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_SBMT_CHRG_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmMdcrInstnlPrmryPyrAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt.category.coding:clmMdcrInstnlPrmryPyrAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmMdcrInstnlPrmryPyrAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_MDCR_INSTNL_PRMRY_PYR_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmMdcrInstnlPrmryPyrAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_MDCR_INSTNL_PRMRY_PYR_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmInstnlPrfnlAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt.category.coding:clmInstnlPrfnlAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmInstnlPrfnlAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_INSTNL_PRFNL_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmInstnlPrfnlAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_INSTNL_PRFNL_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBloodLbltyAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmBloodLbltyAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBloodLbltyAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBloodLbltyAmt.category.coding:clmBloodLbltyAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmBloodLbltyAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_BLOOD_LBLTY_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBloodLbltyAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_BLOOD_LBLTY_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBenePdAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmBenePdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBenePdAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBenePdAmt.category.clmBenePdAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmBenePdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_BENE_PD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmBenePdAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Institutional-Base.CLM_MDCR_INSTNL_BENE_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmCobPtntRespAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmCobPtntRespAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmCobPtntRespAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmCobPtntRespAmt.category.clmCobPtntRespAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmCobPtntRespAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_COB_PTNT_RESP_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmCobPtntRespAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_COB_PTNT_RESP_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmPrvdrIntrstPdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt.category.clmPrvdrIntrstPdAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmPrvdrIntrstPdAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_PRVDR_INTRST_PD_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrIntrstPdAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PRVDR_INTRST_PD_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmPrvdrOtafAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt.category.clmPrvdrOtafAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmPrvdrOtafAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_PRVDR_OTAF_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrOtafAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PRVDR_OTAF_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmPrvdrRmngDueAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt.category.clmPrvdrRmngDueAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmPrvdrRmngDueAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_PRVDR_RMNG_DUE_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPrvdrRmngDueAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PRVDR_RMNG_DUE_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmTotCntrctlAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmTotCntrctlAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmTotCntrctlAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmTotCntrctlAmt.category.clmTotCntrctlAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmTotCntrctlAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_TOT_CNTRCTL_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmTotCntrctlAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_TOT_CNTRCTL_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmLineAddOnPymtAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt.category.clmLineAddOnPymtAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmLineAddOnPymtAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_LINE_ADD_ON_PYMT_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmLineAddOnPymtAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_LINE_ADD_ON_PYMT_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmRevCntrTdapaAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt.category.coding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "$this"
+            }
+          ],
+          "rules": "open"
+        },
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt.category.clmRevCntrTdapaAmtCoding",
+        "path": "ExplanationOfBenefit.adjudication.category.coding",
+        "sliceName": "clmRevCntrTdapaAmtCoding",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_REV_CNTR_TDAPA_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmRevCntrTdapaAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "LineItemComponent.CLM_REV_CNTR_TDAPA_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpInclsnAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmPbpInclsnAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpInclsnAmt.category",
+        "path": "ExplanationOfBenefit.adjudication.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+              "code": "CLM_PBP_INCLSN_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpInclsnAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PBP_INCLSN_AMT",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpRdctnAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmPbpRdctnAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpRdctnAmt.category",
+        "path": "ExplanationOfBenefit.adjudication.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+              "code": "CLM_PBP_RDCTN_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmPbpRdctnAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PBP_RDCTN_AMT",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt",
+        "path": "ExplanationOfBenefit.adjudication",
+        "sliceName": "clmOprtnlOutlrAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt.category",
+        "path": "ExplanationOfBenefit.adjudication.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+              "code": "CLM_OPRTNL_OUTLR_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.adjudication:clmOprtnlOutlrAmt.amount.value",
+        "path": "ExplanationOfBenefit.adjudication.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_OPRTNL_OUTLR_AMT",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt",
+        "path": "ExplanationOfBenefit.total",
+        "sliceName": "clmMdcrDdctblAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.category",
+        "path": "ExplanationOfBenefit.total.category",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.category.coding",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "description": "Slice based on coding system",
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 2
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.category.coding:c4bb",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "c4bb",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication",
+          "code": "deductible"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.category.coding:cms",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "cms",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_MDCR_DDCTBL_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.amount",
+        "path": "ExplanationOfBenefit.total.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrDdctblAmt.amount.value",
+        "path": "ExplanationOfBenefit.total.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_MDCR_DDCTBL_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt",
+        "path": "ExplanationOfBenefit.total",
+        "sliceName": "clmMdcrCoinsrncAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.category",
+        "path": "ExplanationOfBenefit.total.category",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.category.coding",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "description": "Slice based on coding system",
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 2
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.category.coding:c4bbCoinsurance",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "c4bbCoinsurance",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication",
+          "code": "coinsurance"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.category.coding:cms",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "cms",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_MDCR_COINSRNC_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.amount",
+        "path": "ExplanationOfBenefit.total.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmMdcrCoinsrncAmt.amount.value",
+        "path": "ExplanationOfBenefit.total.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_MDCR_COINSRNC_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt",
+        "path": "ExplanationOfBenefit.total",
+        "sliceName": "clmPrvdrPmtAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.category",
+        "path": "ExplanationOfBenefit.total.category",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.category.coding",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "description": "Slice based on coding system",
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 2
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.category.coding:c4bbPaidtoprovider",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "c4bbPaidtoprovider",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication",
+          "code": "paidtoprovider"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.category.coding:cms",
+        "path": "ExplanationOfBenefit.total.category.coding",
+        "sliceName": "cms",
+        "min": 1,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+          "code": "CLM_PRVDR_PMT_AMT"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.amount",
+        "path": "ExplanationOfBenefit.total.amount",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmPrvdrPmtAmt.amount.value",
+        "path": "ExplanationOfBenefit.total.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PRVDR_PMT_AMT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.payment.amount.value",
+        "path": "ExplanationOfBenefit.payment.amount.value",
+        "short": "ExplanationOfBenefit-Base.CLM_PMT_AMT",
+        "min": 1,
+        "max": "1"
+      }
+    ]
+  }
+}

@@ -1,12 +1,13 @@
 {
   "resourceType" : "StructureDefinition",
+  "id" : "cms-eob-inpatient-institutional",
   "language" : "en",
   "url" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Inpatient-Institutional",
   "version" : "2.2.0",
   "name" : "ExplanationOfBenefit-Inpatient-CMS",
   "title" : "ExplanationOfBenefit Inpatient Institutional CMS",
   "status" : "active",
-  "date" : "2026-12-07T19:51:59.986588Z",
+  "date" : "2026-12-09T17:03:45.158496Z",
   "description" : "This is the CMS Inpatient Institutional Profile.",
   "jurisdiction" : [{
     "coding" : [{
@@ -36390,8 +36391,8 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevDscntIndCd",
       "path" : "ExplanationOfBenefit.item.extension",
       "sliceName" : "clmRevDscntIndCd",
-      "short" : "Extension",
-      "definition" : "An Extension",
+      "short" : "Claim Revenue Discount Indicator Code",
+      "definition" : "Item-level discount indicator code.",
       "min" : 0,
       "max" : "1",
       "base" : {
@@ -36403,6 +36404,7 @@
         "code" : "Extension",
         "profile" : ["https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-DSCNT-IND-CD"]
       }],
+      "condition" : ["ele-1"],
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -36416,7 +36418,7 @@
         "severity" : "error",
         "human" : "Must have either extensions or value[x], not both",
         "expression" : "extension.exists() != value.exists()",
-        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
@@ -36460,13 +36462,10 @@
         "description" : "Extensions are always sliced by (at least) url",
         "rules" : "open"
       },
-      "short" : "Additional content defined by implementations",
-      "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
-      "comment" : "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
-      "alias" : ["extensions",
-      "user content"],
+      "short" : "Extension",
+      "definition" : "An Extension",
       "min" : 0,
-      "max" : "*",
+      "max" : "0",
       "base" : {
         "path" : "Element.extension",
         "min" : 0,
@@ -36492,11 +36491,7 @@
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "n/a"
-      }]
+      "isSummary" : false
     },
     {
       "id" : "ExplanationOfBenefit.item.extension:clmRevDscntIndCd.url",
@@ -36519,6 +36514,7 @@
         }],
         "code" : "http://hl7.org/fhirpath/System.String"
       }],
+      "fixedUri" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-DSCNT-IND-CD",
       "isModifier" : false,
       "isSummary" : false,
       "mapping" : [{
@@ -36530,7 +36526,7 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevDscntIndCd.value[x]",
       "path" : "ExplanationOfBenefit.item.extension.value[x]",
       "short" : "Value of extension",
-      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](extensibility.html) for a list).",
+      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
       "min" : 1,
       "max" : "1",
       "base" : {
@@ -36649,6 +36645,7 @@
       "type" : [{
         "code" : "uri"
       }],
+      "patternUri" : "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-DSCNT-IND-CD",
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -36837,8 +36834,8 @@
       "id" : "ExplanationOfBenefit.item.extension:clmOtafOneIndCd",
       "path" : "ExplanationOfBenefit.item.extension",
       "sliceName" : "clmOtafOneIndCd",
-      "short" : "Extension",
-      "definition" : "An Extension",
+      "short" : "Revenue Center Obligation to Accept As Full Payment Code",
+      "definition" : "Revenue Center Obligation to Accept As Full Payment Code",
       "min" : 0,
       "max" : "1",
       "base" : {
@@ -36850,6 +36847,7 @@
         "code" : "Extension",
         "profile" : ["https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-OTAF-ONE-IND-CD"]
       }],
+      "condition" : ["ele-1"],
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -36863,7 +36861,7 @@
         "severity" : "error",
         "human" : "Must have either extensions or value[x], not both",
         "expression" : "extension.exists() != value.exists()",
-        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
@@ -36907,13 +36905,10 @@
         "description" : "Extensions are always sliced by (at least) url",
         "rules" : "open"
       },
-      "short" : "Additional content defined by implementations",
-      "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
-      "comment" : "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
-      "alias" : ["extensions",
-      "user content"],
+      "short" : "Extension",
+      "definition" : "An Extension",
       "min" : 0,
-      "max" : "*",
+      "max" : "0",
       "base" : {
         "path" : "Element.extension",
         "min" : 0,
@@ -36939,11 +36934,7 @@
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "n/a"
-      }]
+      "isSummary" : false
     },
     {
       "id" : "ExplanationOfBenefit.item.extension:clmOtafOneIndCd.url",
@@ -36966,6 +36957,7 @@
         }],
         "code" : "http://hl7.org/fhirpath/System.String"
       }],
+      "fixedUri" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-OTAF-ONE-IND-CD",
       "isModifier" : false,
       "isSummary" : false,
       "mapping" : [{
@@ -36977,7 +36969,7 @@
       "id" : "ExplanationOfBenefit.item.extension:clmOtafOneIndCd.value[x]",
       "path" : "ExplanationOfBenefit.item.extension.value[x]",
       "short" : "Value of extension",
-      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](extensibility.html) for a list).",
+      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
       "min" : 1,
       "max" : "1",
       "base" : {
@@ -37096,6 +37088,7 @@
       "type" : [{
         "code" : "uri"
       }],
+      "patternUri" : "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-OTAF-IND-CD",
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -37284,8 +37277,8 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevPackgIndCd",
       "path" : "ExplanationOfBenefit.item.extension",
       "sliceName" : "clmRevPackgIndCd",
-      "short" : "Extension",
-      "definition" : "An Extension",
+      "short" : "Revenue Center Packaging Indicator Code",
+      "definition" : "The code used to identify those services that are packaged/bundled with another service.",
       "min" : 0,
       "max" : "1",
       "base" : {
@@ -37297,6 +37290,7 @@
         "code" : "Extension",
         "profile" : ["https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PACKG-IND-CD"]
       }],
+      "condition" : ["ele-1"],
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -37310,7 +37304,7 @@
         "severity" : "error",
         "human" : "Must have either extensions or value[x], not both",
         "expression" : "extension.exists() != value.exists()",
-        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
@@ -37354,13 +37348,10 @@
         "description" : "Extensions are always sliced by (at least) url",
         "rules" : "open"
       },
-      "short" : "Additional content defined by implementations",
-      "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
-      "comment" : "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
-      "alias" : ["extensions",
-      "user content"],
+      "short" : "Extension",
+      "definition" : "An Extension",
       "min" : 0,
-      "max" : "*",
+      "max" : "0",
       "base" : {
         "path" : "Element.extension",
         "min" : 0,
@@ -37386,11 +37377,7 @@
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "n/a"
-      }]
+      "isSummary" : false
     },
     {
       "id" : "ExplanationOfBenefit.item.extension:clmRevPackgIndCd.url",
@@ -37413,6 +37400,7 @@
         }],
         "code" : "http://hl7.org/fhirpath/System.String"
       }],
+      "fixedUri" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PACKG-IND-CD",
       "isModifier" : false,
       "isSummary" : false,
       "mapping" : [{
@@ -37424,7 +37412,7 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevPackgIndCd.value[x]",
       "path" : "ExplanationOfBenefit.item.extension.value[x]",
       "short" : "Value of extension",
-      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](extensibility.html) for a list).",
+      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
       "min" : 1,
       "max" : "1",
       "base" : {
@@ -37543,6 +37531,7 @@
       "type" : [{
         "code" : "uri"
       }],
+      "patternUri" : "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PACKG-IND-CD",
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -37731,8 +37720,8 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd",
       "path" : "ExplanationOfBenefit.item.extension",
       "sliceName" : "clmRevPmtMthdCd",
-      "short" : "Extension",
-      "definition" : "An Extension",
+      "short" : "Revenue Center Payment Method Indicator Code",
+      "definition" : "Extension used to provide the code used to identify how the service is priced for payment.",
       "min" : 0,
       "max" : "1",
       "base" : {
@@ -37744,6 +37733,7 @@
         "code" : "Extension",
         "profile" : ["https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PMT-MTHD-CD"]
       }],
+      "condition" : ["ele-1"],
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -37757,7 +37747,7 @@
         "severity" : "error",
         "human" : "Must have either extensions or value[x], not both",
         "expression" : "extension.exists() != value.exists()",
-        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
@@ -37801,13 +37791,10 @@
         "description" : "Extensions are always sliced by (at least) url",
         "rules" : "open"
       },
-      "short" : "Additional content defined by implementations",
-      "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
-      "comment" : "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
-      "alias" : ["extensions",
-      "user content"],
+      "short" : "Extension",
+      "definition" : "An Extension",
       "min" : 0,
-      "max" : "*",
+      "max" : "0",
       "base" : {
         "path" : "Element.extension",
         "min" : 0,
@@ -37833,11 +37820,7 @@
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "n/a"
-      }]
+      "isSummary" : false
     },
     {
       "id" : "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd.url",
@@ -37860,6 +37843,7 @@
         }],
         "code" : "http://hl7.org/fhirpath/System.String"
       }],
+      "fixedUri" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PMT-MTHD-CD",
       "isModifier" : false,
       "isSummary" : false,
       "mapping" : [{
@@ -37871,7 +37855,7 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevPmtMthdCd.value[x]",
       "path" : "ExplanationOfBenefit.item.extension.value[x]",
       "short" : "Value of extension",
-      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](extensibility.html) for a list).",
+      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
       "min" : 1,
       "max" : "1",
       "base" : {
@@ -37990,6 +37974,7 @@
       "type" : [{
         "code" : "uri"
       }],
+      "patternUri" : "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -38178,8 +38163,8 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevCntrStusCd",
       "path" : "ExplanationOfBenefit.item.extension",
       "sliceName" : "clmRevCntrStusCd",
-      "short" : "Extension",
-      "definition" : "An Extension",
+      "short" : "Revenue Center Payment Method Indicator Code",
+      "definition" : "Extension used to provide the variable that indicates how the service listed on the revenue center record was priced for payment purposes.",
       "min" : 0,
       "max" : "1",
       "base" : {
@@ -38191,6 +38176,7 @@
         "code" : "Extension",
         "profile" : ["https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-CNTR-STUS-CD"]
       }],
+      "condition" : ["ele-1"],
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",
@@ -38204,7 +38190,7 @@
         "severity" : "error",
         "human" : "Must have either extensions or value[x], not both",
         "expression" : "extension.exists() != value.exists()",
-        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+        "xpath" : "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
@@ -38248,13 +38234,10 @@
         "description" : "Extensions are always sliced by (at least) url",
         "rules" : "open"
       },
-      "short" : "Additional content defined by implementations",
-      "definition" : "May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and manageable, there is a strict set of governance  applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.",
-      "comment" : "There can be no stigma associated with the use of extensions by any application, project, or standard - regardless of the institution or jurisdiction that uses or defines the extensions.  The use of extensions is what allows the FHIR specification to retain a core level of simplicity for everyone.",
-      "alias" : ["extensions",
-      "user content"],
+      "short" : "Extension",
+      "definition" : "An Extension",
       "min" : 0,
-      "max" : "*",
+      "max" : "0",
       "base" : {
         "path" : "Element.extension",
         "min" : 0,
@@ -38280,11 +38263,7 @@
         "source" : "http://hl7.org/fhir/StructureDefinition/Extension"
       }],
       "isModifier" : false,
-      "isSummary" : false,
-      "mapping" : [{
-        "identity" : "rim",
-        "map" : "n/a"
-      }]
+      "isSummary" : false
     },
     {
       "id" : "ExplanationOfBenefit.item.extension:clmRevCntrStusCd.url",
@@ -38307,6 +38286,7 @@
         }],
         "code" : "http://hl7.org/fhirpath/System.String"
       }],
+      "fixedUri" : "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-CNTR-STUS-CD",
       "isModifier" : false,
       "isSummary" : false,
       "mapping" : [{
@@ -38318,7 +38298,7 @@
       "id" : "ExplanationOfBenefit.item.extension:clmRevCntrStusCd.value[x]",
       "path" : "ExplanationOfBenefit.item.extension.value[x]",
       "short" : "Value of extension",
-      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](extensibility.html) for a list).",
+      "definition" : "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
       "min" : 1,
       "max" : "1",
       "base" : {
@@ -38437,6 +38417,7 @@
       "type" : [{
         "code" : "uri"
       }],
+      "patternUri" : "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-CNTR-STUS-CD",
       "constraint" : [{
         "key" : "ele-1",
         "severity" : "error",

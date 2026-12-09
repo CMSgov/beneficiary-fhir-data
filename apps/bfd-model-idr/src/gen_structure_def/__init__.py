@@ -80,6 +80,12 @@ EOB_YAML: str = "ExplanationOfBenefit.yaml"
     required=True,
     help="New Profile URL.",
 )
+@click.option(
+    "--id",
+    type=str,
+    required=True,
+    help="New Profile ID.",
+)
 def main(
     source_yaml: str,
     differential_file: str,
@@ -93,8 +99,10 @@ def main(
     applies_to: list[str],
     sources: list[str],
     url: str,
+    id: str,
 ) -> None:
     generator: StructureDefinitionGenerator = StructureDefinitionGenerator(
+        id=id,
         source_yaml=source_yaml,
         differential_file=differential_file,
         url=url,
