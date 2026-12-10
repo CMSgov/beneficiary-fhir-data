@@ -483,12 +483,11 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    root="$(git rev-parse --show-toplevel)"
-    export BFD_ENV="{{ env }}"
     {{ if database != "" { "export IDR_DATABASE=\"" + database + "\"" } else { "" } }}
-    source "$root/apps/utils/scripts/load-idr-credentials.sh" synthetic
+    BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
 
-    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/deploy_generator_sproc.py \
+    cd "./apps/bfd-model-idr/scripts"
+    uv run deploy_generator_sproc.py \
         --patients "{{ patients }}" \
         {{ if claims == "1" { "--claims" } else { "" } }} \
         --min-claims "{{ min-claims }}" \
@@ -507,7 +506,14 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
 [doc("Copy over all data from one synthetic database environment to the specified environments")]
 [group('model')]
 copy-synthetic-data env source target:
-    cd ./apps/bfd-model-idr/src/bfd_synthetic_generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    echo "Starting copying Snowflake synthetic data"
+    BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
+
+    cd "./apps/bfd-model-idr/scripts"
+    uv run copy-synthetic-data.py \
         --source "{{ source }}" \
         --target "{{ target }}"
 
@@ -529,8 +535,8 @@ _diff-synthetic-files source-directory target-directory:
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr/src"
-    uv run bfd_synthetic_generator/diff-synthetic-files.py "$source" "$target"
+    cd "$root/apps/bfd-model-idr/scripts"
+    uv run diff-synthetic-files.py "$source" "$target"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]

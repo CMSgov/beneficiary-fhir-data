@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "ETL Pipeline to load data from the IDR into BFD's database"
 requires-python = ">=3.15.2"
 dependencies = [
+  "synthetic-data-generator",
   "cryptography",
   "psycopg[binary,pool]",
   "snowflake-connector-python",
@@ -28,3 +29,6 @@ module-name = ["idr_pipeline", "snowflake_extract"]
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]
 build-backend = "uv_build"
+
+[tool.uv.sources]
+synthetic-data-generator = { workspace = true }

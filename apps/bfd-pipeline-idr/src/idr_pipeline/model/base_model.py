@@ -6,8 +6,9 @@ from typing import Any, TypeVar, cast
 
 from pydantic import BaseModel
 
+from idr_model.claim_type_codes import ALL_CLAIM_TYPE_CODES
+
 from ..constants import (
-    ALL_CLAIM_TYPE_CODES,
     ALTERNATE_DEFAULT_DATE,
     BENEFICIARY_TABLE,
     CLAIM_INSTITUTIONAL_NCH_TABLE,
