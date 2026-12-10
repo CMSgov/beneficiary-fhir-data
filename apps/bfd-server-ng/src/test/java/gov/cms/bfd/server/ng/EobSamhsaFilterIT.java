@@ -88,7 +88,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
 
   // System: ndc [clm_line_ndc_cd]
   private static final String NDC_MEDICATION = "54868503400";
-  private static final String NDC_MEDICATION2 = "68382056900";
+  private static final String NDC_MEDICATION2 = "68382056901";
 
   // System: icd-10-cm [clm_dgns_cd]
   private static final String ICD10_DIAGNOSIS = "F10.10";
