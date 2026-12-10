@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import ca.uhn.fhir.context.FhirContext;
 import com.deblock.jsondiff.DiffGenerator;
 import com.deblock.jsondiff.matcher.CompositeJsonMatcher;
-import com.deblock.jsondiff.matcher.StrictJsonArrayPartialMatcher;
+import com.deblock.jsondiff.matcher.LenientJsonArrayPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictJsonObjectPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictPrimitivePartialMatcher;
 import com.deblock.jsondiff.viewer.OnlyErrorDiffViewer;
@@ -24,9 +24,11 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-// Compares server EOBs to FML output. Generate the FML output first with
-// `just fml-transform --clm-uniq-id <id>`, then run with -Dits.fml.parity=true
-// -Dits.fml.claim.id=<id>.
+/**
+ * Compares the EOBs returned by the server against the FML output for the same synthetic claims.
+ * Run with {@code just fml-server-parity}, or enable with {@code -Dits.fml.parity=true} and
+ * optionally {@code -Dits.fml.claim.id=<id>} to compare a single claim in synthetic data.
+ */
 @EnabledIfSystemProperty(named = "its.fml.parity", matches = "true")
 class FmlServerParityIT extends IntegrationTestBase {
   private static final Path FML_DIR =
@@ -39,12 +41,11 @@ class FmlServerParityIT extends IntegrationTestBase {
           .build()
           .writerWithDefaultPrettyPrinter();
 
-  static List<String> claimIdDirectories() throws IOException {
-    // fml-claim names each output dir after the claim ID, default run all claims found unless one
-    // is specified
+  static List<String> claimIds() throws IOException {
+    // fml-transform writes each claim to a directory named after its claim id so we grab it here
     try (var dirs = Files.list(FML_DIR)) {
-      return dirs.filter(d -> Files.exists(d.resolve(FML_FILE)))
-          .map(d -> d.getFileName().toString())
+      return dirs.filter(dir -> Files.exists(dir.resolve(FML_FILE)))
+          .map(dir -> dir.getFileName().toString())
           .filter(id -> CLAIM_ID == null || CLAIM_ID.equals(id))
           .sorted()
           .toList();
@@ -52,8 +53,10 @@ class FmlServerParityIT extends IntegrationTestBase {
   }
 
   @ParameterizedTest
-  @MethodSource("claimIdDirectories")
+  @MethodSource("claimIds")
   void eobMatchesFmlOutput(String claimId) throws IOException {
+    var claimDir = FML_DIR.resolve(claimId);
+
     var serverEob =
         getFhirClient()
             .read()
@@ -61,41 +64,42 @@ class FmlServerParityIT extends IntegrationTestBase {
             .withId(claimId)
             .withAdditionalHeader("IncludeTaxNumbers", "true")
             .execute();
-
-    // parse the FML EOB so that we can canonicalize it
     var fmlEob =
         FhirContext.forR4Cached()
             .newJsonParser()
             .parseResource(
-                ExplanationOfBenefit.class,
-                Files.readString(FML_DIR.resolve(claimId).resolve(FML_FILE)));
+                ExplanationOfBenefit.class, Files.readString(claimDir.resolve(FML_FILE)));
 
     var serverJson = canonicalize(serverEob);
     var fmlJson = canonicalize(fmlEob);
-
-    // results written out to the bfd-model-idr/out directory, grouped by claim ID
-    var claimDir = FML_DIR.resolve(claimId);
-    Files.writeString(claimDir.resolve("server-canonical.json"), serverJson);
-    Files.writeString(claimDir.resolve("fml-canonical.json"), fmlJson);
 
     var diff =
         DiffGenerator.diff(
             fmlJson,
             serverJson,
             new CompositeJsonMatcher(
-                new StrictJsonArrayPartialMatcher(),
+                new LenientJsonArrayPartialMatcher(),
                 new StrictJsonObjectPartialMatcher(),
                 new StrictPrimitivePartialMatcher()));
 
+    // Save the results next to the FML output so they can be opened in a diff tool.
+    Files.writeString(claimDir.resolve("server-canonical.json"), serverJson);
+    Files.writeString(claimDir.resolve("fml-canonical.json"), fmlJson);
     Files.writeString(
         claimDir.resolve("fml-server-parity.patch"), PatchDiffViewer.from(diff).toString());
 
     assertEquals(
         fmlJson,
         serverJson,
-        "EOB " + claimId + " does not match FML output\n" + OnlyErrorDiffViewer.from(diff));
+        "EOB " + claimId + " does not match the FML output\n" + OnlyErrorDiffViewer.from(diff));
   }
 
+  /**
+   * Formats the FML EOB the same way as the snapshot tests so the two outputs can be compared.
+   *
+   * @param eob the EOB
+   * @return the canonical JSON
+   */
   private static String canonicalize(ExplanationOfBenefit eob) throws IOException {
     return WRITER.writeValueAsString(
         EobSnapshotCanonicalizer.canonicalize(JsonSnapshotSerializer.toJson(eob)));

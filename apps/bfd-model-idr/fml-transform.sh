@@ -10,22 +10,27 @@ set -Eeuo pipefail
 # @option --profile-type[=CMS|Basis|Regular]
 eval "$(argc --argc-eval "$0" "$@")"
 
+# resolve paths before changing directory so relative paths work
+if [[ -n ${argc_input:-} ]]; then
+	argc_input=$(realpath "$argc_input")
+fi
+mkdir -p "$argc_output"
+argc_output=$(realpath "$argc_output")
+
 script=$(realpath "$0")
 cd "$(dirname "$script")"
 
 if [[ -n ${argc_generate:-} ]]; then
-	# test_samples2 is read recursively by integration test base, so the server loads this data too! fun
+	# test_samples2 is read recursively by integration test base, so the server loads this data, fun!
 	data=$(realpath ../bfd-pipeline-idr/test_samples2)/fml-parity
-
-	# the generator always writes to out/, so copy the result over
-	rm -f out/SYNTHETIC_*.csv
-	uv run bfd-synthetic-generator/patient_generator.py --patients "$argc_patients" --claims
 	rm -rf "$data" "$argc_output"
 	mkdir -p "$data" "$argc_output"
-	cp out/SYNTHETIC_*.csv "$data"
 
-	# we don't want to regenerate this because it already exists in test_samples2, and it'll break our tests if they're
-	# duplicated
+	# do a fresh generation
+	just patient-generator --patients "$argc_patients" --claims --out-dir "$data"
+
+	# we're doing a full rerun of patient-generator, and this causes key collisions (I think there should only ever be
+	# the one in the main test_samples2 folder)
 	rm "$data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
 
 	# run this script again for each claim. the server only returns the latest version of a claim

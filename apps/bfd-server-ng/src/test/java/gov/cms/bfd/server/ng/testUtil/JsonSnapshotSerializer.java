@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 import lombok.SneakyThrows;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 
-/** Class to fix non-deterministic outputs and ordering of arrays. */
+/** Class to fix non-deterministic output and array ordering. */
 public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
 
   private static final String UUID_REGEX =
@@ -39,6 +39,7 @@ public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
   @SneakyThrows
   @Override
   public Snapshot apply(Object object, SnapshotSerializerContext snapshotSerializerContext) {
+
     // Clean up the patch file if it exists. If the test fails again, it will generate a new one.
     var patchFile =
         SnapshotHelper.getPatchfile(this.getClass(), snapshotSerializerContext.getName());
@@ -53,10 +54,10 @@ public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
   }
 
   /**
-   * Serializes a resource to JSON and replaces nondeterministic values so outputs can be compared.
+   * Serializes a resource to JSON and replaces values that change between test runs.
    *
    * @param resource the resource to serialize
-   * @return the normalized JSON
+   * @return the JSON
    */
   public static String toJson(IBaseResource resource) {
     FhirContext ctx = FhirContext.forR4();
@@ -84,8 +85,6 @@ public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
             .matcher(json)
             .replaceAll("\"lastUpdated\": \"9999-12-31T00:00:00.000+00:00\"");
 
-    json = CLAIM_IDR_LOAD_DATE_REGEX.matcher(json).replaceAll("$19999-12-31$2");
-
-    return json;
+    return CLAIM_IDR_LOAD_DATE_REGEX.matcher(json).replaceAll("$19999-12-31$2");
   }
 }
