@@ -283,7 +283,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // verification due to system/code mismatches
     var bundleClaimsToCheck =
         getEobFromBundle(bundle).stream()
-            .filter(c -> !isSkippedFromBundleCheck(c, skipBundleVerification))
+            .filter(eob -> !isSkippedFromBundleCheck(eob, skipBundleVerification))
             .toList();
     // Bundle from endpoint should not contain any sensitive codes
     assertFalse(anyClaimsContainSamhsaCode(bundleClaimsToCheck, true));
@@ -539,7 +539,6 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   @MethodSource
   @ParameterizedTest
   void ensureHcpcs(long claimId, String code, String system) {
-
     var eob = eobHandler.find(claimId, foundIncludeOptions).get();
     var hcpcs =
         eob.getItem().stream()
@@ -611,8 +610,8 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // Check that serialization is not empty
     assertFalse(serialized.isEmpty(), "Serialized YAML should not be empty");
 
-    // security_labels.yml has 722 active and 2 inactive items
-    assertEquals(724, totalItems, "Expected 724 items, got: " + totalItems);
+    // security_labels.yml has 846 active and 2 inactive items
+    assertEquals(846, totalItems, "Expected 846 items, got: " + totalItems);
 
     for (var code : samhsaCodesToCheck) {
       assertTrue(checkSamhsaCode(SecurityLabel.normalize(code.get(1))));
