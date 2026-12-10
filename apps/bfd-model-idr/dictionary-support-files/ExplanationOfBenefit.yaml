@@ -161,7 +161,7 @@
     - VMS
   bfdDerived: True
   nameOverride: Claim Stream
-  definitionOverride: This field can be used to determine which CMS claim stream the claim was processed under.
+  definitionOverride: Identifies which Centers for Medicare & Medicaid Services (CMS) claim stream the claim was processed under.
   fhirPath: ExplanationOfBenefit.type.coding.where(system = 'https://bluebutton.cms.gov/fhir/CodeSystem/EOB-TYPE').code
   profiles:
     - Basis
@@ -365,7 +365,7 @@
   sourceView: V2_MDCR_CLM
   sourceColumn: PRVDR_BLG_PRVDR_NPI_NUM
   fhirPath: ExplanationOfBenefit.contained.where(id = %root.provider.reference.substring(1)).identifier.where(system='http://hl7.org/fhir/sid/us-npi').value
-  notes: CLM_BLG_PRVDR_NPI_NUM is in CCLF, but not always present. PRVDR_BLG_PRVDR_NPI_NUM is always present on institutional claims.
+  notes: This column is populated if the billing provider NPI on the claim is found in the Centers for Medicare & Medicaid Services (CMS) Integrated Data Repository (IDR). CLM_BLG_PRVDR_NPI_NUM is in CCLF, but not always present. PRVDR_BLG_PRVDR_NPI_NUM is always present on institutional claims.
   profiles:
     - Basis
     - Regular
@@ -522,6 +522,7 @@
     - CCLF1.CLM_OPRTNL_DSPRPRTNT_AMT
   bfdDerived: True
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_OPRTNL_DSPRTNT_AMT').exists()).amount.value
+  notes: This field is a sum of the CLM_VAL.CLM_VAL_AMT amounts, where CLM_VAL_CD is the disproportionate share code.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_OPRTNL_IME_AMT
@@ -537,6 +538,7 @@
     - CCLF1.CLM_OPRTNL_IME_AMT
   bfdDerived: True
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_OPRTNL_IME_AMT').exists()).amount.value
+  notes: This field is a sum of the CLM_VAL.CLM_VAL_AMT amounts, where CLM_VAL_CD is the IME share code.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_CMS_PROC_DT
@@ -722,7 +724,7 @@
   sourceView: V2_MDCR_CLM_PROD
   sourceColumn: CLM_DGNS_CD
   fhirPath: ExplanationOfBenefit.diagnosis.diagnosis.coding.code
-  notes: There are rare, rare, instances where these will be ICD-9 codes.
+  notes: In rare instances these will be ICD-9 codes.
   profiles:
     - Basis
     - Regular
@@ -1232,7 +1234,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_LINE_SRVC_UNIT_QTY
   fhirPath: ExplanationOfBenefit.item.quantity.value
-  notes: For processing claims, this field is the unit quantity for a line item value. Eg for 54 minutes of anesthesia in a processing claim, this field will contain a value of 5.4, whereas in a claim from the National Claims History, the anesthesia units may appear in CLM_LINE_PRFNL_MTUS_CNT.
+  notes: For processing claims, this field is the unit quantity for a line item value. (e.g., For 54 minutes of anesthesia in a processing claim, this field will contain a value of 5.4, whereas in a claim from the National Claims History, the anesthesia units may appear in CLM_LINE_PRFNL_MTUS_CNT).
   profiles:
     - Basis
     - Regular
@@ -1351,6 +1353,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: HCPCS_3_MDFR_CD
   fhirPath: ExplanationOfBenefit.item.modifier[2].coding.code
+  notes: The 3rd Modifier Code was added with National Claims History (NCH) Version I.
   profiles:
     - Basis
     - Regular
@@ -1377,6 +1380,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: HCPCS_4_MDFR_CD
   fhirPath: ExplanationOfBenefit.item.modifier[3].coding.code
+  notes: The 4th Modifier Code was added with National Claims History (NCH) Version I.
   profiles:
     - Basis
     - Regular
@@ -1401,6 +1405,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: HCPCS_5_MDFR_CD
   fhirPath: ExplanationOfBenefit.item.modifier[4].coding.code
+  notes: The 5th Modifier Code was added with National Claims History (NCH) Version I.
   profiles:
     - Basis
     - Regular
@@ -1420,6 +1425,7 @@
   sourceView: V2_MDCR_CLM_LINE_INSTNL
   sourceColumn: CLM_LINE_INSTNL_RATE_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_INSTNL_RATE_AMT')).amount.value
+  notes: "Note 1: $1 will be reported in the field (for encounter data only) if the health insurer isn't aware of the accommodation rate. Note 2: For Skilled Nursing Facility Prospective Payment System (SNF PPS) claims (when the revenue center code is 0022), a CMS SNF Pricer computes the rate based on the provider-supplied coding for the Minimum Data Set Resource Utilization Group III (MDS RUG-III) group and assessment type. This is a Health Insurance Prospective Payment System (HIPPS) code stored in the revenue center Healthcare Common Procedure Coding System (HCPCS) code field. An CMS HHA Pricer computes the rate under the Home Health Prospective Payment System (HH PPS) when the revenue center code is 0023. On Requests for Anticipated Payment (RAPs), the rate is determined using the case mix weight associated with the HIPPS code. This rate is adjusted for the wage index of the site of service, then multiplied by 60% or 50% depending on whether the RAP is for a 1st episode. On the final claim, there are 3 reasons a HIPPS code could change the payment amount. 1) The therapy threshold is not met. 2) A partial episode payment (PEP) adjustment. 3) A Significant Change in Condition (SCIC). SCICs will show multiple 0023 revenue center lines representing the payment made at each case-mix level. Note 3: For Inpatient Rehabilitation Facility Prospective Payment System (IRF PPS) claims, when the revenue center code is 0024, the CMS IRF Pricer computes the rate based on the HIPPS/Case-Mix Group (CMG). This is a HIPPS code stored in the HCPCS revenue center field."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_1_REV_CNTR_ANSI_RSN_CD
@@ -1438,7 +1444,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_1_REV_CNTR_ANSI_RSN_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-RSN-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code.
   profiles:
     - Basis
     - Regular
@@ -1459,7 +1465,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_1_REV_CNTR_ANSI_GRP_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-GRP-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code.
   profiles:
     - Basis
     - Regular
@@ -1478,7 +1484,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_2_REV_CNTR_ANSI_RSN_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-RSN-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) Claim Adjustment Reason Code (CARC). ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1497,7 +1503,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_2_REV_CNTR_ANSI_GRP_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-GRP-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code. ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1516,7 +1522,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_3_REV_CNTR_ANSI_RSN_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-RSN-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) code. ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1535,7 +1541,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_3_REV_CNTR_ANSI_GRP_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-GRP-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code. ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1554,7 +1560,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_4_REV_CNTR_ANSI_RSN_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-RSN-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code. ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1573,7 +1579,7 @@
   sourceView: V2_MDCR_CLM_ANSI_SGNTR
   sourceColumn: CLM_4_REV_CNTR_ANSI_GRP_CD
   fhirPath: ExplanationOfBenefit.item.adjudication.reason.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/ANSI-GRP-CD').code
-  notes: ANSI reason and group codes are unordered.
+  notes: This is an American National Standards Institute (ANSI) group code. ANSI reason and group codes are unordered.
   profiles:
     - Basis
     - Regular
@@ -1616,6 +1622,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_LINE_PRVDR_PMT_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_PRVDR_PMT_AMT')).amount.value
+  notes: "This field was populated with data beginning with NCH weekly process date 10/3/97. Claims processed before 10/3/97 will be populated 0. A) This field is populated for claims required to process through the CMS Outpatient PPS Pricer. The types of bills (TOB) required to process are: 12X, 13X, and 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals [CAH]); 76X; 75X and 34X if certain HCPCS are on the bill; and any outpatient type of bill with a condition code 07 and certain Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines not required to price under Hospital Outpatient Prospective Payment System (OPPS) rules. This field will be empty for those lines. Exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Anomaly: For dates of service August 1, 2000 to the present, the OPPS revenue center fields process differently by the Fiscal Intermediary Shared System (FISS) and Arkansas Part A Shared System (APASS) (standard systems). For more information on OPPS data problems for this time period see the Limitations Appendix. How each system handles this field: FISS populates correctly with the provider payment amount. APASS uses provider payment amount plus interest on 1st revenue center line (CMM will instruct APASS not to include interest). Currently, the following Fiscal Intermediary (FI) numbers are under the APASS system and all other FI numbers are under FISS (see FI_NUM code table for all FI numbers): 52280 -- Mutual of Omaha (until 6/1/2003). 00430 -- Washington/Alaska (until 11/1/2003). 00310 -- North Carolina BC (until 12/1/2003). 00370 -- Rhode Island (until 2/1/2004). 00270 -- New Hampshire/Vermont (until 3/1/2004). 00181 -- Maine/Massachusetts (until 5/1/2004). B) This field may be populated with data on claims with dates of service prior to 7/00 (implementation of claim line expansion OPPS/HPPS [Home Health Prospective Payment System]). Originally, new revenue center fields were known to populate on claims with dates of service 7/00 and forward. Data has been found in claims with dates of service prior to 7/00. This is because the standard systems have processed any claim coming in 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_BENE_PMT_AMT
@@ -1722,6 +1729,7 @@
   cclfMapping:
     - CCLFB.CLM_LINE_MDCR_DDCTBL_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_MDCR_DDCTBL_AMT')).amount.value
+  notes: "Note 1: Types of bills (TOB) required to process through are: 12X, 13X, and 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals [CAH]); 76X; 75X and 34X, if certain Healthcare Common Procedure Coding System [HCPCS] references are on the bill; any outpatient bill with a condition code 07, and other HCPCS instances. This field will be empty for claims with lines that don't require pricing under Outpatient Prospective Payment Processing System (OPPS) rules. The same is true for Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field may be populated with data on claims with dates of service before 7/00. (i.e., Implementation of claim line expansion for OPPS/Home Health Prospective Payment System [HPPS]). Originally, data was expected to populate on claims with dates of service from 7/00 forward. However, data has been found in claims with dates of service before 7/00. This is because the standard systems have processed any claim coming in 7/00 and after that meets the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Effective with National Claims History (NMH) Version I."
   profiles:
     - Regular
     - CMS
@@ -1740,6 +1748,7 @@
   sourceView: V2_MDCR_CLM_LINE_INSTNL
   sourceColumn: CLM_LINE_INSTNL_ADJSTD_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_INSTNL_ADJSTD_AMT')).amount.value
+  notes: "The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, and critical access hospitals (CAH)); 76X; 75X and 34X if certain HCPCS instances are on the bill; and any outpatient type of bill with a condition code 07 and other select HCPCS instances. This field will display as empty for claim types with lines that are not required to price under OPPS rules. Note 2: This field will contain either: A) zero (for services with no applicable coinsurance), B) a regular coinsurance amount (calculated on either charges or a fee schedule), or C) the wage adjusted national coinsurance amount, if subject to OPPS . Wage adjusted coinsurance is based on the Medicare Set-Aside (MSA) for the provider location or assigned because of reclassification. Note 3: Originally, this field was expected to populate with data on claims with dates of service before 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HH PPS]). New revenue center fields were expected to be populated on claims with dates of service 7/00 and forward. However, data has been found in claims with dates of service before 7/00. This is because the standard systems have processed any claim coming in 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Effective with National Claims History (NCH) Version I."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_INSTNL_RDCD_AMT
@@ -1757,6 +1766,7 @@
   sourceView: V2_MDCR_CLM_LINE_INSTNL
   sourceColumn: CLM_LINE_INSTNL_RDCD_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_INSTNL_RDCD_AMT')).amount.value
+  notes: "Note 1: The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals (CAH)); 76X; 75X and 34X if certain Healthcare Common Procedure Coding System (HCPCS) references are on the bill; any outpatient type of bill with a condition code 07, and other HCPCS instances. These claim types could have lines that are not required to price under OPPS rules, so those lines would not have data in this field. Additional exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: The reduced coinsurance amount cannot be lower than 20% of the payment rate for the APC line. Note 3: This field may be populated with data on claims with dates of service prior to 7/00 (implementation of claim line expansion OPPS/HHPPS). Originally, new revenue center fields were expected to populate on claims with dates of service 7/00 and forward. Data has been found in claims with dates of service prior to 7/00. This is because the standard systems have processed any claim coming in 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Effective with NCH version I."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_INSTNL_MSP1_PD_AMT
@@ -1774,6 +1784,7 @@
   sourceView: V2_MDCR_CLM_LINE_INSTNL
   sourceColumn: CLM_LINE_INSTNL_MSP1_PD_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_INSTNL_MSP1_PD_AMT')).amount.value
+  notes: "Note 1: This field is populated for claims required to process through the Outpatient Prospective Payment System (OPPS). The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals [CAH]); 76X; 75X and 34X if certain HCPCS are on the bill; any outpatient type of bill with a condition code 07, and certain Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines that are not required to price under OPPS rules. Those lines will contain no data. The same applies to Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field may be populated with data on claims with dates of service before 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HH PPS]). Originally, new revenue center fields were expected to be populated on claims with dates of service 7/00 and forward. Data has been found in claims with dates of service prior to 7/00. This is because the standard systems have processed any claim coming in 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Effective with National Claims History (NCH) Version I."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_INSTNL_MSP2_PD_AMT
@@ -1791,6 +1802,7 @@
   sourceView: V2_MDCR_CLM_LINE_INSTNL
   sourceColumn: CLM_LINE_INSTNL_MSP2_PD_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_INSTNL_MSP2_PD_AMT')).amount.value
+  notes: "Note 1: This field is populated for claims required to process through the Outpatient Prospective Payment System (OPPS). The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals [CAH]); 76X; 75X and 34X if certain HCPCS are on the bill; any outpatient type of bill with a condition code 07, and certain Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines that are not required to price under OPPS rules. Those lines will contain no data. The same applies to Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field may be populated with data on claims with dates of service before 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HH PPS]). Originally, new revenue center fields were expected to be populated on claims with dates of service 7/00 and forward. Data has been found in claims with dates of service prior to 7/00. This is because the standard systems have processed any claim coming in 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Effective with National Claims History (NCH) Version I."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_INSTNL_REV_CTR_DT
@@ -1915,7 +1927,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: BENE_PTNT_STUS_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.system='http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType' and category.coding.code='discharge-status').code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/BENE-PTNT-STUS-CD').code
-  notes: The two CCW variables here represent the same concept, but only one code system is enumerated here.
+  notes: The two CCW variables here represent the same concept, but only one code system is enumerated.
   profiles:
     - Basis
     - Regular
@@ -2104,6 +2116,7 @@
   sourceView: V2_MDCR_CLM_DT_SGNTR
   sourceColumn: CLM_NCVRD_FROM_DT
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_NCVRD_FROM_DT').exists()).timing
+  notes: Used for internal Common Working File Medicare Quality Assurance system (CWFMQA) editing purposes. Effective with National Claims History (NCH) Version H. During the Version H conversion, this field was populated with data going back to service year 1991.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_NCVRD_THRU_DT
@@ -2117,6 +2130,7 @@
   sourceView: V2_MDCR_CLM_DT_SGNTR
   sourceColumn: CLM_NCVRD_THRU_DT
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_NCVRD_THRU_DT').exists()).timing
+  notes: "Effective with National Claims History (NCH) version H. Used for internal Common Working File Medicare Quality Assurance system (CWFMQA) editing purposes. Note: This field was populated with data going back to service year 1991 during the Version H conversion."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_QLFY_STAY_FROM_DT
@@ -2132,6 +2146,7 @@
   sourceView: V2_MDCR_CLM_DT_SGNTR
   sourceColumn: CLM_QLFY_STAY_FROM_DT
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_QLFY_STAY_FROM_DT').exists()).timing
+  notes: Used for internal Common Working File Medicare Quality Assurance system (CWFMQA) editing purposes. For inpatient claims, the date relates to the Prospective Payment System (PPS) portion of the inlier for which there is no utilization of benefits. For Skilled Nursing Facility (SNF) claims, the date relates to a qualifying stay in a hospital that is at least 2 days in a row if the source of admission is "A," or at least 3 days in a row if the source of admission is other than A. During the National Claims History (NCH) Version H conversion, this field was populated with data going back to 1991.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_QLFY_STAY_THRU_DT
@@ -2147,6 +2162,7 @@
   sourceView: V2_MDCR_CLM_DT_SGNTR
   sourceColumn: CLM_QLFY_STAY_THRU_DT
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_QLFY_STAY_THRU_DT').exists()).timing
+  notes: 'Used for internal Common Working File Medicare Quality Assurance system (CWFMQA) editing purposes. For inpatient claims, the date relates to the Prospective Payment System (PPS) portion of the inlier for which there is no utilization of benefits. For Skilled Nursing Facility (SNF) claims, the date relates to a qualifying stay in a hospital that is at least 2 days in a row if the source of admission is "A," or at least 3 days in a row if the source of admission is other than A. Note: During the National Claims History (NCH) Version H conversion, this field was populated with data going back to 1991.'
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_ACTV_CARE_THRU_DT
@@ -2314,6 +2330,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_INSTNL_PER_DIEM_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_INSTNL_PER_DIEM_AMT').exists()).amount.value
+  notes: Pass through amounts are not included in the claim payment amount.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_NPMT_RSN_CD
@@ -2334,6 +2351,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_NPMT_RSN_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_MDCR_NPMT_RSN_CD').exists()).code.coding.code
+  notes: "Note 1: Effective with National Claims History (NCH) Version I, this field was put on all institutional claim types. Note 2: Data for outpatient (OP), home health agencies (HHA), and hospice did not appear until 4/1/02. Prior to 4/1/02, only data for inpatient/Skilled Nursing Facility (SNF) claims was displayed. Note 3: Effective 4/1/02, this field was also expanded to 2 bytes to accommodate new values. The NCH nearline file did not expand the current 1-byte field. It instituted a crosswalk of the 2-byte field to the 1-byte character value."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_DRG_WT_NUM
@@ -2348,6 +2366,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_DRG_WT_NUM
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_DRG_WT_NUM').exists()).value
+  notes: Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_DSPRPRTNT_AMT
@@ -2364,6 +2383,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_DSPRPRTNT_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_DSPRPRTNT_AMT').exists()).amount.value
+  notes: Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_EXCPTN_AMT
@@ -2378,6 +2398,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_EXCPTN_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_EXCPTN_AMT').exists()).amount.value
+  notes: Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_CPTL_FSP_AMT
@@ -2392,6 +2413,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_CPTL_FSP_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_CPTL_FSP_AMT').exists()).amount.value
+  notes: Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_CPTL_IME_AMT
@@ -2408,6 +2430,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_CPTL_IME_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_CPTL_IME_AMT').exists()).amount.value
+  notes: This addition was passed by Congress to augment normal PPS payments for teaching hospitals. It's intended to compensate them for higher patient costs resulting from medical education programs for interns and residents. Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_OUTLIER_AMT
@@ -2422,6 +2445,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_OUTLIER_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_OUTLIER_AMT').exists()).amount.value
+  notes: Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT
@@ -2436,6 +2460,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT').exists()).amount.value
+  notes: This amount is computed by a CMS Pricer for providers with a payment code of A. The hold harmless amount for old capital is 100 percent of the reasonable costs of old capital for sole community hospitals; or; 85 percent of the reasonable costs associated with old capital for all other hospitals, plus a payment for new capital. Effective since 3/2/92.
   profiles:
     - CMS
 - inputPath: SupportingInfoComponent.CLM_PPS_IND
@@ -2468,6 +2493,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_PPS_IND_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_PPS_IND_CD').exists()).code.coding.code
+  notes: Effective with National Claims History (NCH) version H. Beginning with NCH weekly process date 10/3/97 through 5/29/98, this field was populated with only the PPS indicator. Beginning 6/5/98 it was also populated with the deemed MQGE indicator. Claims processed prior to 10/3/97 will contain spaces.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_PPS_CPTL_TOT_AMT
@@ -2571,6 +2597,7 @@
   sourceView: V2_MDCR_CLM
   sourceColumn: PRVDR_RNDRNG_PRVDR_NPI_NUM
   fhirPath: ExplanationOfBenefit.careTeam.where(role.coding.where(code = 'rendering').exists()).provider.identifier.value
+  notes: This column populates for claims where A) the same NPI applies to all lines of the claim, and B) the rendering provider NPI on the claim, as provided by the source system, can be found in the Centers for Medicare & Medicaid Services (CMS) Integrated Data Repository (IDR) as sourced from NPPES.
   profiles:
     - Basis
     - Regular
@@ -2591,7 +2618,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: PRVDR_RNDRNG_PRVDR_NPI_NUM
   fhirPath: ExplanationOfBenefit.careTeam.where(role.coding.where(code = 'rendering').exists()).provider.identifier.value
-  notes: This can be either the same or different as the other rendering provider fields. An alternative way to connect the nodes is to refer to the relevant careTeam sequence and then get the Provider's NPI from there.
+  notes: This can be either the same or different as the other rendering provider fields. An alternative way to connect the nodes is to refer to the relevant careTeam sequence and then get the Provider's NPI from there. This column populates if the rendering provider NPI on the claim, as provided by the source system, can be found in the Centers for Medicare & Medicaid Services (CMS) Integrated Data Repository (IDR) as sourced from NPPES.
   profiles:
     - Basis
     - Regular
@@ -2642,6 +2669,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_BENE_DDCTBL_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_IP_BENE_DDCTBL_AMT').exists()).amount.value
+  notes: "Derived from CLM_VAL_CD and CLM_VAL_AMT. Derivation rule: Move the corresponding value amount to the NCH_BENE_IP_DDCTBL_AMT based on the presence of a value code equal to A1, B1, or C1."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_MDCR_COINSRNC_AMT
@@ -2684,7 +2712,7 @@
   sourceView: V2_MDCR_CLM
   sourceColumn: PRVDR_OTHR_PRVDR_NPI_NUM
   fhirPath: ExplanationOfBenefit.careTeam.where(role.coding.where(code = 'otheroperating').exists()).provider.identifier.value or ExplanationOfBenefit.careTeam.where(role.coding.where(code = 'supervisor').exists()).provider.identifier.value
-  notes: This element traditionally refers to institutional claims. However, processing professional claims also populate the "supervisor" value for professional claims with a supervision relationship (eg MD supervising NP).
+  notes: This element traditionally refers to institutional claims. However, processing professional claims also populate the "supervisor" value for professional claims with a supervision relationship (e.g., MD supervising NP).
   profiles:
     - Basis
     - Regular
@@ -2727,7 +2755,7 @@
     - CCLF4.PRVDR_OSCAR_NUM
     - CCLF4.CLM_BLG_PRVDR_OSCAR_NUM
   fhirPath: ExplanationOfBenefit.contained.where(id = %root.provider.reference.substring(1)).identifier.where(system='http://terminology.hl7.org/NamingSystem/CCN').value
-  notes: This will sometimes be populated on Practitioners, even though individuals cannot be assigned an OSCAR number.
+  notes: This will sometimes be populated on Practitioners, even though individuals cannot be assigned an OSCAR number. The Online Survey, Certification and Reporting system (OSCAR) was renamed to CMS Certification Number (CCN) in 2007.
   profiles:
     - Basis
     - Regular
@@ -2764,7 +2792,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_INSTNL_BENE_PD_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_BENE_PD_AMT').exists()).amount.value
-  notes: The processing-equivalent field is CLM_BENE_PD_AMT for institutional claims.
+  notes: "Effective with NCH version H. Note: This field was populated beginning on National Claims History (NCH) weekly process date 10/3/97. Claims processed before 10/3/97 will display 0. The processing-equivalent field is CLM_BENE_PD_AMT for institutional claims."
   profiles:
     - Regular
     - CMS
@@ -2803,6 +2831,7 @@
   sourceColumn: CLM_REV_DSCNT_IND_CD
   referenceTable: CLM_REV_DSCNT_IND_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-DSCNT-IND-CD').value.code
+  notes: "Effective as of NCH Version I. Note 1: The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals (CAH)); 76X; 75X and 34X if certain HCPCS are on the bill; and any outpatient type of bill with a condition code 07, and some Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines not required to price under Outpatient Prospective Payment (PPS) rules. In those cases this field will be blank. Additional exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field has been found populated with data on claims with dates of service prior to 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HHPPS]). Originally, new revenue center fields were expected to populate on claims with dates of service 7/00 and forward. Data with dates of service prior to 7/00 have appeared because the standard systems processed any claim dated 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service. Note 3: Values D, U, and T represent the following: D = Discounting fraction (currently 0.5). U = Number of units. T = Terminated procedure discount (currently 0.5)."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_OTAF_ONE_IND_CD
@@ -2820,6 +2849,7 @@
   sourceColumn: CLM_OTAF_ONE_IND_CD
   referenceTable: CLM_OTAF_IND_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-OTAF-ONE-IND-CD').value.code
+  notes: Effective with National Claims History (NCH) Version I.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_REV_PACKG_IND_CD
@@ -2838,6 +2868,7 @@
   sourceColumn: CLM_REV_PACKG_IND_CD
   referenceTable: CLM_REV_PACKG_IND_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PACKG-IND-CD').value.code
+  notes: "Note 1: Effective with NCH version I. The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals (CAH)); 76X; 75X and 34X if certain HCPCS are on the bill; and any outpatient type of bill with a condition code 07, and some Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines not required to price under Outpatient Prospective Payment (PPS) rules. In those cases this field will be blank. Additional exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field has been found populated with data on claims with dates of service prior to 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HHPPS]). Originally, new revenue center fields were expected to populate on claims with dates of service 7/00 and forward. Data with dates of service prior to 7/00 have appeared because the standard systems processed any claim dated 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_REV_PMT_MTHD_CD
@@ -2856,6 +2887,7 @@
   sourceColumn: CLM_REV_PMT_MTHD_CD
   referenceTable: CLM_REV_PMT_MTHD_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-PMT-MTHD-CD').value.code
+  notes: "Effective as of National Claims History (NCH) Version I. Note 1: This field is populated for those claims that are required to process through the Outpatient Prospective Payment System (PPS) Pricer. Effective as of National Claims History (NCH) Version I. The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals (CAH)); 76X; 75X and 34X if certain HCPCS are on the bill; and any outpatient type of bill with a condition code 07, and some Healthcare Common Procedure Coding System (HCPCS) instances. These claim types may have lines not required to price under Outpatient Prospective Payment (PPS) rules. In those cases this field will be blank. Additional exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services with dates of service 1/1/02 and forward. Note 2: This field has been found populated with data on claims with dates of service prior to 7/00 (implementation of claim line expansion OPPS/Home Health Prospective Payment System [HHPPS]). Originally, new revenue center fields were expected to populate on claims with dates of service 7/00 and forward. Data with dates of service prior to 7/00 have appeared because the standard systems processed any claim dated 7/00 and after, meeting the above criteria, through the Outpatient Code Editor (OCE), regardless of the dates of service."
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_REV_CNTR_STUS_CD
@@ -2873,7 +2905,7 @@
   sourceColumn: CLM_REV_CNTR_STUS_CD
   referenceTable: CLM_REV_CNTR_STUS_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-REV-CNTR-STUS-CD').value.code
-  notes: A condensed version of the data available in this field is available for both processed and processing claims in CLM_REV_PMT_MTHD_CD.
+  notes: "Effective 10/3/2005 with the implementation of NCH/NMUD CR#2. Note 1: This 2-byte indicator was added to account for the expansion of both the Payment Indicator and Status Indicator from 1- to 2-bytes. Note 2: The types of bills (TOB) required to process through are: 12X, 13X, 14X (except Maryland providers, Indian health providers, hospitals located in American Samoa, Guam, and Saipan, and critical access hospitals [CAH]); 76X; 75X and 34X if certain HCPCS are on the bill and/or it is any outpatient bill with a condition code 07. These claim types may have lines that are not required to price under OPPS rules. Those lines will show no data for this field. Additional exception: Virgin Island hospitals and hospitals that furnish only inpatient Part B services. A condensed version of the data available in this field is available for both processed and processing claims in CLM_REV_PMT_MTHD_CD."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_HOSPC_PRD_CNT
@@ -2886,6 +2918,7 @@
   ccwMapping:
     - BENE_HOSPC_PRD_CNT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_HOSPC_PRD_CNT').exists()).value
+  notes: "Before the Balanced Budget Act (BBA), beneficiaries were entitled to 4 hospice benefit periods. These could be elected in lieu of standard Part A hospital benefits. The BBA changed the hospice benefit to the following: 2 initial 90-day periods followed by an unlimited number of 60-day periods (effective 8/5/97). Edit rules: Range 1 through 3: 1 = 1st 90-day period; 2 = 2nd 90-day period; 3 = 60-day period (3 or greater periods)."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_HHA_LUP_IND_CD
@@ -2899,6 +2932,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_HHA_LUP_IND_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_HHA_LUP_IND_CD').exists()).code.coding.code
+  notes: Effective with National Claims History (NCH) Version I. This field won't be populated for claims processed before 10/1/00.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_HHA_RFRL_CD
@@ -2912,6 +2946,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_HHA_RFRL_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_HHA_RFRL_CD').exists()).code.coding.code
+  notes: Effective with National Claims History Version I. Spaces will display in this field for claims processed before 10/1/00. This field will be populated with data for claims beginning on or after 10/1/00.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_HHA_TOT_VISIT_CNT
@@ -2925,6 +2960,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_HHA_TOT_VISIT_CNT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and code='CLM_MDCR_HHA_TOT_VISIT_CNT').exists()).value
+  notes: "Effective as of National Claims History version H. Note 1: During the NCH Version H conversion, this field was populated with data back to 1991 using the CWF derivation rule (units associated with revenue center codes 042X, 043X, 044X, 055X, 056X, 057X, 058X, and 059X). Value 999 will be displayed if the sum of the revenue center unit count equals or exceeds 999. Note 2: Effective 7/1/99, all HHA claims received with service from dates 7/1/99 and after will be processed as if the units field contains the 15-minute interval count. Each visit revenue code line item will be counted as 1 visit. Users who manually derive the count for this field may receive erroneous data. The count is no longer derived by adding up the units fields associated with the HHA visit revenue codes."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_AUDT_TRL_STUS_CD
@@ -2961,7 +2997,7 @@
   sourceView: V2_MDCR_CLM
   sourceColumn: CLM_PD_STUS_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_PD_STUS_CD').exists()).code.coding.code
-  notes: Used to populate ExplanationOfBenefit.outcome
+  notes: Used to populate ExplanationOfBenefit.outcome.
   profiles:
     - Basis
     - Regular
@@ -3032,7 +3068,7 @@
   sourceView: V2_MDCR_CLM
   sourceColumn: CLM_BENE_PD_AMT
   fhirPath: ExplanationOfBenefit.total.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication').exists() and category.coding.where(code='CLM_BENE_PD_AMT').exists() ).amount.value
-  notes: This refers to the processed field. This field may be populated for institutional processing claims, as it is the equivalent of CLM_MDCR_INSTNL_BENE_PD_AMT
+  notes: This refers to the processed field. This field may be populated for institutional processing claims, as it is the equivalent of CLM_MDCR_INSTNL_BENE_PD_AMT.
   profiles:
     - Regular
     - CMS
@@ -3152,6 +3188,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_LINE_MDCR_COINSRNC_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_MDCR_COINSRNC_AMT')).amount.value
+  notes: Effective with National Claims History (NCH) Version H. This field was populated with data beginning with NCH weekly process date 10/3/97. The field will contain zeroes for claims processed prior to 10/3/97.
   profiles:
     - Regular
     - CMS
@@ -3250,7 +3287,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_RNDRG_PRVDR_TYPE_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-PRVDR-TYPE-CD').value.code
-  notes: Still used to populate the qualification.
+  notes: Still used to populate the qualification. Note DME MACs were formerly called Durable Medical Equipment Regional Carriers (DMERCs).
   profiles:
     - CMS
     - Basis
@@ -3385,6 +3422,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_MTUS_IND_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-MTUS-IND-CD').value.code
+  notes: Before National Claims History (NCH) Version H this field was named CWFB_DME_MTUS_IND_CD.
   referenceTable: CLM_MTUS_IND_CD
   profiles:
     - CMS
@@ -3400,7 +3438,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_LINE_PRFNL_MTUS_CNT
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-LINE-PRFNL-MTUS-CNT').value
-  notes: For processing claims, this is not populated. Refer to CLM_LINE.CLM_LINE_SRVC_UNIT_QTY for the line item service unit quantity.
+  notes: For processing claims, this is not populated. Refer to CLM_LINE.CLM_LINE_SRVC_UNIT_QTY for the line item service unit quantity. For anesthesia (MTUS indicator = 2) this field should be reported in time unit intervals (i.e., 15-minute intervals or fraction thereof. Some carriers may report minutes instead of time units). Effective with National Claims History (NCH) Version G, this field indicates the count of the total units associated with the DMERC line item service needing unit reporting, including number of services, volume of oxygen, and drug dose.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_PRCNG_LCLTY_CD
@@ -3431,6 +3469,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_PHYSN_ASTNT_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-PHYSN-ASTNT-CD').value.code
+  notes: Effective as of 1/92.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_CARR_HPSA_SCRCTY_CD
@@ -3482,6 +3521,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_FED_TYPE_SRVC_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FED-TYPE-SRVC-CD').value.code
+  notes: Per the Medicare Carrier Manual of the former Health Care Financing Administration (now Centers for Medicare & Medicaid Services).
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_PMT_80_100_CD
@@ -3514,6 +3554,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_PRCSG_IND_CD
   fhirPath: ExplanationOfBenefit.item.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-PRCSG-IND-CD').value.code
+  notes: Effective 4/1/02, this field was expanded to 2 bytes to accommodate new values. The National Claims History (NCH) nearline file did not expand the current 1-byte field. Instead, it created a crosswalk of the 2-byte field to the 1-byte character value. See the Line Processing Indicator Code Table for the crosswalk.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_SRVC_DDCTBL_SW
@@ -3562,6 +3603,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_LINE_DMERC_SCRN_SVGS_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_DMERC_SCRN_SVGS_AMT')).amount.value
+  notes: This field was named CWFB_DME_SCRN_SVGS_AMT prior to National Claims History Version H, and the field size was S9(5)V99.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_SUPLR_TYPE_CD
@@ -3592,6 +3634,7 @@
   sourceView: V2_MDCR_CLM_LINE_PRFNL
   sourceColumn: CLM_LINE_PRFNL_DME_PRICE_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_PRFNL_DME_PRICE_AMT')).amount.value
+  notes: Effective 5/92.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Base.CLM_ADJSTMT_TYPE_CD
@@ -3777,6 +3820,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_HAC_RDCTN_PYMT_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_HAC_RDCTN_PYMT_AMT')).amount.value
+  notes: Per Section 3008 of the Patient Protection and Affordable Care Act (ACA) established the Hospital-Acquired Condition (HAC) Reduction Program. Effective beginning fiscal year (FY) 2015 (discharges beginning on October 1, 2014), the HAC Reduction Program requires the Secretary of the Department of Health and Human Services to adjust payments to applicable hospitals that rank in the worst-performing quartile of all subsection (D) hospitals with respect to risk-adjusted HAC quality measures. These hospitals will have their payments reduced to 99 percent of what would otherwise have been paid.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_HIPPS_MODEL_BNDLD_PMT_AMT
@@ -3835,6 +3879,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_1ST_YR_RATE_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_MDCR_IP_1ST_YR_RATE_AMT')).amount.value
+  notes: "Used for internal Common Working File Medicare Quality Assurance (CWFMQA) editing purposes. Effective with National Claims History (NCH) Version H. Note: This field will be populated with data for claims beginning with the NCH weekly process date of 10/3/97. This field should contain zeroes for claims processed before 10/3/97. Exception: Disregard any data present in this field on claims with a NCH weekly process date before 10/3/97. Invalid data may have been populated for prior periods during the NCH Version H conversion."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_MDCR_IP_SCND_YR_RATE_AMT
@@ -3846,6 +3891,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_MDCR_IP_SCND_YR_RATE_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_MDCR_IP_SCND_YR_RATE_AMT')).amount.value
+  notes: "Used for internal Common Working File Medicare Quality Assurance (CWFMQA) editing purposes. Effective with NCH version H. This field will be populated with data for claims beginning with the NCH weekly process date of 10/3/97. This field should contain zeroes for claims processed before 10/3/97. Exception: Disregard any data present in this field on claims with a NCH weekly process date before 10/3/97. Invalid data may have been populated for prior periods during the NCH Version H conversion."
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_PPS_MD_WVR_STDZD_VAL_AMT
@@ -3869,6 +3915,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_SITE_NTRL_CST_BSD_PYMT_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_SITE_NTRL_CST_BSD_PYMT_AMT')).amount.value
+  notes: Per Section 1206(a) of Public Law 113-67 amended Section 1886(m) of the Act to establish patient-level criteria for payments under the LTCH PPS for implementation. Begins with cost reporting periods starting on or after October 1, 2015. "Site neutral" refers to Medicare policy which sets payments for certain services to be equivalent regardless of where a beneficiary received care.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_SITE_NTRL_IP_PPS_PYMT_AMT
@@ -3880,6 +3927,7 @@
   sourceView: V2_MDCR_CLM_INSTNL
   sourceColumn: CLM_SITE_NTRL_IP_PPS_PYMT_AMT
   fhirPath: ExplanationOfBenefit.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_SITE_NTRL_IP_PPS_PYMT_AMT')).amount.value
+  notes: Per Section 1206(a) of Public Law 113-67 amended Section 1886(m) of the Act to establish patient-level criteria for payments under the LTCH PPS for implementation. Begins with cost reporting periods starting on or after October 1, 2015. "Site neutral" refers to Medicare policy which sets payments for certain services to be equivalent regardless of where a beneficiary received care.
   profiles:
     - CMS
 - inputPath: ExplanationOfBenefit-Institutional-Base.CLM_SS_OUTLIER_STD_PYMT_AMT
@@ -4039,6 +4087,7 @@
   sourceColumn: CLM_MDCR_NCH_PTNT_STUS_IND_CD
   referenceTable: CLM_MDCR_NCH_PTNT_STUS_IND_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(code.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-MDCR-NCH-PTNT-STUS-IND-CD').code.coding.code
+  notes: Used for internal Common Working File Medicare Quality Assurance (CWFMQA) editing purposes. Effective with National Claims History (NCH) Version H.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_PMD_UNIQ_TRKNG_NUM
@@ -4396,7 +4445,7 @@
   sourceView: V2_MDCR_CLM_LINE_DCMTN
   sourceColumn: CLM_LINE_BNFT_ENHNCMT_4_CD
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_BNFT_ENHNCMT_CD').exists()).value
-  notes: There may be multiple. These are unordered, but there are a maximum of 5 per institutional claim header, and 5 per professional claim line.The infoSequence element on the ExplanationOfBenefit.item can be used to determine which are relevant to a given claim line.
+  notes: There may be multiple. These are unordered, but there are a maximum of 5 per institutional claim header, and 5 per professional claim line. The infoSequence element on the ExplanationOfBenefit.item can be used to determine which are relevant to a given claim line.
   profiles:
     - CMS
 - inputPath: LineItemComponent.CLM_LINE_BNFT_ENHNCMT_5_CD

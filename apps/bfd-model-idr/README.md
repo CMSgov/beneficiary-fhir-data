@@ -283,6 +283,9 @@ uv run augment_sample_resources.py {your_sample_file}.json [Basis|Regular|CMS]
 Generally, the data dictionary will source definitions from the IDR's table definitions. There are instances where this may not be the definition we wish to publish. To overwrite the definition from the IDR, or populate a definition not available from the IDR, populate the "definition" key for the relevant concept in the relevant StructureDefinition.
 
 Sometimes a field may be condensed at the IDR level, and fanned into multiple discrete components at the BFD / FHIR layer. An example is BENE_MDCR_STUS_CD. This code can indicate several interesting characteristics, such as ESRD status and disability status. A field, nameOverride, is available to directly populate names in the BFD DD for these fields that do not surface through a StructureDefinition.
+
+When a StructureDefinition element is shared by several claim types but one of them needs different wording (for example, Pharmacy line items), set `definitionOverride` on that entry in the dictionary-support-files YAML. It replaces the StructureDefinition definition for that row only; `nameOverride` is not required.
+
 To generate the data dictionary:
 
 ```sh
