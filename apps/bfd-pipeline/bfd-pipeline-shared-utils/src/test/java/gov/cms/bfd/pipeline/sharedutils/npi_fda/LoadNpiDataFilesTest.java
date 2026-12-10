@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -12,9 +14,7 @@ import jakarta.persistence.Query;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.sql.Date;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
+import java.time.LocalDate;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -39,13 +39,12 @@ public class LoadNpiDataFilesTest {
 
   @BeforeEach
   void setup() {
-    entityManager = Mockito.mock(EntityManager.class);
-    Query query = Mockito.mock(Query.class);
-    EntityTransaction entityTransaction = Mockito.mock(EntityTransaction.class);
-    Mockito.when(entityManager.createNativeQuery(anyString())).thenReturn(query);
-    Mockito.when(entityManager.getTransaction()).thenReturn(entityTransaction);
-    Mockito.when(query.getSingleResult())
-        .thenReturn(new Date(Instant.now().minus(31, ChronoUnit.DAYS).toEpochMilli()));
+    entityManager = mock(EntityManager.class);
+    Query query = mock(Query.class);
+    EntityTransaction entityTransaction = mock(EntityTransaction.class);
+    when(entityManager.createNativeQuery(anyString())).thenReturn(query);
+    when(entityManager.getTransaction()).thenReturn(entityTransaction);
+    when(query.getSingleResult()).thenReturn(LocalDate.now().minusDays(31));
   }
 
   @Test
