@@ -105,7 +105,8 @@ resource "aws_iam_role_policy_attachment" "samhsa_regression" {
 }
 
 resource "aws_iam_role" "samhsa_regression_scheduler" {
-  count = local.env == "prod" ? 1 : 0
+  # Only create the scheduler role when the SAMHSA regression Lambda is enabled.
+  count = local.samhsa_hook_enabled ? 1 : 0
 
   name                  = "${local.samhsa_regression_lambda_full_name}-scheduler-role"
   path                  = local.iam_path
@@ -116,7 +117,8 @@ resource "aws_iam_role" "samhsa_regression_scheduler" {
 }
 
 resource "aws_iam_role_policy_attachment" "samhsa_regression_scheduler" {
-  for_each = local.env == "prod" ? {
+  # Only attach the invocation policy when the SAMHSA regression Lambda is enabled.
+  for_each = local.samhsa_hook_enabled ? {
     lambda = one(aws_iam_policy.samhsa_hook_lambda[*].arn)
   } : {}
 

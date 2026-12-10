@@ -41,13 +41,15 @@ resource "aws_vpc_security_group_ingress_rule" "samhsa_regression_allow_db_acces
 }
 
 resource "aws_scheduler_schedule_group" "samhsa_regression" {
-  count = local.env == "prod" ? 1 : 0
+  # Only create the schedule group when the SAMHSA regression Lambda is enabled.
+  count = local.samhsa_hook_enabled ? 1 : 0
 
   name = "${local.samhsa_regression_lambda_full_name}-schedules"
 }
 
 resource "aws_scheduler_schedule" "samhsa_regression" {
-  count      = local.env == "prod" ? 1 : 0
+  # Only create the schedule when the SAMHSA regression Lambda is enabled.
+  count      = local.samhsa_hook_enabled ? 1 : 0
   depends_on = [aws_iam_role_policy_attachment.samhsa_regression_scheduler]
 
   name       = "${local.samhsa_regression_lambda_full_name}-every-1-hour"
