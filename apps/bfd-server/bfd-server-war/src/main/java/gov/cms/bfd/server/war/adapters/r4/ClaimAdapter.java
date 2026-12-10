@@ -7,6 +7,7 @@ import gov.cms.bfd.server.war.adapters.FhirResource;
 import gov.cms.bfd.server.war.adapters.ItemComponent;
 import gov.cms.bfd.server.war.adapters.ProcedureComponent;
 import gov.cms.bfd.server.war.adapters.SupportingInfoComponent;
+import gov.cms.bfd.server.war.commons.TransformerConstants;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.hl7.fhir.r4.model.Claim;
@@ -57,6 +58,18 @@ public class ClaimAdapter implements FhirResource {
   @Override
   public List<ItemComponent> getItem() {
     return claim.getItem().stream().map(ItemComponentAdapter::new).collect(Collectors.toList());
+  }
+
+  /**
+   * Gets the NDC codings associated with the claim.
+   *
+   * @return the list of NDC codings
+   */
+  public List<Coding> getNdcCodings() {
+    return claim.getItem().stream()
+        .map(ItemComponentAdapter::new)
+        .flatMap(item -> item.getNdcCodings().stream())
+        .collect(Collectors.toList());
   }
 
   /** Adapter for creating R4 FHIR supporting info components. */
@@ -150,6 +163,20 @@ public class ClaimAdapter implements FhirResource {
     @Override
     public CodeableConcept getProductOrService() {
       return new CodeableConceptAdapter(itemComponent.getProductOrService());
+    }
+
+    /**
+     * Gets the NDC codings associated with the item component.
+     *
+     * @return the list of NDC codings
+     */
+    public List<Coding> getNdcCodings() {
+      return itemComponent.getDetail().stream()
+          .filter(detail -> detail.getProductOrService() != null)
+          .flatMap(detail -> detail.getProductOrService().getCoding().stream())
+          .filter(coding -> TransformerConstants.CODING_NDC.equals(coding.getSystem()))
+          .map(CodingAdapter::new)
+          .collect(Collectors.toList());
     }
   }
 

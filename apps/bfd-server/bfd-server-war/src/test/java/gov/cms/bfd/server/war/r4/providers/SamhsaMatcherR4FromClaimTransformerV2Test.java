@@ -61,6 +61,12 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
   /** A non-SAMHSA HCPCS code. */
   private static final String NON_SAMHSA_HCPCS_CODE = "11111";
 
+  /** A blacklisted NDC code. */
+  private static final String BLACKLISTED_NDC_CODE = "54868503400";
+
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
   /** A blacklisted IC9 diagnosis code. */
   private static final String BLACKLISTED_IC9_DIAGNOSIS_CODE = "291.0";
 
@@ -169,6 +175,48 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
         arguments(snfClaimType, snfEob),
         arguments(carrierClaimType, carrierEob),
         arguments(pdeClaimType, pdeEob));
+  }
+
+  // We'll have to think about this.
+  /**
+   * Returns the claim data for NDC tests.
+   *
+   * @return the data
+   */
+  public static Stream<Arguments> ndcData() throws IOException {
+    return data()
+        .filter(
+            argument ->
+                Set.of(PART_D_EVENT_CLAIM, CARRIER_CLAIM, DME_CLAIM).contains(argument.get()[0]));
+  }
+
+  /**
+   * Verifies that the SAMHSA matcher identifies claims containing blacklisted NDC codes.
+   *
+   * @param claimType the claim type to test
+   * @param loadedExplanationOfBenefit the loaded explanation of benefit
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("ndcData")
+  public void testR4SamhsaMatcherWithNdc(
+      String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
+    ExplanationOfBenefit modifiedEob = loadedExplanationOfBenefit.copy();
+
+    CodeableConcept productOrService = modifiedEob.getItem().get(0).getProductOrService();
+
+    Coding ndcCoding = new Coding(TransformerConstants.CODING_NDC, NON_SAMHSA_NDC_CODE, null);
+
+    if (PART_D_EVENT_CLAIM.equals(claimType)) {
+      productOrService.setCoding(Collections.singletonList(ndcCoding));
+    } else {
+      productOrService.addExtension().setUrl(TransformerConstants.CODING_NDC).setValue(ndcCoding);
+    }
+
+    assertEquals(false, samhsaMatcherV2.test(modifiedEob));
+
+    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
+
+    assertEquals(true, samhsaMatcherV2.test(modifiedEob));
   }
 
   /**

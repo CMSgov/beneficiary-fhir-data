@@ -12,6 +12,7 @@ import gov.cms.bfd.server.war.commons.AbstractSamhsaMatcher;
 import gov.cms.bfd.server.war.commons.CCWUtils;
 import gov.cms.bfd.server.war.commons.TransformerConstants;
 import gov.cms.bfd.server.war.r4.providers.pac.common.ClaimWithSecurityTags;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -96,7 +97,19 @@ public final class R4ClaimSamhsaMatcher extends AbstractSamhsaMatcher<Claim> {
     return containsSamhsaIcdProcedureCode(adapter.getProcedure())
         || containsSamhsaIcdDiagnosisCode(adapter.getDiagnosis())
         || containsSamhsaLineItem(adapter.getItem())
-        || containsSamhsaSupportingInfo(adapter.getSupportingInfo());
+        || containsSamhsaSupportingInfo(adapter.getSupportingInfo())
+        || containsSamhsaNdcCode(adapter.getNdcCodings());
+  }
+
+  /**
+   * Checks if the given {@link Coding} list contains any SAMHSA NDC codes.
+   *
+   * @param codings the {@link Coding}s to check
+   * @return {@code true} if any of the specified codings contain SAMHSA data, {@code false}
+   *     otherwise
+   */
+  private boolean containsSamhsaNdcCode(List<Coding> codings) {
+    return codings.stream().anyMatch(this::isSamhsaNdcCode);
   }
 
   /** Additional valid coding system URL for backwards-compatibility. */
