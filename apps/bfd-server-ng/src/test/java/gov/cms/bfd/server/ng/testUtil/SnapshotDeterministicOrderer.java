@@ -33,7 +33,7 @@ public class SnapshotDeterministicOrderer {
   // These are component lists that we want to order, but do not contain a 'sequence' element and
   // can be ordered as is.
   private static final Set<String> UNSEQUENCED_COMPONENTS =
-      Set.of("insurance", "adjudication", "extension", "total");
+      Set.of("insurance", "adjudication", "extension", "total", "coding");
 
   private record SequencedComponent(ObjectNode component, Integer oldSequence) {}
 
@@ -79,7 +79,7 @@ public class SnapshotDeterministicOrderer {
   }
 
   /**
-   * Simple sorting of an ArrayNode based on the internal JsonNode's toString result
+   * Simple sorting of an ArrayNode based on the internal JsonNode's toString result.
    *
    * @param node the ArrayNode to be sorted
    */
