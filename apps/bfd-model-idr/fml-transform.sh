@@ -29,15 +29,16 @@ if [[ -n ${argc_generate:-} ]]; then
 	# do a fresh generation
 	just patient-generator --patients "$argc_patients" --claims --out-dir "$data"
 
-	# we're doing a full rerun of patient-generator, and this causes key collisions (I think there should only ever be
-	# the one in the main test_samples2 folder)
-	rm "$data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
-
 	# run this script again for each claim. the server only returns the latest version of a claim
 	for id in $(yq -p csv -oy --csv-auto-parse=false '.[] | select(.CLM_LTST_CLM_IND == "Y") | .CLM_UNIQ_ID' "$data/SYNTHETIC_CLM.csv"); do
 		"$script" --clm-uniq-id="$id" --input "$data" --output "$argc_output" --profile-type "$argc_profile_type" ||
 			echo "FML transform failed for claim $id"
 	done
+
+	# we're doing a full rerun of patient-generator, and this causes key collisions (I think there should only ever be
+	# the one in the main test_samples2 folder, when the integration tests run it gets sad if its in fml-parity)
+	rm -f "$data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
+
 	exit 0
 fi
 

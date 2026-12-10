@@ -10,11 +10,14 @@ import com.deblock.jsondiff.matcher.StrictJsonObjectPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictPrimitivePartialMatcher;
 import com.deblock.jsondiff.viewer.OnlyErrorDiffViewer;
 import com.deblock.jsondiff.viewer.PatchDiffViewer;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import gov.cms.bfd.server.ng.testUtil.EobSnapshotCanonicalizer;
 import gov.cms.bfd.server.ng.testUtil.JsonSnapshotSerializer;
+import gov.cms.bfd.server.ng.testUtil.SamhsaCertType;
 import gov.cms.bfd.server.ng.testUtil.SortingNodeFactory;
+import gov.cms.bfd.server.ng.util.CertificateUtil;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,6 +43,7 @@ class FmlServerParityIT extends IntegrationTestBase {
           .nodeFactory(new SortingNodeFactory())
           .build()
           .writerWithDefaultPrettyPrinter();
+  private static final ObjectMapper MAPPER = new ObjectMapper();
 
   static List<String> claimIds() throws IOException {
     // fml-transform writes each claim to a directory named after its claim id so we grab it here
@@ -63,6 +67,8 @@ class FmlServerParityIT extends IntegrationTestBase {
             .resource(ExplanationOfBenefit.class)
             .withId(claimId)
             .withAdditionalHeader("IncludeTaxNumbers", "true")
+            .withAdditionalHeader(
+                CertificateUtil.LEAF_CERT_HEADER, SamhsaCertType.SAMHSA_ALLOWED_CERT.getCertValue())
             .execute();
     var fmlEob =
         FhirContext.forR4Cached()
@@ -101,7 +107,15 @@ class FmlServerParityIT extends IntegrationTestBase {
    * @return the canonical JSON
    */
   private static String canonicalize(ExplanationOfBenefit eob) throws IOException {
-    return WRITER.writeValueAsString(
-        EobSnapshotCanonicalizer.canonicalize(JsonSnapshotSerializer.toJson(eob)));
+    var json = JsonSnapshotSerializer.toJson(eob);
+    // the orderer renumbers by sequence, so an element without one can't be compared
+    for (var field : List.of("diagnosis", "procedure", "careTeam", "supportingInfo", "item")) {
+      for (var element : MAPPER.readTree(json).path(field)) {
+        if (!element.has("sequence")) {
+          throw new AssertionError(field + " element is missing its sequence: " + element);
+        }
+      }
+    }
+    return WRITER.writeValueAsString(EobSnapshotCanonicalizer.canonicalize(json));
   }
 }
