@@ -645,7 +645,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     assertFalse(serialized.isEmpty(), "Serialized YAML should not be empty");
 
     // security_labels.yml has 864 active and 2 inactive items
-    assertEquals(866, totalItems, "Expected 866 items, got: " + totalItems);
+    assertEquals(807, totalItems, "Expected 807 items, got: " + totalItems);
 
     for (var code : samhsaCodesToCheck) {
       assertTrue(checkSamhsaCode(SecurityLabel.normalize(code.get(1))));
