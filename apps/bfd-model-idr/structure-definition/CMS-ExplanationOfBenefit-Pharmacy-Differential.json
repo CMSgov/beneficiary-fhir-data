@@ -1,0 +1,792 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cms-eob-pharmacy",
+  "language": "en",
+  "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Pharmacy",
+  "version": "2.2.0",
+  "name": "ExplanationOfBenefit-Pharmacy-CMS",
+  "title": "ExplanationOfBenefit Pharmacy CMS",
+  "status": "active",
+  "date": "2026-12-09T17:38:42.362481Z",
+  "description": "This is the CMS Pharmacy Profile.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US",
+          "display": "United States of America"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "ExplanationOfBenefit",
+  "baseDefinition": "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "ExplanationOfBenefit.meta.source",
+        "path": "ExplanationOfBenefit.meta.source",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_SRC_ID",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.contained",
+        "path": "ExplanationOfBenefit.contained",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "$this"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.contained:npiNum",
+        "path": "ExplanationOfBenefit.contained",
+        "sliceName": "npiNum",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_SRVC_PRVDR_GNRC_ID_NUM",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Practitioner"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "provider-npi-provider-num-match-1",
+            "severity": "error",
+            "human": "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
+            "expression": "%context.id = %resource.provider.reference.substring(1)"
+          },
+          {
+            "key": "provider-npi-provider-num-req",
+            "severity": "error",
+            "human": "The contained provider Practitioner must have a us-npi identifier with a value.",
+            "expression": "($this as Practitioner).identifier.where(system='http://hl7.org/fhir/sid/us-npi').value.exists()"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.contained:prvdrIdQlpyrCd",
+        "path": "ExplanationOfBenefit.contained",
+        "sliceName": "prvdrIdQlpyrCd",
+        "short": "ExplanationOfBenefit-Pharmacy.PRVDR_SRVC_ID_QLFYR_CD",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Practitioner"
+          }
+        ],
+        "constraint": [
+          {
+            "key": "provider-id-qlfyr-cd-match-1",
+            "severity": "error",
+            "human": "This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider",
+            "expression": "%context.id = %resource.provider.reference.substring(1)"
+          },
+          {
+            "key": "provider-id-qlfyr-cd-match-1-req",
+            "severity": "error",
+            "human": "The contained provider Practitioner must have a PRVDR-ID-QLFYR-CD identifier with a value.",
+            "expression": "($this as Practitioner).identifier.where(system='http://bluebutton.cms.gov/fhir/CodeSystem/PRVDR-ID-QLFYR-CD').value.exists()"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.identifier:CLM-CNTL-NUM",
+        "path": "ExplanationOfBenefit.identifier",
+        "sliceName": "CLM-CNTL-NUM",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_ORIG_CNTL_NUM",
+        "min": 0,
+        "max": "1",
+        "patternIdentifier": {
+          "system": "https://bluebutton.cms.gov/identifiers/CLM-CNTL-NUM"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding",
+        "path": "ExplanationOfBenefit.type.coding",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "system"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding:clmTypeCd",
+        "path": "ExplanationOfBenefit.type.coding",
+        "sliceName": "clmTypeCd",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_TYPE_CD",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-TYPE-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.type.coding:eobType",
+        "path": "ExplanationOfBenefit.type.coding",
+        "sliceName": "eobType",
+        "short": "ExplanationOfBenefit-Pharmacy.EOB_TYPE",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "https://bluebutton.cms.gov/fhir/CodeSystem/EOB-TYPE"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.created",
+        "path": "ExplanationOfBenefit.created",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_EFCTV_DT",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam",
+        "path": "ExplanationOfBenefit.careTeam",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "role.coding.code"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:prescribing",
+        "path": "ExplanationOfBenefit.careTeam",
+        "sliceName": "prescribing",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:prescribing.provider.identifier.type.coding",
+        "path": "ExplanationOfBenefit.careTeam.provider.identifier.type.coding",
+        "short": "ExplanationOfBenefit-Pharmacy.PRVDR_PRSBNG_ID_QLFYR_CD",
+        "min": 0,
+        "max": "1",
+        "patternCoding": {
+          "system": "http://bluebutton.cms.gov/fhir/CodeSystem/PRVDR-ID-QLFYR-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.careTeam:prescribing.provider.display",
+        "path": "ExplanationOfBenefit.careTeam.provider.display",
+        "short": "ExplanationOfBenefit-Pharmacy.PRVDR_LAST_NAME",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "category"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmCmsProcDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_CMS_PROC_DT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCmsProcDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_CMS_PROC_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmSbmtFrmtCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_SBMT_FRMT_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_SBMT_FRMT_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmSbmtrCntrctNum",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_SBMTR_CNTRCT_NUM"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_SBMTR_CNTRCT_NUM",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmSbmtrCntrctPbpNum",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_SBMTR_CNTRCT_PBP_NUM"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_SBMTR_CNTRCT_PBP_NUM",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmPhrmcySrvcTypeCd",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_PHRMCY_SRVC_TYPE_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "short": "LineItemComponent.CLM_PHRMCY_SRVC_TYPE_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPtntRsdncCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmPtntRsdncCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmPtntRsdncCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "LineItemComponent.CLM_PTNT_RSDNC_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-PTNT-RSDNC-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLtcDspnsngMthdCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmLtcDspnsngMthdCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLtcDspnsngMthdCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "LineItemComponent.CLM_LTC_DSPNSNG_MTHD_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-LTC-DSPNSNG-MTHD-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDrugCvrgStusCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmDrugCvrgStusCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDrugCvrgStusCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "LineItemComponent.CLM_DRUG_CVRG_STUS_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DRUG-CVRG-STUS-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCtstrphcCvrgIndCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmCtstrphcCvrgIndCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmCtstrphcCvrgIndCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "LineItemComponent.CLM_CTSTRPHC_CVRG_IND_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CTSTRPHC-CVRG-IND-CD"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmAdjstmtTypeCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_ADJSTMT_TYPE_CD"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding",
+        "min": 1
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code.coding.code",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_ADJSTMT_TYPE_CD",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDspnsngStusCd",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmDspnsngStusCd",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmDspnsngStusCd.code",
+        "path": "ExplanationOfBenefit.supportingInfo.code",
+        "short": "LineItemComponent.CLM_DSPNSNG_STUS_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DSPNSNG-STUS-CD'"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmIdrLdDt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "max": "1",
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_IDR_LD_DT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmIdrLdDt.timing[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.timing[x]",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_IDR_LD_DT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "date"
+          }
+        ]
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLineRxNum",
+        "path": "ExplanationOfBenefit.supportingInfo",
+        "sliceName": "clmLineRxNum",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLineRxNum.category",
+        "path": "ExplanationOfBenefit.supportingInfo.category",
+        "min": 1,
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information",
+              "code": "CLM_LINE_RX_NUM"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.supportingInfo:clmLineRxNum.value[x]",
+        "path": "ExplanationOfBenefit.supportingInfo.value[x]",
+        "short": "LineItemComponent.CLM_LINE_RX_NUM",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.sequence",
+        "path": "ExplanationOfBenefit.item.sequence",
+        "short": "LineItemComponent.CLM_LINE_NUM",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item:ndcPrdOrSer.productOrService.coding",
+        "path": "ExplanationOfBenefit.item.productOrService.coding",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "http://hl7.org/fhir/sid/ndc"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineGrsAboveThrshldAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineGrsAboveThrshldAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineGrsAboveThrshldAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.CLM_LINE_GRS_ABOVE_THRSHLD_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "CLM_LINE_GRS_ABOVE_THRSHLD_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineGrsBlwThrshldAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineGrsBlwThrshldAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineGrsBlwThrshldAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.CLM_LINE_GRS_BLW_THRSHLD_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "CLM_LINE_GRS_BLW_THRSHLD_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineLisAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineLisAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineLisAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.CLM_LINE_LIS_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "CLM_LINE_LIS_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePlroAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLinePlroAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLinePlroAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.CLM_LINE_PLRO_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "CLM_LINE_PLRO_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineRptdGapDscntAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "clmLineRptdGapDscntAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:clmLineRptdGapDscntAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.CLM_LINE_RPTD_GAP_DSCNT_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "CLM_LINE_RPTD_GAP_DSCNT_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:totRxCstAmt",
+        "path": "ExplanationOfBenefit.item.adjudication",
+        "sliceName": "totRxCstAmt",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.adjudication:totRxCstAmt.category",
+        "path": "ExplanationOfBenefit.item.adjudication.category",
+        "short": "LineItemComponent.TOT_RX_CST_AMT",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "patternCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+              "code": "TOT_RX_CST_AMT"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item:ndcPrdOrSer.detail.productOrService.coding",
+        "path": "ExplanationOfBenefit.item.detail.productOrService.coding",
+        "short": "LineItemComponent.CLM_LINE_NDC_CD",
+        "min": 0,
+        "max": "1",
+        "binding": {
+          "strength": "preferred",
+          "valueSet": "http://hl7.org/fhir/sid/ndc"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.item.detail.quantity.value",
+        "path": "ExplanationOfBenefit.item.detail.quantity.value",
+        "short": "LineItemComponent.CLM_LINE_NDC_QTY",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.item.detail.quantity.unit",
+        "path": "ExplanationOfBenefit.item.detail.quantity.unit",
+        "short": "LineItemComponent.CLM_LINE_NDC_QTY_QLFYR_CD",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total",
+        "path": "ExplanationOfBenefit.total",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "category"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmOthrTpPdAmt",
+        "path": "ExplanationOfBenefit.total",
+        "sliceName": "clmOthrTpPdAmt",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.total:clmOthrTpPdAmt.amount.value",
+        "path": "ExplanationOfBenefit.total.amount.value",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_OTHR_TP_PD_AMT",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "ExplanationOfBenefit.payment.date",
+        "path": "ExplanationOfBenefit.payment.date",
+        "short": "ExplanationOfBenefit-Pharmacy.CLM_PD_DT",
+        "min": 0,
+        "max": "1"
+      }
+    ]
+  }
+}

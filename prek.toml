@@ -7,11 +7,13 @@ repo = "builtin"
 hooks = [
   { id = "trailing-whitespace" },
   { id = "end-of-file-fixer", exclude = "\\.snap" },
-  { id = "check-added-large-files" },
+  { id = "check-added-large-files", exclude = "^apps/bfd-model-idr/structure-definition/" },
   { id = "check-case-conflict" },
   { id = "fix-byte-order-marker" },
   # Normalize line endings to LF
-  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "mixed-line-ending", args = [
+    "--fix=lf",
+  ] },
   { id = "check-symlinks" },
   { id = "destroyed-symlinks" },
   { id = "check-merge-conflict" },
@@ -42,7 +44,11 @@ hooks = [{ id = "gitleaks" }]
 [[repos]]
 repo = "https://github.com/deadnews/pindock"
 rev = "v1.1.3"
-hooks = [{ id = "pindock-check", name = "Dockerfile images are digest-pinned" }]
+hooks = [
+  # Our only docker-compose file is used for development only and relies on local images
+  # so we can skip checking those for now (otherwise it fails)
+  { id = "pindock-check", name = "Dockerfile images are digest-pinned", files = "(?i)dockerfile" },
+]
 
 # We can use post-checkout and post-merge to run settings sync operations
 # post-merge also runs on pull
