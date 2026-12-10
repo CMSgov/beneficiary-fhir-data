@@ -75,6 +75,8 @@ module "locust_stats_trigger" {
   database_name = local.locust_stats_db_name
   table_name    = local.locust_stats_table
   partitions    = ["hash"]
+
+  powertools_layer_arn = data.aws_lambda_layer_version.powertools.arn
 }
 
 resource "aws_lambda_permission" "allow_s3_locust_stats_glue_trigger" {

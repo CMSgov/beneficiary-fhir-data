@@ -108,6 +108,11 @@ module "log_group_slack_alerter" {
   skip_destroy = true
 }
 
+data "aws_lambda_layer_version" "powertools" {
+  layer_name              = "bfd-platform-powertools315"
+  compatible_architecture = "arm64"
+}
+
 resource "aws_lambda_function" "slack_alerter" {
   function_name = local.slack_lambda_full_name
 
@@ -120,7 +125,7 @@ resource "aws_lambda_function" "slack_alerter" {
   filename         = data.archive_file.slack_alerter_src.output_path
   source_code_hash = data.archive_file.slack_alerter_src.output_base64sha256
   architectures    = ["arm64"]
-  layers           = ["arn:aws:lambda:${local.region}:017000801446:layer:AWSLambdaPowertoolsPythonV3-python314-arm64:27"]
+  layers           = [data.aws_lambda_layer_version.powertools.arn]
   handler          = "${local.slack_lambda_src}.handler"
   memory_size      = 128
   package_type     = "Zip"
