@@ -64,11 +64,11 @@ resource "aws_lambda_function" "locust_hook" {
   filename         = one(data.archive_file.locust_hook_src[*].output_path)
   source_code_hash = one(data.archive_file.locust_hook_src[*].output_base64sha256)
   architectures    = ["arm64"]
-  layers           = ["arn:aws:lambda:${local.region}:017000801446:layer:AWSLambdaPowertoolsPythonV3-python314-arm64:27"]
+  layers           = [data.aws_lambda_layer_version.powertools.arn]
   handler          = "${local.lh_lambda_src}.handler"
   memory_size      = 128
   package_type     = "Zip"
-  runtime          = "python3.14"
+  runtime          = "python3.15"
   timeout          = 360
 
   tags = {
