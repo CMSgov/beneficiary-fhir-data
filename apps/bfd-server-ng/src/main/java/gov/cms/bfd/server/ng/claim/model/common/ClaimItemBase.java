@@ -26,18 +26,14 @@ public interface ClaimItemBase extends Comparable<ClaimItemBase> {
    *
    * @return the claim procedure,
    */
-  default Optional<ProcedureBase> getProcedureOptional() {
-    return Optional.empty();
-  }
+  Optional<ProcedureBase> getProcedureOptional();
 
   /**
    * Returns the NDC code associated with this claim item, if present.
    *
    * @return the claim line NDC code,
    */
-  default Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.empty();
-  }
+  Optional<ClaimLineNdc> getClaimLineNdc();
 
   @Override
   default int compareTo(@NotNull ClaimItemBase o) {
