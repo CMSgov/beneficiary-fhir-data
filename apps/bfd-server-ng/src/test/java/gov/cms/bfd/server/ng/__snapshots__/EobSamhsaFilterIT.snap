@@ -5334,7 +5334,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -5621,7 +5621,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -14805,7 +14805,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -15092,7 +15092,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
