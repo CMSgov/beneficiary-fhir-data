@@ -52,7 +52,6 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
   /** The list of ICD Diagnosis codes. */
   private final Set<String> icdDiagnosisCodes;
 
-  // private final Set<String> icd10ProcedureCodes;
   /** The list of Procedure codes. */
   private final Set<String> icdProcedureCodes;
 
@@ -473,7 +472,7 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
    */
   protected boolean isSamhsaCptCode(Coding coding) {
     /*
-     * Note: per XXX all codes in icd10DiagnosisCodes are already normalized.
+     * Note: CPT codes loaded from the CSV are already normalized.
      */
     return coding.getCode() != null && cptCodes.contains(normalizeHcpcsCode(coding.getCode()));
   }
