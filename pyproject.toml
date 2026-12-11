@@ -55,8 +55,10 @@ dev = [
   "boto3-stubs[essential,athena,codedeploy,ecs,glue,lambda,logs,rds,s3,scheduler,sns,ssm]",
   "debugpy",
   "pandas-stubs",
+  "psycopg[binary]>=3.3.6",
   "pytest",
   "ruff",
+  "syrupy>=7.0.3",
   "testcontainers",
   "types-gevent",
 ]

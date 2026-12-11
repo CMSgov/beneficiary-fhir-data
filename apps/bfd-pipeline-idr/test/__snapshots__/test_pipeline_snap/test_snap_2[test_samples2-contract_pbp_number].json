@@ -1,0 +1,112 @@
+[
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "H1234",
+    "cntrct_pbp_name": "Wellness",
+    "cntrct_pbp_num": "002",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 16513335503,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "48"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "H1234",
+    "cntrct_pbp_name": "Happy Heart",
+    "cntrct_pbp_num": "002",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 87993998609,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "04"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "S0001",
+    "cntrct_pbp_name": "Vitality Plan",
+    "cntrct_pbp_num": "002",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 173105727998,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "09"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "G1234",
+    "cntrct_pbp_name": "Wellness",
+    "cntrct_pbp_num": "002",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 408933975817,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "18"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "S0001",
+    "cntrct_pbp_name": "Silver Fox",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 639224850540,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "09"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "G1234",
+    "cntrct_pbp_name": "Vitality Plan",
+    "cntrct_pbp_num": "003",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 706461830487,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "04"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "G1234",
+    "cntrct_pbp_name": "Wellness",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 880777737574,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "10"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "H1234",
+    "cntrct_pbp_name": "Silver Fox",
+    "cntrct_pbp_num": "003",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 916982436005,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "04"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "H1234",
+    "cntrct_pbp_name": "Wellness Plus",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 939873476677,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "48"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "S0001",
+    "cntrct_pbp_name": "Vitality Plan",
+    "cntrct_pbp_num": "003",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": 993028062567,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "02"
+  }
+]
