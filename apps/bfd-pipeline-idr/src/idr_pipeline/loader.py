@@ -7,12 +7,12 @@ from typing import Any, cast, override
 
 import anyio
 import psycopg
-import psycopg_pool
 from loguru import logger
 from psycopg.abc import Params, QueryNoTemplate
 from psycopg.errors import DeadlockDetected, InFailedSqlTransaction
 from psycopg.rows import DictRow, dict_row
-from psycopg_pool.abc import ACT
+
+from idr_pipeline.async_pool_wrapper import AsyncPoolWrapper
 
 from .batch_worker import LoadingBatch, LoadingBatchWorkerClient
 from .constants import DEFAULT_JOB_ID, DEFAULT_MIN_DATE
@@ -62,29 +62,7 @@ class PostgresLoader:
         worker_client: LoadingBatchWorkerClient,
         job_id: int,
     ) -> bool:
-        async with psycopg_pool.AsyncConnectionPool(
-            conninfo=get_connection_string(),
-            min_size=SETTINGS.per_batch_min_connections,
-            max_size=SETTINGS.per_batch_max_connections,
-            # Testing both psycopg and asyncpg by introducing a Timer for the statement that
-            # acquires a connection from either library's implementation of a pool showed that
-            # the majority of the time spent was actually in acquiring a connection, _not_ the
-            # upsert queries themselves. We were unable to determine why this was the case, and
-            # there is little to no information online about this behavior. Thus, we need to
-            # increase the pool timeout or some partitions will fail to load. It does not seem to
-            # matter whether we use a pool or not, either
-            # TODO: Investigate pool timeout further so that this can be removed
-            timeout=SETTINGS.postgres_connection_timeout,
-            # Params to send to libpq
-            # Attempt to prevent TLS connection errors setting better keepalive settings
-            # See https://www.cybertec-postgresql.com/en/tcp-keepalive-for-a-better-postgresql-experience/
-            kwargs={
-                "keepalives": 1,
-                "keepalives_idle": 60,
-                "keepalives_interval": 5,
-                "keepalives_count": 3,
-            },
-        ) as pool:
+        async with AsyncPoolWrapper(get_connection_string()) as pool:
             await pool.wait()
             loader_cls = FullSyncBatchLoader if model.should_delete_missing() else BatchLoader
             return await loader_cls(
@@ -106,7 +84,7 @@ class BatchLoader[T: IdrBaseModel]:
         self,
         fetch_results: Iterator[list[T]],
         model: type[T],
-        pool: psycopg_pool.AsyncConnectionPool[ACT],
+        pool: AsyncPoolWrapper,
         job_start: datetime,
         partition: LoadPartition,
         progress: LoadProgress | None,

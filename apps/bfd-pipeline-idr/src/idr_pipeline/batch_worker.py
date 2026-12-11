@@ -21,14 +21,14 @@ from types import FrameType
 from typing import Any, Never, cast
 
 import anyio
-import psycopg_pool
 from anyio.abc import TaskStatus
 from anyio.streams.memory import MemoryObjectSendStream
 from loguru import logger
 from loguru._logger import Logger
 from psycopg import sql
 from psycopg.errors import DeadlockDetected, InFailedSqlTransaction
-from psycopg_pool.abc import ACT
+
+from idr_pipeline.async_pool_wrapper import AsyncPoolWrapper
 
 from .exception_utils import (
     SerializedExceptionChain,
@@ -244,13 +244,7 @@ class _LoadingBatchWorker(Process):
 
         async with (
             anyio.create_task_group() as tg,
-            psycopg_pool.AsyncConnectionPool(
-                conninfo=self._conn_str,
-                min_size=SETTINGS.per_batch_min_connections,
-                max_size=SETTINGS.per_batch_max_connections,
-                # See loader.py for explanation on timeout length
-                timeout=SETTINGS.postgres_connection_timeout,
-            ) as pool,
+            AsyncPoolWrapper(self._conn_str) as pool,
         ):
             await pool.wait()
 
@@ -352,7 +346,7 @@ class _LoadingBatchWorker(Process):
     async def _do_last_updated(
         self,
         task: _DoLastUpdated,
-        pool: psycopg_pool.AsyncConnectionPool[ACT],
+        pool: AsyncPoolWrapper,
         limiter: anyio.CapacityLimiter,
     ) -> None:
         num_keys = len(task.keys)
@@ -445,7 +439,7 @@ class _LoadingBatchWorker(Process):
     async def _do_load_progress(
         self,
         task: _UpdateLoadProgress,
-        pool: psycopg_pool.AsyncConnectionPool[ACT],
+        pool: AsyncPoolWrapper,
         limiter: anyio.CapacityLimiter,
     ) -> None:
         logger.debug(
