@@ -513,10 +513,38 @@ copy-synthetic-data env source target:
 
 [arg("source-directory", help="Directory containing the original synthetic CSV files")]
 [arg("target-directory", help="Directory containing the regenerated CSV files to check")]
-[doc("Diffs the original and regenerated synthetic CSV files to detect mismatches")]
+[arg("file_name", long="file_name", help="Single synthetic CSV file to diff against its origin/master version")]
+[doc("""Diffs the original and regenerated synthetic CSV files to detect mismatches,
+or diffs a single file against origin/master with --file_name""")]
 [group('model')]
 [no-cd]
-diff-synthetic-files source-directory target-directory: create-db create-mock-idr (_diff-synthetic-files source-directory target-directory)
+diff-synthetic-files file_name="" source-directory="" target-directory="": create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    file={{ quote(file_name) }}
+    source_directory={{ quote(source-directory) }}
+    target_directory={{ quote(target-directory) }}
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    if [[ -n "$file" ]]; then
+        if [[ -n "$source_directory" || -n "$target_directory" ]]; then
+            echo "Error: --file_name cannot be combined with source/target directories" >&2
+            exit 2
+        fi
+        [[ "$file" = /* ]] || file="$PWD/$file"
+        cd "$root/apps/bfd-model-idr"
+        uv run bfd-synthetic-generator/diff-synthetic-files.py --file_name "$file"
+    else
+        if [[ -z "$source_directory" || -z "$target_directory" ]]; then
+            echo "Error: provide --file_name, or both source-directory and target-directory" >&2
+            exit 2
+        fi
+        just _diff-synthetic-files "$source_directory" "$target_directory"
+    fi
 
 _diff-synthetic-files source-directory target-directory:
     #!/usr/bin/env bash
