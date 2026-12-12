@@ -5334,7 +5334,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -5621,7 +5621,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -12285,6 +12285,22 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[455108118]=[
 ]
 
 
+gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[528858837]=[
+{
+  "resourceType": "Bundle",
+  "id" : "00000000-0000-0000-0000-000000000000",
+  "meta": {
+    "lastUpdated": "9999-12-31T00:00:00.000+00:00"
+  },
+  "type": "searchset",
+  "link": [ {
+    "relation": "self",
+    "url": "http://localhost/v3/fhir/ExplanationOfBenefit?patient=528858837"
+  } ]
+}
+]
+
+
 gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[794471559]=[
 {
   "resourceType": "Bundle",
@@ -14789,7 +14805,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -15076,7 +15092,7 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
           "productOrService": {
             "coding": [ {
               "system": "http://hl7.org/fhir/sid/ndc",
-              "code": "00264780020"
+              "code": "00264180031"
             } ]
           },
           "quantity": {
@@ -21735,6 +21751,22 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
   "link": [ {
     "relation": "self",
     "url": "http://localhost/v3/fhir/ExplanationOfBenefit?patient=455108118"
+  } ]
+}
+]
+
+
+gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[528858837]=[
+{
+  "resourceType": "Bundle",
+  "id" : "00000000-0000-0000-0000-000000000000",
+  "meta": {
+    "lastUpdated": "9999-12-31T00:00:00.000+00:00"
+  },
+  "type": "searchset",
+  "link": [ {
+    "relation": "self",
+    "url": "http://localhost/v3/fhir/ExplanationOfBenefit?patient=528858837"
   } ]
 }
 ]
