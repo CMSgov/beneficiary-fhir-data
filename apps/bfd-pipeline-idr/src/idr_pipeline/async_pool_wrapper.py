@@ -64,5 +64,5 @@ class AsyncPoolWrapper:
                     yield conn
                 return
             except psycopg_pool.PoolTimeout:
-                logger.warning(self._connection_warning, timeout)
+                logger.warning(self._connection_warning, timeout or SETTINGS.postgres_connection_timeout)
                 await anyio.sleep(self._retry_wait_time_secs)
