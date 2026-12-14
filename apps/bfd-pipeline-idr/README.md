@@ -17,7 +17,7 @@ uv sync
 > [!IMPORTANT]
 >
 > - Make sure you do not have Postgres running locally on your computer as this starts Postgres in a container.
-> - Prior to loading data into your local database, you _may_ need to generate data using the synthetic data generators in `apps/bfd-model-idr`. If you just loading patient data, some synthetic data already exists in `./test_samples1` and `./test_samples2`. Consult the `README.md` in `../bfd-model-idr` for further detail generating/regenerating.
+> - Prior to loading data into your local database, you _may_ need to generate data using the synthetic data generators in `apps/bfd-model-idr`. If you just loading patient data, some synthetic data already exists in `./test_samples`. Consult the `README.md` in `../bfd-model-idr` for further detail generating/regenerating.
 
 To load from `apps/bfd-model-idr/out`, run:
 
@@ -29,8 +29,7 @@ just pipeline --seed-from ../bfd-model-idr/out
 
 This is useful for loading our synthetic data stored in our repository, or the test data, e.g.:
 
-- `just pipeline --seed-from ./test_samples1`
-- `just pipeline --seed-from ./test_samples2`
+- `just pipeline --seed-from ./test_samples`
 
 ### Run tests
 
