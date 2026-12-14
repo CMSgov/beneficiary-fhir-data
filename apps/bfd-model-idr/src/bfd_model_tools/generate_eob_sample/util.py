@@ -3,6 +3,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from idr_common import columns as f
+from idr_common.synthetic_files import SYNTHETIC_CLM_ANSI_SGNTR
+
 from .param import Param
 
 
@@ -48,9 +51,9 @@ def find_field_in_line_by_num(
     if not lines:
         return None
 
-    clm_line_num = extract_col_str(clm_line, "CLM_LINE_NUM")
+    clm_line_num = extract_col_str(clm_line, f.CLM_LINE_NUM)
 
-    line_matches = [line for line in lines if extract_col_str(line, "CLM_LINE_NUM") == clm_line_num]
+    line_matches = [line for line in lines if extract_col_str(line, f.CLM_LINE_NUM) == clm_line_num]
 
     if not line_matches:
         return None
@@ -67,7 +70,7 @@ def find_ansi_sgntr_field_by_line_num_sk(
     if not instnl_lines or not clm_line:
         return None
 
-    sk = find_field_in_line_by_num(instnl_lines, clm_line, "CLM_ANSI_SGNTR_SK")
+    sk = find_field_in_line_by_num(instnl_lines, clm_line, f.CLM_ANSI_SGNTR_SK)
 
     if not sk:
         return None
@@ -97,9 +100,9 @@ def sample_name_for_claim_type(groups: dict[tuple[int, ...], str], claim_type: i
 def read_ansi_sgntr(ansi_sgntr_sk: str, source_directory: str) -> dict[str, str]:
     return read_single_line_file(
         source_directory=source_directory,
-        file_name="SYNTHETIC_CLM_ANSI_SGNTR",
+        file_name=SYNTHETIC_CLM_ANSI_SGNTR,
         not_found_fail=False,
         params=[
-            Param("CLM_ANSI_SGNTR_SK", ansi_sgntr_sk),
+            Param(f.CLM_ANSI_SGNTR_SK, ansi_sgntr_sk),
         ],
     )

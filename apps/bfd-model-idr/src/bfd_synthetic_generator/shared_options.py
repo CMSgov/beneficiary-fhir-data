@@ -1,14 +1,20 @@
 from collections.abc import Callable
+from enum import StrEnum, auto
 from pathlib import Path
 from typing import Any, Self
 
 import click
 from pydantic import BaseModel, model_validator
 
-from bfd_synthetic_generator.constants import GeneratePacDataMode
 from bfd_synthetic_generator.load_synthetic_output import BeneSkMode
 
 _BATCH_SIZE = 50_000
+
+
+class GeneratePacDataMode(StrEnum):
+    NO = auto()
+    IF_NONE = auto()
+    ALWAYS = auto()
 
 
 class SnowflakeGeneratorOptions(BaseModel):

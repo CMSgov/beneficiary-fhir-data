@@ -3,8 +3,8 @@ from datetime import date, datetime
 
 from faker import Faker
 
-import bfd_synthetic_generator.constants as f
-from bfd_synthetic_generator.claims_static import NOW
+import idr_common.columns as f
+from bfd_synthetic_generator.claim_reference_data import NOW
 from bfd_synthetic_generator.row_adapter import RowAdapter
 
 _faker = Faker()

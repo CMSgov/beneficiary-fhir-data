@@ -7,58 +7,103 @@ from typing import Any
 
 import pandas as pd
 
+from idr_common.columns import (
+    BENE_BUYIN_CD,
+    BENE_CMBND_DEEMD_COPMT_LVL_ID,
+    BENE_CMBND_DEEMD_IND,
+    BENE_CMBND_DEEMD_PRM_PCT,
+    BENE_CNTRCT_NUM,
+    BENE_CVRG_TYPE_CD,
+    BENE_DUAL_STUS_CD,
+    BENE_DUAL_TYPE_CD,
+    BENE_ENRLMT_BGN_DT,
+    BENE_ENRLMT_EMPLR_SBSDY_SW,
+    BENE_ENRLMT_END_DT,
+    BENE_MBI_ID,
+    BENE_MDCD_ELGBLTY_BGN_DT,
+    BENE_MDCD_ELGBLTY_END_DT,
+    BENE_MDCR_ENRLMT_RSN_CD,
+    BENE_MDCR_ENTLMT_RSN_CD,
+    BENE_MDCR_ENTLMT_STUS_CD,
+    BENE_MDCR_STUS_CD,
+    BENE_PBP_NUM,
+    BENE_PDP_ENRLMT_BANK_ID_NUM,
+    BENE_PDP_ENRLMT_GRP_NUM,
+    BENE_PDP_ENRLMT_MMBR_ID_NUM,
+    BENE_PDP_ENRLMT_PRCSR_NUM,
+    BENE_RNG_BGN_DT,
+    BENE_RNG_END_DT,
+    CNTRCT_PBP_NAME,
+    CNTRCT_PBP_SGMT_NUM,
+    CNTRCT_PLAN_CNTCT_TEL_NUM,
+)
+from idr_common.synthetic_files import (
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR,
+    SYNTHETIC_BENE_CMBND_LIS,
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_BENE_MAPD_ENRLMT,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX,
+    SYNTHETIC_BENE_MDCR_ENTLMT,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN,
+    SYNTHETIC_BENE_MDCR_STUS,
+    SYNTHETIC_BENE_TP,
+    SYNTHETIC_CNTRCT_PBP_CNTCT,
+    SYNTHETIC_CNTRCT_PBP_NUM,
+    SYNTHETIC_CNTRCT_PBP_SGMT,
+)
+
 BENE_HIST_COL = [
-    "BENE_MBI_ID",
+    BENE_MBI_ID,
 ]
 
-BENE_STATUS_COL = ["BENE_MDCR_STUS_CD"]
+BENE_STATUS_COL = [BENE_MDCR_STUS_CD]
 
-BENE_TP_COL = ["BENE_BUYIN_CD"]
+BENE_TP_COL = [BENE_BUYIN_CD]
 
 BENE_ENT_COL = [
-    "BENE_RNG_BGN_DT",
-    "BENE_RNG_END_DT",
-    "BENE_MDCR_ENTLMT_STUS_CD",
-    "BENE_MDCR_ENRLMT_RSN_CD",
+    BENE_RNG_BGN_DT,
+    BENE_RNG_END_DT,
+    BENE_MDCR_ENTLMT_STUS_CD,
+    BENE_MDCR_ENRLMT_RSN_CD,
 ]
 
-BENE_ENT_RSN = ["BENE_MDCR_ENTLMT_RSN_CD"]
+BENE_ENT_RSN = [BENE_MDCR_ENTLMT_RSN_CD]
 
 MAP_D_COL = [
-    "BENE_ENRLMT_BGN_DT",
-    "BENE_ENRLMT_END_DT",
-    "BENE_CNTRCT_NUM",
-    "BENE_PBP_NUM",
-    "BENE_CVRG_TYPE_CD",
-    "BENE_ENRLMT_EMPLR_SBSDY_SW",
+    BENE_ENRLMT_BGN_DT,
+    BENE_ENRLMT_END_DT,
+    BENE_CNTRCT_NUM,
+    BENE_PBP_NUM,
+    BENE_CVRG_TYPE_CD,
+    BENE_ENRLMT_EMPLR_SBSDY_SW,
 ]
 
 MAP_D_RX_COL = [
-    "BENE_PDP_ENRLMT_MMBR_ID_NUM",
-    "BENE_PDP_ENRLMT_GRP_NUM",
-    "BENE_PDP_ENRLMT_PRCSR_NUM",
-    "BENE_PDP_ENRLMT_BANK_ID_NUM",
+    BENE_PDP_ENRLMT_MMBR_ID_NUM,
+    BENE_PDP_ENRLMT_GRP_NUM,
+    BENE_PDP_ENRLMT_PRCSR_NUM,
+    BENE_PDP_ENRLMT_BANK_ID_NUM,
 ]
 
 CNTCT_PBP_COL = [
-    "CNTRCT_PBP_NAME",
+    CNTRCT_PBP_NAME,
 ]
 
-CNTCT_PBP_CT_COL = ["CNTRCT_PLAN_CNTCT_TEL_NUM"]
+CNTCT_PBP_CT_COL = [CNTRCT_PLAN_CNTCT_TEL_NUM]
 
-CNTCT_PBP_SGMT_COL = ["CNTRCT_PBP_SGMT_NUM"]
+CNTCT_PBP_SGMT_COL = [CNTRCT_PBP_SGMT_NUM]
 
 LIS_COL = [
-    "BENE_CMBND_DEEMD_IND",
-    "BENE_CMBND_DEEMD_COPMT_LVL_ID",
-    "BENE_CMBND_DEEMD_PRM_PCT",
+    BENE_CMBND_DEEMD_IND,
+    BENE_CMBND_DEEMD_COPMT_LVL_ID,
+    BENE_CMBND_DEEMD_PRM_PCT,
 ]
 
 DUAL_COL = [
-    "BENE_MDCD_ELGBLTY_BGN_DT",
-    "BENE_MDCD_ELGBLTY_END_DT",
-    "BENE_DUAL_STUS_CD",
-    "BENE_DUAL_TYPE_CD",
+    BENE_MDCD_ELGBLTY_BGN_DT,
+    BENE_MDCD_ELGBLTY_END_DT,
+    BENE_DUAL_STUS_CD,
+    BENE_DUAL_TYPE_CD,
 ]
 
 
@@ -155,7 +200,6 @@ class SampleGenerator:
     def create_coverage(
         self, bene_hist: dict[str, str], part: MedicarePart, output_file_name: str
     ) -> None:
-
         bene_tp = None
         bene_entlmt = None
         bene_entlmt_rsn = None
@@ -270,7 +314,7 @@ class SampleGenerator:
 
     def read_bene(self) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_BENE_HSTRY",
+            SYNTHETIC_BENE_HSTRY,
             True,
             [Param("BENE_SK", self.bene_sk), Param("IDR_LTST_TRANS_FLG", "Y")],
         )
@@ -300,27 +344,27 @@ class SampleGenerator:
 
     def read_bene_entlmt(self, part: MedicarePart) -> dict[str, str] | None:
         return self.read_latest(
-            "SYNTHETIC_BENE_MDCR_ENTLMT",
+            SYNTHETIC_BENE_MDCR_ENTLMT,
             "BENE_RNG_BGN_DT",
             [Param("BENE_MDCR_ENTLMT_TYPE_CD", part.code)],
         )
 
     def read_bene_entlmt_rsn(self) -> dict[str, str] | None:
-        return self.read_latest("SYNTHETIC_BENE_MDCR_ENTLMT_RSN", "BENE_RNG_BGN_DT", [])
+        return self.read_latest(SYNTHETIC_BENE_MDCR_ENTLMT_RSN, "BENE_RNG_BGN_DT", [])
 
     def read_bene_tp(self) -> dict[str, str] | None:
-        return self.read_latest("SYNTHETIC_BENE_TP", "BENE_RNG_BGN_DT", [])
+        return self.read_latest(SYNTHETIC_BENE_TP, "BENE_RNG_BGN_DT", [])
 
     def read_bene_status(self) -> dict[str, str] | None:
         return self.read_latest(
-            "SYNTHETIC_BENE_MDCR_STUS",
+            SYNTHETIC_BENE_MDCR_STUS,
             "MDCR_STUS_BGN_DT",
             [Param("BENE_SK", self.bene_sk), Param("IDR_LTST_TRANS_FLG", "Y")],
         )
 
     def read_bene_cmbnd(self) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_BENE_LIS_CMBND",
+            SYNTHETIC_BENE_CMBND_LIS,
             False,
             [Param("BENE_SK", self.bene_sk), Param("IDR_LTST_TRANS_FLG", "Y")],
         )
@@ -330,7 +374,7 @@ class SampleGenerator:
         match part:
             case MedicarePart.C:
                 records = self.read_multi_line_file(
-                    "SYNTHETIC_BENE_MAPD_ENRLMT",
+                    SYNTHETIC_BENE_MAPD_ENRLMT,
                     False,
                     params,
                 )
@@ -343,7 +387,7 @@ class SampleGenerator:
                 return {} if not records else records[0]
             case MedicarePart.D:
                 records = self.read_multi_line_file(
-                    "SYNTHETIC_BENE_MAPD_ENRLMT",
+                    SYNTHETIC_BENE_MAPD_ENRLMT,
                     False,
                     params,
                 )
@@ -359,7 +403,7 @@ class SampleGenerator:
 
     def read_bene_map_d_rx(self, bene_map_d: dict[str, str]) -> dict[str, str] | None:
         records = self.read_multi_line_file(
-            "SYNTHETIC_BENE_MAPD_ENRLMT_RX",
+            SYNTHETIC_BENE_MAPD_ENRLMT_RX,
             False,
             [
                 Param("BENE_SK", bene_map_d["BENE_SK"]),
@@ -377,28 +421,28 @@ class SampleGenerator:
 
     def read_cntrct_pbp_num(self, cntrct_pmp_sk: str) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_CNTRCT_PBP_NUM",
+            SYNTHETIC_CNTRCT_PBP_NUM,
             False,
             [Param("CNTRCT_PBP_SK", cntrct_pmp_sk)],
         )
 
     def read_cntrct_pbp_cntct(self, cntrct_pmp_sk: str) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_CNTRCT_PBP_CNTCT",
+            SYNTHETIC_CNTRCT_PBP_CNTCT,
             False,
             [Param("CNTRCT_PBP_SK", cntrct_pmp_sk)],
         )
 
     def read_cntrct_pbp_sgmt(self, cntrct_pmp_sk: str) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_CNTRCT_PBP_SGMT",
+            SYNTHETIC_CNTRCT_PBP_SGMT,
             False,
             [Param("CNTRCT_PBP_SK", cntrct_pmp_sk)],
         )
 
     def read_bene_cmbnd_dual(self) -> dict[str, str] | None:
         return self.read_latest(
-            "SYNTHETIC_BENE_CMBND_DUAL_MDCR",
+            SYNTHETIC_BENE_CMBND_DUAL_MDCR,
             "BENE_MDCD_ELGBLTY_BGN_DT",
             [],
         )

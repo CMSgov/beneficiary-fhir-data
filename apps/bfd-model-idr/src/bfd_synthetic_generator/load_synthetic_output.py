@@ -18,56 +18,17 @@ import click
 import pandas as pd
 import tqdm
 from snowflake.snowpark import Column, DataFrame, Session, Table
-from snowflake.snowpark.functions import col, when_matched, when_not_matched  # pyright: ignore[reportUnknownVariableType]
-from snowflake.snowpark.functions import hash as snowpark_hash  # pyright: ignore[reportUnknownVariableType]
+from snowflake.snowpark.functions import (
+    col,
+    when_matched,  # pyright: ignore[reportUnknownVariableType]
+    when_not_matched,  # pyright: ignore[reportUnknownVariableType]
+)
+from snowflake.snowpark.functions import (
+    hash as snowpark_hash,  # pyright: ignore[reportUnknownVariableType]
+)
 from snowflake.snowpark.row import Row
 from snowflake.snowpark.table import WhenNotMatchedClause
 
-from bfd_synthetic_generator.constants import (
-    BENE_DUAL,
-    BENE_ENTLMT,
-    BENE_ENTLMT_RSN,
-    BENE_HSTRY,
-    BENE_LIS_CMBND,
-    BENE_MAPD_ENRLMT,
-    BENE_MAPD_ENRLMT_RX,
-    BENE_MBI_ID,
-    BENE_SK,
-    BENE_STUS,
-    BENE_TP,
-    BENE_XREF,
-    CLM,
-    CLM_DCMTN,
-    CLM_DT_SGNTR,
-    CLM_DT_SGNTR_SK,
-    CLM_FISS,
-    CLM_INSTNL,
-    CLM_LCTN_HSTRY,
-    CLM_LINE,
-    CLM_LINE_DCMTN,
-    CLM_LINE_FISS,
-    CLM_LINE_INSTNL,
-    CLM_LINE_MCS,
-    CLM_LINE_NUM,
-    CLM_LINE_PRFNL,
-    CLM_LINE_RX,
-    CLM_NUM_SK,
-    CLM_OCRNC_SGNTR_MBR,
-    CLM_OCRNC_SGNTR_SK,
-    CLM_PRFNL,
-    CLM_PROD,
-    CLM_RLT_COND_SGNTR_MBR,
-    CLM_RLT_COND_SGNTR_SK,
-    CLM_RLT_OCRNC_SGNTR_MBR,
-    CLM_RLT_OCRNC_SGNTR_SK,
-    CLM_TYPE_CD,
-    CLM_VAL,
-    CNTRCT_PBP_NUM,
-    GEO_BENE_SK,
-    MBI_NUM,
-    PRAUC,
-    PRVDR_HSTRY,
-)
 from bfd_synthetic_generator.id_generators import (
     MBI_ALPHABETS,
     RandomIdGenerator,
@@ -85,6 +46,53 @@ from bfd_synthetic_generator.schema_utils import (
     get_table_name_from_file_name,
 )
 from bfd_synthetic_generator.utils import parse_input
+from idr_common.columns import (
+    BENE_SK,
+    CLM_DT_SGNTR_SK,
+    CLM_LINE_NUM,
+    CLM_NUM_SK,
+    CLM_OCRNC_SGNTR_SK,
+    CLM_RLT_COND_SGNTR_SK,
+    CLM_RLT_OCRNC_SGNTR_SK,
+    CLM_TYPE_CD,
+    GEO_BENE_SK,
+    MBI_NUM,
+)
+from idr_common.synthetic_files import (
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR,
+    SYNTHETIC_BENE_CMBND_LIS,
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_BENE_MAPD_ENRLMT,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX,
+    SYNTHETIC_BENE_MBI_ID,
+    SYNTHETIC_BENE_MDCR_ENTLMT,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN,
+    SYNTHETIC_BENE_MDCR_STUS,
+    SYNTHETIC_BENE_TP,
+    SYNTHETIC_BENE_XREF,
+    SYNTHETIC_CLM,
+    SYNTHETIC_CLM_DCMTN,
+    SYNTHETIC_CLM_DT_SGNTR,
+    SYNTHETIC_CLM_FISS,
+    SYNTHETIC_CLM_INSTNL,
+    SYNTHETIC_CLM_LCTN_HSTRY,
+    SYNTHETIC_CLM_LINE,
+    SYNTHETIC_CLM_LINE_DCMTN,
+    SYNTHETIC_CLM_LINE_FISS,
+    SYNTHETIC_CLM_LINE_INSTNL,
+    SYNTHETIC_CLM_LINE_MCS,
+    SYNTHETIC_CLM_LINE_PRFNL,
+    SYNTHETIC_CLM_LINE_RX,
+    SYNTHETIC_CLM_OCRNC_SGNTR_MBR,
+    SYNTHETIC_CLM_PRFNL,
+    SYNTHETIC_CLM_PROD,
+    SYNTHETIC_CLM_RLT_COND_SGNTR_MBR,
+    SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR,
+    SYNTHETIC_CLM_VAL,
+    SYNTHETIC_CNTRCT_PBP_NUM,
+    SYNTHETIC_PRAUC,
+    SYNTHETIC_PRVDR_HSTRY,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -370,12 +378,12 @@ class CsvWriter(OutputDestinationWriter):
         if files is None:
             raise ValueError("CsvWriter.get_bene_sks requires the input files to read BENE_SK from")
         clm_bene_sks = (
-            [int(row[BENE_SK]) for row in files[CLM]]
+            [int(row[BENE_SK]) for row in files[SYNTHETIC_CLM]]
             if bene_sk_mode == BeneSkMode.CLM or bene_sk_mode == BeneSkMode.BOTH
             else []
         )
         bene_hstry_bene_sks = (
-            [int(row[BENE_SK]) for row in files[BENE_HSTRY]]
+            [int(row[BENE_SK]) for row in files[SYNTHETIC_BENE_HSTRY]]
             if bene_sk_mode == BeneSkMode.BENE_HSTRY or bene_sk_mode == BeneSkMode.BOTH
             else []
         )
@@ -406,7 +414,7 @@ class CsvWriter(OutputDestinationWriter):
                 },
                 loaded_from_file=True,
             )
-            for row in files[BENE_HSTRY]
+            for row in files[SYNTHETIC_BENE_HSTRY]
             if row.get("BENE_MBI_ID") and int(row["BENE_SK"]) in bene_sks
         ]
 
@@ -417,7 +425,7 @@ class CsvWriter(OutputDestinationWriter):
         files: dict[str, list[RowAdapter]],
     ) -> list[RowAdapter]:
         mbis = {row["BENE_MBI_ID"] for row in bene_sk_to_mbi}
-        return [row for row in files[PRAUC] if row[MBI_NUM] in mbis]
+        return [row for row in files[SYNTHETIC_PRAUC] if row[MBI_NUM] in mbis]
 
     @override
     def get_claims_batch(
@@ -524,9 +532,9 @@ class SnowflakeWriter(OutputDestinationWriter):
         files: dict[str, list[RowAdapter]] | None = None,
     ) -> Iterator[list[int]]:
         tables_by_mode = {
-            BeneSkMode.BENE_HSTRY: [BENE_HSTRY],
-            BeneSkMode.CLM: [CLM],
-            BeneSkMode.BOTH: [BENE_HSTRY, CLM],
+            BeneSkMode.BENE_HSTRY: [SYNTHETIC_BENE_HSTRY],
+            BeneSkMode.CLM: [SYNTHETIC_CLM],
+            BeneSkMode.BOTH: [SYNTHETIC_BENE_HSTRY, SYNTHETIC_CLM],
         }
         tables = tables_by_mode[bene_sk_mode]
         bene_sks_df = self._qualified_session_table(tables[0]).select("BENE_SK")
@@ -554,7 +562,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         files: dict[str, list[RowAdapter]],
     ) -> list[RowAdapter]:
         rows = (
-            self._qualified_session_table(BENE_HSTRY)
+            self._qualified_session_table(SYNTHETIC_BENE_HSTRY)
             .filter(col("BENE_SK").isin(bene_sks))  # pyright: ignore[reportUnknownMemberType]
             .select("BENE_SK", "BENE_MBI_ID", "IDR_LTST_TRANS_FLG")
             .collect()
@@ -580,11 +588,11 @@ class SnowflakeWriter(OutputDestinationWriter):
         table_names: list[str],
         files: dict[str, list[RowAdapter]],
     ) -> dict[str, list[RowAdapter]]:
-        bene_hstry_df = self._qualified_session_table(BENE_HSTRY).filter(
+        bene_hstry_df = self._qualified_session_table(SYNTHETIC_BENE_HSTRY).filter(
             col("BENE_SK").isin(bene_sks)  # pyright: ignore[reportUnknownMemberType]
         )
         result: dict[str, list[RowAdapter]] = {
-            BENE_HSTRY: [
+            SYNTHETIC_BENE_HSTRY: [
                 RowAdapter(_row_values(r), loaded_from_file=True) for r in bene_hstry_df.collect()
             ]
         }
@@ -623,7 +631,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         bene_df = self.session.create_dataframe([[b] for b in bene_sks], schema=["BENE_SK"])  # pyright: ignore[reportUnknownMemberType]
         bene_df.write.mode("overwrite").save_as_table(temp_table, table_type="transient")
         temp_keys_df = self.session.table(temp_table)  # pyright: ignore[reportUnknownMemberType]
-        clm_df = self._qualified_session_table(CLM).join(temp_keys_df, on="BENE_SK")  # pyright: ignore[reportUnknownMemberType]
+        clm_df = self._qualified_session_table(SYNTHETIC_CLM).join(temp_keys_df, on="BENE_SK")  # pyright: ignore[reportUnknownMemberType]
 
         key_dfs: dict[KeyRelation, Any] = {
             KeyRelation.FOUR_PART_KEY: clm_df.select(  # pyright: ignore[reportUnknownMemberType]
@@ -644,7 +652,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         }
 
         result: dict[str, list[RowAdapter]] = {}
-        result[CLM] = [
+        result[SYNTHETIC_CLM] = [
             RowAdapter(_row_values(row), loaded_from_file=True)
             for row in clm_df.to_local_iterator()
         ]
@@ -794,7 +802,7 @@ class SnowflakeWriter(OutputDestinationWriter):
         bene_df = self.session.create_dataframe([[m] for m in mbis], schema=["MBI_NUM"])  # pyright: ignore[reportUnknownMemberType]
         bene_df.write.mode("overwrite").save_as_table(temp_table, table_type="transient")
         rows = (
-            self._qualified_session_table(PRAUC)
+            self._qualified_session_table(SYNTHETIC_PRAUC)
             .join(self.session.table(temp_table), on="MBI_NUM")  # pyright: ignore[reportUnknownMemberType]
             .collect()
         )
@@ -836,46 +844,52 @@ class SnowflakeWriter(OutputDestinationWriter):
         if not truncate:
             # Get or set the min ben_sk
             existing_min_bene_sk = self._query_int(
-                f"SELECT MIN(BENE_SK) FROM {self.qualified_table(BENE_HSTRY)}"
+                f"SELECT MIN(BENE_SK) FROM {self.qualified_table(SYNTHETIC_BENE_HSTRY)}"
             )
             if existing_min_bene_sk is not None:
                 state.bene_sk_next = existing_min_bene_sk - 1
 
             # Get or set the max mbi
             existing_max_mbi = self._query_str(
-                f"SELECT MAX(BENE_MBI_ID) FROM {self.qualified_table(BENE_MBI_ID)}"
+                f"SELECT MAX(BENE_MBI_ID) FROM {self.qualified_table(SYNTHETIC_BENE_MBI_ID)}"
             )
             if existing_max_mbi is not None:
                 state.mbi_next = decode_identifier(existing_max_mbi, MBI_ALPHABETS) + 1
 
             # Get or set the max npi
             existing_max_npi = self._query_str(
-                f"SELECT MAX(PRVDR_NPI_NUM) FROM {self.qualified_table(PRVDR_HSTRY)}"
+                f"SELECT MAX(PRVDR_NPI_NUM) FROM {self.qualified_table(SYNTHETIC_PRVDR_HSTRY)}"
             )
             if existing_max_npi is not None:
                 state.npi_next = int(existing_max_npi[:9]) + 1
 
         _NUMERIC_FIELDS: dict[str, str] = {
-            "CNTRCT_PBP_SK": CNTRCT_PBP_NUM,
-            "CLM_UNIQ_ID": CLM,
-            "CLM_DT_SGNTR_SK": CLM_DT_SGNTR,
-            "GEO_BENE_SK": CLM,
-            "CLM_RLT_COND_SGNTR_SK": CLM_RLT_COND_SGNTR_MBR,
-            "CLM_OCRNC_SGNTR_SK": CLM_OCRNC_SGNTR_MBR,
-            "CLM_RLT_OCRNC_SGNTR_SK": CLM_RLT_OCRNC_SGNTR_MBR,
-            "BENE_PDP_ENRLMT_MMBR_ID_NUM": BENE_MAPD_ENRLMT_RX,
+            "CNTRCT_PBP_SK": SYNTHETIC_CNTRCT_PBP_NUM,
+            "CLM_UNIQ_ID": SYNTHETIC_CLM,
+            "CLM_DT_SGNTR_SK": SYNTHETIC_CLM_DT_SGNTR,
+            "GEO_BENE_SK": SYNTHETIC_CLM,
+            "CLM_RLT_COND_SGNTR_SK": SYNTHETIC_CLM_RLT_COND_SGNTR_MBR,
+            "CLM_OCRNC_SGNTR_SK": SYNTHETIC_CLM_OCRNC_SGNTR_MBR,
+            "CLM_RLT_OCRNC_SGNTR_SK": SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR,
+            "BENE_PDP_ENRLMT_MMBR_ID_NUM": SYNTHETIC_BENE_MAPD_ENRLMT_RX,
         }
 
         _TEXT_MULTIPART_FIELDS: dict[str, tuple[str, list[tuple[str, int]]]] = {
             "CLM_LINE_PMD_UNIQ_TRKNG_NUM": (
-                CLM_LINE,
+                SYNTHETIC_CLM_LINE,
                 [(string.ascii_uppercase + string.digits, 13)],
             ),
-            "CLM_CNTL_NUM": (CLM, [(string.digits, 14), (string.ascii_uppercase, 3)]),
-            "CLM_ORIG_CNTL_NUM": (CLM, [(string.digits, 14), (string.ascii_uppercase, 3)]),
-            "PRVDR_EMPLR_ID_NUM": (PRVDR_HSTRY, [(string.digits, 9)]),
-            "PRVDR_OSCAR_NUM": (PRVDR_HSTRY, [(string.digits, 6)]),
-            "CLM_PTNT_CNTL_NUM": (CLM_DCMTN, [(string.digits, 14), (string.ascii_uppercase, 3)]),
+            "CLM_CNTL_NUM": (SYNTHETIC_CLM, [(string.digits, 14), (string.ascii_uppercase, 3)]),
+            "CLM_ORIG_CNTL_NUM": (
+                SYNTHETIC_CLM,
+                [(string.digits, 14), (string.ascii_uppercase, 3)],
+            ),
+            "PRVDR_EMPLR_ID_NUM": (SYNTHETIC_PRVDR_HSTRY, [(string.digits, 9)]),
+            "PRVDR_OSCAR_NUM": (SYNTHETIC_PRVDR_HSTRY, [(string.digits, 6)]),
+            "CLM_PTNT_CNTL_NUM": (
+                SYNTHETIC_CLM_DCMTN,
+                [(string.digits, 14), (string.ascii_uppercase, 3)],
+            ),
         }
 
         # Get or set the min numeric ids
@@ -917,7 +931,7 @@ class SnowflakeWriter(OutputDestinationWriter):
                     CLM_DT_SGNTR_SK,
                     GEO_BENE_SK,
                     MAX(CLM_NUM_SK) AS MAX_CLM_NUM_SK
-                FROM {self.qualified_table(CLM)}
+                FROM {self.qualified_table(SYNTHETIC_CLM)}
                 GROUP BY
                     CLM_TYPE_CD,
                     CLM_DT_SGNTR_SK,
@@ -960,33 +974,33 @@ class KeyRelation(StrEnum):
 
 
 _TABLE_RELATIONS: dict[str, KeyRelation] = {
-    BENE_MBI_ID: KeyRelation.BENE_MBI_ID,
-    BENE_STUS: KeyRelation.BENE_SK,
-    BENE_ENTLMT_RSN: KeyRelation.BENE_SK,
-    BENE_ENTLMT: KeyRelation.BENE_SK,
-    BENE_TP: KeyRelation.BENE_SK,
-    BENE_XREF: KeyRelation.BENE_SK,
-    BENE_DUAL: KeyRelation.BENE_SK,
-    BENE_MAPD_ENRLMT: KeyRelation.BENE_SK,
-    BENE_MAPD_ENRLMT_RX: KeyRelation.BENE_SK,
-    BENE_LIS_CMBND: KeyRelation.BENE_SK,
-    CLM: KeyRelation.BENE_SK,
-    CLM_DT_SGNTR: KeyRelation.CLM_DT_SGNTR_SK,
-    CLM_DCMTN: KeyRelation.FOUR_PART_KEY,
-    CLM_FISS: KeyRelation.FOUR_PART_KEY,
-    CLM_INSTNL: KeyRelation.FOUR_PART_KEY,
-    CLM_VAL: KeyRelation.FOUR_PART_KEY,
-    CLM_PROD: KeyRelation.FOUR_PART_KEY,
-    CLM_PRFNL: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE_INSTNL: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE_PRFNL: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE_DCMTN: KeyRelation.FOUR_PART_KEY,
-    CLM_LCTN_HSTRY: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE_RX: KeyRelation.CLM_UNIQ_ID,
-    CLM_RLT_COND_SGNTR_MBR: KeyRelation.CLM_RLT_COND_SGNTR_SK,
-    CLM_OCRNC_SGNTR_MBR: KeyRelation.CLM_OCRNC_SGNTR_SK,
-    CLM_RLT_OCRNC_SGNTR_MBR: KeyRelation.CLM_RLT_OCRNC_SGNTR_SK,
-    CLM_LINE_MCS: KeyRelation.FOUR_PART_KEY,
-    CLM_LINE_FISS: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_BENE_MBI_ID: KeyRelation.BENE_MBI_ID,
+    SYNTHETIC_BENE_MDCR_STUS: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_MDCR_ENTLMT: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_TP: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_XREF: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_MAPD_ENRLMT: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX: KeyRelation.BENE_SK,
+    SYNTHETIC_BENE_CMBND_LIS: KeyRelation.BENE_SK,
+    SYNTHETIC_CLM: KeyRelation.BENE_SK,
+    SYNTHETIC_CLM_DT_SGNTR: KeyRelation.CLM_DT_SGNTR_SK,
+    SYNTHETIC_CLM_DCMTN: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_FISS: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_INSTNL: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_VAL: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_PROD: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_PRFNL: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE_INSTNL: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE_PRFNL: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE_DCMTN: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LCTN_HSTRY: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE_RX: KeyRelation.CLM_UNIQ_ID,
+    SYNTHETIC_CLM_RLT_COND_SGNTR_MBR: KeyRelation.CLM_RLT_COND_SGNTR_SK,
+    SYNTHETIC_CLM_OCRNC_SGNTR_MBR: KeyRelation.CLM_OCRNC_SGNTR_SK,
+    SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR: KeyRelation.CLM_RLT_OCRNC_SGNTR_SK,
+    SYNTHETIC_CLM_LINE_MCS: KeyRelation.FOUR_PART_KEY,
+    SYNTHETIC_CLM_LINE_FISS: KeyRelation.FOUR_PART_KEY,
 }

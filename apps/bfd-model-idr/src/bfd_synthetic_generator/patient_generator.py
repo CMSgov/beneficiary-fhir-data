@@ -12,21 +12,6 @@ import click
 import tqdm
 from faker import Faker
 
-from bfd_synthetic_generator.constants import (
-    BENE_DUAL,
-    BENE_ENTLMT,
-    BENE_ENTLMT_RSN,
-    BENE_HSTRY,
-    BENE_LIS_CMBND,
-    BENE_MAPD_ENRLMT,
-    BENE_MAPD_ENRLMT_RX,
-    BENE_MBI_ID,
-    BENE_STUS,
-    BENE_TP,
-    BENE_XREF,
-    CNTRCT_PBP_CNTCT,
-    CNTRCT_PBP_NUM,
-)
 from bfd_synthetic_generator.generator_util import (
     GeneratorUtil,
     output_table_contains_by_bene_sk,
@@ -40,6 +25,21 @@ from bfd_synthetic_generator.load_synthetic_output import (
 )
 from bfd_synthetic_generator.row_adapter import RowAdapter
 from bfd_synthetic_generator.shared_options import common_options, ensure_directory_exists
+from idr_common.synthetic_files import (
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR,
+    SYNTHETIC_BENE_CMBND_LIS,
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_BENE_MAPD_ENRLMT,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX,
+    SYNTHETIC_BENE_MBI_ID,
+    SYNTHETIC_BENE_MDCR_ENTLMT,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN,
+    SYNTHETIC_BENE_MDCR_STUS,
+    SYNTHETIC_BENE_TP,
+    SYNTHETIC_BENE_XREF,
+    SYNTHETIC_CNTRCT_PBP_CNTCT,
+    SYNTHETIC_CNTRCT_PBP_NUM,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -64,22 +64,26 @@ available_family_names = ["Erdapfel", "Heeler", "Coffee", "Jones", "Smith", "She
 
 # NOTE: Add a table here if it's keyed by BENE_SK.
 PATIENT_TABLES: tuple[str, ...] = (
-    BENE_MBI_ID,
-    BENE_STUS,
-    BENE_ENTLMT_RSN,
-    BENE_ENTLMT,
-    BENE_TP,
-    BENE_XREF,
-    BENE_DUAL,
-    BENE_MAPD_ENRLMT,
-    BENE_MAPD_ENRLMT_RX,
-    BENE_LIS_CMBND,
+    SYNTHETIC_BENE_MBI_ID,
+    SYNTHETIC_BENE_MDCR_STUS,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN,
+    SYNTHETIC_BENE_MDCR_ENTLMT,
+    SYNTHETIC_BENE_TP,
+    SYNTHETIC_BENE_XREF,
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR,
+    SYNTHETIC_BENE_MAPD_ENRLMT,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX,
+    SYNTHETIC_BENE_CMBND_LIS,
 )
 # NOTE: Add a table here if it's a reference table that needs to be loaded up front before patient
 # batching begins. For example, if regenerating CSV files then BENE_HSTRY is needed for
 # BENE_SK lookups. You can also add a table here if it's standalone like CNTRCT_PBP_NUM
 # and CNTRCT_PBP_CNTCT so they're independent of batching since they're a fixed amount.
-DEPENDENCY_TABLES: tuple[str, ...] = (BENE_HSTRY, CNTRCT_PBP_NUM, CNTRCT_PBP_CNTCT)
+DEPENDENCY_TABLES: tuple[str, ...] = (
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_CNTRCT_PBP_NUM,
+    SYNTHETIC_CNTRCT_PBP_CNTCT,
+)
 
 
 def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[RowAdapter]]) -> None:
@@ -87,7 +91,7 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
     # to ensure existing rows remain idempotent in the output whilst allowing new fields to be added
     logger.info("Regenerating/updating %s...", ", ".join(k for k, v in files.items() if v))
 
-    for bene_mbi_id_row in files[BENE_MBI_ID]:
+    for bene_mbi_id_row in files[SYNTHETIC_BENE_MBI_ID]:
         # BENE_MBI_ID is a special case in that its generation function mutates both its own output
         # table and the BENE_HSTRY table. The function has special case logic (a hack) to handle the
         # regeneration case so that only the BENE_MBI_ID table is mutated here. This is also why the
@@ -97,7 +101,7 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             patient=RowAdapter({}), num_mbis=1, initial_mbi_obj=bene_mbi_id_row
         )
 
-    for bene_stus_row in files[BENE_STUS]:
+    for bene_stus_row in files[SYNTHETIC_BENE_MDCR_STUS]:
         generator.generate_bene_stus(
             stus_row=bene_stus_row,
             medicare_start_date=bene_stus_row["MDCR_STUS_BGN_DT"],
@@ -105,14 +109,14 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             mdcr_stus_cd=bene_stus_row["BENE_MDCR_STUS_CD"],
         )
 
-    for bene_entlmt_rsn_row in files[BENE_ENTLMT_RSN]:
+    for bene_entlmt_rsn_row in files[SYNTHETIC_BENE_MDCR_ENTLMT_RSN]:
         generator.generate_bene_entlmnt_rsn(
             rsn_row=bene_entlmt_rsn_row,
             medicare_start_date=bene_entlmt_rsn_row["BENE_RNG_BGN_DT"],
             medicare_end_date=bene_entlmt_rsn_row["BENE_RNG_END_DT"],
         )
 
-    for bene_entlmt_row in files[BENE_ENTLMT]:
+    for bene_entlmt_row in files[SYNTHETIC_BENE_MDCR_ENTLMT]:
         generator.generate_bene_entlmt(
             entlmt_row=bene_entlmt_row,
             medicare_start_date=bene_entlmt_row["BENE_RNG_BGN_DT"],
@@ -120,7 +124,7 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             coverage_type=bene_entlmt_row["BENE_MDCR_ENTLMT_TYPE_CD"],
         )
 
-    for bene_tp_row in files[BENE_TP]:
+    for bene_tp_row in files[SYNTHETIC_BENE_TP]:
         generator.generate_bene_tp(
             tp_row=bene_tp_row,
             medicare_start_date=bene_tp_row["BENE_RNG_BGN_DT"],
@@ -129,7 +133,7 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             coverage_type=bene_tp_row["BENE_TP_TYPE_CD"],
         )
 
-    for bene_dual_row in files[BENE_DUAL]:
+    for bene_dual_row in files[SYNTHETIC_BENE_CMBND_DUAL_MDCR]:
         generator.generate_bene_dual(
             dual_row=bene_dual_row,
             dual_start_date=bene_dual_row["BENE_MDCD_ELGBLTY_BGN_DT"],
@@ -139,10 +143,10 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             medicaid_state_cd=bene_dual_row["GEO_USPS_STATE_CD"],
         )
 
-    for bene_mapd_enrlmt_row in files[BENE_MAPD_ENRLMT]:
+    for bene_mapd_enrlmt_row in files[SYNTHETIC_BENE_MAPD_ENRLMT]:
         generator.generate_bene_mapd_enrlmt(enrollment_row=bene_mapd_enrlmt_row)
 
-    for bene_mapd_enrlmt_rx_row in files[BENE_MAPD_ENRLMT_RX]:
+    for bene_mapd_enrlmt_rx_row in files[SYNTHETIC_BENE_MAPD_ENRLMT_RX]:
         generator.generate_bene_mapd_enrlmt_rx(
             rx_row=bene_mapd_enrlmt_rx_row,
             contract_pbp_sk=bene_mapd_enrlmt_rx_row["CNTRCT_PBP_SK"],
@@ -150,10 +154,10 @@ def regenerate_static_tables(generator: GeneratorUtil, files: dict[str, list[Row
             pbp_num=bene_mapd_enrlmt_rx_row["BENE_PBP_NUM"],
         )
 
-    for bene_lis_row in files[BENE_LIS_CMBND]:
+    for bene_lis_row in files[SYNTHETIC_BENE_CMBND_LIS]:
         generator.generate_bene_lis_cmbnd(lis_row=bene_lis_row)
 
-    for patient_xref_row in files[BENE_XREF]:
+    for patient_xref_row in files[SYNTHETIC_BENE_XREF]:
         generator.generate_bene_xref(
             bene_xref=patient_xref_row,
             new_bene_sk=patient_xref_row["BENE_SK"],
@@ -185,8 +189,8 @@ def _get_existing_patient_batches(
         existing = writer.get_patient_batch(bene_sks, patient_tables, files)
         regenerate_static_tables(generator, existing)
 
-        mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[BENE_MBI_ID]}
-        yield existing[BENE_HSTRY], mbi_id_rows
+        mbi_id_rows = {row["BENE_MBI_ID"]: row.kv for row in existing[SYNTHETIC_BENE_MBI_ID]}
+        yield existing[SYNTHETIC_BENE_HSTRY], mbi_id_rows
 
 
 def load_inputs(
@@ -215,7 +219,7 @@ def load_inputs(
     _generate_contracts(generator, writer, dependency_files)
 
     # BENE_HSTRY is needed in files for BENE_SK lookup and batching for the CSV flow only
-    files[BENE_HSTRY] = dependency_files[BENE_HSTRY]
+    files[SYNTHETIC_BENE_HSTRY] = dependency_files[SYNTHETIC_BENE_HSTRY]
 
     generate_only_new_patients = patients > 0 and (truncate or not paths)
     # In the regeneration flow, we want to be able to support adding new patient rows on top of the
@@ -296,7 +300,7 @@ def _generate_patients_batch(
 
             if not output_table_contains_by_bene_sk(
                 table=generator.bene_mapd_enrlmt,
-                for_file=BENE_MAPD_ENRLMT,
+                for_file=SYNTHETIC_BENE_MAPD_ENRLMT,
                 bene_sk=patient["BENE_SK"],
             ):
                 contract_pbp_sk, contract_num, pbp_num = generator.generate_bene_mapd_enrlmt(
@@ -314,7 +318,7 @@ def _generate_patients_batch(
             # any of those are true
             if probability(0.5) and not output_table_contains_by_bene_sk(
                 table=generator.bene_lis_cmbnd,
-                for_file=BENE_LIS_CMBND,
+                for_file=SYNTHETIC_BENE_CMBND_LIS,
                 bene_sk=patient["BENE_SK"],
             ):
                 generator.generate_bene_lis_cmbnd(RowAdapter(initial_kv_template.copy()))
@@ -372,18 +376,18 @@ def _generate_contracts(
     files: dict[str, list[RowAdapter]],
     amount: int = 10,
 ) -> None:
-    existing_contracts = writer.get_rows(CNTRCT_PBP_NUM, files)
-    existing_contacts = writer.get_rows(CNTRCT_PBP_CNTCT, files)
+    existing_contracts = writer.get_rows(SYNTHETIC_CNTRCT_PBP_NUM, files)
+    existing_contacts = writer.get_rows(SYNTHETIC_CNTRCT_PBP_CNTCT, files)
     contract_pbp_nums, contract_pbp_contacts = generator.gen_contract_plan(
         amount=amount,
         init_contract_pbp_nums=existing_contracts,
         init_contract_pbp_contacts=existing_contacts,
     )
-    generator.export_table(contract_pbp_nums, CNTRCT_PBP_NUM, writer=writer)
+    generator.export_table(contract_pbp_nums, SYNTHETIC_CNTRCT_PBP_NUM, writer=writer)
 
     generator.export_table(
         contract_pbp_contacts,
-        CNTRCT_PBP_CNTCT,
+        SYNTHETIC_CNTRCT_PBP_CNTCT,
         writer=writer,
     )
 
@@ -438,8 +442,8 @@ def main(
                 [str(p) for p in paths]
                 if paths
                 else [
-                    str(out_dir / f"{BENE_HSTRY}.csv"),
-                    str(out_dir / f"{CNTRCT_PBP_NUM}.csv"),
+                    str(out_dir / f"{SYNTHETIC_BENE_HSTRY}.csv"),
+                    str(out_dir / f"{SYNTHETIC_CNTRCT_PBP_NUM}.csv"),
                 ]
             )
 

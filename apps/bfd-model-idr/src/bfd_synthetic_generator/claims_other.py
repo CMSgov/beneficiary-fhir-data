@@ -5,8 +5,8 @@ from typing import Any
 import pandas as pd
 from faker import Faker
 
-from bfd_synthetic_generator import constants as f
-from bfd_synthetic_generator.claims_static import (
+import idr_common.columns as f
+from bfd_synthetic_generator.claim_reference_data import (
     AVAILABLE_FAMILY_NAMES,
     AVAILABLE_GIVEN_NAMES,
     AVAILABLE_PROVIDER_LEGAL_NAMES,

@@ -3,7 +3,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from idr_model.claim_type_codes import (
+from idr_common import columns as f
+from idr_common.claim_type_codes import (
     ADJUDICATED_PROFESSIONAL_CARRIER_NCH_CDS,
     ADJUDICATED_PROFESSIONAL_DME_NCH_CDS,
     ADJUDICATED_PROFESSIONAL_NCH_CDS,
@@ -20,6 +21,23 @@ from idr_model.claim_type_codes import (
     PHARMACY_CDS,
     VMS_SS_CDS,
 )
+from idr_common.synthetic_files import (
+    SYNTHETIC_CLM,
+    SYNTHETIC_CLM_DCMTN,
+    SYNTHETIC_CLM_DT_SGNTR,
+    SYNTHETIC_CLM_INSTNL,
+    SYNTHETIC_CLM_LCTN_HSTRY,
+    SYNTHETIC_CLM_LINE_FISS,
+    SYNTHETIC_CLM_LINE_INSTNL,
+    SYNTHETIC_CLM_LINE_MCS,
+    SYNTHETIC_CLM_LINE_PRFNL,
+    SYNTHETIC_CLM_LINE_RX,
+    SYNTHETIC_CLM_PRFNL,
+    SYNTHETIC_CLM_PROD,
+    SYNTHETIC_CLM_VAL,
+    SYNTHETIC_CNTRCT_PBP_NUM,
+    SYNTHETIC_PRVDR_HSTRY,
+)
 
 from .clm_line import ClmLineBuilder
 from .param import Param
@@ -31,206 +49,206 @@ from .util import (
 )
 
 CLM_COL = [
-    "CLM_FINL_ACTN_IND",
-    "BENE_SK",
-    "CLM_TYPE_CD",
-    "CLM_UNIQ_ID",
-    "CLM_CNTL_NUM",
-    "CLM_FROM_DT",
-    "CLM_THRU_DT",
-    "CLM_EFCTV_DT",
-    "CLM_SRC_ID",
-    "META_SRC_SK",
-    "PRVDR_BLG_PRVDR_NPI_NUM",
-    "CLM_ORIG_CNTL_NUM",
-    "CLM_SRVC_PRVDR_GNRC_ID_NUM",
-    "CLM_PD_DT",
-    "CLM_PRSBNG_PRVDR_GNRC_ID_NUM",
-    "PRVDR_PRSBNG_ID_QLFYR_CD",
-    "CLM_BENE_PMT_AMT",
-    "CLM_OTHR_TP_PD_AMT",
-    "PRVDR_SRVC_ID_QLFYR_CD",
-    "CLM_MDCR_DDCTBL_AMT",
-    "CLM_PMT_AMT",
-    "CLM_PRVDR_PMT_AMT",
-    "CLM_SBMT_CHRG_AMT",
-    "CLM_MDCR_COINSRNC_AMT",
-    "CLM_NCVRD_CHRG_AMT",
-    "CLM_BLOOD_LBLTY_AMT",
-    "CLM_BLG_PRVDR_OSCAR_NUM",
-    "CLM_RFRG_PRVDR_PIN_NUM",
-    "CLM_ALOWD_CHRG_AMT",
-    "CLM_BENE_PMT_COINSRNC_AMT",
-    "PRVDR_RNDRNG_PRVDR_NPI_NUM",
-    "CLM_BILL_FAC_TYPE_CD",
-    "CLM_BILL_CLSFCTN_CD",
-    "CLM_BILL_FREQ_CD",
-    "CLM_BLOOD_PT_FRNSH_QTY",
-    "CLM_NCH_PRMRY_PYR_CD",
-    "CLM_QUERY_CD",
-    "CLM_IDR_LD_DT",
-    "CLM_CNTRCTR_NUM",
-    "CLM_ADJSTMT_TYPE_CD",
-    "CLM_DISP_CD",
-    "CLM_PRVDR_RMNG_DUE_AMT",
-    "CLM_BLG_PRVDR_ZIP5_CD",
-    "GEO_BLG_SSA_STATE_CD",
-    "CLM_BLG_PRVDR_TAX_NUM",
-    "PRVDR_ATNDG_PRVDR_NPI_NUM",
-    "PRVDR_OPRTG_PRVDR_NPI_NUM",
-    "PRVDR_OTHR_PRVDR_NPI_NUM",
-    "CLM_OTHR_PRVDR_NPI_NUM",
-    "CLM_RNDRG_PRVDR_NPI_NUM",
-    "CLM_BLOOD_CHRG_AMT",
-    "CLM_BLOOD_NCVRD_CHRG_AMT",
-    "CLM_COB_PTNT_RESP_AMT",
-    "CLM_PRVDR_INTRST_PD_AMT",
-    "CLM_PRVDR_OTAF_AMT",
-    "CLM_BNFT_ENHNCMT_1_CD",
-    "CLM_BNFT_ENHNCMT_2_CD",
-    "CLM_BNFT_ENHNCMT_3_CD",
-    "CLM_BNFT_ENHNCMT_4_CD",
-    "CLM_BNFT_ENHNCMT_5_CD",
-    "CLM_ACO_CARE_MGMT_HCBS_SW",
-    "CLM_TOT_CNTRCTL_AMT",
-    "CLM_ATNDG_FED_PRVDR_SPCLTY_CD",
-    "CLM_RLT_COND_SGNTR_SK",
-    "CLM_SBMT_FRMT_CD",
-    "CLM_SBMTR_CNTRCT_NUM",
-    "CLM_SBMTR_CNTRCT_PBP_NUM",
-    "CLM_DT_SGNTR_SK",
-    "CLM_PD_STUS_CD",
-    "CLM_RIC_CD",
-    "CLM_BENE_PD_AMT",
+    f.CLM_FINL_ACTN_IND,
+    f.BENE_SK,
+    f.CLM_TYPE_CD,
+    f.CLM_UNIQ_ID,
+    f.CLM_CNTL_NUM,
+    f.CLM_FROM_DT,
+    f.CLM_THRU_DT,
+    f.CLM_EFCTV_DT,
+    f.CLM_SRC_ID,
+    f.META_SRC_SK,
+    f.PRVDR_BLG_PRVDR_NPI_NUM,
+    f.CLM_ORIG_CNTL_NUM,
+    f.CLM_SRVC_PRVDR_GNRC_ID_NUM,
+    f.CLM_PD_DT,
+    f.CLM_PRSBNG_PRVDR_GNRC_ID_NUM,
+    f.PRVDR_PRSBNG_ID_QLFYR_CD,
+    f.CLM_BENE_PMT_AMT,
+    f.CLM_OTHR_TP_PD_AMT,
+    f.PRVDR_SRVC_ID_QLFYR_CD,
+    f.CLM_MDCR_DDCTBL_AMT,
+    f.CLM_PMT_AMT,
+    f.CLM_PRVDR_PMT_AMT,
+    f.CLM_SBMT_CHRG_AMT,
+    f.CLM_MDCR_COINSRNC_AMT,
+    f.CLM_NCVRD_CHRG_AMT,
+    f.CLM_BLOOD_LBLTY_AMT,
+    f.CLM_BLG_PRVDR_OSCAR_NUM,
+    f.CLM_RFRG_PRVDR_PIN_NUM,
+    f.CLM_ALOWD_CHRG_AMT,
+    f.CLM_BENE_PMT_COINSRNC_AMT,
+    f.PRVDR_RNDRNG_PRVDR_NPI_NUM,
+    f.CLM_BILL_FAC_TYPE_CD,
+    f.CLM_BILL_CLSFCTN_CD,
+    f.CLM_BILL_FREQ_CD,
+    f.CLM_BLOOD_PT_FRNSH_QTY,
+    f.CLM_NCH_PRMRY_PYR_CD,
+    f.CLM_QUERY_CD,
+    f.CLM_IDR_LD_DT,
+    f.CLM_CNTRCTR_NUM,
+    f.CLM_ADJSTMT_TYPE_CD,
+    f.CLM_DISP_CD,
+    f.CLM_PRVDR_RMNG_DUE_AMT,
+    f.CLM_BLG_PRVDR_ZIP5_CD,
+    f.GEO_BLG_SSA_STATE_CD,
+    f.CLM_BLG_PRVDR_TAX_NUM,
+    f.PRVDR_ATNDG_PRVDR_NPI_NUM,
+    f.PRVDR_OPRTG_PRVDR_NPI_NUM,
+    f.PRVDR_OTHR_PRVDR_NPI_NUM,
+    f.CLM_OTHR_PRVDR_NPI_NUM,
+    f.CLM_RNDRG_PRVDR_NPI_NUM,
+    f.CLM_BLOOD_CHRG_AMT,
+    f.CLM_BLOOD_NCVRD_CHRG_AMT,
+    f.CLM_COB_PTNT_RESP_AMT,
+    f.CLM_PRVDR_INTRST_PD_AMT,
+    f.CLM_PRVDR_OTAF_AMT,
+    f.CLM_BNFT_ENHNCMT_1_CD,
+    f.CLM_BNFT_ENHNCMT_2_CD,
+    f.CLM_BNFT_ENHNCMT_3_CD,
+    f.CLM_BNFT_ENHNCMT_4_CD,
+    f.CLM_BNFT_ENHNCMT_5_CD,
+    f.CLM_ACO_CARE_MGMT_HCBS_SW,
+    f.CLM_TOT_CNTRCTL_AMT,
+    f.CLM_ATNDG_FED_PRVDR_SPCLTY_CD,
+    f.CLM_RLT_COND_SGNTR_SK,
+    f.CLM_SBMT_FRMT_CD,
+    f.CLM_SBMTR_CNTRCT_NUM,
+    f.CLM_SBMTR_CNTRCT_PBP_NUM,
+    f.CLM_DT_SGNTR_SK,
+    f.CLM_PD_STUS_CD,
+    f.CLM_RIC_CD,
+    f.CLM_BENE_PD_AMT,
 ]
 
-PROV_COL = ["PRVDR_LAST_NAME"]
+PROV_COL = [f.PRVDR_LAST_NAME]
 
 DIAG_COL = [
-    "CLM_VAL_SQNC_NUM",
-    "CLM_DGNS_CD",
-    "CLM_DGNS_PRCDR_ICD_IND",
-    "CLM_PROD_TYPE_CD",
-    "CLM_POA_IND",
+    f.CLM_VAL_SQNC_NUM,
+    f.CLM_DGNS_CD,
+    f.CLM_DGNS_PRCDR_ICD_IND,
+    f.CLM_PROD_TYPE_CD,
+    f.CLM_POA_IND,
 ]
 
 PROF_COMP_COL = [
-    "CLM_PRVDR_ACNT_RCVBL_OFST_AMT",
-    "CLM_MDCR_PRFNL_PRMRY_PYR_AMT",
-    "CLM_AUDT_TRL_STUS_CD",
-    "CLM_CARR_PMT_DNL_CD",
-    "CLM_MDCR_PRFNL_PRVDR_ASGNMT_SW",
-    "CLM_CLNCL_TRIL_NUM",
+    f.CLM_PRVDR_ACNT_RCVBL_OFST_AMT,
+    f.CLM_MDCR_PRFNL_PRMRY_PYR_AMT,
+    f.CLM_AUDT_TRL_STUS_CD,
+    f.CLM_CARR_PMT_DNL_CD,
+    f.CLM_MDCR_PRFNL_PRVDR_ASGNMT_SW,
+    f.CLM_CLNCL_TRIL_NUM,
 ]
 
 SIG_LINE_COL = [
-    "CLM_SUBMSN_DT",
-    "CLM_NCH_WKLY_PROC_DT",
-    "CLM_CMS_PROC_DT",
-    "CLM_ACTV_CARE_FROM_DT",
-    "CLM_DSCHRG_DT",
-    "CLM_MDCR_EXHSTD_DT",
-    "CLM_NCVRD_FROM_DT",
-    "CLM_NCVRD_THRU_DT",
-    "CLM_ACTV_CARE_THRU_DT",
-    "CLM_QLFY_STAY_FROM_DT",
-    "CLM_QLFY_STAY_THRU_DT",
-    "CLM_DT_SGNTR_SK",
+    f.CLM_SUBMSN_DT,
+    f.CLM_NCH_WKLY_PROC_DT,
+    f.CLM_CMS_PROC_DT,
+    f.CLM_ACTV_CARE_FROM_DT,
+    f.CLM_DSCHRG_DT,
+    f.CLM_MDCR_EXHSTD_DT,
+    f.CLM_NCVRD_FROM_DT,
+    f.CLM_NCVRD_THRU_DT,
+    f.CLM_ACTV_CARE_THRU_DT,
+    f.CLM_QLFY_STAY_FROM_DT,
+    f.CLM_QLFY_STAY_THRU_DT,
+    f.CLM_DT_SGNTR_SK,
 ]
 
 DCSTN_COL = [
-    "CLM_NRLN_RIC_CD",
+    f.CLM_NRLN_RIC_CD,
 ]
 
-LCTN_COL = ["CLM_AUDT_TRL_STUS_CD"]
+LCTN_COL = [f.CLM_AUDT_TRL_STUS_CD]
 
-CTN_PBP_COL = ["CNTRCT_PBP_NAME"]
+CTN_PBP_COL = [f.CNTRCT_PBP_NAME]
 
 INST_COL = [
-    "CLM_MDCR_HHA_TOT_VISIT_CNT",
-    "CLM_MDCR_HOSPC_PRD_CNT",
-    "CLM_MDCR_INSTNL_PRMRY_PYR_AMT",
-    "CLM_MDCR_IP_LRD_USE_CNT",
-    "CLM_INSTNL_PER_DIEM_AMT",
-    "CLM_INSTNL_CVRD_DAY_CNT",
-    "CLM_HIPPS_UNCOMPD_CARE_AMT",
-    "CLM_MDCR_IP_PPS_DSPRPRTNT_AMT",
-    "CLM_MDCR_IP_PPS_DRG_WT_NUM",
-    "CLM_INSTNL_MDCR_COINS_DAY_CNT",
-    "CLM_INSTNL_NCVRD_DAY_CNT",
-    "CLM_MDCR_IP_PPS_EXCPTN_AMT",
-    "CLM_MDCR_IP_PPS_CPTL_FSP_AMT",
-    "CLM_MDCR_IP_PPS_CPTL_IME_AMT",
-    "CLM_MDCR_IP_PPS_OUTLIER_AMT",
-    "CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT",
-    "CLM_MDCR_IP_PPS_CPTL_TOT_AMT",
-    "CLM_INSTNL_DRG_OUTLIER_AMT",
-    "CLM_INSTNL_PRFNL_AMT",
-    "CLM_FINL_STDZD_PYMT_AMT",
-    "CLM_HAC_RDCTN_PYMT_AMT",
-    "CLM_HIPPS_MODEL_BNDLD_PMT_AMT",
-    "CLM_HIPPS_READMSN_RDCTN_AMT",
-    "CLM_HIPPS_VBP_AMT",
-    "CLM_MDCR_IP_1ST_YR_RATE_AMT",
-    "CLM_MDCR_IP_SCND_YR_RATE_AMT",
-    "CLM_PPS_MD_WVR_STDZD_VAL_AMT",
-    "CLM_SITE_NTRL_CST_BSD_PYMT_AMT",
-    "CLM_SITE_NTRL_IP_PPS_PYMT_AMT",
-    "CLM_SS_OUTLIER_STD_PYMT_AMT",
-    "DGNS_DRG_CD",
-    "CLM_ADMSN_TYPE_CD",
-    "BENE_PTNT_STUS_CD",
-    "CLM_MDCR_INSTNL_MCO_PD_SW",
-    "CLM_ADMSN_SRC_CD",
-    "CLM_PPS_IND_CD",
-    "CLM_HHA_LUP_IND_CD",
-    "CLM_HHA_RFRL_CD",
-    "DGNS_DRG_OUTLIER_CD",
-    "CLM_MDCR_NPMT_RSN_CD",
-    "CLM_FI_ACTN_CD",
-    "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-    "CLM_OP_SRVC_TYPE_CD",
-    "CLM_MDCR_INSTNL_BENE_PD_AMT",
-    "CLM_INSTNL_LOW_VOL_PMT_AMT",
+    f.CLM_MDCR_HHA_TOT_VISIT_CNT,
+    f.CLM_MDCR_HOSPC_PRD_CNT,
+    f.CLM_MDCR_INSTNL_PRMRY_PYR_AMT,
+    f.CLM_MDCR_IP_LRD_USE_CNT,
+    f.CLM_INSTNL_PER_DIEM_AMT,
+    f.CLM_INSTNL_CVRD_DAY_CNT,
+    f.CLM_HIPPS_UNCOMPD_CARE_AMT,
+    f.CLM_MDCR_IP_PPS_DSPRPRTNT_AMT,
+    f.CLM_MDCR_IP_PPS_DRG_WT_NUM,
+    f.CLM_INSTNL_MDCR_COINS_DAY_CNT,
+    f.CLM_INSTNL_NCVRD_DAY_CNT,
+    f.CLM_MDCR_IP_PPS_EXCPTN_AMT,
+    f.CLM_MDCR_IP_PPS_CPTL_FSP_AMT,
+    f.CLM_MDCR_IP_PPS_CPTL_IME_AMT,
+    f.CLM_MDCR_IP_PPS_OUTLIER_AMT,
+    f.CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT,
+    f.CLM_MDCR_IP_PPS_CPTL_TOT_AMT,
+    f.CLM_INSTNL_DRG_OUTLIER_AMT,
+    f.CLM_INSTNL_PRFNL_AMT,
+    f.CLM_FINL_STDZD_PYMT_AMT,
+    f.CLM_HAC_RDCTN_PYMT_AMT,
+    f.CLM_HIPPS_MODEL_BNDLD_PMT_AMT,
+    f.CLM_HIPPS_READMSN_RDCTN_AMT,
+    f.CLM_HIPPS_VBP_AMT,
+    f.CLM_MDCR_IP_1ST_YR_RATE_AMT,
+    f.CLM_MDCR_IP_SCND_YR_RATE_AMT,
+    f.CLM_PPS_MD_WVR_STDZD_VAL_AMT,
+    f.CLM_SITE_NTRL_CST_BSD_PYMT_AMT,
+    f.CLM_SITE_NTRL_IP_PPS_PYMT_AMT,
+    f.CLM_SS_OUTLIER_STD_PYMT_AMT,
+    f.DGNS_DRG_CD,
+    f.CLM_ADMSN_TYPE_CD,
+    f.BENE_PTNT_STUS_CD,
+    f.CLM_MDCR_INSTNL_MCO_PD_SW,
+    f.CLM_ADMSN_SRC_CD,
+    f.CLM_PPS_IND_CD,
+    f.CLM_HHA_LUP_IND_CD,
+    f.CLM_HHA_RFRL_CD,
+    f.DGNS_DRG_OUTLIER_CD,
+    f.CLM_MDCR_NPMT_RSN_CD,
+    f.CLM_FI_ACTN_CD,
+    f.CLM_MDCR_IP_BENE_DDCTBL_AMT,
+    f.CLM_OP_SRVC_TYPE_CD,
+    f.CLM_MDCR_INSTNL_BENE_PD_AMT,
+    f.CLM_INSTNL_LOW_VOL_PMT_AMT,
 ]
 
 CLM_VAL_COL = [
-    "CLM_VAL_CD",
-    "CLM_VAL_AMT",
+    f.CLM_VAL_CD,
+    f.CLM_VAL_AMT,
 ]
 
 PROC_COL = [
-    "CLM_VAL_SQNC_NUM",
-    "CLM_PRCDR_PRFRM_DT",
-    "CLM_PRCDR_CD",
-    "CLM_DGNS_PRCDR_ICD_IND",
+    f.CLM_VAL_SQNC_NUM,
+    f.CLM_PRCDR_PRFRM_DT,
+    f.CLM_PRCDR_CD,
+    f.CLM_DGNS_PRCDR_ICD_IND,
 ]
 
 RX_LINE_COL = [
-    "CLM_LINE_GRS_ABOVE_THRSHLD_AMT",
-    "CLM_LINE_GRS_BLW_THRSHLD_AMT",
-    "CLM_LINE_LIS_AMT",
-    "CLM_LINE_PLRO_AMT",
-    "CLM_RPTD_MFTR_DSCNT_AMT",
-    "CLM_LINE_INGRDNT_CST_AMT",
-    "CLM_LINE_SRVC_CST_AMT",
-    "CLM_LINE_SLS_TAX_AMT",
-    "CLM_LINE_VCCN_ADMIN_FEE_AMT",
-    "CLM_PRCNG_EXCPTN_CD",
-    "CLM_LINE_RPTD_GAP_DSCNT_AMT",
-    "CLM_LINE_AUTHRZD_FILL_NUM",
-    "CLM_PHRMCY_SRVC_TYPE_CD",
-    "CLM_LINE_RX_ORGN_CD",
-    "CLM_BRND_GNRC_CD",
-    "CLM_PTNT_RSDNC_CD",
-    "CLM_LTC_DSPNSNG_MTHD_CD",
-    "CLM_CMPND_CD",
-    "CLM_LINE_DAYS_SUPLY_QTY",
-    "CLM_LINE_RX_FILL_NUM",
-    "CLM_DAW_PROD_SLCTN_CD",
-    "CLM_DRUG_CVRG_STUS_CD",
-    "CLM_CTSTRPHC_CVRG_IND_CD",
-    "CLM_DSPNSNG_STUS_CD",
+    f.CLM_LINE_GRS_ABOVE_THRSHLD_AMT,
+    f.CLM_LINE_GRS_BLW_THRSHLD_AMT,
+    f.CLM_LINE_LIS_AMT,
+    f.CLM_LINE_PLRO_AMT,
+    f.CLM_RPTD_MFTR_DSCNT_AMT,
+    f.CLM_LINE_INGRDNT_CST_AMT,
+    f.CLM_LINE_SRVC_CST_AMT,
+    f.CLM_LINE_SLS_TAX_AMT,
+    f.CLM_LINE_VCCN_ADMIN_FEE_AMT,
+    f.CLM_PRCNG_EXCPTN_CD,
+    f.CLM_LINE_RPTD_GAP_DSCNT_AMT,
+    f.CLM_LINE_AUTHRZD_FILL_NUM,
+    f.CLM_PHRMCY_SRVC_TYPE_CD,
+    f.CLM_LINE_RX_ORGN_CD,
+    f.CLM_BRND_GNRC_CD,
+    f.CLM_PTNT_RSDNC_CD,
+    f.CLM_LTC_DSPNSNG_MTHD_CD,
+    f.CLM_CMPND_CD,
+    f.CLM_LINE_DAYS_SUPLY_QTY,
+    f.CLM_LINE_RX_FILL_NUM,
+    f.CLM_DAW_PROD_SLCTN_CD,
+    f.CLM_DRUG_CVRG_STUS_CD,
+    f.CLM_CTSTRPHC_CVRG_IND_CD,
+    f.CLM_DSPNSNG_STUS_CD,
 ]
 
 SAMPLE_NAME_BY_CLAIM_TYPES: dict[tuple[int, ...], str] = {
@@ -275,7 +293,7 @@ class SampleGenerator:
             sys.exit(1)
 
         claim_row = self.read_clm(clm_uniq_id)
-        claim_type_raw = claim_row.get("CLM_TYPE_CD")
+        claim_type_raw = claim_row.get(f.CLM_TYPE_CD)
 
         if not claim_type_raw:
             print("Claim type not found. Exiting.")
@@ -313,8 +331,8 @@ class SampleGenerator:
         output_path = Path(result.output_file)
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        with Path(result.output_file).open(mode="w", encoding="utf-8") as f:
-            json.dump(result.result_json, f, indent=2)
+        with Path(result.output_file).open(mode="w", encoding="utf-8") as out_file:
+            json.dump(result.result_json, out_file, indent=2)
 
         print(f"Successfully generated sample JSON: {result.output_file}")
 
@@ -338,25 +356,25 @@ class SampleGenerator:
         prfnl = self.read_prfnl(clm_row=claim_row)
         lctn_hist = self.read_lctn_hist(clm_row=claim_row)
         dcmtn = self.read_dcmtn(clm_row=claim_row)
-        sig_line = self.read_sig_line(str(claim_row.get("CLM_DT_SGNTR_SK", "")).strip())
+        sig_line = self.read_sig_line(str(claim_row.get(f.CLM_DT_SGNTR_SK, "")).strip())
         # Resolve the prescribing provider's last name using the retained
         # generic provider identifier instead of the removed NPI field.
-        provider_id = str(claim_row.get("CLM_PRSBNG_PRVDR_GNRC_ID_NUM", "")).strip()
-        provider_qualifier = str(claim_row.get("PRVDR_PRSBNG_ID_QLFYR_CD", "")).strip()
+        provider_id = str(claim_row.get(f.CLM_PRSBNG_PRVDR_GNRC_ID_NUM, "")).strip()
+        provider_qualifier = str(claim_row.get(f.PRVDR_PRSBNG_ID_QLFYR_CD, "")).strip()
 
         prov_row = (
             self.read_provider(provider_id) if provider_qualifier == "01" and provider_id else {}
         )
-        clm_sbmtr_cntrct_num = str(claim_row.get("CLM_SBMTR_CNTRCT_NUM", "")).strip()
-        clm_sbmtr_cntrct_pbp_num = str(claim_row.get("CLM_SBMTR_CNTRCT_PBP_NUM", "")).strip()
+        clm_sbmtr_cntrct_num = str(claim_row.get(f.CLM_SBMTR_CNTRCT_NUM, "")).strip()
+        clm_sbmtr_cntrct_pbp_num = str(claim_row.get(f.CLM_SBMTR_CNTRCT_PBP_NUM, "")).strip()
 
         ctr_pbp_row = self.read_pbp(clm_sbmtr_cntrct_num, clm_sbmtr_cntrct_pbp_num)
 
         output_json = {
             "resourceType": "ExplanationOfBenefitBase",
             "id": str(clm_uniq_id.replace("-", "")).strip(),
-            "lastUpdated": extract_col_str(claim_row, "IDR_UPDT_TS"),
-            "CLM_TYPE_CD": clm_type_cd,
+            "lastUpdated": extract_col_str(claim_row, f.IDR_UPDT_TS),
+            f.CLM_TYPE_CD: clm_type_cd,
             **{col: extract_col_str(claim_row, col) for col in CLM_COL},
             **{col: extract_col_str(prov_row, col) for col in PROV_COL},
             **{col: extract_col_str(ctr_pbp_row, col) for col in CTN_PBP_COL},
@@ -374,8 +392,8 @@ class SampleGenerator:
             # these next two are in CLM_RLT_OCRNC_SGNTR_MBR_POC.csv which is read an manipulated
             #  by augment elements we will eventually deprecate that program into here
             # for now we will hard code for the sample
-            "CLM_OCRNC_SGNTR_SK": "118815",
-            "CLM_RLT_OCRNC_SGNTR_SK": "119817",
+            f.CLM_OCRNC_SGNTR_SK: "118815",
+            f.CLM_RLT_OCRNC_SGNTR_SK: "119817",
         }
 
         return Result(
@@ -386,7 +404,7 @@ class SampleGenerator:
         rx_line = self.read_rx_line(claim_row)
         result.result_json["lineItemComponents"][0].update(
             {
-                "isCompound": str(extract_col_str(rx_line, "CLM_CMPND_CD") == "2").lower(),
+                "isCompound": str(extract_col_str(rx_line, f.CLM_CMPND_CD) == "2").lower(),
                 **{col: extract_col_str(rx_line, col) for col in RX_LINE_COL},
             }
         )
@@ -414,212 +432,214 @@ class SampleGenerator:
     def read_clm(self, clm_uniq_id: str) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM",
+            file_name=SYNTHETIC_CLM,
             not_found_fail=True,
-            params=[Param("CLM_UNIQ_ID", clm_uniq_id)],
+            params=[Param(f.CLM_UNIQ_ID, clm_uniq_id)],
         )
 
     def read_provider(self, provider_npi: str) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_PRVDR_HSTRY",
+            file_name=SYNTHETIC_PRVDR_HSTRY,
             not_found_fail=False,
-            params=[Param("PRVDR_NPI_NUM", provider_npi)],
+            params=[Param(f.PRVDR_NPI_NUM, provider_npi)],
         )
 
     def read_sig_line(self, clm_dt_sgntr_sk: str) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_DT_SGNTR",
+            file_name=SYNTHETIC_CLM_DT_SGNTR,
             not_found_fail=False,
-            params=[Param("CLM_DT_SGNTR_SK", clm_dt_sgntr_sk)],
+            params=[Param(f.CLM_DT_SGNTR_SK, clm_dt_sgntr_sk)],
         )
 
     def read_pbp(self, clm_sbmtr_cntrct_num: str, clm_sbmtr_cntrct_pbp_num: str) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CNTRCT_PBP_NUM",
+            file_name=SYNTHETIC_CNTRCT_PBP_NUM,
             not_found_fail=False,
             params=[
-                Param("CNTRCT_NUM", clm_sbmtr_cntrct_num),
-                Param("CNTRCT_PBP_NUM", clm_sbmtr_cntrct_pbp_num),
+                Param(f.CLM_SBMTR_CNTRCT_NUM, clm_sbmtr_cntrct_num),
+                Param(f.CLM_SBMTR_CNTRCT_PBP_NUM, clm_sbmtr_cntrct_pbp_num),
             ],
         )
 
     def read_instnl(self, clm_row: dict[str, str]) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_INSTNL",
+            file_name=SYNTHETIC_CLM_INSTNL,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_row["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_row["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_row["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_row["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_row[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_row[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_row[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_row[f.CLM_NUM_SK]),
             ],
         )
 
     def read_prfnl(self, clm_row: dict[str, str]) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_PRFNL",
+            file_name=SYNTHETIC_CLM_PRFNL,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_row["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_row["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_row["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_row["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_row[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_row[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_row[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_row[f.CLM_NUM_SK]),
             ],
         )
 
     def read_lctn_hist(self, clm_row: dict[str, str]) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LCTN_HSTRY",
+            file_name=SYNTHETIC_CLM_LCTN_HSTRY,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_row["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_row["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_row["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_row["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_row[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_row[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_row[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_row[f.CLM_NUM_SK]),
             ],
         )
 
     def read_dcmtn(self, clm_row: dict[str, str]) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_DCMTN",
+            file_name=SYNTHETIC_CLM_DCMTN,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_row["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_row["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_row["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_row["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_row[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_row[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_row[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_row[f.CLM_NUM_SK]),
             ],
         )
 
     def read_rx_line(self, clm_line: dict[str, str]) -> dict[str, str]:
         return read_single_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LINE_RX",
+            file_name=SYNTHETIC_CLM_LINE_RX,
             not_found_fail=True,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def read_prod_lines(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_PROD",
+            file_name=SYNTHETIC_CLM_PROD,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def read_instnl_lines(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LINE_INSTNL",
+            file_name=SYNTHETIC_CLM_LINE_INSTNL,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def read_prfnl_lines(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LINE_PRFNL",
+            file_name=SYNTHETIC_CLM_LINE_PRFNL,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def read_mcs_lines(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LINE_MCS",
+            file_name=SYNTHETIC_CLM_LINE_MCS,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def add_mcs_lines(self, claim_row: dict[str, str], result: Result) -> None:
         mcs_lines = self.read_mcs_lines(clm_line=claim_row)
-        for line_item in result.result_json["lineItemComponents"] or []:
+        line_items: list[dict[str, Any]] = result.result_json["lineItemComponents"] or []
+        for line_item in line_items:
             mcs_found = [
                 mcs_line
                 for mcs_line in mcs_lines
-                if extract_col_str(mcs_line, "CLM_LINE_NUM") == line_item["CLM_LINE_NUM"]
+                if extract_col_str(mcs_line, f.CLM_LINE_NUM) == line_item[f.CLM_LINE_NUM]
             ]
             if mcs_found:
-                line_item["CLM_LINE_PRFRMG_PRVDR_LCLTY_CD"] = extract_col_str(
-                    mcs_found[0], "CLM_LINE_PRFRMG_PRVDR_LCLTY_CD"
+                line_item[f.CLM_LINE_PRFRMG_PRVDR_LCLTY_CD] = extract_col_str(
+                    mcs_found[0], f.CLM_LINE_PRFRMG_PRVDR_LCLTY_CD
                 )
-                line_item["CLM_LINE_HCT_LVL_NUM"] = extract_col_str(
-                    mcs_found[0], "CLM_LINE_HCT_LVL_NUM"
+                line_item[f.CLM_LINE_HCT_LVL_NUM] = extract_col_str(
+                    mcs_found[0], f.CLM_LINE_HCT_LVL_NUM
                 )
-                line_item["CLM_LINE_HGB_LVL_NUM"] = extract_col_str(
-                    mcs_found[0], "CLM_LINE_HGB_LVL_NUM"
+                line_item[f.CLM_LINE_HGB_LVL_NUM] = extract_col_str(
+                    mcs_found[0], f.CLM_LINE_HGB_LVL_NUM
                 )
-                line_item["CLM_LINE_RBNDLG_CRTFCTN_NUM"] = extract_col_str(
-                    mcs_found[0], "CLM_LINE_RBNDLG_CRTFCTN_NUM"
+                line_item[f.CLM_LINE_RBNDLG_CRTFCTN_NUM] = extract_col_str(
+                    mcs_found[0], f.CLM_LINE_RBNDLG_CRTFCTN_NUM
                 )
 
     def read_fiss_lines(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_LINE_FISS",
+            file_name=SYNTHETIC_CLM_LINE_FISS,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )
 
     def add_fiss_lines(self, claim_row: dict[str, str], result: Result) -> None:
         fiss_lines = self.read_fiss_lines(clm_line=claim_row)
-        for line_item in result.result_json["lineItemComponents"] or []:
+        line_items: list[dict[str, Any]] = result.result_json["lineItemComponents"] or []
+        for line_item in line_items:
             fiss_found = [
                 fiss_line
                 for fiss_line in fiss_lines
-                if extract_col_str(fiss_line, "CLM_LINE_NUM") == line_item["CLM_LINE_NUM"]
+                if extract_col_str(fiss_line, f.CLM_LINE_NUM) == line_item[f.CLM_LINE_NUM]
             ]
             if fiss_found:
-                line_item["CLM_LINE_MSP_COINSRNC_AMT"] = extract_col_str(
-                    fiss_found[0], "CLM_LINE_MSP_COINSRNC_AMT"
+                line_item[f.CLM_LINE_MSP_COINSRNC_AMT] = extract_col_str(
+                    fiss_found[0], f.CLM_LINE_MSP_COINSRNC_AMT
                 )
 
     def read_clm_val(self, clm_line: dict[str, str]) -> list[dict[str, str]]:
         return read_multi_line_file(
             source_directory=self.source_directory,
-            file_name="SYNTHETIC_CLM_VAL",
+            file_name=SYNTHETIC_CLM_VAL,
             not_found_fail=False,
             params=[
-                Param("GEO_BENE_SK", clm_line["GEO_BENE_SK"]),
-                Param("CLM_DT_SGNTR_SK", clm_line["CLM_DT_SGNTR_SK"]),
-                Param("CLM_TYPE_CD", clm_line["CLM_TYPE_CD"]),
-                Param("CLM_NUM_SK", clm_line["CLM_NUM_SK"]),
+                Param(f.GEO_BENE_SK, clm_line[f.GEO_BENE_SK]),
+                Param(f.CLM_DT_SGNTR_SK, clm_line[f.CLM_DT_SGNTR_SK]),
+                Param(f.CLM_TYPE_CD, clm_line[f.CLM_TYPE_CD]),
+                Param(f.CLM_NUM_SK, clm_line[f.CLM_NUM_SK]),
             ],
         )

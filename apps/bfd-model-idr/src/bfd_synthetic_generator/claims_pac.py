@@ -2,8 +2,8 @@ import random
 import string
 from collections.abc import Callable
 
-import bfd_synthetic_generator.constants as f
-from bfd_synthetic_generator.claims_static import (
+import idr_common.columns as f
+from bfd_synthetic_generator.claim_reference_data import (
     TARGET_OCRNC_SPAN_CODES,
     TARGET_RLT_COND_CODES,
     TARGET_RLT_OCRNC_CODES,
@@ -18,7 +18,7 @@ from bfd_synthetic_generator.claims_util import (
 )
 from bfd_synthetic_generator.generator_util import GeneratorUtil
 from bfd_synthetic_generator.row_adapter import RowAdapter
-from idr_model.claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
+from idr_common.claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
 
 
 class PacGeneratorUtil:

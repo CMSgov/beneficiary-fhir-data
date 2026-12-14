@@ -3,10 +3,17 @@ import string
 from datetime import date, timedelta
 from typing import Any
 
-import bfd_synthetic_generator.constants as f
+import idr_common.columns as f
 from bfd_synthetic_generator.claims_util import four_part_key
 from bfd_synthetic_generator.generator_util import GeneratorUtil, partition_rows, probability
 from bfd_synthetic_generator.row_adapter import RowAdapter
+from idr_common.synthetic_files import (
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_CLM,
+    SYNTHETIC_CLM_LINE,
+    SYNTHETIC_CLM_LINE_DCMTN,
+    SYNTHETIC_PRVDR_HSTRY,
+)
 
 PA_INDS = [
     "H004",
@@ -194,14 +201,14 @@ class PriorAuthGeneratorUtil:
     ) -> list[RowAdapter]:
         # Map BENE_SK to BENE_MBI_ID
         bene_sk_to_mbi: dict[str, str] = {}
-        for row in out_tables[f.BENE_HSTRY]:
+        for row in out_tables[SYNTHETIC_BENE_HSTRY]:
             sk, mbi = str(row["BENE_SK"]), row.get("BENE_MBI_ID")
             if mbi and (row.get("IDR_LTST_TRANS_FLG") == "Y" or sk not in bene_sk_to_mbi):
                 bene_sk_to_mbi[sk] = mbi
 
         # Build mapping of four_part_key and CLM_UNIQ_ID to the claim row
-        fpk_to_clm = {four_part_key(row): row for row in out_tables[f.CLM]}
-        uniq_id_to_clm = {row[f.CLM_UNIQ_ID]: row for row in out_tables[f.CLM]}
+        fpk_to_clm = {four_part_key(row): row for row in out_tables[SYNTHETIC_CLM]}
+        uniq_id_to_clm = {row[f.CLM_UNIQ_ID]: row for row in out_tables[SYNTHETIC_CLM]}
 
         def get_line_mbi(line_row: RowAdapter) -> str | None:
             fpk = four_part_key(line_row)
@@ -212,11 +219,11 @@ class PriorAuthGeneratorUtil:
         # Collect unique (mbi, utn) combinations from lines
         utn_combos: dict[tuple[str, str], dict[str, Any]] = {}
         lines_to_scan: list[tuple[RowAdapter, str]] = []
-        for line in out_tables[f.CLM_LINE]:
+        for line in out_tables[SYNTHETIC_CLM_LINE]:
             utn = line.get(f.CLM_LINE_PMD_UNIQ_TRKNG_NUM) or line.get(f.CLM_LINE_PA_UNIQ_TRKNG_NUM)
             if utn and str(utn).strip():
                 lines_to_scan.append((line, utn))
-        for line in out_tables[f.CLM_LINE_DCMTN]:
+        for line in out_tables[SYNTHETIC_CLM_LINE_DCMTN]:
             utn = line.get(f.CLM_LINE_PA_UNIQ_TRKNG_NUM)
             if utn and str(utn).strip():
                 lines_to_scan.append((line, utn))
@@ -236,7 +243,7 @@ class PriorAuthGeneratorUtil:
 
         type_2_npi_to_name = {
             row[f.PRVDR_NPI_NUM]: row[f.PRVDR_NAME]
-            for row in out_tables[f.PRVDR_HSTRY]
+            for row in out_tables[SYNTHETIC_PRVDR_HSTRY]
             if row.get(f.PRVDR_NPI_NUM) and row.get(f.PRVDR_NPI_NUM) in generated_type_2_npis
         }
 

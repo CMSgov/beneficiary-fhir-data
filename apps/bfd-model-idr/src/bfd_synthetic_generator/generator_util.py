@@ -17,23 +17,23 @@ from dateutil.parser import parse
 from dateutil.relativedelta import relativedelta
 from faker import Faker
 
-from bfd_synthetic_generator.constants import (
-    BENE_DUAL,
-    BENE_ENTLMT,
-    BENE_ENTLMT_RSN,
-    BENE_HSTRY,
-    BENE_LIS_CMBND,
-    BENE_MAPD_ENRLMT,
-    BENE_MAPD_ENRLMT_RX,
-    BENE_MBI_ID,
-    BENE_STUS,
-    BENE_TP,
-    BENE_XREF,
-)
 from bfd_synthetic_generator.id_generators import IdGenerator, RandomIdGenerator
 from bfd_synthetic_generator.load_synthetic_output import OutputDestinationWriter
 from bfd_synthetic_generator.row_adapter import RowAdapter
 from bfd_synthetic_generator.utils import ROOT, SUSHI_PATH
+from idr_common.synthetic_files import (
+    SYNTHETIC_BENE_CMBND_DUAL_MDCR,
+    SYNTHETIC_BENE_CMBND_LIS,
+    SYNTHETIC_BENE_HSTRY,
+    SYNTHETIC_BENE_MAPD_ENRLMT,
+    SYNTHETIC_BENE_MAPD_ENRLMT_RX,
+    SYNTHETIC_BENE_MBI_ID,
+    SYNTHETIC_BENE_MDCR_ENTLMT,
+    SYNTHETIC_BENE_MDCR_ENTLMT_RSN,
+    SYNTHETIC_BENE_MDCR_STUS,
+    SYNTHETIC_BENE_TP,
+    SYNTHETIC_BENE_XREF,
+)
 
 AVAIL_PBP_NUMS = ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010"]
 AVAIL_CONTRACT_NUMS = [
@@ -385,7 +385,7 @@ class GeneratorUtil:
         initial_kv_template = {"BENE_SK": patient["BENE_SK"]}
 
         if (not patient.loaded_from_file or force_ztm) and not output_table_contains_by_bene_sk(
-            table=self.mdcr_stus, for_file=BENE_STUS, bene_sk=patient["BENE_SK"]
+            table=self.mdcr_stus, for_file=SYNTHETIC_BENE_MDCR_STUS, bene_sk=patient["BENE_SK"]
         ):
             self.generate_bene_stus(
                 stus_row=RowAdapter(initial_kv_template.copy()),
@@ -397,7 +397,7 @@ class GeneratorUtil:
         buy_in_cd = random.choice(self.code_systems["BENE_BUYIN_CD"])
 
         if (not patient.loaded_from_file or force_ztm) and not output_table_contains_by_bene_sk(
-            table=self.mdcr_rsn, for_file=BENE_ENTLMT_RSN, bene_sk=patient["BENE_SK"]
+            table=self.mdcr_rsn, for_file=SYNTHETIC_BENE_MDCR_ENTLMT_RSN, bene_sk=patient["BENE_SK"]
         ):
             self.generate_bene_entlmnt_rsn(
                 rsn_row=RowAdapter(initial_kv_template.copy()),
@@ -412,7 +412,9 @@ class GeneratorUtil:
             # "force_ztm" overrides this check so that those patients may have new rows generated if
             # "coverage_parts" is not empty when it was in a previous run
             if (not patient.loaded_from_file or force_ztm) and not output_table_contains_by_bene_sk(
-                table=self.mdcr_entlmt, for_file=BENE_ENTLMT, bene_sk=patient["BENE_SK"]
+                table=self.mdcr_entlmt,
+                for_file=SYNTHETIC_BENE_MDCR_ENTLMT,
+                bene_sk=patient["BENE_SK"],
             ):
                 self.generate_bene_entlmt(
                     entlmt_row=RowAdapter(initial_kv_template.copy()),
@@ -425,7 +427,7 @@ class GeneratorUtil:
                 include_tp
                 and (not patient.loaded_from_file or force_ztm)
                 and not output_table_contains_by_bene_sk(
-                    table=self.mdcr_tp, for_file=BENE_TP, bene_sk=patient["BENE_SK"]
+                    table=self.mdcr_tp, for_file=SYNTHETIC_BENE_TP, bene_sk=patient["BENE_SK"]
                 )
             ):
                 self.generate_bene_tp(
@@ -441,7 +443,7 @@ class GeneratorUtil:
             (not patient.loaded_from_file or force_ztm)
             and not output_table_contains_by_bene_sk(
                 table=self.bene_cmbnd_dual_mdcr,
-                for_file=BENE_DUAL,
+                for_file=SYNTHETIC_BENE_CMBND_DUAL_MDCR,
                 bene_sk=patient["BENE_SK"],
             )
             and probability(0.5)
@@ -780,17 +782,17 @@ class GeneratorUtil:
         mbi_arr = [{"BENE_MBI_ID": mbi, **self.mbi_table[mbi]} for mbi in self.mbi_table]
 
         beneficiary_and_contract_exports = [
-            (self.bene_hstry_table, BENE_HSTRY),
-            (mbi_arr, BENE_MBI_ID),
-            (self.mdcr_stus, BENE_STUS),
-            (self.mdcr_entlmt, BENE_ENTLMT),
-            (self.mdcr_tp, BENE_TP),
-            (self.mdcr_rsn, BENE_ENTLMT_RSN),
-            (self.bene_xref_table, BENE_XREF),
-            (self.bene_cmbnd_dual_mdcr, BENE_DUAL),
-            (self.bene_lis_cmbnd, BENE_LIS_CMBND),
-            (self.bene_mapd_enrlmt_rx, BENE_MAPD_ENRLMT_RX),
-            (self.bene_mapd_enrlmt, BENE_MAPD_ENRLMT),
+            (self.bene_hstry_table, SYNTHETIC_BENE_HSTRY),
+            (mbi_arr, SYNTHETIC_BENE_MBI_ID),
+            (self.mdcr_stus, SYNTHETIC_BENE_MDCR_STUS),
+            (self.mdcr_entlmt, SYNTHETIC_BENE_MDCR_ENTLMT),
+            (self.mdcr_tp, SYNTHETIC_BENE_TP),
+            (self.mdcr_rsn, SYNTHETIC_BENE_MDCR_ENTLMT_RSN),
+            (self.bene_xref_table, SYNTHETIC_BENE_XREF),
+            (self.bene_cmbnd_dual_mdcr, SYNTHETIC_BENE_CMBND_DUAL_MDCR),
+            (self.bene_lis_cmbnd, SYNTHETIC_BENE_CMBND_LIS),
+            (self.bene_mapd_enrlmt_rx, SYNTHETIC_BENE_MAPD_ENRLMT_RX),
+            (self.bene_mapd_enrlmt, SYNTHETIC_BENE_MAPD_ENRLMT),
         ]
 
         with tqdm.tqdm(beneficiary_and_contract_exports) as t:

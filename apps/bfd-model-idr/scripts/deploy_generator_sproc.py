@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 from typing import Any, cast
@@ -9,20 +10,20 @@ from bfd_synthetic_generator.shared_options import SnowflakeGeneratorOptions, co
 from bfd_synthetic_generator.snowflake_session import create_snowflake_session
 
 
-def _zip_current_directory() -> str:
+def _build_generator_zip(output_dir: Path) -> str:
     project_dir = Path(__file__).resolve().parent.parent
     src_dir = project_dir / "src"
     apps_dir = project_dir.parent
 
     generator_dir = src_dir / "bfd_synthetic_generator"
-    idr_model_dir = src_dir / "idr_model"
+    idr_common_dir = src_dir / "idr_common"
     security_labels_path = apps_dir / "bfd-server-ng/src/main/resources/security_labels.yml"
     sushi_dir = project_dir / "sushi/fsh-generated/resources"
     ansi_sgntr_path = project_dir / "sample-data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
-    output_zip_path = project_dir / "bfd_synthetic_generator.zip"
+    output_zip_path = output_dir / "bfd_synthetic_generator.zip"
 
     with zipfile.ZipFile(output_zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-        for pkg_dir in (generator_dir, idr_model_dir):
+        for pkg_dir in (generator_dir, idr_common_dir):
             for root, _, files in pkg_dir.walk():
                 for file in files:
                     full_path = Path(root) / file
@@ -56,12 +57,15 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
     db_name = (session.get_current_database() or "").replace('"', "")
     schema_name = (session.get_current_schema() or "").replace('"', "")
 
-    zip_file = _zip_current_directory()
     session.sql(f"create or replace stage {db_name}.{schema_name}.generator_files_stage").collect()
     print("Uploading synthetic generator code...")
-    put_result = session.file.put(
-        zip_file, f"@{db_name}.{schema_name}.generator_files_stage", auto_compress=False
-    )
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        zip_file = _build_generator_zip(Path(tmp_dir))
+        put_result = session.file.put(
+            zip_file,
+            f"@{db_name}.{schema_name}.generator_files_stage",
+            auto_compress=False,
+        )
     print(f"Upload Status: {put_result[0].status}")
 
     print("Creating/Updating stored procedure...")

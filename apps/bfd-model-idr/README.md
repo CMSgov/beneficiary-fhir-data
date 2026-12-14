@@ -34,7 +34,7 @@ As new versions of IGs are released, they may have multiple nested dependencies.
 
 ### Generating Sample JSON from Synthetic CSVs
 
-To generate or update sample data files from the generated synthetic CSVs (located in `out/`), you can use the sample generation scripts. This only exists for prior auth data for now - it will be expanded to other use cases gradually.
+To generate or update sample data files from the generated synthetic CSVs (located in `out/`), you can use the sample generation scripts.
 
 #### Prior Authorization Sample Generator
 

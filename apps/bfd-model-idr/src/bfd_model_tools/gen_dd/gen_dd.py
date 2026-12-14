@@ -49,14 +49,14 @@ sample_sources_by_profile = {
 }
 
 sample_resources_by_profile: dict[str, Any] = {}
-dd_df = []
+dd_rows: list[dict[str, Any]] = []
 structure_def_names_descriptions: dict[str, dict[str, str]] = {}
 
 
 def run_subprocess(args: list[str]) -> subprocess.CompletedProcess[bytes]:
     return subprocess.run(
         args,
-        cwd=Path(__file__).parent.parent.parent,
+        cwd=Path(__file__).parent,
         check=True,
         stdout=subprocess.PIPE,
     )
@@ -182,9 +182,9 @@ for walk_info in os.walk(dd_support_folder):
                             f"Entry {entry.get('inputPath', 'Unknown')} has no definition. "
                         )
                     entry.pop("inputPath")
-                    dd_df.append(entry)
+                    dd_rows.append(entry)
 
-dd_df = pd.DataFrame(dd_df)
+dd_df = pd.DataFrame(dd_rows)
 
 
 def replace_str(input_str: object) -> str:
@@ -239,12 +239,12 @@ export_df.to_json("out/bfd_data_dictionary.json", orient="records", indent=2)
 tips_df = pd.read_csv(dd_support_folder + "/tips.csv")
 
 with pd.ExcelWriter("out/bfd_data_dictionary.xlsx", engine="xlsxwriter") as writer:
-    export_df.to_excel(writer, sheet_name="Data Dictionary", index=True)
+    export_df.to_excel(writer, sheet_name="Data Dictionary", index=True)  # pyright: ignore[reportUnknownMemberType]
 
     workbook = writer.book
     worksheet = writer.sheets["Data Dictionary"]
-    header_format = workbook.add_format({"bold": True, "bg_color": "#DCE6F2", "border": 1})
-    text_format = workbook.add_format({"border": 1})
+    header_format = workbook.add_format({"bold": True, "bg_color": "#DCE6F2", "border": 1})  # pyright: ignore[reportUnknownMemberType]
+    text_format = workbook.add_format({"border": 1})  # pyright: ignore[reportUnknownMemberType]
 
     worksheet.write(0, 0, "Row", header_format)
 
@@ -267,7 +267,7 @@ with pd.ExcelWriter("out/bfd_data_dictionary.xlsx", engine="xlsxwriter") as writ
     worksheet.set_column("N:N", 30, text_format)
     worksheet.set_column("O:O", 30, text_format)
 
-    tips_df.to_excel(writer, sheet_name="Tips and Tricks", index=True)
+    tips_df.to_excel(writer, sheet_name="Tips and Tricks", index=True)  # pyright: ignore[reportUnknownMemberType]
     worksheet = writer.sheets["Tips and Tricks"]
     worksheet.set_column("A:A", 4, text_format)
     worksheet.set_column("B:B", 30, text_format)

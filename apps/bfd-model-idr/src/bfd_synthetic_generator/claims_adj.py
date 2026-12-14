@@ -4,8 +4,8 @@ from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
-import bfd_synthetic_generator.constants as f
-from bfd_synthetic_generator.claims_static import (
+import idr_common.columns as f
+from bfd_synthetic_generator.claim_reference_data import (
     AVAIL_CLM_RLT_COND_SK,
     AVAIL_OSCAR_CODES_INSTITUTIONAL,
     AVAILABLE_NDC,
@@ -36,7 +36,7 @@ from bfd_synthetic_generator.generator_util import (
     random_date,
 )
 from bfd_synthetic_generator.row_adapter import RowAdapter
-from idr_model.claim_type_codes import (
+from idr_common.claim_type_codes import (
     ADJUDICATED_PROFESSIONAL_NCH_CDS,
     FISS_SS_CDS,
     INSTITUTIONAL_CDS,

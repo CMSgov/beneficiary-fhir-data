@@ -6,7 +6,7 @@ from typing import Any, TypeVar, cast
 
 from pydantic import BaseModel
 
-from idr_model.claim_type_codes import ALL_CLAIM_TYPE_CODES
+from idr_common.claim_type_codes import ALL_CLAIM_TYPE_CODES
 
 from ..constants import (
     ALTERNATE_DEFAULT_DATE,

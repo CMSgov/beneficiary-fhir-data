@@ -1,8 +1,8 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from bfd_synthetic_generator.constants import CLM_RLT_OCRNC_SGNTR_MBR, PRAUC
 from bfd_synthetic_generator.local_db_settings import SETTINGS
+from idr_common.synthetic_files import SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR, SYNTHETIC_PRAUC
 
 SYNTHETIC_PREFIX = "SYNTHETIC"
 TABLE_PREFIX = "V2_MDCR"
@@ -17,8 +17,8 @@ class TableTarget:
 
 
 TABLE_OVERRIDES: dict[str, TableTarget] = {
-    PRAUC: TableTarget(name="PRAUC", schema="CMS_EDP_VIEW_CVM_PRAU_PRD"),
-    CLM_RLT_OCRNC_SGNTR_MBR: TableTarget(name="V2_CLM_RLT_OCRNC_SGNTR_MBR"),
+    SYNTHETIC_PRAUC: TableTarget(name="PRAUC", schema="CMS_EDP_VIEW_CVM_PRAU_PRD"),
+    SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR: TableTarget(name="V2_CLM_RLT_OCRNC_SGNTR_MBR"),
 }
 
 
