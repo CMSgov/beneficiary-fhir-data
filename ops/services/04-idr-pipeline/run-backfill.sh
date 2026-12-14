@@ -32,8 +32,8 @@ cat >"$infile" <<EOL
     "IDR_LOAD_TYPE": "initial",
     "IDR_JOB_ID": "$job_id",
     "IDR_MAX_TASKS_PER_CHILD": "1",
-	"IDR_PER_BATCH_MIN_CONNECTIONS": "10",
-    "IDR_PER_BATCH_MAX_CONNECTIONS": "10"
+	"IDR_PER_BATCH_MIN_CONNECTIONS": "20",
+    "IDR_PER_BATCH_MAX_CONNECTIONS": "20"
   }
 }
 EOL
