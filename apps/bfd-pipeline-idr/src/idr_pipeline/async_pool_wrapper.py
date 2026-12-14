@@ -13,7 +13,7 @@ from idr_pipeline.settings import SETTINGS
 
 class AsyncPoolWrapper:
     _pool: psycopg_pool.AsyncConnectionPool
-    _connection_warning: str = "Failed to acquire connection after %d seconds. Retrying..."
+    _connection_warning: str = "Failed to acquire connection after {} seconds. Retrying..."
     _retry_wait_time_secs: int = 5
 
     def __init__(self, connection_string: str) -> None:
@@ -52,15 +52,6 @@ class AsyncPoolWrapper:
         exc_tb: TracebackType | None,
     ) -> None:
         await self._pool.__aexit__(exc_type, exc_val, exc_tb)
-
-    async def wait(self, timeout: float = 30.0) -> None:
-        while True:
-            try:
-                await self._pool.wait(timeout)
-                return
-            except psycopg_pool.PoolTimeout:
-                logger.warning(self._connection_warning, timeout)
-                await anyio.sleep(self._retry_wait_time_secs)
 
     @asynccontextmanager
     async def connection(

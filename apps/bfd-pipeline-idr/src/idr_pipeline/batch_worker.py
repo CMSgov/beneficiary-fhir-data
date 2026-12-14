@@ -246,8 +246,6 @@ class _LoadingBatchWorker(Process):
             anyio.create_task_group() as tg,
             AsyncPoolWrapper(self._conn_str) as pool,
         ):
-            await pool.wait()
-
             stop = anyio.Event()
             tg.start_soon(self._run_queue_bridge, task_send, stop)
 

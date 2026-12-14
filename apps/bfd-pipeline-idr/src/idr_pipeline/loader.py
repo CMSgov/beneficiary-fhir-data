@@ -63,7 +63,6 @@ class PostgresLoader:
         job_id: int,
     ) -> bool:
         async with AsyncPoolWrapper(get_connection_string()) as pool:
-            await pool.wait()
             loader_cls = FullSyncBatchLoader if model.should_delete_missing() else BatchLoader
             return await loader_cls(
                 fetch_results,
