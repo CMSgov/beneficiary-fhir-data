@@ -51,6 +51,6 @@ fi
 	# shellcheck disable=SC2046 # We want word splitting here
 	java -jar validator_cli.jar "$input_file" -output "$output" -transform "$resource" \
 		-version 4.0.1 -ig "$compiled_map_path" -ig hl7.fhir.us.carin-bb#2.2.0 $(uv run map_imports.py "$compiled_map_path") \
-		$sushi_resources -tx "$MATCHBOX_SERVER/tx"
+		$sushi_resources -tx "$MATCHBOX_SERVER/tx" -ssrf-protection-enabled false
 
 )
