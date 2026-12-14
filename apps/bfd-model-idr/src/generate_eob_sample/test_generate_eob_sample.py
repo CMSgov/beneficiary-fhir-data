@@ -18,19 +18,19 @@ from idr_model.claim_type_codes import (
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SOURCE_DIR_SAMPLES1 = str(PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples1")
-SOURCE_DIR_SAMPLES2 = PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples2"
+SOURCE_DIR_SAMPLES_PATH: Path = PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples_server"
+SOURCE_DIR_SAMPLES: str = str(SOURCE_DIR_SAMPLES_PATH)
 
 
 def test_generate_eob_sample_base() -> None:
-    sample_clm_uniq_id = "8520736890144"
+    sample_clm_uniq_id = "4146709784142"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "samhsa"),
             "--output-directory",
             "out-test",
         ],
@@ -48,14 +48,14 @@ def test_generate_eob_sample_base() -> None:
 
 
 def test_generate_eob_sample_institutional_outpatient() -> None:
-    sample_clm_uniq_id = "0113370100080"
+    sample_clm_uniq_id = "1071939711294"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            SOURCE_DIR_SAMPLES,
             "--output-directory",
             "out-test",
         ],
@@ -81,7 +81,7 @@ def test_generate_eob_sample_institutional_hospice() -> None:
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "hospice"),
             "--output-directory",
             "out-test",
         ],
@@ -100,14 +100,14 @@ def test_generate_eob_sample_institutional_hospice() -> None:
 
 
 def test_generate_eob_sample_institutional_snf() -> None:
-    sample_clm_uniq_id = "-7226585371632"
+    sample_clm_uniq_id = "6288598524935"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "samhsa"),
             "--output-directory",
             "out-test",
         ],
@@ -126,14 +126,14 @@ def test_generate_eob_sample_institutional_snf() -> None:
 
 
 def test_generate_eob_sample_institutional_hha() -> None:
-    sample_clm_uniq_id = "2512230584690"
+    sample_clm_uniq_id = "1071939711295"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            SOURCE_DIR_SAMPLES,
             "--output-directory",
             "out-test",
         ],
@@ -152,14 +152,14 @@ def test_generate_eob_sample_institutional_hha() -> None:
 
 
 def test_generate_eob_sample_institutional_fiss() -> None:
-    sample_clm_uniq_id = "9376571949948"
+    sample_clm_uniq_id = "1071939711297"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            SOURCE_DIR_SAMPLES,
             "--output-directory",
             "out-test",
         ],
@@ -178,14 +178,14 @@ def test_generate_eob_sample_institutional_fiss() -> None:
 
 
 def test_generate_eob_sample_pharmacy() -> None:
-    sample_clm_uniq_id = "6595861148142"
+    sample_clm_uniq_id = "5213363418309"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "part_d"),
             "--output-directory",
             "out-test",
         ],
@@ -204,14 +204,14 @@ def test_generate_eob_sample_pharmacy() -> None:
 
 
 def test_generate_eob_sample_carrier() -> None:
-    sample_clm_uniq_id = "4045037817088"
+    sample_clm_uniq_id = "3351266481402"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "professional"),
             "--output-directory",
             "out-test",
         ],
@@ -230,14 +230,14 @@ def test_generate_eob_sample_carrier() -> None:
 
 
 def test_generate_eob_sample_carrier_dme() -> None:
-    sample_clm_uniq_id = "9298559719445"
+    sample_clm_uniq_id = "6647624169509"
     result = CliRunner().invoke(
         main,
         [
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "samhsa"),
             "--output-directory",
             "out-test",
         ],
@@ -264,7 +264,7 @@ def test_generate_eob_sample_carrier_mcs() -> None:
             "--clm-uniq-id",
             sample_clm_uniq_id,
             "--source-directory",
-            str(SOURCE_DIR_SAMPLES2 / "professional"),
+            str(SOURCE_DIR_SAMPLES_PATH / "professional"),
             "--output-directory",
             "out-test",
         ],

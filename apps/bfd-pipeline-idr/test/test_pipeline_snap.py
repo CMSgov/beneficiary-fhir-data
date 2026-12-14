@@ -277,10 +277,16 @@ def _test_snap(
         tables: list[TableDetail] = get_all_tables(conn=conn)
         assert tables, "Expected get_all_tables to return at least one table"
 
+        fail: bool = False
         for table in sorted(tables, key=lambda t: t.table):
             print(f"Table: {table.table}")
             data: list[dict[str, object]] = get_table_rows(conn=conn, table=table)
-            assert data == db_snapshot(name=f"{directory}-{table.table}")
+            try:
+                # disabled so we can capture and print out errors
+                assert data == db_snapshot(name=f"{directory}-{table.table}")  # NOSONAR
+            except AssertionError:
+                fail = True
+        assert not fail
 
 
 def run_1() -> None:
@@ -324,16 +330,18 @@ def _test_load_progress_concurrent(conn: Connection[TupleRow]) -> None:
 # Start Tests
 
 
-def test_snap_2(postgres_db: tuple[PostgresContainer, str], db_snapshot: SnapshotAssertion) -> None:
-    _test_snap(postgres_db=postgres_db, db_snapshot=db_snapshot, directory="test_samples2")
+def test_snap_server(
+    postgres_db: tuple[PostgresContainer, str], db_snapshot: SnapshotAssertion
+) -> None:
+    _test_snap(postgres_db=postgres_db, db_snapshot=db_snapshot, directory="test_samples_pipeline")
 
 
 def test_concurrent_pipeline_load(postgres_db: tuple[PostgresContainer, str]) -> None:
     print("Test Concurrent Pipelines")
     _setup_pipeline_environment()
     postgres, conninfo = postgres_db
-    with psycopg.connect(conninfo=conninfo, row_factory=dict_row) as conn:  # pyright: ignore[reportArgumentType]
-        sample_dir: Path = Path(__file__).parent.parent.joinpath("./test_samples2")
+    with psycopg.connect(conninfo=conninfo) as conn:
+        sample_dir: Path = Path(__file__).parent.parent.joinpath("./test_samples_pipeline")
         _reset_db(conn, postgres)
         _setup_db_config(conn.info)
         print(f"loading: {sample_dir}")
