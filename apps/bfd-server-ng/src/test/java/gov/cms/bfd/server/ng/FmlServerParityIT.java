@@ -8,12 +8,11 @@ import com.deblock.jsondiff.matcher.CompositeJsonMatcher;
 import com.deblock.jsondiff.matcher.LenientJsonArrayPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictJsonObjectPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictPrimitivePartialMatcher;
-import com.deblock.jsondiff.viewer.OnlyErrorDiffViewer;
-import com.deblock.jsondiff.viewer.PatchDiffViewer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.databind.json.JsonMapper;
 import gov.cms.bfd.server.ng.testUtil.EobSnapshotCanonicalizer;
+import gov.cms.bfd.server.ng.testUtil.JsonDiffFormatter;
 import gov.cms.bfd.server.ng.testUtil.JsonSnapshotSerializer;
 import gov.cms.bfd.server.ng.testUtil.SamhsaCertType;
 import gov.cms.bfd.server.ng.testUtil.SortingNodeFactory;
@@ -70,6 +69,7 @@ class FmlServerParityIT extends IntegrationTestBase {
             .withAdditionalHeader(
                 CertificateUtil.LEAF_CERT_HEADER, SamhsaCertType.SAMHSA_ALLOWED_CERT.getCertValue())
             .execute();
+
     var fmlEob =
         FhirContext.forR4Cached()
             .newJsonParser()
@@ -79,25 +79,25 @@ class FmlServerParityIT extends IntegrationTestBase {
     var serverJson = canonicalize(serverEob);
     var fmlJson = canonicalize(fmlEob);
 
-    var diff =
-        DiffGenerator.diff(
-            fmlJson,
-            serverJson,
-            new CompositeJsonMatcher(
-                new LenientJsonArrayPartialMatcher(),
-                new StrictJsonObjectPartialMatcher(),
-                new StrictPrimitivePartialMatcher()));
+    var formattedDiff =
+        JsonDiffFormatter.format(
+            DiffGenerator.diff(
+                fmlJson,
+                serverJson,
+                new CompositeJsonMatcher(
+                    new LenientJsonArrayPartialMatcher(),
+                    new StrictJsonObjectPartialMatcher(),
+                    new StrictPrimitivePartialMatcher())));
 
     // Save the results next to the FML output so they can be opened in a diff tool.
     Files.writeString(claimDir.resolve("server-canonical.json"), serverJson);
     Files.writeString(claimDir.resolve("fml-canonical.json"), fmlJson);
-    Files.writeString(
-        claimDir.resolve("fml-server-parity.patch"), PatchDiffViewer.from(diff).toString());
+    Files.writeString(claimDir.resolve("fml-server-parity.patch"), formattedDiff.patch());
 
     assertEquals(
         fmlJson,
         serverJson,
-        "EOB " + claimId + " does not match the FML output\n" + OnlyErrorDiffViewer.from(diff));
+        "EOB " + claimId + " does not match the FML output\n" + formattedDiff.message());
   }
 
   /**
