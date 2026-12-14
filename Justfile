@@ -355,9 +355,7 @@ gen-structure-def type="" *keepfiles: upload-sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    root="{{ justfile_directory() }}"
-    echo "root: $root"
-    source "$root/apps/utils/scripts/local-constants.sh"
+    source "./apps/utils/scripts/local-constants.sh"
     cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
