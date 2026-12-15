@@ -459,8 +459,8 @@ class SampleGenerator:
             file_name=SYNTHETIC_CNTRCT_PBP_NUM,
             not_found_fail=False,
             params=[
-                Param(f.CLM_SBMTR_CNTRCT_NUM, clm_sbmtr_cntrct_num),
-                Param(f.CLM_SBMTR_CNTRCT_PBP_NUM, clm_sbmtr_cntrct_pbp_num),
+                Param(f.CNTRCT_NUM, clm_sbmtr_cntrct_num),
+                Param(f.CNTRCT_PBP_NUM, clm_sbmtr_cntrct_pbp_num),
             ],
         )
 

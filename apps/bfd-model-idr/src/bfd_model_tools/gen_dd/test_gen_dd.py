@@ -5,7 +5,7 @@ from pathlib import Path
 def _run_subprocess(args: list[str]) -> None:
     result = subprocess.run(
         args,
-        cwd=Path(__file__).parent.parent.parent,
+        cwd=Path(__file__).parents[3],
         capture_output=True,
         check=False,
     )
