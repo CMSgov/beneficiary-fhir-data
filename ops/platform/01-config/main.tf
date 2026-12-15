@@ -1,9 +1,5 @@
 terraform {
   required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6"
-    }
     sops = {
       source  = "carlpett/sops"
       version = "~> 1.2.0"
