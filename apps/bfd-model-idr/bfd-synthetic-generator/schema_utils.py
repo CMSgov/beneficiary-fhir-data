@@ -1,7 +1,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from constants import CLM_RLT_OCRNC_SGNTR_MBR, PRAUC
+from constants import BENE_LIS_CMBND, CLM_RLT_OCRNC_SGNTR_MBR, PRAUC
 from settings import SETTINGS
 
 SYNTHETIC_PREFIX = "SYNTHETIC"
@@ -19,6 +19,7 @@ class TableTarget:
 TABLE_OVERRIDES: dict[str, TableTarget] = {
     PRAUC: TableTarget(name="PRAUC", schema="CMS_EDP_VIEW_CVM_PRAU_PRD"),
     CLM_RLT_OCRNC_SGNTR_MBR: TableTarget(name="V2_CLM_RLT_OCRNC_SGNTR_MBR"),
+    BENE_LIS_CMBND: TableTarget(name="V2_MDCR_BENE_CMBND_LIS"),
 }
 
 
