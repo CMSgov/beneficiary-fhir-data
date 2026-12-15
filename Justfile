@@ -117,6 +117,41 @@ py-rm-venvs yes="" dry_run="":
     ./ops/utils/scripts/py-rm-venvs.sh {{ if yes == "1" { "--yes" } else { "" } }} \
         {{ if dry_run == "1" { "--dry-run" } else { "" } }}
 
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates provider lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-lock *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Upgrades providers within their constraints for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-lock-upgrade *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks --upgrade {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-lock-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks --check {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates documentation for the given OpenTofu module or Terraservice paths, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks whether the documentation for the given OpenTofu module or Terraservice paths is up to date, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs --check {{ paths }}
+
 [doc("Removes the local db container")]
 [group('database')]
 remove-db:
