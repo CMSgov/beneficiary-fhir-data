@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Regenerates the terraform-docs blocks of the OpenTofu modules and Terraservices. With no
-# arguments it covers every directory that has a tofu.tf. Each directory's lock file pins the
-# versions in links for providers with lock entries, and --check reports stale documentation
+# arguments it covers every directory that has a tofu.tf. Each Terraservice root's lock file pins
+# the versions in links for providers with lock entries, and --check reports stale documentation
 # without writing.
 
 set -Eeuo pipefail
@@ -51,10 +51,10 @@ if ((${#dirs[@]} == 0)); then
 	done < <(tofu_dirs ops)
 fi
 
-# terraform-docs turns range constraints into `latest` provider links. When the directory has a
-# lock file, rewrite the links for providers in that file to their locked versions so the
-# documentation points at the version the Terraservice installs. Directories without a lock file
-# and providers without a lock entry keep the `latest` links.
+# terraform-docs turns range constraints into `latest` provider links. For a Terraservice root
+# with a lock file, rewrite the links for providers in that file to their locked versions so the
+# documentation points at the version the Terraservice installs. Shared modules and providers
+# without a lock entry keep the `latest` links.
 pin_locked_providers() {
 	local readme="$1" lock_file="$2" provider version tmp_file
 	local -a sed_args=()
@@ -101,21 +101,44 @@ ensure_trailing_newline() {
 
 # Renders one directory's documentation in a scratch directory so --check can compare it without
 # touching the working tree. The module root files are copied, including the symlinked tofu.tf
-# and the lock file that pins the provider versions.
+# and the lock file that pins the provider versions for Terraservice roots.
 render_docs() {
 	local dir="$1" render_dir="$2" file
-	for file in "$dir"/*.tf "$dir"/*.tofu "$dir"/.terraform.lock.hcl "$dir"/README.md; do
+	local -a terraform_docs_args=()
+	local terraservice_root=0
+	for file in "$dir"/*.tf "$dir"/*.tofu "$dir"/README.md; do
 		if [[ -f "$file" ]]; then
 			cp -L "$file" "$render_dir/"
 		fi
 	done
-	terraform-docs --config "$config" "$render_dir" >"$render_dir/terraform-docs.log" 2>&1 || {
+	if is_terraservice_root "$dir"; then
+		terraservice_root=1
+		if [[ -f "$dir/.terraform.lock.hcl" ]]; then
+			cp -L "$dir/.terraform.lock.hcl" "$render_dir/"
+		fi
+	else
+		terraform_docs_args+=(--lockfile=false)
+	fi
+	terraform-docs --config "$config" "${terraform_docs_args[@]}" "$render_dir" >"$render_dir/terraform-docs.log" 2>&1 || {
 		cat "$render_dir/terraform-docs.log" >&2
 		return 1
 	}
 	rm -f "$render_dir/terraform-docs.log"
-	pin_locked_providers "$render_dir/README.md" "$dir/.terraform.lock.hcl"
+	if [[ "$terraservice_root" == "1" ]]; then
+		pin_locked_providers "$render_dir/README.md" "$dir/.terraform.lock.hcl"
+	fi
 	ensure_trailing_newline "$render_dir/README.md"
+}
+
+update_dir_docs() {
+	local dir="$1"
+	if is_terraservice_root "$dir"; then
+		terraform-docs --config "$config" "$dir"
+		pin_locked_providers "$dir/README.md" "$dir/.terraform.lock.hcl"
+	else
+		terraform-docs --config "$config" --lockfile=false "$dir"
+	fi
+	ensure_trailing_newline "$dir/README.md"
 }
 
 scratch_dir=""
@@ -136,9 +159,7 @@ for dir in "${dirs[@]}"; do
 		rm -rf "$scratch_dir"
 		scratch_dir=""
 	else
-		terraform-docs --config "$config" "$dir"
-		pin_locked_providers "$dir/README.md" "$dir/.terraform.lock.hcl"
-		ensure_trailing_newline "$dir/README.md"
+		update_dir_docs "$dir"
 	fi
 done
 

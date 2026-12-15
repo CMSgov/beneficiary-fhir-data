@@ -19,19 +19,22 @@ resolve_tofu_path() {
 	printf '%s\n' "${dir#"$repo_root"/}"
 }
 
-# Resolves a path and verifies that it is a Terraservice root: ops/services/<name> or
+# Returns success when the directory is a Terraservice root: ops/services/<name> or
 # ops/platform/<name>.
+is_terraservice_root() {
+	local parent
+	parent="$(dirname "$1")"
+	[[ "$parent" == "ops/services" || "$parent" == "ops/platform" ]]
+}
+
+# Resolves a path and verifies that it is a Terraservice root.
 resolve_terraservice_root() {
 	local path="$1" repo_root="$2" root
 	root="$(resolve_tofu_path "$path" "$repo_root")" || return 1
-	case "$root" in
-	ops/services/* | ops/platform/*)
-		if [[ "${root#ops/*/}" != */* ]]; then
-			printf '%s\n' "$root"
-			return 0
-		fi
-		;;
-	esac
+	if is_terraservice_root "$root"; then
+		printf '%s\n' "$root"
+		return 0
+	fi
 	echo "error: not a Terraservice root: $path" >&2
 	return 1
 }
