@@ -51,27 +51,28 @@ if ((${#roots[@]} > 0)); then
 	fi
 fi
 
-untracked_readmes() {
-	git ls-files --others --exclude-standard -- ops | while IFS= read -r file; do
-		case "$file" in
-		*/README.md) printf '%s\n' "$file" ;;
-		esac
-	done
+managed_readmes() {
+	local dir
+	while IFS= read -r dir; do
+		if [[ -f "$dir/README.md" ]]; then
+			printf '%s\n' "$dir/README.md"
+		fi
+	done < <(tofu_dirs ops)
 }
 
 if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
 	./ops/utils/scripts/update-tofu-docs --check
 else
-	declare -A untracked_before=()
+	declare -A readmes_before=()
 	while IFS= read -r file; do
-		untracked_before["$file"]="$(git hash-object -- "$file")"
-	done < <(untracked_readmes)
+		readmes_before["$file"]="$(git hash-object -- "$file")"
+	done < <(managed_readmes)
 	./ops/utils/scripts/update-tofu-docs
 	# Stage READMEs that the generator created or changed so they commit with their module.
 	while IFS= read -r file; do
 		hash="$(git hash-object -- "$file")"
-		if [[ "${untracked_before[$file]:-}" != "$hash" ]]; then
+		if [[ "${readmes_before[$file]:-}" != "$hash" ]]; then
 			git add -- "$file"
 		fi
-	done < <(untracked_readmes)
+	done < <(managed_readmes)
 fi
