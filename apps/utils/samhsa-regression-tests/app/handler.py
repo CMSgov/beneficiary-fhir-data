@@ -35,6 +35,7 @@ class SamhsaRegressionInvokeModel(BaseModel):
     tablesample: float = Field(default=10.0, ge=0.0, le=100.0)
     limit: int = Field(default=300, ge=1)
     concurrency: int = Field(default=10, ge=1)
+    message: str | None = None
 
 
 class TestResult(StrEnum):
