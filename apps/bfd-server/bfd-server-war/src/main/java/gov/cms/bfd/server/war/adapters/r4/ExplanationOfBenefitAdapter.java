@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
+import org.hl7.fhir.r4.model.Extension;
 
 /** Adapter for creating R4 FHIR resources from an {@link ExplanationOfBenefit}. */
 public class ExplanationOfBenefitAdapter implements FhirResource {
@@ -70,7 +71,7 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
     return eob.getItem().stream()
         .map(ItemComponentAdapter::new)
         .flatMap(item -> item.getNdcCodings().stream())
-        .collect(Collectors.toList());
+        .toList();
   }
 
   /** Adapter for creating R4 FHIR supporting info components. */
@@ -179,20 +180,26 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
         return List.of();
       }
 
+      // PDE claims contain NDC codings directly on the product or service.
       List<Coding> ndcCodings =
           productOrService.getCoding().stream()
               .filter(coding -> TransformerConstants.CODING_NDC.equals(coding.getSystem()))
               .map(CodingAdapter::new)
               .collect(Collectors.toCollection(ArrayList::new));
 
-      productOrService
-          .getExtensionsByUrl(TransformerConstants.CODING_NDC)
-          .forEach(
-              extension -> {
-                if (extension.getValue() instanceof org.hl7.fhir.r4.model.Coding coding) {
-                  ndcCodings.add(new CodingAdapter(coding));
-                }
-              });
+      // Carrier, DME, and outpatient claims contain NDC extensions.
+      // Unlike STU3, R4 maps REV_CNTR_IDE_NDC_UPC_NUM to CODING_NDC.
+      // This outpatient field may contain an NDC, UPC, or IDE.
+      // Accept ambiguous identifiers to avoid under-filtering SAMHSA data.
+      List<Extension> ndcExtensions =
+          productOrService.getExtensionsByUrl(TransformerConstants.CODING_NDC);
+
+      ndcExtensions.forEach(
+          extension -> {
+            if (extension.getValue() instanceof org.hl7.fhir.r4.model.Coding coding) {
+              ndcCodings.add(new CodingAdapter(coding));
+            }
+          });
 
       return ndcCodings;
     }

@@ -103,6 +103,9 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
   /** Claim indicator for Carrier. */
   private static final String CARRIER_CLAIM = "CARRIER";
 
+  /** Claim indicator for Outpatient. */
+  private static final String OUTPATIENT_CLAIM = "OUTPATIENT";
+
   /** Sets up the test. */
   @BeforeEach
   public void setup() {
@@ -177,7 +180,6 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
         arguments(pdeClaimType, pdeEob));
   }
 
-  // We'll have to think about this.
   /**
    * Returns the claim data for NDC tests.
    *
@@ -187,36 +189,36 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
     return data()
         .filter(
             argument ->
-                Set.of(PART_D_EVENT_CLAIM, CARRIER_CLAIM, DME_CLAIM).contains(argument.get()[0]));
+                Set.of(PART_D_EVENT_CLAIM, CARRIER_CLAIM, DME_CLAIM, OUTPATIENT_CLAIM)
+                    .contains(argument.get()[0]));
   }
 
   /**
-   * Verifies that the SAMHSA matcher identifies claims containing blacklisted NDC codes.
+   * Verifies that when a transformed claim contains a blacklisted NDC code, the SAMHSA matcher
+   * identifies it as a SAMHSA related ExplanationOfBenefit.
    *
    * @param claimType the claim type to test
    * @param loadedExplanationOfBenefit the loaded explanation of benefit
    */
   @ParameterizedTest(name = "{0}")
   @MethodSource("ndcData")
-  public void testR4SamhsaMatcherWithNdc(
+  public void testR4SamhsaMatcherWhenTransformedClaimHasItemWithBlacklistedNdcCodeExpectMatch(
       String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
-    ExplanationOfBenefit modifiedEob = loadedExplanationOfBenefit.copy();
+    verifySamhsaMatcherForNdc(claimType, BLACKLISTED_NDC_CODE, true, loadedExplanationOfBenefit);
+  }
 
-    CodeableConcept productOrService = modifiedEob.getItem().get(0).getProductOrService();
-
-    Coding ndcCoding = new Coding(TransformerConstants.CODING_NDC, NON_SAMHSA_NDC_CODE, null);
-
-    if (PART_D_EVENT_CLAIM.equals(claimType)) {
-      productOrService.setCoding(Collections.singletonList(ndcCoding));
-    } else {
-      productOrService.addExtension().setUrl(TransformerConstants.CODING_NDC).setValue(ndcCoding);
-    }
-
-    assertEquals(false, samhsaMatcherV2.test(modifiedEob));
-
-    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
-
-    assertEquals(true, samhsaMatcherV2.test(modifiedEob));
+  /**
+   * Verifies that when a transformed claim contains a non-blacklisted NDC code, the SAMHSA matcher
+   * does not identify it as a SAMHSA related ExplanationOfBenefit.
+   *
+   * @param claimType the claim type to test
+   * @param loadedExplanationOfBenefit the loaded explanation of benefit
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("ndcData")
+  public void testR4SamhsaMatcherWhenTransformedClaimHasItemWithNonBlacklistedNdcCodeExpectNoMatch(
+      String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
+    verifySamhsaMatcherForNdc(claimType, NON_SAMHSA_NDC_CODE, false, loadedExplanationOfBenefit);
   }
 
   /**
@@ -777,6 +779,36 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
           String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
     verifySamhsaMatcherForProcedureIcd(
         IcdCode.CODING_SYSTEM_ICD_10, NON_BLACKLISTED_IC_CODE, false, loadedExplanationOfBenefit);
+  }
+
+  /**
+   * Verify SAMHSA matcher for an item with the given NDC code and if the expectation is that there
+   * should be a match for this code.
+   *
+   * @param claimType the claim type to test
+   * @param code the code
+   * @param shouldMatch if the matcher should match on this code
+   * @param explanationOfBenefit the explanation of benefit
+   */
+  private void verifySamhsaMatcherForNdc(
+      String claimType,
+      String code,
+      boolean shouldMatch,
+      ExplanationOfBenefit explanationOfBenefit) {
+
+    ExplanationOfBenefit modifiedEob = explanationOfBenefit.copy();
+
+    CodeableConcept productOrService = modifiedEob.getItem().get(0).getProductOrService();
+
+    Coding ndcCoding = new Coding(TransformerConstants.CODING_NDC, code, null);
+
+    if (PART_D_EVENT_CLAIM.equals(claimType)) {
+      productOrService.setCoding(Collections.singletonList(ndcCoding));
+    } else {
+      productOrService.addExtension().setUrl(TransformerConstants.CODING_NDC).setValue(ndcCoding);
+    }
+
+    assertEquals(shouldMatch, samhsaMatcherV2.test(modifiedEob));
   }
 
   /**

@@ -30,6 +30,12 @@ import org.mockito.quality.Strictness;
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class R4ClaimSamhsaMatcherTest {
 
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
+  /** A blacklisted NDC code. */
+  private static final String BLACKLISTED_NDC_CODE = "54868503400";
+
   /** The class under test. */
   private R4ClaimSamhsaMatcher samhsaMatcher;
 
@@ -82,14 +88,39 @@ public class R4ClaimSamhsaMatcherTest {
     assertTrue(hasNoSamhsa);
   }
 
-  /** Tests SAMHSA filtering for FISS and MCS claims containing NDC codes. */
+  /** Tests SAMHSA filtering for MCS claims containing NDC codes. */
   @Test
-  public void testHasNoSamhsaDataWhenClaimResponseWithNdc() {
+  public void testHasNoSamhsaDataWhenMcsClaimResponseWithNdc() {
     RdaMcsClaim mcsClaim = mock(RdaMcsClaim.class);
-    RdaFissClaim fissClaim = mock(RdaFissClaim.class);
 
     Set<String> tags = new HashSet<>();
     ClaimWithSecurityTags<?> mcs = new ClaimWithSecurityTags<>(mcsClaim, tags);
+
+    Claim ndcClaim = new Claim();
+    Coding ndcCoding =
+        ndcClaim
+            .addItem()
+            .addDetail()
+            .getProductOrService()
+            .addCoding()
+            .setSystem(TransformerConstants.CODING_NDC)
+            .setCode(NON_SAMHSA_NDC_CODE);
+
+    when(mockClaim.getItem()).thenReturn(ndcClaim.getItem());
+
+    assertTrue(samhsaMatcher.hasNoSamhsaData(mcs));
+
+    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
+
+    assertFalse(samhsaMatcher.hasNoSamhsaData(mcs));
+  }
+
+  /** Tests SAMHSA filtering for FISS claims containing NDC codes. */
+  @Test
+  public void testHasNoSamhsaDataWhenFissClaimResponseWithNdc() {
+    RdaFissClaim fissClaim = mock(RdaFissClaim.class);
+
+    Set<String> tags = new HashSet<>();
     ClaimWithSecurityTags<?> fiss = new ClaimWithSecurityTags<>(fissClaim, tags);
 
     Claim ndcClaim = new Claim();
@@ -100,16 +131,14 @@ public class R4ClaimSamhsaMatcherTest {
             .getProductOrService()
             .addCoding()
             .setSystem(TransformerConstants.CODING_NDC)
-            .setCode("99999999999");
+            .setCode(NON_SAMHSA_NDC_CODE);
 
     when(mockClaim.getItem()).thenReturn(ndcClaim.getItem());
 
-    assertTrue(samhsaMatcher.hasNoSamhsaData(mcs));
     assertTrue(samhsaMatcher.hasNoSamhsaData(fiss));
 
-    ndcCoding.setCode("54868503400");
+    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
 
-    assertFalse(samhsaMatcher.hasNoSamhsaData(mcs));
     assertFalse(samhsaMatcher.hasNoSamhsaData(fiss));
   }
 }

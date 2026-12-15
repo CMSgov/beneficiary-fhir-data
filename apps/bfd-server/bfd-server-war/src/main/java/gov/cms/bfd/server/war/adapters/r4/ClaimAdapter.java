@@ -69,7 +69,7 @@ public class ClaimAdapter implements FhirResource {
     return claim.getItem().stream()
         .map(ItemComponentAdapter::new)
         .flatMap(item -> item.getNdcCodings().stream())
-        .collect(Collectors.toList());
+        .toList();
   }
 
   /** Adapter for creating R4 FHIR supporting info components. */

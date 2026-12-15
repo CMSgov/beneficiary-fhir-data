@@ -1097,6 +1097,13 @@ public class AbstractSamhsaMatcherTest {
         arguments("54868503400", true, "Samhsa NDC code not correctly filtered"),
         arguments("54868-5034-00", true, "Hyphenated NDC code not correctly filtered"),
         arguments("00258400000", true, "NDC code with leading zeroes not correctly filtered"),
+        arguments("0258400000", true, "NDC code missing one leading zero not correctly filtered"),
+        arguments("258400000", true, "NDC code missing two leading zeroes not correctly filtered"),
+        arguments(
+            "0258-4000-00",
+            true,
+            "Hyphenated NDC code missing a leading zero not correctly filtered"),
+        arguments("9999999999", false, "Non-samhsa padded NDC code incorrectly filtered"),
         arguments("00258-4000-00", true, "Hyphenated NDC code not correctly filtered"),
         arguments("99999999999", false, "Non-samhsa code incorrectly filtered"));
   }
@@ -1251,7 +1258,8 @@ public class AbstractSamhsaMatcherTest {
       SamhsaFilterMethod<Coding> method,
       String errorMessage) {
     Coding mockCoding = mock(Coding.class);
-    String testCode = "TEST_CODE";
+    // Use an 11-character test code so NDC normalization preserves the original mock value.
+    String testCode = "TEST_CODE_1";
     Set<String> testCodes = new HashSet<>();
     testCodes.add(testCode);
     when(mockCoding.getSystem()).thenReturn(system);

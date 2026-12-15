@@ -55,7 +55,6 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
   /** The list of ICD Diagnosis codes. */
   private final Set<String> icdDiagnosisCodes;
 
-  // private final Set<String> icd10ProcedureCodes;
   /** The list of Procedure codes. */
   private final Set<String> icdProcedureCodes;
 
@@ -642,12 +641,17 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
    * Normalizes the NDC code to make for easier and more consistent comparisons.
    *
    * @param ndcCode the NDC code to normalize
-   * @return the specified NDC code, but with whitespace trimmed and hyphens removed
+   * @return the specified NDC code, but with whitespace trimmed, hyphens removed, and leading
+   *     zeroes added to reach 11 digits
    */
   @VisibleForTesting
   public static String normalizeNdcCode(String ndcCode) {
     ndcCode = ndcCode.trim();
     ndcCode = ndcCode.replace("-", "");
+
+    if (ndcCode.length() < 11) {
+      ndcCode = "0".repeat(11 - ndcCode.length()) + ndcCode;
+    }
 
     return ndcCode;
   }
