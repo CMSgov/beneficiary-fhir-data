@@ -1,7 +1,6 @@
 package gov.cms.bfd.server.ng;
 
 import ca.uhn.fhir.rest.server.RestfulServer;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gov.cms.bfd.server.ng.audit.AuditEventRepository;
 import gov.cms.bfd.server.ng.config.CertPartnersConfiguration;
 import gov.cms.bfd.server.ng.config.Configuration;
@@ -31,6 +30,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import tools.jackson.databind.json.JsonMapper;
 
 /** BFD Server startup class. */
 @ServletComponentScan(basePackageClasses = {RestfulServer.class})
@@ -105,7 +105,7 @@ public class Application {
    *
    * @param configuration app configuration
    * @param auditEventRepository Audit Event Repository
-   * @param objectMapper object mapper
+   * @param jsonMapper JSON mapper
    * @param certPartnersConfiguration certificate configuration
    * @return audit logger
    */
@@ -113,11 +113,11 @@ public class Application {
   public AuditLogger auditLogger(
       Configuration configuration,
       AuditEventRepository auditEventRepository,
-      ObjectMapper objectMapper,
+      JsonMapper jsonMapper,
       CertPartnersConfiguration certPartnersConfiguration) {
     return configuration.getAuditLogger(
         auditEventRepository,
-        objectMapper,
+        jsonMapper,
         certPartnersConfiguration.getPartnerNamesByCertificateAlias());
   }
 

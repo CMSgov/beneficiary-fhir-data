@@ -71,13 +71,6 @@
       <version>${spring-boot.version}</version>
     </dependency>
     <dependency>
-      <!-- Spring Boot 4 auto-configures Jackson 3 by default; this keeps the Jackson 2 ObjectMapper
-           bean that the audit loggers depend on, so their JSON output format is unchanged. -->
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-jackson2</artifactId>
-      <version>${spring-boot.version}</version>
-    </dependency>
-    <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
       <scope>test</scope>
@@ -88,6 +81,16 @@
       <artifactId>spring-boot-testcontainers</artifactId>
       <version>${spring-boot.version}</version>
       <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
+      <version>${jackson-v3.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+      <version>${jackson-v3.version}</version>
     </dependency>
     <dependency>
       <!-- We need to be able to retry our Provider entrypoint methods upon

@@ -9,11 +9,11 @@ import com.deblock.jsondiff.matcher.StrictJsonObjectPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictPrimitivePartialMatcher;
 import com.deblock.jsondiff.viewer.OnlyErrorDiffViewer;
 import com.deblock.jsondiff.viewer.PatchDiffViewer;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import java.nio.charset.StandardCharsets;
 import lombok.SneakyThrows;
 import org.apache.commons.io.FileUtils;
 import org.opentest4j.AssertionFailedError;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Snapshot reporter implementation, handles pretty printing and comparing differently ordered

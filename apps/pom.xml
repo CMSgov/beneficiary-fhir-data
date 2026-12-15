@@ -135,6 +135,7 @@
     <jackson-datatype-jdk8.version>2.22.4</jackson-datatype-jdk8.version>
     <jackson-dataformat-yaml.version>2.22.4</jackson-dataformat-yaml.version>
     <jackson-datatype-jsr310.version>2.22.4</jackson-datatype-jsr310.version>
+    <jackson-v3.version>3.3.1</jackson-v3.version>
     <jackson-annotations.version>2.22</jackson-annotations.version>
     <!-- This snakeyaml version overrides the one normally imported by jackson-dataformat-yaml. -->
     <snakeyaml.version>2.6</snakeyaml.version>
@@ -181,7 +182,7 @@
     <org.apache.spark.version>3.5.0</org.apache.spark.version>
     <hapi-fhir.version>9.0.0</hapi-fhir.version>
     <thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
-    <swagger-core.version>2.2.53</swagger-core.version>
+    <swagger-core.version>3.0.0</swagger-core.version>
     <swagger-ui.version>5.32.13</swagger-ui.version>
     <flexmark.version>0.64.8</flexmark.version>
     <htmlunit.version>4.11.1</htmlunit.version>
@@ -208,8 +209,8 @@
     <protoc.version>3.25.1</protoc.version>
     <protobuf.version>4.35.1</protobuf.version>
     <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
-    <java-snapshot-testing.version>4.2.0</java-snapshot-testing.version>
-    <json-diff.version>1.1.0</json-diff.version>
+    <java-snapshot-testing.version>4.2.3</java-snapshot-testing.version>
+    <json-diff.version>2.1.0</json-diff.version>
     <!-- The default DB that will be used in integration tests. -->
     <!-- Note: See gov.cms.bfd.model.rif.schema.DatabaseTestHelper for details
             on the default 'jdbc:bfd-test:' URL here. -->
@@ -441,12 +442,12 @@
       </dependency>
       <dependency>
         <groupId>io.swagger.core.v3</groupId>
-        <artifactId>swagger-models-jakarta</artifactId>
+        <artifactId>swagger-models</artifactId>
         <version>${swagger-core.version}</version>
       </dependency>
       <dependency>
         <groupId>io.swagger.core.v3</groupId>
-        <artifactId>swagger-core-jakarta</artifactId>
+        <artifactId>swagger-core</artifactId>
         <version>${swagger-core.version}</version>
       </dependency>
       <dependency>

@@ -1,6 +1,5 @@
 package gov.cms.bfd.server.ng;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gov.cms.bfd.server.ng.audit.AuditEventRepository;
 import gov.cms.bfd.server.ng.config.CertPartnersConfiguration;
 import gov.cms.bfd.server.ng.config.Configuration;
@@ -33,6 +32,7 @@ import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import tools.jackson.databind.json.JsonMapper;
 
 @TestConfiguration
 public class IntegrationTestConfiguration {
@@ -187,14 +187,12 @@ public class IntegrationTestConfiguration {
   @Primary
   public AuditLogger testAuditLogger(
       AuditEventRepository repository,
-      ObjectMapper objectMapper,
+      JsonMapper jsonMapper,
       CertPartnersConfiguration certPartnersConfiguration) {
-    var logStreamLogger = new LogStreamAuditLogger(objectMapper);
+    var logStreamLogger = new LogStreamAuditLogger(jsonMapper);
     var dynamoLogger =
         new DynamoDbAuditLogger(
-            repository,
-            objectMapper,
-            certPartnersConfiguration.getPartnerNamesByCertificateAlias());
+            repository, jsonMapper, certPartnersConfiguration.getPartnerNamesByCertificateAlias());
 
     return auditRecord -> {
       logStreamLogger.log(auditRecord);
