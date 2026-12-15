@@ -650,7 +650,7 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
     ndcCode = ndcCode.replace("-", "");
 
     if (ndcCode.length() < 11) {
-      ndcCode = "0".repeat(11 - ndcCode.length()) + ndcCode;
+      ndcCode = String.format("%011d", Long.parseLong(ndcCode));
     }
 
     return ndcCode;
