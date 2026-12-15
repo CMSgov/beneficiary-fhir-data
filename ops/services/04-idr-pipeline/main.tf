@@ -200,11 +200,11 @@ resource "aws_ecs_task_definition" "idr" {
           },
           {
             name  = "IDR_PER_BATCH_MIN_CONNECTIONS",
-            value = "10",
+            value = "20",
           },
           {
             name  = "IDR_PER_BATCH_MAX_CONNECTIONS",
-            value = "10"
+            value = "20"
           },
           {
             name = "CONFIG_SETTINGS_JSON"
