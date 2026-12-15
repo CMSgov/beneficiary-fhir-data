@@ -292,6 +292,7 @@ public class EobHandler {
       return false;
     }
     var ndc = lineNdc.get().getNdcCode().orElse("");
+    ndc = trimLeadingZeros(ndc);
     return codeIsSamhsa(
         ndc, claimDate, String.valueOf(claimUniqueId), "NDC", List.of(SystemUrls.NDC));
   }
@@ -363,5 +364,21 @@ public class EobHandler {
         priorAuth.getResourceId() + ":" + item.getCurrentSegment(),
         "PriorAuth HCPCS/CPT/HIPPS",
         List.of(item.getHcpcsOrCptOrHipps().getCodingSystem(claimType)));
+  }
+
+  /**
+   * Performant, non-regex leading 0 trimming util for in-flight SAMHSA code vs. security_label
+   * comparison. Whereas some IDR NDCs have leading 0s, security_label.yml have none. e.g.
+   * 00123456789 -> 123456789; 000 -> 0;
+   *
+   * @param code fhir CodeableConcept code string
+   * @return trimmed code
+   */
+  private String trimLeadingZeros(String code) {
+    int i = 0;
+    while (i < code.length() - 1 && code.charAt(i) == '0') {
+      i++;
+    }
+    return code.substring(i);
   }
 }
