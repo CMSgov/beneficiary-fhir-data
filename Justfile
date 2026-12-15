@@ -122,35 +122,35 @@ py-rm-venvs yes="" dry_run="":
 [group('tofu')]
 [no-cd]
 tofu-lock *paths:
-    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks {{ paths }}
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh {{ paths }}
 
 [arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
 [doc("Upgrades providers within their constraints for the given Terraservice paths, or all roots if none are given")]
 [group('tofu')]
 [no-cd]
 tofu-lock-upgrade *paths:
-    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks --upgrade {{ paths }}
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --upgrade {{ paths }}
 
 [arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
 [doc("Checks lock files for the given Terraservice paths, or all roots if none are given")]
 [group('tofu')]
 [no-cd]
 tofu-lock-check *paths:
-    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks --check {{ paths }}
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --check {{ paths }}
 
 [arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
 [doc("Regenerates documentation for the given OpenTofu module or Terraservice paths, or all of them if none are given")]
 [group('tofu')]
 [no-cd]
 tofu-docs *paths:
-    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs {{ paths }}
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh {{ paths }}
 
 [arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
 [doc("Checks whether the documentation for the given OpenTofu module or Terraservice paths is up to date, or all of them if none are given")]
 [group('tofu')]
 [no-cd]
 tofu-docs-check *paths:
-    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs --check {{ paths }}
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh --check {{ paths }}
 
 [doc("Removes the local db container")]
 [group('database')]

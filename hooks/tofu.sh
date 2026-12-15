@@ -38,9 +38,9 @@ fi
 
 if ((${#roots[@]} > 0)); then
 	if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
-		./ops/utils/scripts/update-tofu-locks --check "${roots[@]}"
+		./ops/utils/scripts/update-tofu-locks.sh --check "${roots[@]}"
 	else
-		./ops/utils/scripts/update-tofu-locks "${roots[@]}"
+		./ops/utils/scripts/update-tofu-locks.sh "${roots[@]}"
 		# Stage lock files that the hook created so a new Terraservice commits its lock file.
 		for root in "${roots[@]}"; do
 			lock_file="${root}/.terraform.lock.hcl"
@@ -61,13 +61,13 @@ managed_readmes() {
 }
 
 if [[ -n "${GITHUB_ACTIONS:-}" ]]; then
-	./ops/utils/scripts/update-tofu-docs --check
+	./ops/utils/scripts/update-tofu-docs.sh --check
 else
 	declare -A readmes_before=()
 	while IFS= read -r file; do
 		readmes_before["$file"]="$(git hash-object -- "$file")"
 	done < <(managed_readmes)
-	./ops/utils/scripts/update-tofu-docs
+	./ops/utils/scripts/update-tofu-docs.sh
 	# Stage READMEs that the generator created or changed so they commit with their module.
 	while IFS= read -r file; do
 		hash="$(git hash-object -- "$file")"

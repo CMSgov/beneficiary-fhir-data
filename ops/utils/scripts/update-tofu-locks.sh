@@ -9,7 +9,7 @@
 set -Eeuo pipefail
 
 if [[ "$(uname)" == "Darwin" ]] && ((BASH_VERSINFO[0] < 4)); then
-	echo "ops/utils/scripts/update-tofu-locks needs bash 4 or newer on macOS, running ${BASH_VERSION}; run 'just bootstrap' and make sure Homebrew's bin directory is in your PATH" >&2
+	echo "ops/utils/scripts/update-tofu-locks.sh needs bash 4 or newer on macOS, running ${BASH_VERSION}; run 'just bootstrap' and make sure Homebrew's bin directory is in your PATH" >&2
 	exit 1
 fi
 

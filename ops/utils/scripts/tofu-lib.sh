@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Sourced by update-tofu-docs, update-tofu-locks, and hooks/tofu.sh so they resolve OpenTofu
+# Sourced by update-tofu-docs.sh, update-tofu-locks.sh, and hooks/tofu.sh so they resolve OpenTofu
 # paths and discover Terraservice roots the same way. Needs fd on the PATH for the discovery
 # helpers.
 
@@ -61,7 +61,7 @@ tofu_roots_for_files() {
 				ops/platform/root.tofu.tf)
 					tofu_dirs ops/platform
 					;;
-				ops/providers.tf | ops/utils/scripts/update-tofu-locks | ops/utils/scripts/tofu-lib.sh | hooks/tofu.sh)
+				ops/providers.tf | ops/utils/scripts/update-tofu-locks.sh | ops/utils/scripts/tofu-lib.sh | hooks/tofu.sh)
 					tofu_dirs ops/services ops/platform
 					;;
 				ops/terraform-modules/*.tf | ops/terraform-modules/*.tofu)
