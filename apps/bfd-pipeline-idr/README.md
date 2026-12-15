@@ -50,6 +50,12 @@ To run a specific test:
 just pipeline-tests --test-name {your_test_name}
 ```
 
+### Update snapshots
+
+```sh
+just pipeline-test-snap-update
+```
+
 ### Debugging generated queries
 
 The queries used here are heavily dynamic and sometimes it's useful to inspect the generated result.

@@ -352,7 +352,7 @@ def _test_load_progress_concurrent(conn: Connection[TupleRow]) -> None:
 # Start Tests
 
 
-def test_snap_server(
+def test_snap_pipeline(
     postgres_db: tuple[PostgresContainer, str], db_snapshot: SnapshotAssertion
 ) -> None:
     _test_snap(postgres_db=postgres_db, db_snapshot=db_snapshot, directory="test_samples_pipeline")
