@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
-# Sourced by update-tofu-docs and update-tofu-locks so both resolve OpenTofu paths and discover
-# directories the same way. Needs fd on the PATH for the discovery helpers.
+# Sourced by update-tofu-docs, update-tofu-locks, and hooks/tofu.sh so they resolve OpenTofu
+# paths and discover Terraservice roots the same way. Needs fd on the PATH for the discovery
+# helpers.
 
 # Resolves a module or Terraservice directory, relative to the current directory or absolute, to
 # a directory relative to the repository root.
@@ -38,4 +39,39 @@ resolve_terraservice_root() {
 # Prints every directory under the given paths that contains a tofu.tf file or symlink.
 tofu_dirs() {
 	fd -t l -t f '^tofu.tf$' "$@" -x dirname {} | sort -u
+}
+
+# Prints every Terraservice root affected by the given changed OpenTofu files. With no arguments
+# it prints every root.
+tofu_roots_for_files() {
+	local file top family service
+	{
+		if (($# == 0)); then
+			tofu_dirs ops/services ops/platform
+		else
+			for file in "$@"; do
+				file="${file#./}"
+				case "$file" in
+				ops/services/root.tofu.tf)
+					tofu_dirs ops/services
+					;;
+				ops/platform/root.tofu.tf)
+					tofu_dirs ops/platform
+					;;
+				ops/providers.tf | ops/utils/scripts/update-tofu-locks | ops/utils/scripts/tofu-lib.sh | hooks/tofu.sh)
+					tofu_dirs ops/services ops/platform
+					;;
+				ops/terraform-modules/*.tf | ops/terraform-modules/*.tofu)
+					tofu_dirs ops/services ops/platform
+					;;
+				ops/services/*/*.tf | ops/services/*/*.tofu | ops/platform/*/*.tf | ops/platform/*/*.tofu | ops/services/*/.terraform.lock.hcl | ops/platform/*/.terraform.lock.hcl)
+					IFS=/ read -r top family service _ <<<"$file"
+					if [[ "$top" == "ops" && ("$family" == "services" || "$family" == "platform") && -f "$top/$family/$service/tofu.tf" ]]; then
+						printf '%s\n' "$top/$family/$service"
+					fi
+					;;
+				esac
+			done
+		fi
+	} | sort -u
 }
