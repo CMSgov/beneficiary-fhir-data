@@ -142,7 +142,7 @@ repo = "local"
 # The hook regenerates the lock files for the Terraservices that a changed OpenTofu file affects,
 # then regenerates the documentation, and verifies both in CI. It keeps locked provider versions,
 # so a changed constraint that excludes a locked version fails the hook until the upgrade is run
-# explicitly with `just tofu-lock-upgrade`.
+# explicitly with `just tofu-locks-upgrade`.
 [[repos.hooks]]
 id = "tofu"
 name = "Tofu lock files and documentation are up to date"

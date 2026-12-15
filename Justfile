@@ -121,21 +121,21 @@ py-rm-venvs yes="" dry_run="":
 [doc("Regenerates provider lock files for the given Terraservice paths, or all roots if none are given")]
 [group('tofu')]
 [no-cd]
-tofu-lock *paths:
+tofu-locks *paths:
     {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh {{ paths }}
 
 [arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
 [doc("Upgrades providers within their constraints for the given Terraservice paths, or all roots if none are given")]
 [group('tofu')]
 [no-cd]
-tofu-lock-upgrade *paths:
+tofu-locks-upgrade *paths:
     {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --upgrade {{ paths }}
 
 [arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
 [doc("Checks lock files for the given Terraservice paths, or all roots if none are given")]
 [group('tofu')]
 [no-cd]
-tofu-lock-check *paths:
+tofu-locks-check *paths:
     {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --check {{ paths }}
 
 [arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
