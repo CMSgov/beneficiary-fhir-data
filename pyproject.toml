@@ -114,6 +114,8 @@ constraint-dependencies = [
   "werkzeug>=3.1.9",
   "xlsxwriter>=3.3.1",
   "daff>=1.4.2",
+  "fhir-resources>=7.0.0",
+  "fhirpathpy>=2.2.4",
 ]
 
 [tool.uv.sources]

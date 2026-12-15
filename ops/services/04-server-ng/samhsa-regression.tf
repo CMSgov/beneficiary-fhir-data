@@ -40,6 +40,41 @@ resource "aws_vpc_security_group_ingress_rule" "samhsa_regression_allow_db_acces
   description                  = "Grants ${local.samhsa_regression_lambda_full_name} Lambda access to the ${local.env} database"
 }
 
+resource "aws_scheduler_schedule_group" "samhsa_regression" {
+  # Only create the schedule group when the SAMHSA regression Lambda is enabled.
+  count = local.samhsa_hook_enabled ? 1 : 0
+
+  name = "${local.samhsa_regression_lambda_full_name}-schedules"
+}
+
+resource "aws_scheduler_schedule" "samhsa_regression" {
+  # Only create the schedule when the SAMHSA regression Lambda is enabled.
+  count      = local.samhsa_hook_enabled ? 1 : 0
+  depends_on = [aws_iam_role_policy_attachment.samhsa_regression_scheduler]
+
+  name       = "${local.samhsa_regression_lambda_full_name}-every-1-hour"
+  group_name = one(aws_scheduler_schedule_group.samhsa_regression[*].name)
+
+  flexible_time_window {
+    mode = "OFF"
+  }
+
+  schedule_expression = "rate(1 hour)"
+
+  target {
+    arn      = one(aws_lambda_function.samhsa_regression[*].arn)
+    role_arn = one(aws_iam_role.samhsa_regression_scheduler[*].arn)
+
+    input = jsonencode({
+      host        = "https://${aws_route53_record.this.fqdn}:${aws_lb_listener.this[local.blue_state].port}"
+      tablesample = tonumber(local.samhsa_tablesample)
+      limit       = 25
+      concurrency = 5
+      message     = "Starting SAMHSA regression suite via scheduled invocation"
+    })
+  }
+}
+
 module "log_group_samhsa_regression" {
   source = "../../terraform-modules/general/high-retention-log-group"
   count  = local.samhsa_hook_enabled ? 1 : 0

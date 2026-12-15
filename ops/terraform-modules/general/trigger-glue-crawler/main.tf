@@ -33,7 +33,7 @@ resource "aws_lambda_function" "this" {
 
   filename         = data.archive_file.this.output_path
   source_code_hash = data.archive_file.this.output_base64sha256
-  layers           = ["arn:aws:lambda:${local.region}:017000801446:layer:AWSLambdaPowertoolsPythonV3-python314-arm64:27"]
+  layers           = [var.powertools_layer_arn]
   architectures    = ["arm64"]
   handler          = "${local.lambda_filename}.handler"
   memory_size      = 128

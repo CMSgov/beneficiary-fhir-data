@@ -32,3 +32,5 @@ node_modules
 bfd_synthetic_generator.zip
 temp-original-csvs/*
 temp-regenerated-csvs/*
+structure-definition/generation/*
+!structure-definition/generation/.gitkeep

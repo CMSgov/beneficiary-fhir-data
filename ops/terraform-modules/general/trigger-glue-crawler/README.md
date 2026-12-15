@@ -34,6 +34,7 @@ This Module defines a single Lambda function, its Log Group, and corresponding I
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | ARN of the KMS key used to encrypt all resources | `string` | n/a | yes |
 | <a name="input_lambda_name"></a> [lambda\_name](#input\_lambda\_name) | The name of the trigger Lambda that will be created by this module | `string` | n/a | yes |
 | <a name="input_partitions"></a> [partitions](#input\_partitions) | List of Table partitions. If there are any new partition values for any of these partitions, the trigger Lambda will start the Glue Crawler | `list(string)` | n/a | yes |
+| <a name="input_powertools_layer_arn"></a> [powertools\_layer\_arn](#input\_powertools\_layer\_arn) | ARN of the Powertools Lambda layer that the trigger Lambda attaches | `string` | n/a | yes |
 | <a name="input_table_name"></a> [table\_name](#input\_table\_name) | Name of the Glue Table that will be crawled | `string` | n/a | yes |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs, e.g.

@@ -56,6 +56,11 @@ module "log_group_run_locust" {
   skip_destroy = true
 }
 
+data "aws_lambda_layer_version" "powertools" {
+  layer_name              = "bfd-platform-powertools315"
+  compatible_architecture = "arm64"
+}
+
 resource "aws_lambda_function" "run_locust" {
   depends_on = [aws_iam_role_policy_attachment.run_locust]
 
