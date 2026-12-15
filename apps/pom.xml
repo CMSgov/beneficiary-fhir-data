@@ -186,7 +186,6 @@
     <swagger-ui.version>5.32.13</swagger-ui.version>
     <flexmark.version>0.64.8</flexmark.version>
     <htmlunit.version>4.11.1</htmlunit.version>
-    <jersey.version>2.25.1</jersey.version>
     <org.apache.poi.version>5.5.1</org.apache.poi.version>
     <!--  Dependencies required for org.apache.commons -->
     <commons.lang3.version>3.20.0</commons.lang3.version>
