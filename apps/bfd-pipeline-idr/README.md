@@ -29,7 +29,7 @@ just pipeline --seed-from ../bfd-model-idr/out
 
 This is useful for loading our synthetic data stored in our repository, or the test data, e.g.:
 
-- `just pipeline --seed-from ./test_samples`
+- `just pipeline --seed-from ./test_samples_pipeline`
 
 ### Run tests
 
