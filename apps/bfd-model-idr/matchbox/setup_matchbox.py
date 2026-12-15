@@ -84,7 +84,10 @@ def upload_resource(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://localhost:18080/matchboxv3/fhir")
-    parser.add_argument("--manifest", default="matchbox_profiles.txt")
+    parser.add_argument(
+        "--manifest",
+        default=str(Path(__file__).resolve().parent / "matchbox_profiles.txt"),
+    )
     args = parser.parse_args()
 
     # This replicates the healthcheck in the docker compose because podman doesn't like healthchecks

@@ -47,9 +47,9 @@ def upload_resources(resource_dir: Path, server_url: str) -> None:
 
 
 def main() -> None:
-    script_dir = Path(__file__).parent.absolute()
+    model_dir = Path(__file__).resolve().parent.parent
     # Upload resources to matchbox
-    sushi_generated_dir = script_dir / "sushi" / "fsh-generated" / "resources"
+    sushi_generated_dir = model_dir / "sushi" / "fsh-generated" / "resources"
     upload_resources(sushi_generated_dir, MATCHBOX_SERVER)
 
 

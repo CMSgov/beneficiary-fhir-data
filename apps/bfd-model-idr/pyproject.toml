@@ -29,6 +29,8 @@ gen-dd = "bfd_model_tools.gen_dd:main"
 generate-prior-auth-sample = "bfd_model_tools.generate_prior_auth_sample:main"
 generate-coverage-sample = "bfd_model_tools.generate_coverage_sample:main"
 gen-structure-def = "bfd_model_tools.gen_structure_def:main"
+patient-generator = "bfd_synthetic_generator.patient_generator:main"
+claims-generator = "bfd_synthetic_generator.claims_generator:generate_locally"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]

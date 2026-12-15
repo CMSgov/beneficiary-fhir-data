@@ -13,7 +13,7 @@ bootstrap: && setup-vscode
     set -Eeuo pipefail
 
     ./hooks/install-java-format.sh
-    ./hooks/install-fhir-validator.sh
+    just install-fhir-validator
     # Install dependencies used in our scripts
     brew install uv yq taplo prek tenv argc bash coreutils fd jq nvm terraform-docs shfmt gh findutils
     # The extension used by the prek hook that checks the Actions lockfile.
@@ -237,7 +237,7 @@ run-backfill-pipeline:
 [doc("installs fhir validator jar to model project")]
 [group('model')]
 install-fhir-validator:
-    ./hooks/install-fhir-validator.sh
+    ./apps/bfd-model-idr/scripts/install-fhir-validator.sh
 
 [doc("installs npm dependencies for the model project")]
 [group('model')]
@@ -260,12 +260,12 @@ start-matchbox:
 [doc("Waits for matchbox to be ready")]
 [group('model')]
 _wait-for-matchbox: start-matchbox
-    cd ./apps/bfd-model-idr/scripts && uv run wait_for_matchbox.py
+    cd ./apps/bfd-model-idr/matchbox && uv run wait_for_matchbox.py
 
 [doc("Uploads sushi files to matchbox")]
 [group('model')]
 upload-sushi: sushi _wait-for-matchbox
-    cd ./apps/bfd-model-idr/scripts && uv run upload_sushi.py
+    cd ./apps/bfd-model-idr/matchbox && uv run upload_sushi.py
 
 [doc("Stops the matchbox docker compose project")]
 [group('model')]
@@ -365,7 +365,7 @@ generate-bene-sample bene-sk source-directory="" output-directory="": (_generate
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def type="" *keepfiles: upload-sushi
+gen-structure-def type="" keepfiles="": upload-sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
@@ -443,7 +443,7 @@ _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/patient_generator.py $paths \
+    cd "$root/apps/bfd-model-idr" && uv run patient-generator $paths \
         --out-dir "$out_dir" \
         {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
         {{ if claims == "1" { "--claims" } else { "" } }} \
@@ -490,7 +490,7 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr/src" && uv run bfd_synthetic_generator/claims_generator.py $paths \
+    cd "$root/apps/bfd-model-idr" && uv run claims-generator $paths \
         --out-dir "$out_dir" \
         --bene-sk-mode "{{ bene-sk-mode }}" \
         {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
@@ -534,7 +534,8 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
         {{ if truncate == "1" { "--truncate" } else { "" } }} \
         --batch-size "{{ batch-size }}" \
         {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
-        --overwrite "{{ overwrite }}"
+        --overwrite "{{ overwrite }}" \
+        {{ if exclude-empty == "1" { "--exclude-empty" } else { "" } }} \
 
 [arg("source", long, help="Database to clone from e.g. BFD_TEST")]
 [arg("target", long, help="Database to clone to create or replace e.g. BFD_SANDBOX")]

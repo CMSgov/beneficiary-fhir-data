@@ -4,7 +4,7 @@ import sys
 from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 import yaml
@@ -57,7 +57,7 @@ def lookup_provider_history(npi_num: str | int | None) -> dict[str, Any] | None:
 
 
 cur_sample = sys.argv[1]
-cur_sample_data = {}
+cur_sample_data: dict[str, Any] = {}
 with Path(cur_sample).open("r") as file:
     cur_sample_data = json.load(file)
 
@@ -92,7 +92,8 @@ def load_profile_map() -> dict[str, list[str]]:
 
     for p in filter(Path.exists, paths):
         with p.open("r") as f:
-            for item in yaml.safe_load(f) or []:
+            items = cast(list[dict[str, Any]], yaml.safe_load(f) or [])
+            for item in items:
                 if (profiles := item.get("profiles")) is None:
                     continue
                 keys = {
@@ -125,8 +126,8 @@ def filter_by_profile(
 
 def cleanup_empty_items(data: dict[str, Any]) -> None:
     if sic := data.get("supportingInfoComponents"):
-        new_sic = []
-        si_map = {}
+        new_sic: list[dict[str, Any]] = []
+        si_map: dict[str | int, int] = {}
         # Filter for non-empty items (items having more than just ROW_NUM)
         filtered_sic = [i for i in sic if any(k != "ROW_NUM" for k in i)]
 
@@ -148,8 +149,8 @@ def cleanup_empty_items(data: dict[str, Any]) -> None:
                 li["SEQUENCE_INFO"] = [si_map[int(s)] for s in seq if int(s) in si_map]
 
     if diag := data.get("diagnoses"):
-        new_diag = []
-        diag_map = {}
+        new_diag: list[dict[str, Any]] = []
+        diag_map: dict[str | int, int] = {}
         internal_diag_keys = {"ROW_NUM", "clm_prod_type_cd_map"}
         # Filter for non-empty diagnoses
         for next_row, item in enumerate(
@@ -317,7 +318,7 @@ populate_fields_except_na = [
     "PRVDR_MDL_NAME",
     "PRVDR_TYPE_CD",
 ]
-provider_list = []
+provider_list: list[Provider] = []
 
 # we only use CLM_SRVC_PRVDR_GNRC_ID_NUM for part D events (we filter for PRVDR_SRVC_NPI_)
 if cur_sample_data.get("CLM_TYPE_CD") not in (1, 2, 3, 4):
@@ -470,7 +471,9 @@ for line_item in cur_sample_data.get("lineItemComponents", []):
 supporting_info_seq = 1
 if "supportingInfoComponents" not in cur_sample_data:
     cur_sample_data["supportingInfoComponents"] = []
-supporting_info_components = cur_sample_data["supportingInfoComponents"]
+supporting_info_components: list[dict[str, Any]] = cur_sample_data.setdefault(
+    "supportingInfoComponents", []
+)
 
 # related condition signature mbr POC augments
 cond_sk = cur_sample_data.get("CLM_RLT_COND_SGNTR_SK")

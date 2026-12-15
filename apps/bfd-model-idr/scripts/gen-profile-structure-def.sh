@@ -12,7 +12,7 @@ RESOURCE_TYPE="ExplanationOfBenefit"
 DELETE_TMP_FILES=true
 [[ -n "${argc_keep_tmp_files:-}" ]] && DELETE_TMP_FILES=false
 TYPE="${argc_type:-}"
-TMP_DIRS=()
+GEN_TMP_BASE="$SCRIPT_DIR/structure-definition/generation"
 
 # Map of --type value -> generator function name.
 # Add new profile types here as you add generate_<type> functions.
@@ -24,12 +24,9 @@ declare -A GENERATORS=(
 )
 
 cleanup_tmp_dirs() {
-	if [[ "$DELETE_TMP_FILES" == true ]]; then
-		local dir
-		for dir in "${TMP_DIRS[@]}"; do
-			echo "Removing tmp dir: $dir"
-			rm -rf -- "$dir"
-		done
+	if [[ "$DELETE_TMP_FILES" == true && -d "$GEN_TMP_BASE" ]]; then
+		echo "Removing tmp dir: $GEN_TMP_BASE"
+		rm -rf "$GEN_TMP_BASE"
 	fi
 }
 trap cleanup_tmp_dirs EXIT
@@ -65,9 +62,9 @@ generate_snapshot() {
 }
 
 run_generator() {
+	mkdir -p "$GEN_TMP_BASE"
 	local tmp_dir
-	tmp_dir=$(mktemp -d "$SCRIPT_DIR"/structure-definition/generation/data.XXXXXX)
-	TMP_DIRS+=("$tmp_dir")
+	tmp_dir=$(mktemp -d "$GEN_TMP_BASE/data.XXXXXX")
 
 	echo "Run directory: $tmp_dir"
 

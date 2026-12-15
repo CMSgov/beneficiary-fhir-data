@@ -7,24 +7,25 @@ set -Eeuo pipefail
 eval "$(argc --argc-eval "$0" "$@")"
 
 SCRIPT_DIR="$(path=$(realpath "$0") && dirname "$path")"
-source "$SCRIPT_DIR/../utils/scripts/local-constants.sh"
+MODEL_DIR="$(realpath "$SCRIPT_DIR/..")"
+source "$MODEL_DIR/../utils/scripts/local-constants.sh"
 
 if [[ -v argc_all ]]; then
 	(
-		cd "$SCRIPT_DIR"
-		all_resources="$(uv run resources.py --type all)"
+		cd "$MODEL_DIR"
+		all_resources="$(uv run "$SCRIPT_DIR/resources.py" --type all)"
 
 		echo "$all_resources" | jq -r '.[]' | while read -r name; do
-			./gen-structure-map.sh --type "$name"
+			"$SCRIPT_DIR/gen-structure-map.sh" --type "$name"
 		done
 	)
 	exit 0
 fi
 
 (
-	cd "$SCRIPT_DIR"
+	cd "$MODEL_DIR"
 	# shellcheck disable=SC2154 # argc variables are generated externally
-	choice="$(uv run resources.py --type "$argc_type")"
+	choice="$(uv run "$SCRIPT_DIR/resources.py" --type "$argc_type")"
 	map="$(echo "$choice" | jq -r ".map")"
 	resource="$(echo "$choice" | jq -r ".resource")"
 

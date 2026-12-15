@@ -46,4 +46,3 @@ hapi:
       dao_scheduling_enabled: false
       enforce_referential_integrity_on_delete: false
       enforce_referential_integrity_on_write: false
-

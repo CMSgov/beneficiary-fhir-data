@@ -78,4 +78,3 @@ StructureDefinition-extension-administrationReferenceNumber
 StructureDefinition-extension-authorizationNumber
 StructureDefinition-extension-itemPreAuthPeriod
 StructureDefinition-extension-itemPreAuthIssueDate
-
