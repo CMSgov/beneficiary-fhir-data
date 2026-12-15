@@ -47,7 +47,7 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
 
   @Embedded private HippsCode hippsCode;
   @Embedded private ClaimLineHcpcsCode hcpcsCode;
-  @Embedded private ClaimLineNdcQuantity ndc;
+  @Embedded private ClaimLineNdcQuantity ndcQuantity;
   @Embedded private ClaimLineServiceUnitQuantity serviceUnitQuantity;
   @Embedded private ClaimLineHcpcsModifierCode hcpcsModifierCode;
   @Embedded private RenderingCareTeamLine claimLineRenderingProvider;
@@ -87,7 +87,7 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
     getHippsCode().toFhir().ifPresent(productOrService::addCoding);
 
     line.setProductOrService(FhirUtil.checkDataAbsent(productOrService));
-    ndc.toFhirDetail().ifPresent(line::addDetail);
+    ndcQuantity.toFhirDetail().ifPresent(line::addDetail);
     line.setQuantity(serviceUnitQuantity.toFhir());
 
     addRevenue(line);
@@ -113,12 +113,17 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
   }
 
   @Override
+  public Optional<String> getClaimLineDiagnosisCode() {
+    return Optional.empty();
+  }
+
+  @Override
   public Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode() {
     return Optional.of(getHcpcsCode());
   }
 
   @Override
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.of(getNdc().getClaimLineNdc());
+    return Optional.of(getNdcQuantity().getClaimLineNdc());
   }
 }

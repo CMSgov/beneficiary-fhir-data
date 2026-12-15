@@ -1,6 +1,7 @@
 package gov.cms.bfd.server.ng.claim.model.professional;
 
 import gov.cms.bfd.server.ng.claim.model.common.AdjudicationEmbedded;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
 import java.util.Optional;
@@ -23,5 +24,10 @@ public class ClaimLineProfessionalRegularSharedSystems extends ClaimLineProfessi
   @Override
   void populateProductAndQuantity(ExplanationOfBenefit.ItemComponent item) {
     sharedSystemsCore.populateProductAndQuantity(item, getHcpcsCode(), getServiceUnitQuantity());
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return sharedSystemsCore.getClaimLineNdc();
   }
 }

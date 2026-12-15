@@ -57,25 +57,19 @@ public interface ClaimLineBase {
    *
    * @return the diagnosis code
    */
-  default Optional<String> getClaimLineDiagnosisCode() {
-    return Optional.empty();
-  }
+  Optional<String> getClaimLineDiagnosisCode();
 
   /**
    * Returns the HCPCS code for this claim line, if present. Rx claims do not contain one.
    *
    * @return the claim line HCPCS code,
    */
-  default Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode() {
-    return Optional.empty();
-  }
+  Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode();
 
   /**
    * Returns the NDC code for this claim line, if present.
    *
    * @return the claim line NDC code,
    */
-  default Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.empty();
-  }
+  Optional<ClaimLineNdc> getClaimLineNdc();
 }

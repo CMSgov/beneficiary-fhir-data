@@ -17,7 +17,7 @@ import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 @Getter
 public class ClaimLineProfessionalSharedSystemsCore {
 
-  @Embedded private ClaimLineNdcQuantity ndc;
+  @Embedded private ClaimLineNdcQuantity ndcQuantity;
 
   void populateProductAndQuantity(
       ExplanationOfBenefit.ItemComponent item,
@@ -25,12 +25,12 @@ public class ClaimLineProfessionalSharedSystemsCore {
       ClaimLineServiceUnitQuantity serviceUnitQuantity) {
     var productOrService = new CodeableConcept();
     hcpcsCode.toFhir().ifPresent(productOrService::addCoding);
-    ndc.toFhirDetail().ifPresent(item::addDetail);
+    ndcQuantity.toFhirDetail().ifPresent(item::addDetail);
     item.setProductOrService(FhirUtil.checkDataAbsent(productOrService));
     item.setQuantity(serviceUnitQuantity.toFhir());
   }
 
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.of(getNdc().getClaimLineNdc());
+    return Optional.of(getNdcQuantity().getClaimLineNdc());
   }
 }

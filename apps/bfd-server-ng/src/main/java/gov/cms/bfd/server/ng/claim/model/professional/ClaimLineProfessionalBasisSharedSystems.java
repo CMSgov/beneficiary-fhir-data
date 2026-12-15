@@ -16,7 +16,7 @@ import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 @Getter
 public class ClaimLineProfessionalBasisSharedSystems extends ClaimLineProfessionalBasis {
 
-  @Embedded ClaimLineNdcQuantity ndc;
+  @Embedded ClaimLineNdcQuantity ndcQuantity;
 
   @Override
   Optional<AdjudicationEmbedded> getClaimLineAdjudication() {
@@ -28,13 +28,13 @@ public class ClaimLineProfessionalBasisSharedSystems extends ClaimLineProfession
     var productOrService = new CodeableConcept();
     getHcpcsCode().toFhir().ifPresent(productOrService::addCoding);
     var quantity = getServiceUnitQuantity().toFhir();
-    ndc.toFhirDetail().ifPresent(line::addDetail);
+    ndcQuantity.toFhirDetail().ifPresent(line::addDetail);
     line.setProductOrService(FhirUtil.checkDataAbsent(productOrService));
     line.setQuantity(quantity);
   }
 
   @Override
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.of(getNdc().getClaimLineNdc());
+    return Optional.of(getNdcQuantity().getClaimLineNdc());
   }
 }

@@ -1,6 +1,7 @@
 package gov.cms.bfd.server.ng.claim.model.rx;
 
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineBase;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsCode;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdcQuantity;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineServiceUnitQuantity;
@@ -22,7 +23,7 @@ import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 @SuppressWarnings("java:S2201")
 public class ClaimLineRx implements ClaimLineBase {
 
-  @Embedded private ClaimLineNdcQuantity ndc;
+  @Embedded private ClaimLineNdcQuantity ndcQuantity;
   @Embedded private ClaimLineServiceUnitQuantity serviceUnitQuantity;
   @Embedded private ClaimLineSupportingInfoRx supportingInfo;
 
@@ -36,12 +37,12 @@ public class ClaimLineRx implements ClaimLineBase {
     supportingInfo.toFhirNdcCompound().ifPresent(productOrService::addCoding);
 
     if (productOrService.isEmpty()) {
-      ndc.toFhirCoding().ifPresent(productOrService::addCoding);
-      ndc.getQualifier().ifPresent(quantity::setUnit);
+      ndcQuantity.toFhirCoding().ifPresent(productOrService::addCoding);
+      ndcQuantity.getQualifier().ifPresent(quantity::setUnit);
     }
 
     line.setProductOrService(FhirUtil.checkDataAbsent(productOrService));
-    ndc.toFhirDetail().ifPresent(line::addDetail);
+    ndcQuantity.toFhirDetail().ifPresent(line::addDetail);
     line.setQuantity(quantity);
     return Optional.of(line);
   }
@@ -63,7 +64,17 @@ public class ClaimLineRx implements ClaimLineBase {
   }
 
   @Override
+  public Optional<String> getClaimLineDiagnosisCode() {
+    return Optional.empty();
+  }
+
+  @Override
+  public Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode() {
+    return Optional.empty();
+  }
+
+  @Override
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return Optional.of(getNdc().getClaimLineNdc());
+    return Optional.of(getNdcQuantity().getClaimLineNdc());
   }
 }
