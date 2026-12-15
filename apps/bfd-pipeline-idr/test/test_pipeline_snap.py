@@ -2,7 +2,6 @@ import os
 import shutil
 import subprocess
 import sys
-from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures._base import Future
 from dataclasses import dataclass
@@ -12,13 +11,11 @@ from pathlib import Path
 from uuid import UUID
 
 import psycopg
-import pytest
 from psycopg import sql
 from psycopg.connection import Connection
 from psycopg.cursor import Cursor
 from psycopg.rows import DictRow, TupleRow, dict_row
 from syrupy.assertion import SnapshotAssertion
-from syrupy.extensions.json import JSONSnapshotExtension
 from testcontainers.community.postgres import PostgresContainer
 
 from idr_pipeline import Executor, run
@@ -63,23 +60,13 @@ EXCLUDED_COLUMN: dict[str, list[str]] = {
     ],
 }
 
+DIFF_OUTPUT_DIR: Path = Path("snapshot_diffs")
+
 
 @dataclass
 class TableDetail:
     table: str
     primary_keys: str
-
-
-@pytest.fixture(scope="module")
-def postgres_db() -> Generator[tuple[PostgresContainer, str]]:
-    with PostgresContainer(image="postgres:16", driver="") as postgres:
-        conninfo: str = postgres.get_connection_url()
-        yield postgres, conninfo
-
-
-@pytest.fixture
-def db_snapshot(snapshot: SnapshotAssertion) -> SnapshotAssertion:
-    return snapshot.use_extension(extension_class=JSONSnapshotExtension)
 
 
 def _setup_db_config(info: psycopg.ConnectionInfo) -> None:
@@ -277,19 +264,54 @@ def _test_snap(
         tables: list[TableDetail] = get_all_tables(conn=conn)
         assert tables, "Expected get_all_tables to return at least one table"
 
-        fail: bool = False
         for table in sorted(tables, key=lambda t: t.table):
-            print(f"Table: {table.table}")
             data: list[dict[str, object]] = get_table_rows(conn=conn, table=table)
-            try:
-                # disabled so we can capture and print out errors
-                assert data == db_snapshot(name=f"{directory}-{table.table}")  # NOSONAR
-            except AssertionError:
-                fail = True
-        assert not fail
+            assert data == db_snapshot(name=f"{directory}-{table.table}")
 
 
-def run_1() -> None:
+def _test_for_all_values(postgres_db: tuple[PostgresContainer, str], directory: str) -> None:
+    _setup_pipeline_environment()
+    configure_logger()
+    postgres, conninfo = postgres_db
+    _run_migrator(postgres=postgres)
+    with psycopg.connect(conninfo=conninfo) as conn:
+        _reset_db(conn=conn, postgres=postgres)
+        sample_dir: Path = Path(__file__).parent.parent.joinpath(f"./{directory}")
+        print(f"loading: {sample_dir}")
+        load_from_csv(extractor=PostgresExecutor(conn), src_folder=str(sample_dir))
+        _setup_db_config(info=conn.info)
+        run(
+            source=Source.POSTGRES,
+            load_mode=LoadMode.SYNTHETIC,
+            load_type=LoadType.INITIAL,
+            executor=_get_executor(),
+            job_id=1,
+        )
+        tables: list[TableDetail] = get_all_tables(conn=conn)
+        assert tables, "Expected get_all_tables to return at least one table"
+        for table in sorted(tables, key=lambda t: t.table):
+            _check_fields(conn=conn, table=table)
+
+
+def _check_fields(conn: Connection[TupleRow], table: TableDetail) -> None:
+    for col in _column_names(conn, table):
+        query: sql.Composed = sql.SQL(
+            obj="""SELECT count(*) as row_count
+            FROM {schema_name}.{table}
+            WHERE {col} IS NOT NULL AND TRIM({col}) != ''"""
+        ).format(
+            schema_name=sql.Identifier(SCHEMA_NAME),
+            table=sql.Identifier(table.table),
+            col=col,
+        )
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(query)
+            row: DictRow | None = cur.fetchone()
+            if row:
+                assert int(row["row_count"]) > 0
+
+
+def _run_1() -> None:
     run(
         source=Source.POSTGRES,
         load_mode=LoadMode.SYNTHETIC,
@@ -299,7 +321,7 @@ def run_1() -> None:
     )
 
 
-def run_2() -> None:
+def _run_2() -> None:
     run(
         source=Source.POSTGRES,
         load_mode=LoadMode.SYNTHETIC,
@@ -336,6 +358,10 @@ def test_snap_server(
     _test_snap(postgres_db=postgres_db, db_snapshot=db_snapshot, directory="test_samples_pipeline")
 
 
+def test_for_all_values(postgres_db: tuple[PostgresContainer, str]) -> None:
+    _test_for_all_values(postgres_db=postgres_db, directory="test_samples_pipeline")
+
+
 def test_concurrent_pipeline_load(postgres_db: tuple[PostgresContainer, str]) -> None:
     print("Test Concurrent Pipelines")
     _setup_pipeline_environment()
@@ -348,8 +374,8 @@ def test_concurrent_pipeline_load(postgres_db: tuple[PostgresContainer, str]) ->
         load_from_csv(extractor=PostgresExecutor(conn), src_folder=str(sample_dir))
         with ThreadPoolExecutor(max_workers=2) as executor:
             futures: list[Future[None]] = [
-                executor.submit(run_1),
-                executor.submit(run_2),
+                executor.submit(_run_1),
+                executor.submit(_run_2),
             ]
 
             # This will now correctly catch any real pipeline failures
