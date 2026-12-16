@@ -6111,18 +6111,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 2.44,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_HIPPS_READMSN_RDCTN_AMT",
             "display": "Readmission Reduction Amount"
           } ]
@@ -6189,6 +6177,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         },
         "amount": {
           "value": 4774.90,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 2.44,
           "currency": "USD"
         }
       }, {
@@ -10027,18 +10027,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 21.68,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -10177,6 +10165,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         },
         "amount": {
           "value": 6911.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 21.68,
           "currency": "USD"
         }
       }, {
@@ -11931,18 +11931,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_HIPPS_READMSN_RDCTN_AMT",
             "display": "Readmission Reduction Amount"
           } ]
@@ -12009,6 +11997,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[412457726]=[
         },
         "amount": {
           "value": 1405.87,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.34,
           "currency": "USD"
         }
       }, {
@@ -15494,18 +15494,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 2.44,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_HIPPS_READMSN_RDCTN_AMT",
             "display": "Readmission Reduction Amount"
           } ]
@@ -15572,6 +15560,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         },
         "amount": {
           "value": 4774.90,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 2.44,
           "currency": "USD"
         }
       }, {
@@ -19410,18 +19410,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 21.68,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -19560,6 +19548,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         },
         "amount": {
           "value": 6911.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 21.68,
           "currency": "USD"
         }
       }, {
@@ -21314,18 +21314,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_HIPPS_READMSN_RDCTN_AMT",
             "display": "Readmission Reduction Amount"
           } ]
@@ -21392,6 +21380,18 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[4
         },
         "amount": {
           "value": 1405.87,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.34,
           "currency": "USD"
         }
       }, {

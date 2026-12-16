@@ -11955,18 +11955,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -11997,6 +11985,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -13684,18 +13684,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -13726,6 +13714,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[GET_WITH_SEARCH]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -15413,18 +15413,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[POST]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -15455,6 +15443,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchById[POST]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -19429,18 +19429,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -19471,6 +19459,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -21112,18 +21112,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -21142,6 +21130,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -22291,18 +22291,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -22345,6 +22333,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -23680,18 +23680,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -23722,6 +23710,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -31983,18 +31983,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -32025,6 +32013,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -33666,18 +33666,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -33696,6 +33684,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -34845,18 +34845,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -34899,6 +34887,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -36234,18 +36234,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -36276,6 +36264,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -44537,18 +44537,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -44579,6 +44567,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -46220,18 +46220,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -46250,6 +46238,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -47399,18 +47399,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -47453,6 +47441,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -48788,18 +48788,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -48830,6 +48818,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -54807,18 +54807,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset0]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -54849,6 +54837,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset0]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -56514,18 +56514,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset1]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -56544,6 +56532,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientLimitOffset[offset1]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -66730,18 +66730,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -66772,6 +66760,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -68413,18 +68413,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -68443,6 +68431,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -69592,18 +69592,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -69646,6 +69634,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -70981,18 +70981,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -71023,6 +71011,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -74055,18 +74055,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -74097,6 +74085,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -75738,18 +75738,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -75768,6 +75756,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -76917,18 +76917,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -76971,6 +76959,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -78306,18 +78306,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -78348,6 +78336,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -81380,18 +81380,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -81422,6 +81410,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -83063,18 +83063,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -83093,6 +83081,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -84242,18 +84242,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -84296,6 +84284,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -85631,18 +85631,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -85673,6 +85661,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -88721,18 +88721,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -88763,6 +88751,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -90404,18 +90404,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -90434,6 +90422,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithCombine
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -92847,18 +92847,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -92901,6 +92889,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -94236,18 +94236,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -94278,6 +94266,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -96017,18 +96017,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -96059,6 +96047,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -97700,18 +97700,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -97730,6 +97718,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -100143,18 +100143,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -100197,6 +100185,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -101532,18 +101532,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -101574,6 +101562,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -103313,18 +103313,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -103355,6 +103343,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -104996,18 +104996,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -105026,6 +105014,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -107439,18 +107439,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -107493,6 +107481,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -108828,18 +108828,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -108870,6 +108858,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -110593,18 +110593,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -110635,6 +110623,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -112276,18 +112276,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -112306,6 +112294,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -114559,18 +114559,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -114601,6 +114589,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -116242,18 +116242,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -116272,6 +116260,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -117523,18 +117523,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -117565,6 +117553,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithCombinedTa
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -120613,18 +120613,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -120655,6 +120643,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -122296,18 +122296,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -122326,6 +122314,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -123577,18 +123577,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -123619,6 +123607,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithSystemTag_
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -126281,18 +126281,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTagFinalAc
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -126323,6 +126311,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTagFinalAc
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -128901,18 +128901,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -128955,6 +128943,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -130290,18 +130290,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -130332,6 +130320,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -132750,18 +132750,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -132792,6 +132780,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -134433,18 +134433,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -134463,6 +134451,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOrDDPSNCH]=
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -136716,18 +136716,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -136758,6 +136746,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -138399,18 +138399,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -138429,6 +138417,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -139680,18 +139680,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -139722,6 +139710,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -142770,18 +142770,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -142812,6 +142800,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -144453,18 +144453,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -144483,6 +144471,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -145734,18 +145734,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -145776,6 +145764,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithSystemTag_FinalAction]
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -148438,18 +148438,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTagFinalActionAndShare
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -148480,6 +148468,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTagFinalActionAndShare
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -151058,18 +151058,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -151112,6 +151100,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -152447,18 +152447,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -152489,6 +152477,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -154907,18 +154907,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -154949,6 +154937,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -156590,18 +156590,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -156620,6 +156608,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOrDDPSNCH]
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -158873,18 +158873,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -158915,6 +158903,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -160556,18 +160556,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -160586,6 +160574,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -161837,18 +161837,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -161879,6 +161867,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithCombinedTagOr]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -164927,18 +164927,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -164969,6 +164957,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -166610,18 +166610,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -166640,6 +166628,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -167891,18 +167891,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -167933,6 +167921,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithSystemTag_FinalAction
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -170595,18 +170595,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTagFinalActionAndShar
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -170637,6 +170625,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTagFinalActionAndShar
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -173215,18 +173215,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -173269,6 +173257,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -174604,18 +174604,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -174646,6 +174634,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -177036,18 +177036,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -177066,6 +177054,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -178215,18 +178215,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -178269,6 +178257,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -179604,18 +179604,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -179646,6 +179634,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -181369,18 +181369,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -181411,6 +181399,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -183052,18 +183052,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -183082,6 +183070,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -184231,18 +184231,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -184285,6 +184273,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -185620,18 +185620,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -185662,6 +185650,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -187385,18 +187385,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -187427,6 +187415,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -189068,18 +189068,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -189098,6 +189086,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -190247,18 +190247,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -190301,6 +190289,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -191636,18 +191636,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -191678,6 +191666,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -194682,18 +194682,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -194712,6 +194700,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -195861,18 +195861,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -195915,6 +195903,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -197250,18 +197250,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -197292,6 +197280,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -199015,18 +199015,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -199057,6 +199045,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -200698,18 +200698,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -200728,6 +200716,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -201877,18 +201877,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -201931,6 +201919,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -203266,18 +203266,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -203308,6 +203296,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -205031,18 +205031,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -205073,6 +205061,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -206714,18 +206714,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -206744,6 +206732,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -207893,18 +207893,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -207947,6 +207935,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -209282,18 +209282,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -209324,6 +209312,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -212328,18 +212328,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -212358,6 +212346,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -213507,18 +213507,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -213561,6 +213549,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -214896,18 +214896,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -214938,6 +214926,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -216661,18 +216661,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -216703,6 +216691,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -218344,18 +218344,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -218374,6 +218362,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -219523,18 +219523,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -219577,6 +219565,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -220912,18 +220912,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -220954,6 +220942,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -222677,18 +222677,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -222719,6 +222707,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         },
         "amount": {
           "value": 21115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -224360,18 +224360,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 20.03,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_DSPRTNT_AMT",
             "display": "Operating Disproportionate Share Amount"
           } ]
@@ -224390,6 +224378,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         },
         "amount": {
           "value": 3052.11,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 20.03,
           "currency": "USD"
         }
       }, {
@@ -225539,18 +225539,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_FINL_STDZD_PYMT_AMT",
             "display": "Standardized Payment Amount"
           } ]
@@ -225593,6 +225581,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
@@ -226928,18 +226928,6 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
-          } ]
-        },
-        "amount": {
-          "value": 14.34,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_OPRTNL_OUTLR_AMT",
             "display": "Operating Outlier Amount"
           } ]
@@ -226970,6 +226958,18 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         },
         "amount": {
           "value": 11115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+            "display": "Beneficiary Inpatient (or other Part A) Deductible Amount"
+          } ]
+        },
+        "amount": {
+          "value": 14.35,
           "currency": "USD"
         }
       }, {
