@@ -772,7 +772,6 @@ class AdjudicatedGeneratorUtil:
         clm_instnl[f.CLM_MDCR_IP_PPS_OUTLIER_AMT] = round(random.uniform(0, 25), 2)
         clm_instnl[f.CLM_MDCR_IP_PPS_CPTL_HRMLS_AMT] = round(random.uniform(0, 25), 2)
         clm_instnl[f.CLM_MDCR_IP_PPS_CPTL_TOT_AMT] = round(random.uniform(0, 25), 2)
-        clm_instnl[f.CLM_MDCR_IP_BENE_DDCTBL_AMT] = round(random.uniform(0, 25), 2)
         clm_instnl[f.CLM_PPS_IND_CD] = random.choice(["", "2"])
 
         if clm_type_cd in (10, 20):

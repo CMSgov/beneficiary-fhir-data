@@ -353,7 +353,6 @@ class PacGeneratorUtil:
             init_row=init_clm_instnl,
             is_pac_predicate=lambda: init_clm_instnl[f.GEO_BENE_SK] == clm[f.GEO_BENE_SK],
             exclude_fields_always={
-                f.CLM_MDCR_IP_BENE_DDCTBL_AMT,
                 f.CLM_MDCR_INSTNL_PRMRY_PYR_AMT,
                 f.CLM_PPS_IND_CD,
                 f.CLM_MDCR_HOSPC_PRD_CNT,
