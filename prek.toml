@@ -6,7 +6,7 @@
 repo = "builtin"
 hooks = [
   { id = "trailing-whitespace" },
-  { id = "end-of-file-fixer", exclude = "\\.snap" },
+  { id = "end-of-file-fixer", exclude = "\\.snap|/endpoint-responses/" },
   { id = "check-added-large-files", exclude = "^apps/bfd-model-idr/structure-definition/" },
   { id = "check-case-conflict" },
   { id = "fix-byte-order-marker" },
@@ -34,7 +34,7 @@ hooks = [{ id = "shfmt" }]
 [[repos]]
 repo = "https://github.com/tofuutils/pre-commit-opentofu"
 rev = "v2.4.2"
-hooks = [{ id = "tofu_fmt" }, { id = "tofu_docs" }]
+hooks = [{ id = "tofu_fmt" }]
 
 [[repos]]
 repo = "https://github.com/gitleaks/gitleaks"
@@ -136,6 +136,22 @@ files = "\\.github/(workflows|actions)/.*(\\.ya?ml|.lock)$"
 entry = "./hooks/actions-lock.sh"
 pass_filenames = false
 include_deleted = true
+
+[[repos]]
+repo = "local"
+# The hook regenerates the lock files for the Terraservices that a changed OpenTofu file affects,
+# then regenerates the documentation, and verifies both in CI. It keeps locked provider versions,
+# so a changed constraint that excludes a locked version fails the hook until the upgrade is run
+# explicitly with `just tofu-locks-upgrade`.
+[[repos.hooks]]
+id = "tofu"
+name = "Tofu lock files and documentation are up to date"
+language = "system"
+files = "^(\\.terraform-docs\\.yml|hooks/tofu\\.sh|ops/.*\\.(tf|tofu)|ops/(services|platform)/[^/]+/(README\\.md|\\.terraform\\.lock\\.hcl)|ops/terraform-modules/[^/]+/[^/]+/README\\.md|ops/utils/scripts/(tofu-lib\\.sh|update-tofu-docs\\.sh|update-tofu-locks\\.sh))$"
+entry = "./hooks/tofu.sh"
+pass_filenames = true
+include_deleted = true
+require_serial = true
 
 [[repos]]
 repo = "local"

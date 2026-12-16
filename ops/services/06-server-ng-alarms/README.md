@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # `server-ng-alarms` Terraservice
 
 This Terraservice defines the resources that implement the BFD Server's alarming and alerts. Most of these alarms are implemented in the form of CloudWatch Alarms, with the exception of the `error-alerter` Lambda that sends Slack alerts whenever a `500` internal error is logged.
@@ -27,9 +29,10 @@ Various useful `access`/`messages` log-based CloudWatch Alarms are implemented i
 For now, a healthy host count CloudWatch Alarm is defined in `alarms-elb.tf` so we are aware if there are no healthy hosts serving traffic in an environment.
 
 <!-- BEGIN_TF_DOCS -->
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Requirements
@@ -37,11 +40,23 @@ For now, a healthy host count CloudWatch Alarm is defined in `alarms-elb.tf` so 
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.12.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6 |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
+     See https://terraform-docs.io/user-guide/configuration/ for more information.
+-->
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.75.0 |
+
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
+     Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Inputs
@@ -52,9 +67,10 @@ For now, a healthy host count CloudWatch Alarm is defined in `alarms-elb.tf` so 
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Modules
@@ -63,38 +79,40 @@ For now, a healthy host count CloudWatch Alarm is defined in `alarms-elb.tf` so 
 | ---- | ------ | ------- |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Resources
 
 | Name | Type |
 | ---- | ---- |
-| [aws_cloudwatch_log_metric_filter.server_messages_error_level](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_metric_filter) | resource |
-| [aws_cloudwatch_metric_alarm.alb_healthy_hosts](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.server_log_availability_1hr](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.server_messages_error_level_warning](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.slo_all_latency_mean_15m_alert](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.slo_all_latency_mean_15m_warning](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.slo_http500_any_count_5m_alert](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_metric_alarm.slo_http500_count_percent](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_metric_alarm) | resource |
-| [aws_cloudwatch_log_group.server_access](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/cloudwatch_log_group) | data source |
-| [aws_cloudwatch_log_group.server_messages](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/cloudwatch_log_group) | data source |
-| [aws_lb.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/lb) | data source |
-| [aws_lb_target_group.tg_0](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/lb_target_group) | data source |
-| [aws_lb_target_group.tg_1](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/lb_target_group) | data source |
-| [aws_sns_topic.alb_high_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
-| [aws_sns_topic.logs_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
-| [aws_sns_topic.logs_warning_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
-| [aws_sns_topic.slos_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
-| [aws_sns_topic.slos_high_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
-| [aws_sns_topic.slos_warning_sns](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sns_topic) | data source |
+| [aws_cloudwatch_log_metric_filter.server_messages_error_level](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_log_metric_filter) | resource |
+| [aws_cloudwatch_metric_alarm.alb_healthy_hosts](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.server_log_availability_1hr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.server_messages_error_level_warning](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.slo_all_latency_mean_15m_alert](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.slo_all_latency_mean_15m_warning](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.slo_http500_any_count_5m_alert](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.slo_http500_count_percent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_log_group.server_access](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/cloudwatch_log_group) | data source |
+| [aws_cloudwatch_log_group.server_messages](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/cloudwatch_log_group) | data source |
+| [aws_lb.main](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/lb) | data source |
+| [aws_lb_target_group.tg_0](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/lb_target_group) | data source |
+| [aws_lb_target_group.tg_1](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/lb_target_group) | data source |
+| [aws_sns_topic.alb_high_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
+| [aws_sns_topic.logs_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
+| [aws_sns_topic.logs_warning_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
+| [aws_sns_topic.slos_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
+| [aws_sns_topic.slos_high_alert_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
+| [aws_sns_topic.slos_warning_sns](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/sns_topic) | data source |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Outputs

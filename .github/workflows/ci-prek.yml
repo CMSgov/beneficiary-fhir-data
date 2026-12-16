@@ -32,7 +32,12 @@ jobs:
       - uses: taiki-e/install-action@v2.90.19
         with:
           tool: just
+      - uses: sigoden/install-binary@v1.3.0
+        with:
+          repo: sigoden/argc
       - uses: opentofu/setup-opentofu@v2.0.2
+        with:
+          tofu_version_file: .opentofu-version
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.6"
