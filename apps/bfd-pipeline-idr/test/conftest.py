@@ -71,7 +71,7 @@ def get_snapshot_name(item: pytest.Item) -> str | None:
     # Find the failed execution (or fall back to the last execution)
     failed_exec: AssertionResult | None = next(
         (ex for ex in snapshot.executions.values() if not ex.success),
-        next(reversed[AssertionResult](list[AssertionResult](snapshot.executions.values())), None),
+        next(reversed(list(snapshot.executions.values())), None),
     )
 
     if failed_exec is not None:
@@ -103,6 +103,7 @@ def pytest_runtest_makereport(
         file_name: str = "snaptest_error"
         if snap_name:
             file_name = f"{snap_name}_errors"
+        ERROR_OUTPUT_DIR.mkdir(exist_ok=True)
         error_file: Path = ERROR_OUTPUT_DIR / f"{file_name}.txt"
         lines: list[str] = []
         if snap_name:
