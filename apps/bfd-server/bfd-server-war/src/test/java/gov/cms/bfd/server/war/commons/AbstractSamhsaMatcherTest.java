@@ -1356,7 +1356,7 @@ public class AbstractSamhsaMatcherTest {
             "samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)");
 
     assertEquals(expected, actual.size());
-    assertTrue(actual.contains("54868-5034-00"));
+    assertTrue(actual.contains(HYPHENATED_NDC_CODE));
   }
 
   /**

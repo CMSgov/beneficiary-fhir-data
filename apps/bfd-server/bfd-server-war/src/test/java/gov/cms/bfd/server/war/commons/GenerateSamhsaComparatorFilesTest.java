@@ -20,9 +20,6 @@ public class GenerateSamhsaComparatorFilesTest {
   /** The prefix used when generating unique claim IDs. */
   private static final String CLAIM_ID_PREFIX = "999183";
 
-  /** The initial claim ID counter. */
-  private static final int INITIAL_CLAIM_ID = 1000;
-
   /** The ICD diagnosis code column. */
   private static final String ICD_DIAGNOSIS_COLUMN = "ICD_DGNS_CD1";
 
@@ -109,7 +106,7 @@ public class GenerateSamhsaComparatorFilesTest {
 
     // keep an incrementing claim id for each claim. We end at ~5000, so increase a digit if we ever
     // need to
-    int claimId = INITIAL_CLAIM_ID;
+    int claimId = 1000;
 
     // Create a new file for each of the samhsa-valid claim types for the test pipeline to load for
     // samhsa tests
