@@ -17,7 +17,7 @@ Id: Coverage-Base
 * lastUpdated 0..1 date "Last Updated Time" "The date coverage information was last updated."
 * BENE_MDCR_ENRLMT_RSN_CD 0..1 string "Beneficiary Enrollment Reason Code" "Indicates the reason why a beneficiary enrolled in Medicare."
 * BENE_MDCR_ENTLMT_RSN_CD 0..1 string "Beneficiary Entitlement Reason Code" "Indicates the reason why a beneficiary was approved to receive Medicare benefits."
-* BENE_MDCD_ELGBLTY_BGN_DT 0..1 string "Medicaid Eligibility Begin Date" "The start date of someone's eligibility for Medicaid. Always corresponds to the 1st day of a month and calculated using Medicare Advantage Prescription Drug (MARX) requirements."
+* BENE_MDCD_ELGBLTY_BGN_DT 0..1 string "Medicaid Eligibility Begin Date" "The start date of someone's eligibility for Medicaid. Always corresponds to the 1st day of a month and is calculated using Medicare Advantage Prescription Drug (MARX) requirements."
 * BENE_MDCD_ELGBLTY_END_DT 0..1 string "Medicaid Eligibility End Date" "The end date of someone's eligibility for Medicaid. Always corresponds to the last day of a month (or 12/31/9999) and calculated using Medicare Advantage Prescription Drug (MARX) requirements."
 * GEO_USPS_STATE_CD 0..1 string "Medicaid State Code" "The United States Postal Service (USPS) 2-character state abbreviation associated with a beneficiary, provider, or claim address."
 * BENE_ENRLMT_BGN_DT 0..1 string "Beneficiary Enrollment Begin Date" "Date that a beneficiary's enrollment into a plan, coverage, or service election became effective."

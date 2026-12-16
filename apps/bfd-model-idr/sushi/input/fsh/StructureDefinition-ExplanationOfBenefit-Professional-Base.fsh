@@ -7,5 +7,5 @@ Id: ExplanationOfBenefit-Professional-Base
 * CLM_AUDT_TRL_STUS_CD 0..1 string "Claim Status Code" "Claim Status Code"
 * CLM_PRVDR_ACNT_RCVBL_OFST_AMT 0..1 string "Provider Account Receivable Offset Amount" "The amount withheld from payment to a provider to account for past overpayment or a disputed claim."
 * CLM_CARR_PMT_DNL_CD 0..1 string "Claim Payment Denial Code" "Indicates why payment to a health insurer was denied."
-* CLM_MDCR_PRFNL_PRVDR_ASGNMT_SW 0..1 string "Provider Assignement Indicator" "Indicates whether the provider accepts assignment (agrees to the Medicare-approved amount as payment in full) for the non-institutional claim."
+* CLM_MDCR_PRFNL_PRVDR_ASGNMT_SW 0..1 string "Provider Assignment Indicator" "Indicates whether the provider accepts assignment (agrees to the Medicare-approved amount as payment in full) for the non-institutional claim."
 * CLM_CLNCL_TRIL_NUM 0..1 string "Clinical Trial Number" "Identifies all items and services provided to a beneficiary during their participation in a clinical trial."
