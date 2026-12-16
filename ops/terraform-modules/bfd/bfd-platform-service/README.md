@@ -1,7 +1,10 @@
+<!-- markdownlint-disable MD013 -->
+
 <!-- BEGIN_TF_DOCS -->
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Requirements
@@ -9,13 +12,30 @@
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.12.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~>6 |
-| <a name="requirement_external"></a> [external](#requirement\_external) | ~>2 |
-| <a name="requirement_http"></a> [http](#requirement\_http) | ~>3 |
+| <a name="requirement_archive"></a> [archive](#requirement\_archive) | ~> 2.8.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 6.75.0 |
+| <a name="requirement_external"></a> [external](#requirement\_external) | ~> 2.4.0 |
+| <a name="requirement_http"></a> [http](#requirement\_http) | ~> 3.6.0 |
+| <a name="requirement_null"></a> [null](#requirement\_null) | ~> 3.3.0 |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
+     See https://terraform-docs.io/user-guide/configuration/ for more information.
+-->
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 6.75.0 |
+| <a name="provider_external"></a> [external](#provider\_external) | ~> 2.4.0 |
+| <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
+
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
+     Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Inputs
@@ -28,18 +48,20 @@
 | <a name="input_lookup_kms_key"></a> [lookup\_kms\_key](#input\_lookup\_kms\_key) | Toggles whether or not this module does data lookups for the platform KMS key.<br/>If false, the KMS-related outputs will all be null. Set to false for services that create the key<br/>or are otherwise applied prior to the keys existing | `bool` | `true` | no |
 | <a name="input_ssm_hierarchy_roots"></a> [ssm\_hierarchy\_roots](#input\_ssm\_hierarchy\_roots) | List of SSM Hierarchy roots. Module executes a recursive lookup for all roots for `common` and service-specific hierarchies. | `list(string)` | <pre>[<br/>  "bfd"<br/>]</pre> | no |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Modules
 
 No modules.
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Resources
@@ -55,9 +77,10 @@ No modules.
 | [aws_ssm_parameters_by_path.params](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ssm_parameters_by_path) | data source |
 | [external_external.bfd_version](https://registry.terraform.io/providers/hashicorp/external/latest/docs/data-sources/external) | data source |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Outputs

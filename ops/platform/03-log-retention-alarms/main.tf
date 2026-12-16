@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6"
-    }
-  }
-}
-
 module "terraservice" {
   source               = "../../terraform-modules/bfd/bfd-platform-service"
   service              = local.service
