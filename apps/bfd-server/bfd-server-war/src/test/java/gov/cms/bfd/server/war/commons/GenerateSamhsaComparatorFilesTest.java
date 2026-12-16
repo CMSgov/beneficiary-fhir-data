@@ -190,8 +190,6 @@ public class GenerateSamhsaComparatorFilesTest {
             icd9DiagnosisCodes,
             icd10DiagnosisCodes,
             claimId);
-    // Retain the claim ID assignment for consistency with other claim types.
-    // Further PDE fixture integration is outside the scope of BFD-5002.
     claimId =
         createSamhsaSampleFile(
             ClaimType.PDE,
