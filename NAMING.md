@@ -57,7 +57,7 @@ At the moment, we're operating off of a ClaimDomain-Profile-Source convention fo
 * e.g. in `claim.model.common`: `DateClaimOcrncSupportingInfo` using IDR Concept, omitting fhir-profile, claim-domain, and claim-source because intended to be common to all fhir-profiles, claim-types, and sources.
 * e.g. in `claim.model.institutional`: `DateClaimOcrncSupportingInfoInstitutionalNch` omits only the fhir-profile piece; intended for all Institutional NCH fhir-profiles.
 
-### Data modeling
+### Data Modeling
 
 - Database table naming `idr.{table_type}_{table_subtype}_{source_system}`
   - Example: `idr.claim_institutional_nch`
