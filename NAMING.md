@@ -11,6 +11,7 @@
 
 - File names - `kebab-case`
 - Directory names - `kebab-case`
+- Command line args - `kebab-case`
 - Variable/function names - `snake_case`
 - constants - `SCREAMING_SNAKE_CASE`
 
@@ -32,6 +33,11 @@
 - File names - `kebab-case`
 - Folder names - `kebab-case`
 - Code - follow linter rules
+
+## Justfile
+
+- Recipe names - `kebab-case`
+- Command line args - `kebab-case`
 
 ## Domain-Specific
 
