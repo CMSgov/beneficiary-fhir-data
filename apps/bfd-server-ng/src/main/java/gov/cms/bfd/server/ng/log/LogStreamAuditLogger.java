@@ -2,12 +2,12 @@ package gov.cms.bfd.server.ng.log;
 
 import static gov.cms.bfd.server.ng.util.LoggerConstants.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gov.cms.bfd.server.ng.beneficiary.model.PatientMatchAuditRecord;
 import java.util.HashMap;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Logs patient match audit records to regular log stream. */
 @AllArgsConstructor
@@ -15,7 +15,7 @@ public class LogStreamAuditLogger implements AuditLogger {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(LogStreamAuditLogger.class);
 
-  private final ObjectMapper objectMapper;
+  private final JsonMapper jsonMapper;
 
   @Override
   public void log(PatientMatchAuditRecord auditRecord) {
@@ -36,7 +36,7 @@ public class LogStreamAuditLogger implements AuditLogger {
             .addKeyValue(
                 logKey(AUDIT_PREFIX, COMBINATIONS_EVALUATED),
                 auditRecord.combinationsEvaluated().stream()
-                    .map(c -> objectMapper.convertValue(c, HashMap.class))
+                    .map(c -> jsonMapper.convertValue(c, HashMap.class))
                     .toList())
             .addKeyValue(logKey(AUDIT_PREFIX, FINAL_DETERMINATION), successfulCombination)
             .log();
