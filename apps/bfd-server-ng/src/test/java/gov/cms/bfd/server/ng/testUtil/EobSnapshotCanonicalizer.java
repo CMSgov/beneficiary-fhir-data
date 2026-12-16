@@ -1,8 +1,8 @@
 package gov.cms.bfd.server.ng.testUtil;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import lombok.SneakyThrows;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Helper class for reporter and comparator to use the deterministic orderer, wraps that logic. */
 public final class EobSnapshotCanonicalizer {

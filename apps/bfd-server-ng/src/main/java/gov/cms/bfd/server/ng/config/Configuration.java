@@ -1,6 +1,5 @@
 package gov.cms.bfd.server.ng.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.common.reflect.TypeToken;
 import com.google.gson.Gson;
 import gov.cms.bfd.server.ng.audit.AuditEventRepository;
@@ -29,14 +28,15 @@ import lombok.Data;
 import lombok.Getter;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.jdbc.JdbcConnectionDetails;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails;
 import org.springframework.context.annotation.Bean;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.providers.AwsRegionProvider;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Root Configuration Class for bfd-server-ng (v3).
@@ -136,18 +136,17 @@ public class Configuration implements Serializable {
    * used.
    *
    * @param auditEventRepository used for logging to DynamoDB
-   * @param objectMapper used for serializing patient audit records
+   * @param jsonMapper used for serializing patient audit records
    * @param partnerAliases used for mapping certificate aliases to partner names
    * @return audit logger
    */
   public AuditLogger getAuditLogger(
       AuditEventRepository auditEventRepository,
-      ObjectMapper objectMapper,
+      JsonMapper jsonMapper,
       Map<String, String> partnerAliases) {
-    var logStreamLogger = new LogStreamAuditLogger(objectMapper);
+    var logStreamLogger = new LogStreamAuditLogger(jsonMapper);
     if (getAuditLoggerType() == AuditLoggerType.DYNAMO_DB) {
-      var dynamoLogger =
-          new DynamoDbAuditLogger(auditEventRepository, objectMapper, partnerAliases);
+      var dynamoLogger = new DynamoDbAuditLogger(auditEventRepository, jsonMapper, partnerAliases);
 
       return auditRecord -> {
         logStreamLogger.log(auditRecord);

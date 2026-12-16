@@ -65,6 +65,12 @@
       <artifactId>hibernate-core</artifactId>
     </dependency>
     <dependency>
+      <!-- Required by Hibernate 7 to discover entities in the persistence.xml units used by
+           PipelineApplicationState. -->
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-scan-jandex</artifactId>
+    </dependency>
+    <dependency>
       <!-- Functional-reactive programming api for concurrent claim ingestion. -->
       <groupId>io.projectreactor</groupId>
       <artifactId>reactor-core</artifactId>
