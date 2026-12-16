@@ -22351,6 +22351,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_WITH_SEARCH_p
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -34905,6 +34929,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[GET_profile_CMS]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -47453,6 +47501,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatientAndProfile[POST_profile_CMS]
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -69652,6 +69724,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -76977,6 +77073,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[GET_WITH_SEARCH]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -84296,6 +84416,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByPatient[POST]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -92907,6 +93051,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WITH_SEARCH_WithSource_
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -100203,6 +100371,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[GET_WithSource_FISS]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -107493,6 +107685,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchBySources[POST_WithSource_FISS]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -128955,6 +129171,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WITH_SEARCH_WithTag_Shared
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -151118,6 +151358,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[GET_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -173275,6 +173539,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByTags[POST_WithTag_SharedSystem]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -178269,6 +178557,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithClaimType_
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -184291,6 +184603,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithMultipleCl
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -190307,6 +190643,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WITH_SEARCH_WithWildcard]=
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -195915,6 +196275,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithClaimType_outpatient]=
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -201937,6 +202321,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithMultipleClaimTypes_hha
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -207953,6 +208361,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[GET_WithWildcard]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -213561,6 +213993,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithClaimType_outpatient]
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
@@ -219583,6 +220039,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithMultipleClaimTypes_hh
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_PBP_INCLSN_AMT",
             "display": "Medicare Payment Before Model Reduction Amount"
           } ]
@@ -225593,6 +226073,30 @@ gov.cms.bfd.server.ng.EobSearchIT.eobSearchByType[POST_WithWildcard]=[
         },
         "amount": {
           "value": 1115.09,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 1108.15,
+          "currency": "USD"
+        }
+      }, {
+        "category": {
+          "coding": [ {
+            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+            "code": "CLM_MDCR_NEW_TECH_AMT",
+            "display": "New Technology Add-On Payment Amount"
+          } ]
+        },
+        "amount": {
+          "value": 208.18,
           "currency": "USD"
         }
       }, {
