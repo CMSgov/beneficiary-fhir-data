@@ -222,10 +222,6 @@ public enum AdjudicationChargeType {
       SystemUrls.BLUE_BUTTON_CODE_SYSTEM_ADJUDICATION,
       "CLM_HIPPS_UNCOMPD_CARE_AMT",
       "Claim Uncompensated Care Payment Amount"),
-  BENE_INPATIENT_DEDUCTIBLE_AMOUNT(
-      SystemUrls.BLUE_BUTTON_CODE_SYSTEM_ADJUDICATION,
-      "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-      "Beneficiary Inpatient (or other Part A) Deductible Amount"),
   BENE_PAID_AMOUNT(
       SystemUrls.CARIN_CODE_SYSTEM_ADJUDICATION,
       "paidtopatient",
@@ -441,6 +437,10 @@ public enum AdjudicationChargeType {
       SystemUrls.BLUE_BUTTON_CODE_SYSTEM_ADJUDICATION,
       "CLM_MDCR_NEW_TECH_AMT",
       "New Technology Add-On Payment Amount"),
+  BENE_INPATIENT_DEDUCTIBLE_AMOUNT(
+      SystemUrls.BLUE_BUTTON_CODE_SYSTEM_ADJUDICATION,
+      "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+      "Beneficiary Inpatient (or other Part A) Deductible Amount"),
   PBP_INCLUSION_AMOUNT(
       SystemUrls.BLUE_BUTTON_CODE_SYSTEM_ADJUDICATION,
       "CLM_PBP_INCLSN_AMT",

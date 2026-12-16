@@ -95,10 +95,6 @@ public class AdjudicationPpsCms implements AdjudicationEmbedded {
   @Convert(converter = NonZeroBigDecimalConverter.class)
   private Optional<BigDecimal> hippsUncompensatedCareAmount;
 
-  @Column(name = "clm_mdcr_ip_bene_ddctbl_amt")
-  @Convert(converter = NonZeroBigDecimalConverter.class)
-  private Optional<BigDecimal> beneDeductibleAmount;
-
   @Column(name = "clm_finl_stdzd_pymt_amt")
   @Convert(converter = NonZeroBigDecimalConverter.class)
   private Optional<BigDecimal> standardizedPaymentAmount;
@@ -193,8 +189,6 @@ public class AdjudicationPpsCms implements AdjudicationEmbedded {
                 drgOutlierAmount),
             AdjudicationChargeType.UNCOMPENSATED_CARE_PAYMENT_AMOUNT.toFhirAdjudicationOptional(
                 hippsUncompensatedCareAmount),
-            AdjudicationChargeType.BENE_INPATIENT_DEDUCTIBLE_AMOUNT.toFhirAdjudicationOptional(
-                beneDeductibleAmount),
             AdjudicationChargeType.STANDARDIZED_PAYMENT_AMOUNT.toFhirAdjudicationOptional(
                 standardizedPaymentAmount),
             AdjudicationChargeType.HOSPITAL_ACQUIRED_CONDITION_REDUCTION_AMOUNT

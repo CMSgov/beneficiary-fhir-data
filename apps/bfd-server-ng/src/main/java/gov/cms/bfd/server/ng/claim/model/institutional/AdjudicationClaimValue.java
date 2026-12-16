@@ -21,6 +21,9 @@ public class AdjudicationClaimValue {
     SQSTRTN_RDCTN("73", AdjudicationChargeType.SEQUESTRATION_REDUCTION_AMOUNT),
     INSTNL_LOW_VOL_PMT("74", AdjudicationChargeType.LOW_VOLUME_PAYMENT_AMOUNT),
     MDCR_NEW_TECH("77", AdjudicationChargeType.NEW_TECH_PAYMENT_AMOUNT),
+    IP_BENE_A("A1", AdjudicationChargeType.BENE_INPATIENT_DEDUCTIBLE_AMOUNT),
+    IP_BENE_B("B1", AdjudicationChargeType.BENE_INPATIENT_DEDUCTIBLE_AMOUNT),
+    IP_BENE_C("C1", AdjudicationChargeType.BENE_INPATIENT_DEDUCTIBLE_AMOUNT),
     PBP_INCLSN("Q0", AdjudicationChargeType.PBP_INCLUSION_AMOUNT),
     PBP_RDCTN("Q1", AdjudicationChargeType.PBP_REDUCTION_AMOUNT),
     MIPS_PMT("QM", AdjudicationChargeType.MIPS_PAYMENT_AMOUNT);

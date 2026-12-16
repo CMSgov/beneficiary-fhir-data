@@ -541,10 +541,6 @@ group addInstitutionalAdjudicationElements(source src: ExplanationOfBenefitBase,
     src -> tgtBBElement.category = cc("https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication","CLM_SS_OUTLIER_STD_PYMT_AMT") "Add codeable concept";
     src -> tgtBBElement.amount = create('Money') as tgtMoney then addMoney(amtUsed, tgtMoney) "Add Money";
   } "Add CLM_SS_OUTLIER_STD_PYMT_AMT";
-  institutionalComponents.CLM_MDCR_IP_BENE_DDCTBL_AMT as amtUsed -> tgt.adjudication = create('BackboneElement') as tgtBBElement then {
-    src -> tgtBBElement.category = cc("https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication","CLM_MDCR_IP_BENE_DDCTBL_AMT") "Add codeable concept";
-    src -> tgtBBElement.amount = create('Money') as tgtMoney then addMoney(amtUsed, tgtMoney) "Add Money";
-  } "Add CLM_MDCR_IP_BENE_DDCTBL_AMT";
   } "Add wrapper for institutional components";
 }
 
@@ -598,7 +594,7 @@ group addProcedures(source src: ProcedureComponent, target tgt: BackboneElement)
 }
 
 group addAdjudicationClmVal(source src: BFDClaimValues, target tgt: BackboneElement){
-  src.CLM_VAL_CD as valCode where (valCode in ('17' | '18' | '19' | '73' | '74' | '77' | 'Q0' | 'Q1' | 'QM')) -> tgt then {
+  src.CLM_VAL_CD as valCode where (valCode in ('17' | '18' | '19' | '73' | '74' | '77' | 'A1' | 'B1' | 'C1' | 'Q0' | 'Q1' | 'QM')) -> tgt then {
     src -> translate(valCode, 'https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Helper#CLM_VAL_CD', 'code') as idrField then {
       src -> tgt.category = cc('https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication', idrField) "Add category";
     } "Set category";
