@@ -1625,7 +1625,6 @@
     "DGNS_DRG_OUTLIER_CD": "1",
     "CLM_MDCR_NPMT_RSN_CD": null,
     "CLM_FI_ACTN_CD": "1",
-    "CLM_MDCR_IP_BENE_DDCTBL_AMT": "5.74",
     "CLM_OP_SRVC_TYPE_CD": null,
     "CLM_MDCR_INSTNL_BENE_PD_AMT": null
   },
@@ -1759,6 +1758,10 @@
     {
       "CLM_VAL_CD": "73",
       "CLM_VAL_AMT": "802.17"
+    },
+    {
+      "CLM_VAL_CD": "A1",
+      "CLM_VAL_AMT": "5.75"
     },
     {
       "CLM_VAL_CD": "Q0",

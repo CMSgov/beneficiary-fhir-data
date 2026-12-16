@@ -1473,7 +1473,6 @@
     "DGNS_DRG_OUTLIER_CD": "8",
     "CLM_MDCR_NPMT_RSN_CD": null,
     "CLM_FI_ACTN_CD": "5",
-    "CLM_MDCR_IP_BENE_DDCTBL_AMT": "24.73",
     "CLM_OP_SRVC_TYPE_CD": null,
     "CLM_MDCR_INSTNL_BENE_PD_AMT": null
   },
@@ -1555,6 +1554,14 @@
     {
       "CLM_VAL_CD": "73",
       "CLM_VAL_AMT": "803.17"
+    },
+    {
+      "CLM_VAL_CD": "A1",
+      "CLM_VAL_AMT": "0"
+    },
+    {
+      "CLM_VAL_CD": "B1",
+      "CLM_VAL_AMT": "24.74"
     },
     {
       "CLM_VAL_CD": "Q0",

@@ -23,34 +23,6 @@
     },
     "active" : true,
     "name" : "Centers for Medicare & Medicaid Services"
-  },
-  {
-    "resourceType" : "Organization",
-    "id" : "1951684038",
-    "meta" : {
-      "profile" : ["http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-Organization|2.2.0",
-      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization|7.0.0"]
-    },
-    "identifier" : [{
-      "type" : {
-        "coding" : [{
-          "system" : "http://terminology.hl7.org/CodeSystem/v2-0203",
-          "code" : "NPI",
-          "display" : "National provider identifier"
-        }]
-      },
-      "system" : "http://hl7.org/fhir/sid/us-npi",
-      "value" : "1951684038"
-    },
-    {
-      "system" : "http://terminology.hl7.org/NamingSystem/CCN",
-      "value" : "001502"
-    }],
-    "active" : true,
-    "name" : "CBS Health Corporation",
-    "address" : [{
-      "postalCode" : "77550"
-    }]
   }],
   "identifier" : [{
     "type" : {
@@ -119,7 +91,7 @@
         "system" : "http://hl7.org/fhir/sid/us-npi",
         "value" : "2672117233"
       },
-      "display" : "Stark, Gromit"
+      "display" : "Practitioner"
     },
     "role" : {
       "coding" : [{
@@ -149,7 +121,7 @@
         "system" : "http://hl7.org/fhir/sid/us-npi",
         "value" : "1320757457"
       },
-      "display" : "Frankenstein, Colin"
+      "display" : "Practitioner"
     },
     "role" : {
       "coding" : [{
@@ -190,7 +162,7 @@
         "system" : "http://hl7.org/fhir/sid/us-npi",
         "value" : "1820038259"
       },
-      "display" : "Addams"
+      "display" : "Practitioner"
     },
     "role" : {
       "coding" : [{
@@ -220,7 +192,7 @@
         "system" : "http://hl7.org/fhir/sid/us-npi",
         "value" : "2658486156"
       },
-      "display" : "Stark, Wednesday"
+      "display" : "Practitioner"
     },
     "role" : {
       "coding" : [{
@@ -5429,19 +5401,6 @@
     "category" : {
       "coding" : [{
         "system" : "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-        "code" : "CLM_MDCR_IP_BENE_DDCTBL_AMT",
-        "display" : "Beneficiary Inpatient (or other Part A) Deductible Amount"
-      }]
-    },
-    "amount" : {
-      "value" : 2.98,
-      "currency" : "USD"
-    }
-  },
-  {
-    "category" : {
-      "coding" : [{
-        "system" : "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
         "code" : "CLM_OPRTNL_OUTLR_AMT",
         "display" : "Operating Outlier Amount"
       }]
@@ -5474,6 +5433,32 @@
     },
     "amount" : {
       "value" : 802.27,
+      "currency" : "USD"
+    }
+  },
+  {
+    "category" : {
+      "coding" : [{
+        "system" : "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+        "code" : "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+        "display" : "Beneficiary Inpatient (or other Part A) Deductible Amount"
+      }]
+    },
+    "amount" : {
+      "value" : 2.99,
+      "currency" : "USD"
+    }
+  },
+  {
+    "category" : {
+      "coding" : [{
+        "system" : "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
+        "code" : "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+        "display" : "Beneficiary Inpatient (or other Part A) Deductible Amount"
+      }]
+    },
+    "amount" : {
+      "value" : 0,
       "currency" : "USD"
     }
   },
