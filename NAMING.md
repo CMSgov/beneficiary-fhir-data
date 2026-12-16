@@ -27,7 +27,6 @@
 - Directory names - `camelCase`
 - Code - follow linter rules
 
-
 ## Tofu
 
 - File names - `kebab-case`
