@@ -74,6 +74,33 @@ public class AbstractSamhsaMatcherTest {
   /** A mock Coding to be used as a non-DRG code. */
   private static final CodeableConcept PACKAGING_CONCEPT = mock(CodeableConcept.class);
 
+  /** A SAMHSA NDC code. */
+  private static final String SAMHSA_NDC_CODE = "54868503400";
+
+  /** A hyphenated SAMHSA NDC code. */
+  private static final String HYPHENATED_NDC_CODE = "54868-5034-00";
+
+  /** A SAMHSA NDC code with leading zeroes. */
+  private static final String NDC_CODE_WITH_LEADING_ZEROES = "00258400000";
+
+  /** An NDC code missing one leading zero. */
+  private static final String NDC_CODE_MISSING_ONE_ZERO = "0258400000";
+
+  /** An NDC code missing two leading zeroes. */
+  private static final String NDC_CODE_MISSING_TWO_ZEROES = "258400000";
+
+  /** A hyphenated NDC code missing one leading zero. */
+  private static final String HYPHENATED_NDC_CODE_MISSING_ONE_ZERO = "0258-4000-00";
+
+  /** A hyphenated NDC code with leading zeroes. */
+  private static final String HYPHENATED_NDC_CODE_WITH_LEADING_ZEROES = "00258-4000-00";
+
+  /** A 10-digit non-SAMHSA NDC code used to test zero-padding during normalization. */
+  private static final String NON_SAMHSA_PADDED_NDC_CODE = "9999999999";
+
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
   /** Interface for the samhsa filter method. */
   @FunctionalInterface
   public interface SamhsaFilterMethod<T> {
@@ -1094,18 +1121,31 @@ public class AbstractSamhsaMatcherTest {
   public static Stream<Arguments> ndcCodingTest() {
     return Stream.of(
         arguments(null, false, "Null code incorrectly filtered"),
-        arguments("54868503400", true, "Samhsa NDC code not correctly filtered"),
-        arguments("54868-5034-00", true, "Hyphenated NDC code not correctly filtered"),
-        arguments("00258400000", true, "NDC code with leading zeroes not correctly filtered"),
-        arguments("0258400000", true, "NDC code missing one leading zero not correctly filtered"),
-        arguments("258400000", true, "NDC code missing two leading zeroes not correctly filtered"),
+        arguments(SAMHSA_NDC_CODE, true, "Samhsa NDC code not correctly filtered"),
+        arguments(HYPHENATED_NDC_CODE, true, "Hyphenated NDC code not correctly filtered"),
         arguments(
-            "0258-4000-00",
+            NDC_CODE_WITH_LEADING_ZEROES,
+            true,
+            "NDC code with leading zeroes not correctly filtered"),
+        arguments(
+            NDC_CODE_MISSING_ONE_ZERO,
+            true,
+            "NDC code missing one leading zero not correctly filtered"),
+        arguments(
+            NDC_CODE_MISSING_TWO_ZEROES,
+            true,
+            "NDC code missing two leading zeroes not correctly filtered"),
+        arguments(
+            HYPHENATED_NDC_CODE_MISSING_ONE_ZERO,
             true,
             "Hyphenated NDC code missing a leading zero not correctly filtered"),
-        arguments("9999999999", false, "Non-samhsa padded NDC code incorrectly filtered"),
-        arguments("00258-4000-00", true, "Hyphenated NDC code not correctly filtered"),
-        arguments("99999999999", false, "Non-samhsa code incorrectly filtered"));
+        arguments(
+            NON_SAMHSA_PADDED_NDC_CODE, false, "Non-samhsa padded NDC code incorrectly filtered"),
+        arguments(
+            HYPHENATED_NDC_CODE_WITH_LEADING_ZEROES,
+            true,
+            "Hyphenated NDC code not correctly filtered"),
+        arguments(NON_SAMHSA_NDC_CODE, false, "Non-samhsa code incorrectly filtered"));
   }
 
   /**
@@ -1126,7 +1166,7 @@ public class AbstractSamhsaMatcherTest {
             new HashSet<>(),
             new HashSet<>(),
             new HashSet<>(),
-            Set.of("54868503400", "00258400000"));
+            Set.of(SAMHSA_NDC_CODE, NDC_CODE_WITH_LEADING_ZEROES));
 
     Coding mockCoding = mock(Coding.class);
 
@@ -1310,9 +1350,10 @@ public class AbstractSamhsaMatcherTest {
    */
   @Test
   public void testNumberOfNdcCodesReturned() {
-    int expected = 20;
+    int expected = 96;
     List<String> actual =
-        AbstractSamhsaMatcher.resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "NDC");
+        AbstractSamhsaMatcher.resourceCsvColumnToList(
+            "samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)");
 
     assertEquals(expected, actual.size());
     assertTrue(actual.contains("54868-5034-00"));

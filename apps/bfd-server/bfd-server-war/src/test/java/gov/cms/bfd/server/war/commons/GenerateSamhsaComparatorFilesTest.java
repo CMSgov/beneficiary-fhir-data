@@ -69,7 +69,8 @@ public class GenerateSamhsaComparatorFilesTest {
             .map(AbstractSamhsaMatcher::normalizeHcpcsCode)
             .toList();
     List<String> ndcCodes =
-        AbstractSamhsaMatcher.resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "NDC")
+        AbstractSamhsaMatcher.resourceCsvColumnToList(
+                "samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)")
             .stream()
             .map(AbstractSamhsaMatcher::normalizeNdcCode)
             .toList();

@@ -72,7 +72,8 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
             .map(AbstractSamhsaMatcher::normalizeHcpcsCode)
             .collect(Collectors.toUnmodifiableSet());
     this.ndcCodes =
-        resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "NDC").stream()
+        resourceCsvColumnToList("samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)")
+            .stream()
             .map(AbstractSamhsaMatcher::normalizeNdcCode)
             .collect(Collectors.toUnmodifiableSet());
     // Note: we're adding ICD 9 and ICD 10 codes to both lists here because we can't rely on the
