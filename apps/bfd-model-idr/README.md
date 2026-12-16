@@ -348,3 +348,38 @@ structureDef:
         path: ExplanationOfBenefit.item.adjudication.amount
         min: 1
 ```
+
+## Comparing FML output with the server
+
+`just fml-server-parity` checks that the FML mappings and bfd-server-ng produce the same ExplanationOfBenefit for the same
+synthetic claim. It records these differences in patch file
+
+### Compare one existing claim
+
+```sh
+just fml-transform --clm-uniq-id <clm_id>
+just fml-server-parity --clm-uniq-id <clm_id>
+```
+
+`--input` defaults to `test_samples2` because it works. For data somewhere else, pass the file into the command like so:
+`--input apps/bfd-pipeline-idr/test_samples2/your-claims-go-here`.
+
+### Compare freshly generated claims
+
+```sh
+just fml-transform --generate
+just fml-server-parity
+```
+
+There are some flags (like `--patients`) if you'd like to modify the generation run. See the `justfile` and script for
+documentation.
+
+### Reading the results
+
+Each claim gets a directory under `apps/bfd-model-idr/out/claims/<clm_id>/`:
+
+| File | Contents |
+|---|---|
+| `fml-eob.json` | FML output |
+| `fml-canonical.json`, `server-canonical.json` | both EOBs, normalized for comparison |
+| `fml-server-parity.patch` | the differences (`-` server, `+` FML) |

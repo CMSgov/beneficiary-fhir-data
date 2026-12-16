@@ -1,16 +1,18 @@
 package gov.cms.bfd.server.ng.testUtil;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.json.JsonMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.DecimalNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import lombok.SneakyThrows;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.DecimalNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /** Helper class for reporter and comparator to use the deterministic orderer, wraps that logic. */
 public final class EobSnapshotCanonicalizer {
+
+  private static final JsonMapper KEY_ORDERING_MAPPER =
+      JsonMapper.builder().nodeFactory(new SortingNodeFactory()).build();
 
   private EobSnapshotCanonicalizer() {}
 
@@ -20,11 +22,8 @@ public final class EobSnapshotCanonicalizer {
    * @param rawJson the JSON string from a result or snapshot
    * @return a JsonNode with all the EoB's reordered
    */
-  @SneakyThrows
   public static JsonNode canonicalize(String rawJson) {
-    var keyOrderingObjectMapper =
-        JsonMapper.builder().nodeFactory(new SortingNodeFactory()).build();
-    var node = keyOrderingObjectMapper.reader().readTree(rawJson);
+    var node = KEY_ORDERING_MAPPER.readTree(rawJson);
     searchAndCanonicalizeEobRecursive(node);
     return node;
   }
@@ -42,7 +41,7 @@ public final class EobSnapshotCanonicalizer {
     } else if (node.isObject()) {
       // We've found an EoB, order the elements in it. Numbers are normalized first since the
       // orderer sorts arrays by their contents.
-      if (node.path("resourceType").asText("").equals("ExplanationOfBenefit")) {
+      if (node.path("resourceType").asString("").equals("ExplanationOfBenefit")) {
         normalizeNumbers(node);
         SnapshotDeterministicOrderer.order(node);
       } else {
@@ -59,11 +58,10 @@ public final class EobSnapshotCanonicalizer {
    */
   private static void normalizeNumbers(JsonNode node) {
     if (node instanceof ObjectNode object) {
-      var fieldNames = new ArrayList<String>();
-      object.fieldNames().forEachRemaining(fieldNames::add);
-      for (var fieldName : fieldNames) {
-        if (object.get(fieldName).isNumber()) {
-          object.set(fieldName, stripTrailingZeros(object.get(fieldName)));
+      for (var name : new ArrayList<>(object.propertyNames())) {
+        var value = object.get(name);
+        if (value.isNumber()) {
+          object.set(name, stripTrailingZeros(value));
         }
       }
     } else if (node instanceof ArrayNode array) {

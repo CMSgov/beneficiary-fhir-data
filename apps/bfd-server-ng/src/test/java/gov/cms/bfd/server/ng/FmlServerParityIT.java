@@ -1,6 +1,6 @@
 package gov.cms.bfd.server.ng;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import ca.uhn.fhir.context.FhirContext;
 import com.deblock.jsondiff.DiffGenerator;
@@ -8,9 +8,6 @@ import com.deblock.jsondiff.matcher.CompositeJsonMatcher;
 import com.deblock.jsondiff.matcher.LenientJsonArrayPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictJsonObjectPartialMatcher;
 import com.deblock.jsondiff.matcher.StrictPrimitivePartialMatcher;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectWriter;
-import com.fasterxml.jackson.databind.json.JsonMapper;
 import gov.cms.bfd.server.ng.testUtil.EobSnapshotCanonicalizer;
 import gov.cms.bfd.server.ng.testUtil.JsonDiffFormatter;
 import gov.cms.bfd.server.ng.testUtil.JsonSnapshotSerializer;
@@ -25,6 +22,9 @@ import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectWriter;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Compares the EOBs returned by the server against the FML output for the same synthetic claims.
@@ -94,10 +94,13 @@ class FmlServerParityIT extends IntegrationTestBase {
     Files.writeString(claimDir.resolve("fml-canonical.json"), fmlJson);
     Files.writeString(claimDir.resolve("fml-server-parity.patch"), formattedDiff.patch());
 
-    assertEquals(
-        fmlJson,
-        serverJson,
-        "EOB " + claimId + " does not match the FML output\n" + formattedDiff.message());
+    if (!fmlJson.equals(serverJson)) {
+      fail(
+          "EOB "
+              + claimId
+              + " does not match the FML output. See "
+              + claimDir.resolve("fml-server-parity.patch"));
+    }
   }
 
   /**
@@ -106,7 +109,7 @@ class FmlServerParityIT extends IntegrationTestBase {
    * @param eob the EOB
    * @return the canonical JSON
    */
-  private static String canonicalize(ExplanationOfBenefit eob) throws IOException {
+  private static String canonicalize(ExplanationOfBenefit eob) {
     var json = JsonSnapshotSerializer.toJson(eob);
     // the orderer renumbers by sequence, so an element without one can't be compared
     for (var field : List.of("diagnosis", "procedure", "careTeam", "supportingInfo", "item")) {
