@@ -138,16 +138,16 @@ public class GenerateSamhsaComparatorFilesTest {
             icd9DiagnosisCodes,
             icd10DiagnosisCodes,
             claimId);
-    claimId =
-        createSamhsaSampleFile(
-            ClaimType.SNF,
-            drgCodes,
-            cptCodes,
-            icd9ProcedureCodes,
-            icd10ProcedureCodes,
-            icd9DiagnosisCodes,
-            icd10DiagnosisCodes,
-            claimId);
+
+    createSamhsaSampleFile(
+        ClaimType.SNF,
+        drgCodes,
+        cptCodes,
+        icd9ProcedureCodes,
+        icd10ProcedureCodes,
+        icd9DiagnosisCodes,
+        icd10DiagnosisCodes,
+        claimId);
   }
 
   /**
@@ -333,7 +333,6 @@ public class GenerateSamhsaComparatorFilesTest {
         // Uses ICD_DGNS_CD
         String sampleSnfIcd9Line =
             setSubColumns(sampleSnfLine, header, "ICD_DGNS_CD1", true, false);
-        ;
         newClaimId = addLines(lines, newClaimId, icd9DiagnosisCodes, sampleSnfIcd9Line);
 
         // Uses ICD_DGNS_CD
