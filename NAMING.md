@@ -23,7 +23,7 @@
 
 ## Java
 
-- File names - `camelCase`
+- File names - `PascalCase`
 - Directory names - `camelCase`
 - Code - follow linter rules
 
