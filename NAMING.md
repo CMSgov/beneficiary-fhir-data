@@ -35,7 +35,7 @@
 
 ## Domain-Specific
 
-### BFD Server Profiles and Naming Conventions
+### BFD Server Profiles
 
 The default profile for any call will be CMS, so any CMS leaf entity is the maximum amount of mapped information, and at parity with what was before profile work.
 
