@@ -154,11 +154,15 @@ public class BeneficiaryRepository {
   public PatientMatchResult searchPatientMatch(PatientMatch patientMatch) {
     var queryBase =
         """
-            SELECT bene
-            FROM Beneficiary bene
-            WHERE bene.latestTransactionFlag = 'Y'
-            %s
-            ORDER BY bene.obsoleteTimestamp DESC
+                SELECT bene
+                FROM Beneficiary bene
+                WHERE bene.effectiveTimestamp = (
+                    SELECT MAX(bene2.effectiveTimestamp)
+                    FROM Beneficiary bene2
+                    WHERE bene2.beneSk = bene.beneSk
+                )
+                %s
+                ORDER BY bene.obsoleteTimestamp DESC
             """;
 
     var result =
