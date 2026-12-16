@@ -319,7 +319,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 generate-structure-map type="" *all: upload-sushi
-    cd ./apps/bfd-model-idr/scripts && ./gen-structure-map.sh --type="{{ type }}" \
+    cd ./apps/bfd-model-idr/scripts && ./generate-structure-map.sh --type="{{ type }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [arg("resource", long, help="Resource to transform")]
@@ -347,7 +347,7 @@ conformance-test resource="" *all: upload-sushi
 [doc("Generates the v3 data dictionary")]
 [group('model')]
 generate-data-dictionary: sushi
-    cd ./apps/bfd-model-idr && uv run gen-dd
+    cd ./apps/bfd-model-idr && uv run generate-dd
 
 [no-cd]
 _generate-sample tool source-directory output-directory extra-args:
@@ -400,19 +400,19 @@ generate-bene-sample bene-sk source-directory="" output-directory="": (_generate
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def type="" keepfiles="": upload-sushi
+generate-structure-def type="" keepfiles="": upload-sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     source "./apps/utils/scripts/local-constants.sh"
-    cd apps/bfd-model-idr/scripts && ./gen-profile-structure-def.sh \
+    cd apps/bfd-model-idr/scripts && ./generate-profile-structure-def.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
 [doc("Downloads and unzips Fhir Structure Definitions")]
 [group('model')]
 download-fhir-def:
-    cd apps/bfd-model-idr/src/bfd_model_tools/gen_structure_def && ./download-fhir-def.sh
+    cd apps/bfd-model-idr/src/model_tools/generate_structure_def && ./download-fhir-def.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
@@ -453,7 +453,7 @@ The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
 [group('model')]
 [no-cd]
-patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
+patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: sushi create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
 
 [arg("paths")]
 [arg("claims", long, value="1")]
@@ -493,7 +493,7 @@ bene_sk_mode_help := """Sets the mode for which input files from which distinct 
     indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
     only from CLM. 'both' indicates loading from both"""
 pac_gen_help := """Generate new partially-adjudicated claims data based on choice. `no` will never generate
-    pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
+    pac data, `if_none` will generate if the input claims data has no pac CLMs, and
     `always` will force the generation always"""
 
 [arg("paths", help=paths_help)]
@@ -585,7 +585,7 @@ copy-synthetic-data env source target:
     BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
 
     cd apps/bfd-model-idr/scripts
-    uv run copy-synthetic-data.py \
+    uv run copy_synthetic_data.py \
         --source "{{ source }}" \
         --target "{{ target }}"
 
@@ -609,7 +609,7 @@ _diff-synthetic-files source-directory target-directory:
     source "$root/apps/utils/scripts/local-constants.sh"
 
     cd "$root/apps/bfd-model-idr/scripts"
-    uv run diff-synthetic-files.py "$source" "$target"
+    uv run diff_synthetic_files.py "$source" "$target"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]

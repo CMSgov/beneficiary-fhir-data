@@ -23,18 +23,18 @@ dependencies = [
 ]
 
 [project.scripts]
-generate-eob-sample = "bfd_model_tools.generate_eob_sample:main"
-generate-bene-sample = "bfd_model_tools.generate_bene_sample:main"
-gen-dd = "bfd_model_tools.gen_dd:main"
-generate-prior-auth-sample = "bfd_model_tools.generate_prior_auth_sample:main"
-generate-coverage-sample = "bfd_model_tools.generate_coverage_sample:main"
-gen-structure-def = "bfd_model_tools.gen_structure_def:main"
-patient-generator = "bfd_synthetic_generator.patient_generator:main"
-claims-generator = "bfd_synthetic_generator.claims_generator:generate_locally"
+generate-eob-sample = "model_tools.generate_eob_sample:main"
+generate-bene-sample = "model_tools.generate_bene_sample:main"
+generate-dd = "model_tools.generate_dd:main"
+generate-prior-auth-sample = "model_tools.generate_prior_auth_sample:main"
+generate-coverage-sample = "model_tools.generate_coverage_sample:main"
+generate-structure-def = "model_tools.generate_structure_def:main"
+patient-generator = "synthetic_data_generator.patient_generator:main"
+claims-generator = "synthetic_data_generator.claims_generator:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["idr_common", "bfd_synthetic_generator", "bfd_model_tools"]
+module-name = ["common", "synthetic_data_generator", "model_tools"]

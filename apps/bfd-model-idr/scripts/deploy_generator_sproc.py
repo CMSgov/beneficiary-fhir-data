@@ -6,8 +6,8 @@ from typing import Any, cast
 
 import click
 
-from bfd_synthetic_generator.shared_options import SnowflakeGeneratorOptions, common_options
-from bfd_synthetic_generator.snowflake_session import create_snowflake_session
+from synthetic_data_generator.shared_options import SnowflakeGeneratorOptions, common_options
+from synthetic_data_generator.snowflake_session import create_snowflake_session
 
 
 def _build_generator_zip(output_dir: Path) -> str:
@@ -15,29 +15,29 @@ def _build_generator_zip(output_dir: Path) -> str:
     src_dir = project_dir / "src"
     apps_dir = project_dir.parent
 
-    generator_dir = src_dir / "bfd_synthetic_generator"
-    idr_common_dir = src_dir / "idr_common"
+    generator_dir = src_dir / "synthetic_data_generator"
+    common_dir = src_dir / "common"
     security_labels_path = apps_dir / "bfd-server-ng/src/main/resources/security_labels.yml"
     sushi_dir = project_dir / "sushi/fsh-generated/resources"
     ansi_sgntr_path = project_dir / "sample-data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
-    output_zip_path = output_dir / "bfd_synthetic_generator.zip"
+    output_zip_path = output_dir / "synthetic_data_generator.zip"
 
     with zipfile.ZipFile(output_zip_path, "w", zipfile.ZIP_DEFLATED) as zipf:
-        for pkg_dir in (generator_dir, idr_common_dir):
+        for pkg_dir in (generator_dir, common_dir):
             for root, _, files in pkg_dir.walk():
                 for file in files:
                     full_path = Path(root) / file
                     zipf.write(full_path, full_path.relative_to(src_dir).as_posix())
 
-        zipf.write(security_labels_path, "bfd_synthetic_generator/security_labels.yml")
-        zipf.write(ansi_sgntr_path, "bfd_synthetic_generator/SYNTHETIC_CLM_ANSI_SGNTR.csv")
+        zipf.write(security_labels_path, "synthetic_data_generator/security_labels.yml")
+        zipf.write(ansi_sgntr_path, "synthetic_data_generator/SYNTHETIC_CLM_ANSI_SGNTR.csv")
 
         for root, _, files in sushi_dir.walk():
             for file in files:
                 full_path = Path(root) / file
                 zipf.write(
                     full_path,
-                    f"bfd_synthetic_generator/{full_path.relative_to(project_dir).as_posix()}",
+                    f"synthetic_data_generator/{full_path.relative_to(project_dir).as_posix()}",
                 )
     return str(output_zip_path)
 
@@ -76,7 +76,7 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
         LANGUAGE PYTHON
         VOLATILE
         RUNTIME_VERSION = '3.14'
-        IMPORTS = ('@{db_name}.{schema_name}.generator_files_stage/bfd_synthetic_generator.zip')
+        IMPORTS = ('@{db_name}.{schema_name}.generator_files_stage/synthetic_data_generator.zip')
         PACKAGES = (
             'snowflake-snowpark-python',
             'click',
@@ -85,7 +85,7 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
             'faker',
             'pandas'
         )
-        HANDLER = 'bfd_synthetic_generator.generator_sproc_handler.generate_synthetic_data'
+        HANDLER = 'synthetic_data_generator.generator_sproc_handler.generate_synthetic_data'
         EXECUTE AS OWNER
     """).collect()
 

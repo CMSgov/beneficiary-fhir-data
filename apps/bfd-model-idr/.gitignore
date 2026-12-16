@@ -29,7 +29,7 @@ ReferenceTables/source-to-target-mappings
 data/*
 temp_packages/*
 node_modules
-bfd_synthetic_generator.zip
+synthetic_data_generator.zip
 temp-original-csvs/*
 temp-regenerated-csvs/*
 structure-definition/generation

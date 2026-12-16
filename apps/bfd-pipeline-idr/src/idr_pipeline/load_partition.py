@@ -5,7 +5,7 @@ from enum import IntFlag, StrEnum, auto
 
 from dateutil.relativedelta import relativedelta
 
-from idr_common.claim_type_codes import (
+from common.claim_type_codes import (
     ALL_CLAIM_TYPE_CODES,
     INSTITUTIONAL_NCH_CLAIM_TYPE_CODES,
     INSTITUTIONAL_OUTPATIENT_CLAIM_TYPE_CODE,
