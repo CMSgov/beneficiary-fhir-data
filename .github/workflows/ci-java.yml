@@ -72,7 +72,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2
         with:
-          version: "0.13.6"
+          version: "0.13.15"
 
       - name: Mask sensitive AWS data
         id: mask-sensitive-aws-data
