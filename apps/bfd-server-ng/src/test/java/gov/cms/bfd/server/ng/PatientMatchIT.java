@@ -157,7 +157,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(testBene.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 1 - name with spaces",
             testBeneWithSpaces.bene,
@@ -167,7 +168,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(testBeneWithSpaces.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 1 - invalid/should fail",
             testBene.bene,
@@ -182,9 +184,10 @@ class PatientMatchIT extends IntegrationTestBase {
                     .setPostalCode(testBene.address.getPostalCode())),
             Optional.empty(),
             Optional.empty(),
-            Optional.empty()),
+            Optional.empty(),
+            false),
         Arguments.of(
-            "Scenario 1 - duplicate bene should return no results",
+            "Scenario 1 - duplicate bene should return results",
             duplicateBene1.bene,
             Optional.of(duplicateBene1.firstName),
             Optional.of(duplicateBene1.lastName),
@@ -192,7 +195,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(duplicateBene1.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.empty()),
+            Optional.of(2),
+            true),
         Arguments.of(
             "Scenario 1 - historical address should not match",
             historicalBene.bene,
@@ -202,7 +206,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(historicalBene.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.empty()),
+            Optional.empty(),
+            false),
         Arguments.of(
             "Scenario 1 - current address should match",
             currentBene.bene,
@@ -212,7 +217,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(currentBene.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 1 - current and historical address should match",
             currentBene.bene,
@@ -222,7 +228,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(currentBene.address, historicalBene.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 1 - current and historical address should match (reverse order)",
             currentBene.bene,
@@ -232,7 +239,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(historicalBene.address, currentBene.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 1 - xref",
             xrefBeneOld.bene,
@@ -242,7 +250,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(xrefBeneOld.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(1)),
+            Optional.of(1),
+            false),
         Arguments.of(
             "Scenario 4 - first name, last name, DOB, SSN last 4",
             testBene.bene,
@@ -252,9 +261,10 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.empty(),
             Optional.of(testBene.ssnLastFour),
-            Optional.of(4)),
+            Optional.of(4),
+            false),
         Arguments.of(
-            "Scenario 4 - duplicate bene should return no results",
+            "Scenario 4 - duplicate bene should return results",
             duplicateBene1.bene,
             Optional.of(duplicateBene1.firstName),
             Optional.of(duplicateBene1.lastName),
@@ -262,7 +272,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.empty(),
             Optional.of(duplicateBene1.ssnLastFour),
-            Optional.empty()),
+            Optional.of(4),
+            true),
         Arguments.of(
             "Scenario 4 - invalid/should fail",
             testBene.bene,
@@ -272,7 +283,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.empty(),
             Optional.of("fakeSsn"),
-            Optional.empty()),
+            Optional.empty(),
+            false),
         Arguments.of(
             "Scenario 4 - name with diacritics",
             beneWithDiacritics.bene,
@@ -282,7 +294,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.empty(),
             Optional.of(beneWithDiacritics.ssnLastFour),
-            Optional.empty()),
+            Optional.empty(),
+            false),
         Arguments.of(
             "Scenario 4 - xref",
             xrefBeneOld.bene,
@@ -292,7 +305,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.empty(),
             Optional.of(xrefBeneOld.ssnLastFour),
-            Optional.of(4)),
+            Optional.of(4),
+            false),
         Arguments.of(
             " Scenario 1 failure, scenario 4 success",
             testBene.bene,
@@ -302,7 +316,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(new Address().addLine("fake")),
             Optional.empty(),
             Optional.of(testBene.ssnLastFour),
-            Optional.of(4)),
+            Optional.of(4),
+            false),
         // Note: it's impossible for this to produce two beneficiaries with different xrefs
         // because we already protect against MBIs incorrectly attributed to multiple benes
         Arguments.of(
@@ -314,7 +329,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.of(testBene.mbi),
             Optional.empty(),
-            Optional.of(8)),
+            Optional.of(8),
+            false),
         Arguments.of(
             " Scenario 8 - invalid/should fail",
             testBene.bene,
@@ -324,7 +340,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.of("wrongMbi"),
             Optional.empty(),
-            Optional.empty()),
+            Optional.empty(),
+            false),
         Arguments.of(
             "Scenario 1/4 fail, scenario 8 success",
             duplicateBene1.bene,
@@ -334,7 +351,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(duplicateBene1.address),
             Optional.of(duplicateBene1.mbi),
             Optional.of(duplicateBene1.ssnLastFour),
-            Optional.of(8)),
+            Optional.of(8),
+            false),
         Arguments.of(
             "Scenario 8 - xref",
             xrefBeneOld.bene,
@@ -344,7 +362,8 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(),
             Optional.of(xrefBeneOld.mbi),
             Optional.empty(),
-            Optional.of(8)));
+            Optional.of(8),
+            false));
   }
 
   @ParameterizedTest(name = "{0}")
@@ -358,10 +377,16 @@ class PatientMatchIT extends IntegrationTestBase {
       List<Address> addresses,
       Optional<String> mbi,
       Optional<String> ssnLastFour,
-      Optional<Integer> expectedMatchNumber) {
+      Optional<Integer> expectedMatchNumber,
+      boolean duplicate) {
     var patient = buildRequest(firstName, lastName, birthDate, addresses, mbi, ssnLastFour);
     var bundle = searchBundle(patient);
-    assertEquals(expectedMatchNumber.isPresent() ? 2 : 1, bundle.getEntry().size());
+    if (duplicate) {
+      // Ensure we got more than one match to test the scenario
+      assertEquals(expectedMatchNumber.isPresent() ? 3 : 1, bundle.getEntry().size());
+    } else {
+      assertEquals(expectedMatchNumber.isPresent() ? 2 : 1, bundle.getEntry().size());
+    }
     if (expectedMatchNumber.isEmpty()) {
       return;
     }
@@ -387,10 +412,33 @@ class PatientMatchIT extends IntegrationTestBase {
 
     assertEquals(DateUtil.toDate(beneficiary.getBirthDate()), patientResult.getBirthDate());
     var inputMbi = beneficiary.getIdentifier().getMbi();
-    assert (patientResult.getIdentifier().stream()
-            .filter(i -> i.getSystem().equals(SystemUrls.CMS_MBI) && i.getValue().equals(inputMbi))
-            .count()
-        == 1);
+    if (duplicate) {
+      // Ensure the test patient mbi we used made it back in one of the matches
+      var entry2 =
+          bundle.getEntry().stream()
+              .filter(b -> !SystemUrls.CMS_GOV.equals(b.getFullUrl()))
+              .toList()
+              .get(1);
+      var patientResult2 = (Patient) entry2.getResource();
+      assert (patientResult.getIdentifier().stream()
+                  .filter(
+                      i ->
+                          i.getSystem().equals(SystemUrls.CMS_MBI) && i.getValue().equals(inputMbi))
+                  .count()
+              == 1
+          || patientResult2.getIdentifier().stream()
+                  .filter(
+                      i ->
+                          i.getSystem().equals(SystemUrls.CMS_MBI) && i.getValue().equals(inputMbi))
+                  .count()
+              == 1);
+    } else {
+      assert (patientResult.getIdentifier().stream()
+              .filter(
+                  i -> i.getSystem().equals(SystemUrls.CMS_MBI) && i.getValue().equals(inputMbi))
+              .count()
+          == 1);
+    }
   }
 
   private record TestBene(

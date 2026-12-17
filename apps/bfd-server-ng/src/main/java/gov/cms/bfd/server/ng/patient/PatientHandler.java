@@ -20,7 +20,9 @@ import gov.cms.bfd.server.ng.util.SystemUrls;
 import io.micrometer.core.annotation.Timed;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
@@ -98,26 +100,27 @@ public class PatientHandler {
   @Timed("application.patient.handler.match_patient")
   public Bundle matchPatient(Optional<PatientMatch> patientMatch) {
     if (patientMatch.isEmpty()) {
-      return patientMatchBundle(Optional.empty());
+      return patientMatchBundle(new ArrayList<>());
     }
-    var result = beneficiaryRepository.searchPatientMatch(patientMatch.get());
-    var beneficiary = result.matchedBeneficiary();
-    var clientIp = MDC.get(logKey(MDC_PREFIX, CLIENT_IP_KEY));
-    var clientName = MDC.get(logKey(MDC_PREFIX, CLIENT_NAME_KEY));
-    var clientId = MDC.get(logKey(MDC_PREFIX, CLIENT_ID_KEY));
-    var certAlias = MDC.get(logKey(MDC_PREFIX, CERTIFICATE_ALIAS));
-    var auditRecord =
-        new PatientMatchAuditRecord(
-            clientIp,
-            clientName,
-            clientId,
-            Instant.now(),
-            result.combinations(),
-            result.finalDetermination(),
-            certAlias);
-    auditLogger.log(auditRecord);
+    var results = beneficiaryRepository.searchPatientMatch(patientMatch.get());
+    for (var result : results.results()) {
+      var clientIp = MDC.get(logKey(MDC_PREFIX, CLIENT_IP_KEY));
+      var clientName = MDC.get(logKey(MDC_PREFIX, CLIENT_NAME_KEY));
+      var clientId = MDC.get(logKey(MDC_PREFIX, CLIENT_ID_KEY));
+      var certAlias = MDC.get(logKey(MDC_PREFIX, CERTIFICATE_ALIAS));
+      var auditRecord =
+          new PatientMatchAuditRecord(
+              clientIp,
+              clientName,
+              clientId,
+              Instant.now(),
+              result.combinations(),
+              result.finalDetermination(),
+              certAlias);
+      auditLogger.log(auditRecord);
+    }
 
-    return patientMatchBundle(beneficiary);
+    return patientMatchBundle(results.beneficiaries());
   }
 
   /**
@@ -193,7 +196,7 @@ public class PatientHandler {
                         .equals(newLink.getOther().getReference()));
   }
 
-  private Bundle patientMatchBundle(Optional<Beneficiary> beneficiary) {
+  private Bundle patientMatchBundle(List<Beneficiary> beneficiaries) {
     var bundle = new Bundle();
     bundle.setId("IDI-Match");
     bundle.setMeta(new Meta().addProfile(SystemUrls.PROFILE_IDENTITY_MATCHING));
@@ -216,15 +219,15 @@ public class PatientHandler {
     bundleEntry.setSearch(
         new Bundle.BundleEntrySearchComponent().setMode(Bundle.SearchEntryMode.MATCH));
     bundle.addEntry(bundleEntry);
-    beneficiary.ifPresent(
-        b ->
-            bundle.addEntry(
-                new Bundle.BundleEntryComponent()
-                    .setResource(toFhir(b))
-                    .setFullUrl("urn:uuid:" + UUID.randomUUID())
-                    .setSearch(
-                        new Bundle.BundleEntrySearchComponent()
-                            .setMode(Bundle.SearchEntryMode.MATCH))));
+
+    for (var beneficiary : beneficiaries) {
+      bundle.addEntry(
+          new Bundle.BundleEntryComponent()
+              .setResource(toFhir(beneficiary))
+              .setFullUrl("urn:uuid:" + UUID.randomUUID())
+              .setSearch(
+                  new Bundle.BundleEntrySearchComponent().setMode(Bundle.SearchEntryMode.MATCH)));
+    }
 
     return bundle;
   }

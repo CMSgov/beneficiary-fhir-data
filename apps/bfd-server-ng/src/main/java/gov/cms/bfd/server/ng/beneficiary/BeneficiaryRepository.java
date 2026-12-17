@@ -151,7 +151,7 @@ public class BeneficiaryRepository {
    * @param patientMatch patient match request
    * @return beneficiary, if found
    */
-  public PatientMatchResult searchPatientMatch(PatientMatch patientMatch) {
+  public PatientMatchResults searchPatientMatch(PatientMatch patientMatch) {
     var queryBase =
         """
                 SELECT bene
@@ -170,7 +170,7 @@ public class BeneficiaryRepository {
             "application.beneficiary.patient_match.outcome",
             () -> {
               var combinationResults = new ArrayList<MatchCombinationResult>();
-
+              Optional<MatchData> bestMatchData = Optional.empty();
               for (var indexedScenario : patientMatch.getValidScenarios()) {
                 var combinationIndex = indexedScenario.combinationIndex();
                 var scenario = indexedScenario.entries();
@@ -194,32 +194,74 @@ public class BeneficiaryRepository {
                 var uniqueXrefs =
                     benes.stream().map(BeneficiaryBase::getXrefSk).distinct().toList();
 
+                var matchData = new MatchData(combinationIndex, uniqueXrefs, matchedRecords, benes);
+
                 if (uniqueXrefs.size() == 1) {
 
-                  var matchedBene = benes.getFirst();
-                  LogUtil.logBeneSk(matchedBene.getBeneSk());
-                  var finalDetermination =
-                      new FinalDetermination(combinationIndex, matchedRecords.getFirst());
-                  return new PatientMatchResult(
-                      combinationResults,
-                      Optional.of(finalDetermination),
-                      Optional.of(matchedBene));
+                  return matchData.createPatientMatchResults(combinationResults);
+                } else if (uniqueXrefs.size() > 1) {
+                  if (bestMatchData.isPresent()) {
+                    // Want the first match algorithm with the least number of results.
+                    if (bestMatchData.get().uniqueXrefs.size() > uniqueXrefs.size()) {
+                      bestMatchData = Optional.of(matchData);
+                    }
+                  } else {
+                    bestMatchData = Optional.of(matchData);
+                  }
                 }
               }
 
-              return new PatientMatchResult(combinationResults, Optional.empty(), Optional.empty());
+              return bestMatchData
+                  .map(matchData -> matchData.createPatientMatchResults(combinationResults))
+                  .orElseGet(
+                      () ->
+                          new PatientMatchResults(
+                              List.of(
+                                  new PatientMatchResult(
+                                      combinationResults, Optional.empty(), Optional.empty()))));
             },
-            r ->
-                Tags.of(
-                    PATIENT_MATCH_OUTCOME,
-                    r.matchedBeneficiary().isPresent() ? "match" : "no_match"));
+            r -> Tags.of(PATIENT_MATCH_OUTCOME, r.matched() ? "match" : "no_match"));
 
     metricRecorder.recordDistribution(
         "application.beneficiary.patient_match.scenarios_attempted",
-        result.combinations().size(),
+        result.combinationCount(),
         PATIENT_MATCH_OUTCOME,
-        result.matchedBeneficiary().isPresent() ? "match" : "no_match");
+        result.matched() ? "match" : "no_match");
 
     return result;
+  }
+
+  private static class MatchData {
+    String combinationIndex;
+    List<Long> uniqueXrefs;
+    List<MatchedRecord> matchedRecords;
+    List<Beneficiary> beneficiaries;
+
+    private MatchData(
+        String combinationIndex,
+        List<Long> uniqueXrefs,
+        List<MatchedRecord> matchedRecords,
+        List<Beneficiary> beneficiaries) {
+      this.combinationIndex = combinationIndex;
+      this.uniqueXrefs = uniqueXrefs;
+      this.matchedRecords = matchedRecords;
+      this.beneficiaries = beneficiaries;
+    }
+
+    PatientMatchResults createPatientMatchResults(List<MatchCombinationResult> combinations) {
+      var results = new ArrayList<PatientMatchResult>();
+      for (var uniqueXref : uniqueXrefs) {
+        var matchedBene =
+            beneficiaries.stream().filter(b -> b.getXrefSk() == uniqueXref).findFirst();
+        if (matchedBene.isPresent()) {
+          LogUtil.logBeneSk(matchedBene.get().getBeneSk());
+          var finalDetermination =
+              new FinalDetermination(combinationIndex, matchedRecords.getFirst());
+          results.add(
+              new PatientMatchResult(combinations, Optional.of(finalDetermination), matchedBene));
+        }
+      }
+      return new PatientMatchResults(results);
+    }
   }
 }
