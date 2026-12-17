@@ -4,7 +4,7 @@
   <parent>
     <groupId>gov.cms.bfd</groupId>
     <artifactId>bfd-parent</artifactId>
-    <version>2.295.0-SNAPSHOT</version>
+    <version>2.297.0-SNAPSHOT</version>
   </parent>
   <artifactId>bfd-server-ng</artifactId>
   <packaging>jar</packaging>
@@ -14,21 +14,6 @@
   </properties>
   <dependencyManagement>
     <dependencies>
-      <!-- Overrides Spring Boot's managed Jetty 12.0.x for CVE fixes (e.g. CVE-2026-19203, CVE-2026-76184): must precede spring-boot-dependencies. -->
-      <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-bom</artifactId>
-        <version>${jetty-spring-boot.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.eclipse.jetty.ee10</groupId>
-        <artifactId>jetty-ee10-bom</artifactId>
-        <version>${jetty-spring-boot.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
       <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-dependencies</artifactId>
@@ -98,6 +83,16 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>tools.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
+      <version>${jackson-v3.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+      <version>${jackson-v3.version}</version>
+    </dependency>
+    <dependency>
       <!-- We need to be able to retry our Provider entrypoint methods upon
             failover of a node in our Aurora Clusters-->
       <groupId>org.springframework.retry</groupId>
@@ -117,9 +112,9 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <!-- Testcontainers 2.x (required by spring-boot-testcontainers 4.x); version managed by the Spring Boot BOM. -->
       <groupId>org.testcontainers</groupId>
-      <artifactId>junit-jupiter</artifactId>
-      <version>${testcontainers.version}</version>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -140,8 +135,7 @@
     </dependency>
     <dependency>
       <groupId>org.testcontainers</groupId>
-      <artifactId>postgresql</artifactId>
-      <version>${testcontainers.version}</version>
+      <artifactId>testcontainers-postgresql</artifactId>
       <scope>compile</scope>
     </dependency>
     <dependency>

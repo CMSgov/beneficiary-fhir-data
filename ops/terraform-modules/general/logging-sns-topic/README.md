@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # `logging-sns-topic` General Module
 
 This Terraform Module defines an _encrypted_ SNS Topic with logging enabled including the necessary IAM resources and encrypted CloudWatch Log Groups.
@@ -5,9 +7,10 @@ This Terraform Module defines an _encrypted_ SNS Topic with logging enabled incl
 This module exports the full properties of the created `aws_sns_topic` resource.
 
 <!-- BEGIN_TF_DOCS -->
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Requirements
@@ -15,13 +18,23 @@ This module exports the full properties of the created `aws_sns_topic` resource.
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.12.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~>6 |
-| <a name="requirement_external"></a> [external](#requirement\_external) | ~>2 |
-| <a name="requirement_http"></a> [http](#requirement\_http) | ~>3 |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
+     See https://terraform-docs.io/user-guide/configuration/ for more information.
+-->
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
+
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
+     Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Inputs
@@ -41,18 +54,20 @@ This module exports the full properties of the created `aws_sns_topic` resource.
 | <a name="input_tags"></a> [tags](#input\_tags) | Additional tags to attach to resources. | `map(string)` | `{}` | no |
 | <a name="input_topic_description"></a> [topic\_description](#input\_topic\_description) | SNS Topic description. Maps to `aws_sns_topic.display_name`. | `string` | `null` | no |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Modules
 
 No modules.
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Resources
@@ -73,9 +88,10 @@ No modules.
 | [aws_iam_policy_document.topic_template](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region) | data source |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Outputs

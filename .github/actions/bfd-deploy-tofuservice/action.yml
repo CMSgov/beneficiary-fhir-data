@@ -73,11 +73,13 @@ runs:
           TF_WORKSPACE=default tofu init \
             -var account_type="$ENV_OR_ACCOUNT" \
             -reconfigure \
+            -lockfile=readonly \
             -no-color 2>&1 | "$STDOUT_TO_CWLOGS_SCRIPT"
         else
           TF_WORKSPACE=default tofu init \
             -var parent_env="$PARENT_ENV" \
             -reconfigure \
+            -lockfile=readonly \
             -no-color 2>&1 | "$STDOUT_TO_CWLOGS_SCRIPT"
         fi
         echo "tofu init for \"$ENV_OR_ACCOUNT\" completed"

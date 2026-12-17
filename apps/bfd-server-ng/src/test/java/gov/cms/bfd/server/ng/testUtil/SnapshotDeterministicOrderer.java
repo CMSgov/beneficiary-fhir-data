@@ -1,15 +1,16 @@
 package gov.cms.bfd.server.ng.testUtil;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.IntNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.IntNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * This used to be fully recursive and could work for any resource, and the bones of that code are
@@ -127,10 +128,20 @@ public class SnapshotDeterministicOrderer {
             continue;
           }
 
+          Consumer<JsonNode> updateItemComponent =
+              node -> {
+                var newSequence = remap.get(node.asInt());
+                if (newSequence != null) {
+                  itemComponent.set(itemSequenceName, IntNode.valueOf(newSequence));
+                }
+              };
+
           // Populate new sequence
-          var newSequence = remap.get(itemComponent.get(itemSequenceName).asInt());
-          if (newSequence != null) {
-            itemComponent.set(itemSequenceName, IntNode.valueOf(newSequence));
+          var itemSequence = itemComponent.get(itemSequenceName);
+          if (itemSequence.isArray()) {
+            itemSequence.asArray().forEach(updateItemComponent);
+          } else {
+            updateItemComponent.accept(itemSequence);
           }
         }
       }
