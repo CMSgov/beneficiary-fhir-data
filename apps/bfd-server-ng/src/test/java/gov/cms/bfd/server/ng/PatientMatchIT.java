@@ -195,7 +195,7 @@ class PatientMatchIT extends IntegrationTestBase {
             List.of(duplicateBene1.address),
             Optional.empty(),
             Optional.empty(),
-            Optional.of(2),
+            Optional.of(1),
             true),
         Arguments.of(
             "Scenario 1 - historical address should not match",

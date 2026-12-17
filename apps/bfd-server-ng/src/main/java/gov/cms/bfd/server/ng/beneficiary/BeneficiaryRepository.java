@@ -256,7 +256,12 @@ public class BeneficiaryRepository {
         if (matchedBene.isPresent()) {
           LogUtil.logBeneSk(matchedBene.get().getBeneSk());
           var finalDetermination =
-              new FinalDetermination(combinationIndex, matchedRecords.getFirst());
+              new FinalDetermination(
+                  combinationIndex,
+                  matchedRecords.stream()
+                      .filter(m -> m.beneSk() == matchedBene.get().getBeneSk())
+                      .findFirst()
+                      .orElse(matchedRecords.getFirst()));
           results.add(
               new PatientMatchResult(combinations, Optional.of(finalDetermination), matchedBene));
         }

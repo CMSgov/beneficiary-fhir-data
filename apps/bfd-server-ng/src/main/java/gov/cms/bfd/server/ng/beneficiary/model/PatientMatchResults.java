@@ -34,7 +34,7 @@ public record PatientMatchResults(List<PatientMatchResult> results) {
     return Optional.ofNullable(results())
         .filter(r -> !r.isEmpty())
         .map(List::getFirst)
-        .map(PatientMatchResult::matchedBeneficiary)
+        .flatMap(PatientMatchResult::matchedBeneficiary)
         .isPresent();
   }
 
