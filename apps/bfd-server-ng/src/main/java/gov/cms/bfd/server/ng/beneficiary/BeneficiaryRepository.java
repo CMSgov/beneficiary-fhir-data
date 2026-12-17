@@ -152,38 +152,16 @@ public class BeneficiaryRepository {
    * @return beneficiary, if found
    */
   public PatientMatchResults searchPatientMatch(PatientMatch patientMatch) {
-    var queryBase =
-        """
-                SELECT bene
-                FROM Beneficiary bene
-                WHERE bene.effectiveTimestamp = (
-                    SELECT MAX(bene2.effectiveTimestamp)
-                    FROM Beneficiary bene2
-                    WHERE bene2.beneSk = bene.beneSk
-                )
-                %s
-                ORDER BY bene.obsoleteTimestamp DESC
-            """;
-
     var result =
         metricRecorder.recordMetric(
             "application.beneficiary.patient_match.outcome",
             () -> {
               var combinationResults = new ArrayList<MatchCombinationResult>();
               Optional<MatchData> bestMatchData = Optional.empty();
-              for (var indexedScenario : patientMatch.getValidScenarios()) {
+              List<IndexedScenario> validScenarios = patientMatch.getValidScenarios();
+              for (IndexedScenario indexedScenario : validScenarios) {
                 var combinationIndex = indexedScenario.combinationIndex();
-                var scenario = indexedScenario.entries();
-                var filters =
-                    new PatientMatchFilter(scenario).getFilters("bene", SystemType.UNKNOWN);
-
-                var jpql =
-                    entityManager.createQuery(
-                        String.format(queryBase, filters.filterClause()), Beneficiary.class);
-                var query = DbFilterParam.withParams(jpql, filters.params());
-                var benes =
-                    queryTelemetryUtil.executeAndTrack("searchPatientMatch", query).stream()
-                        .toList();
+                var benes = queryPatientMatch(indexedScenario);
                 var matchedRecords =
                     benes.stream()
                         .map(b -> new MatchedRecord(b.getBeneSk(), b.getEffectiveTimestamp()))
@@ -200,14 +178,7 @@ public class BeneficiaryRepository {
 
                   return matchData.createPatientMatchResults(combinationResults);
                 } else if (uniqueXrefs.size() > 1) {
-                  if (bestMatchData.isPresent()) {
-                    // Want the first match algorithm with the least number of results.
-                    if (bestMatchData.get().uniqueXrefs.size() > uniqueXrefs.size()) {
-                      bestMatchData = Optional.of(matchData);
-                    }
-                  } else {
-                    bestMatchData = Optional.of(matchData);
-                  }
+                  bestMatchData = determineBestMatchData(uniqueXrefs, bestMatchData, matchData);
                 }
               }
 
@@ -229,6 +200,42 @@ public class BeneficiaryRepository {
         result.matched() ? "match" : "no_match");
 
     return result;
+  }
+
+  private List<Beneficiary> queryPatientMatch(IndexedScenario indexedScenario) {
+    var queryBase =
+        """
+                SELECT bene
+                FROM Beneficiary bene
+                WHERE bene.effectiveTimestamp = (
+                    SELECT MAX(bene2.effectiveTimestamp)
+                    FROM Beneficiary bene2
+                    WHERE bene2.beneSk = bene.beneSk
+                )
+                %s
+                ORDER BY bene.obsoleteTimestamp DESC
+            """;
+    var scenario = indexedScenario.entries();
+    var filters = new PatientMatchFilter(scenario).getFilters("bene", SystemType.UNKNOWN);
+
+    var jpql =
+        entityManager.createQuery(
+            String.format(queryBase, filters.filterClause()), Beneficiary.class);
+    var query = DbFilterParam.withParams(jpql, filters.params());
+    return queryTelemetryUtil.executeAndTrack("queryPatientMatch", query).stream().toList();
+  }
+
+  private Optional<MatchData> determineBestMatchData(
+      List<Long> uniqueXrefs, Optional<MatchData> bestMatchData, MatchData matchData) {
+    if (bestMatchData.isPresent()) {
+      // Want the first match algorithm with the least number of results.
+      if (bestMatchData.get().uniqueXrefs.size() > uniqueXrefs.size()) {
+        return Optional.of(matchData);
+      }
+    } else {
+      return Optional.of(matchData);
+    }
+    return bestMatchData;
   }
 
   private static class MatchData {
