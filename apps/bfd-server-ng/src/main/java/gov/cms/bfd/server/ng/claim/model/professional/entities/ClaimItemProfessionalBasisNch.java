@@ -32,6 +32,6 @@ public class ClaimItemProfessionalBasisNch implements ClaimItemBase {
 
   @Override
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return getClaimLine().getNchCore().getClaimLineNdc();
+    return getClaimLine().getClaimLineNdc();
   }
 }
