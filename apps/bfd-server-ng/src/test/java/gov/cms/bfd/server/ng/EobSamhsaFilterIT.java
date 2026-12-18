@@ -56,8 +56,9 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT_NO_SAMHSA =
       9644464937470L;
   private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING = 1566745788569L;
+  // begin System: ndc [clm_line_ndc_cd]
   private static final String NDC_MEDICATION_INSTNL_SNF_SWING = "54868503400";
-  // change these as you install them in the csv data -- different ndc each time
+
   private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D = 5213363418300L;
   private static final String NDC_MEDICATION_RX_PART_D = "51285052302";
 
@@ -81,6 +82,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
 
   private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS = 3351266481500L;
   private static final String NDC_MEDICATION_PROF_VMS = "378414001";
+  // end System: ndc [clm_line_ndc_cd]
 
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_DIAGNOSIS = 4146709784142L;
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_PROCEDURE = 6647624169509L;
@@ -99,6 +101,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private static final long BENE_SK3 = 455108118;
   private static final long BENE_SK4 = 167719446;
   private static final long BENE_SK5 = 27590072;
+  // BENE_SK6 == SAMHSA NDC testing
   private static final long BENE_SK6 = 528858837;
 
   private static final PriorAuthIdentifier NO_SAMHSA_PRIOR_AUTH_BENE_SK2 =
@@ -113,10 +116,6 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
       new PriorAuthIdentifier(String.valueOf(BENE_SK5), "-QB7ER58LECEVG");
 
   private record PriorAuthIdentifier(String beneSk, String utn) {}
-
-  // System: ndc [clm_line_ndc_cd]
-  private static final String NDC_MEDICATION = NDC_MEDICATION_INSTNL_SNF_SWING;
-  private static final String NDC_MEDICATION2 = NDC_MEDICATION_RX_PART_D;
 
   // System: icd-10-cm [clm_dgns_cd]
   private static final String ICD10_DIAGNOSIS = "F10.10";
@@ -156,8 +155,15 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
 
   protected final List<List<String>> samhsaCodesToCheck =
       List.of(
-          List.of(SystemUrls.NDC, NDC_MEDICATION),
-          List.of(SystemUrls.NDC, NDC_MEDICATION2),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_RX_PART_D),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_SNF_SWING),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_INPATIENT),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_OUTPATIENT),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_FISS),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_CARRIER),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_DME),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_MCS),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_VMS),
           List.of(SystemUrls.CMS_MS_DRG, DRG),
           List.of(SystemUrls.CMS_MS_DRG, DRG2),
           List.of(SystemUrls.CMS_MS_DRG, DRG_EXPIRED1),
