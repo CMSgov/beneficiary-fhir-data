@@ -1,4 +1,4 @@
-FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261102.0-minimal@sha256:d4495d25da60ef3f2d44bc7f6a2dd2ec1646c14414e0dfaaa44dc3ff653e1c2b AS base
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261211.0-minimal@sha256:61651abb4788ccd16a5b9425e6f0827798b9750ec9d038b2e8c23181972edcfa AS base
 
 RUN dnf -y install java-25-amazon-corretto-headless && \
     dnf -y upgrade && \
