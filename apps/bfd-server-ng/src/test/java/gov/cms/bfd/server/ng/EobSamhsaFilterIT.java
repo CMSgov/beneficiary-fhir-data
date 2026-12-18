@@ -53,7 +53,35 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private static final Map<String, List<SecurityLabel>> SECURITY_LABELS =
       SecurityLabel.getSecurityLabels();
 
-  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION = 1566745788569L;
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT_NO_SAMHSA =
+      9644464937470L;
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING = 1566745788569L;
+  private static final String NDC_MEDICATION_INSTNL_SNF_SWING = "54868503400";
+  // change these as you install them in the csv data -- different ndc each time
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D = 5213363418300L;
+  private static final String NDC_MEDICATION_RX_PART_D = "51285052302";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT = 9644464937469L;
+  private static final String NDC_MEDICATION_INSTNL_INPATIENT = "54035725";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT = 1071939711299L;
+  private static final String NDC_MEDICATION_INSTNL_OUTPATIENT = "93503501";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS = 3159002171100L;
+  private static final String NDC_MEDICATION_INSTNL_FISS = "93503601";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER = 5312173004040L;
+  private static final String NDC_MEDICATION_PROF_CARRIER = "54035613";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME = 6647624169500L;
+  private static final String NDC_MEDICATION_PROF_DME = "51285052402";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS = 3351266481501L;
+  private static final String NDC_MEDICATION_PROF_MCS = "378414005";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS = 3351266481500L;
+  private static final String NDC_MEDICATION_PROF_VMS = "378414001";
+
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_DIAGNOSIS = 4146709784142L;
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_PROCEDURE = 6647624169509L;
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_9_DIAGNOSIS = 5312173004042L;
@@ -87,8 +115,8 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private record PriorAuthIdentifier(String beneSk, String utn) {}
 
   // System: ndc [clm_line_ndc_cd]
-  private static final String NDC_MEDICATION = "54868503400";
-  private static final String NDC_MEDICATION2 = "68382056901";
+  private static final String NDC_MEDICATION = NDC_MEDICATION_INSTNL_SNF_SWING;
+  private static final String NDC_MEDICATION2 = NDC_MEDICATION_RX_PART_D;
 
   // System: icd-10-cm [clm_dgns_cd]
   private static final String ICD10_DIAGNOSIS = "F10.10";
@@ -257,8 +285,17 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
             List.of(NO_SAMHSA_PRIOR_AUTH_BENE_SK5)),
         Arguments.of(
             BENE_SK6,
-            List.of(CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION),
-            List.of(),
+            List.of(
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS),
+            List.of(CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT_NO_SAMHSA),
             List.of(),
             List.of(),
             List.of()));
@@ -614,15 +651,43 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
 
   private static Stream<Arguments> ensureNdc() {
     return Stream.of(
-        Arguments.of(CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION, NDC_MEDICATION, SystemUrls.NDC));
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING,
+            NDC_MEDICATION_INSTNL_SNF_SWING,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D, NDC_MEDICATION_RX_PART_D, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT,
+            NDC_MEDICATION_INSTNL_OUTPATIENT,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT,
+            NDC_MEDICATION_INSTNL_INPATIENT,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS,
+            NDC_MEDICATION_INSTNL_FISS,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER,
+            NDC_MEDICATION_PROF_CARRIER,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME, NDC_MEDICATION_PROF_DME, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS, NDC_MEDICATION_PROF_MCS, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS, NDC_MEDICATION_PROF_VMS, SystemUrls.NDC));
   }
 
   @MethodSource
   @ParameterizedTest
   void ensureNdc(long claimId, String code, String system) {
-    var eob = eobHandler.find(claimId, foundIncludeOptions).get();
+    var eob = eobHandler.find(claimId, foundIncludeOptions);
+    assertTrue(eob.isPresent());
     var ndc =
-        eob.getItem().stream()
+        eob.get().getItem().stream()
             .flatMap(i -> i.getDetail().stream())
             .flatMap(d -> d.getProductOrService().getCoding().stream())
             .filter(c -> c.getCode().equals(code) && c.getSystem().equals(system))
@@ -644,7 +709,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // Check that serialization is not empty
     assertFalse(serialized.isEmpty(), "Serialized YAML should not be empty");
 
-    // security_labels.yml has 864 active and 2 inactive items
+    // security_labels.yml has 805 active and 2 inactive items
     assertEquals(807, totalItems, "Expected 807 items, got: " + totalItems);
 
     for (var code : samhsaCodesToCheck) {
