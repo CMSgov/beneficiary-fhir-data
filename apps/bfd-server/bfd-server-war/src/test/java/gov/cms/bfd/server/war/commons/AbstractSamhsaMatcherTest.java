@@ -74,6 +74,33 @@ public class AbstractSamhsaMatcherTest {
   /** A mock Coding to be used as a non-DRG code. */
   private static final CodeableConcept PACKAGING_CONCEPT = mock(CodeableConcept.class);
 
+  /** A SAMHSA NDC code. */
+  private static final String SAMHSA_NDC_CODE = "54868503400";
+
+  /** A hyphenated SAMHSA NDC code. */
+  private static final String HYPHENATED_NDC_CODE = "54868-5034-00";
+
+  /** A SAMHSA NDC code with leading zeroes. */
+  private static final String NDC_CODE_WITH_LEADING_ZEROES = "00258400000";
+
+  /** An NDC code missing one leading zero. */
+  private static final String NDC_CODE_MISSING_ONE_ZERO = "0258400000";
+
+  /** An NDC code missing two leading zeroes. */
+  private static final String NDC_CODE_MISSING_TWO_ZEROES = "258400000";
+
+  /** A hyphenated NDC code missing one leading zero. */
+  private static final String HYPHENATED_NDC_CODE_MISSING_ONE_ZERO = "0258-4000-00";
+
+  /** A hyphenated NDC code with leading zeroes. */
+  private static final String HYPHENATED_NDC_CODE_WITH_LEADING_ZEROES = "00258-4000-00";
+
+  /** A 10-digit non-SAMHSA NDC code used to test zero-padding during normalization. */
+  private static final String NON_SAMHSA_PADDED_NDC_CODE = "9999999999";
+
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
   /** Interface for the samhsa filter method. */
   @FunctionalInterface
   public interface SamhsaFilterMethod<T> {
@@ -1076,6 +1103,7 @@ public class AbstractSamhsaMatcherTest {
             new HashSet<>(),
             new HashSet<>(),
             new HashSet<>(),
+            new HashSet<>(),
             new HashSet<>());
 
     Coding mockCoding = mock(Coding.class);
@@ -1083,6 +1111,68 @@ public class AbstractSamhsaMatcherTest {
     doReturn(code).when(mockCoding).getCode();
 
     assertEquals(expectedResult, mockSamhsaMatcher.isSamhsaCptCode(mockCoding), errorMessage);
+  }
+
+  /**
+   * Data method for the ndcCodingTest. Used automatically via the MethodSource annotation.
+   *
+   * @return the data for the test
+   */
+  public static Stream<Arguments> ndcCodingTest() {
+    return Stream.of(
+        arguments(null, false, "Null code incorrectly filtered"),
+        arguments(SAMHSA_NDC_CODE, true, "Samhsa NDC code not correctly filtered"),
+        arguments(HYPHENATED_NDC_CODE, true, "Hyphenated NDC code not correctly filtered"),
+        arguments(
+            NDC_CODE_WITH_LEADING_ZEROES,
+            true,
+            "NDC code with leading zeroes not correctly filtered"),
+        arguments(
+            NDC_CODE_MISSING_ONE_ZERO,
+            true,
+            "NDC code missing one leading zero not correctly filtered"),
+        arguments(
+            NDC_CODE_MISSING_TWO_ZEROES,
+            true,
+            "NDC code missing two leading zeroes not correctly filtered"),
+        arguments(
+            HYPHENATED_NDC_CODE_MISSING_ONE_ZERO,
+            true,
+            "Hyphenated NDC code missing a leading zero not correctly filtered"),
+        arguments(
+            NON_SAMHSA_PADDED_NDC_CODE, false, "Non-samhsa padded NDC code incorrectly filtered"),
+        arguments(
+            HYPHENATED_NDC_CODE_WITH_LEADING_ZEROES,
+            true,
+            "Hyphenated NDC code not correctly filtered"),
+        arguments(NON_SAMHSA_NDC_CODE, false, "Non-samhsa code incorrectly filtered"));
+  }
+
+  /**
+   * Parameterized tests for {@link AbstractSamhsaMatcher#isSamhsaNdcCode(Coding)}.
+   *
+   * @param code the code to test
+   * @param expectedResult the expected result
+   * @param errorMessage the error message if a test fails
+   */
+  @ParameterizedTest(name = "{index}: Code(\"{0}\"), Expected(\"{1}\")")
+  @MethodSource
+  public void ndcCodingTest(String code, boolean expectedResult, String errorMessage) {
+    MockSamhsaMatcher mockSamhsaMatcher =
+        new MockSamhsaMatcher(
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            new HashSet<>(),
+            Set.of(SAMHSA_NDC_CODE, NDC_CODE_WITH_LEADING_ZEROES));
+
+    Coding mockCoding = mock(Coding.class);
+
+    doReturn(code).when(mockCoding).getCode();
+
+    assertEquals(expectedResult, mockSamhsaMatcher.isSamhsaNdcCode(mockCoding), errorMessage);
   }
 
   /**
@@ -1156,6 +1246,11 @@ public class AbstractSamhsaMatcherTest {
             (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaDrgCode,
             "Samhsa DRG code evaluated incorrectly"),
         arguments(
+            "ndcCodes",
+            TransformerConstants.CODING_NDC,
+            (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaNdcCode,
+            "Samhsa NDC code evaluated incorrectly"),
+        arguments(
             "icd9DiagnosisCodes",
             IcdCode.CODING_SYSTEM_ICD_9,
             (SamhsaFilterMethod<Coding>) AbstractSamhsaMatcher::isSamhsaIcd9Diagnosis,
@@ -1203,7 +1298,8 @@ public class AbstractSamhsaMatcherTest {
       SamhsaFilterMethod<Coding> method,
       String errorMessage) {
     Coding mockCoding = mock(Coding.class);
-    String testCode = "TEST_CODE";
+    // Use an 11-character test code so NDC normalization preserves the original mock value.
+    String testCode = "TEST_CODE_1";
     Set<String> testCodes = new HashSet<>();
     testCodes.add(testCode);
     when(mockCoding.getSystem()).thenReturn(system);
@@ -1219,6 +1315,7 @@ public class AbstractSamhsaMatcherTest {
         "icd10DiagnosisCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     Set<String> icd10DiagnosisCodes =
         "icd10ProcedureCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
+    Set<String> ndcCodes = "ndcCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     MockSamhsaMatcher mockSamhsaMatcher =
         new MockSamhsaMatcher(
             cptCodes,
@@ -1226,7 +1323,8 @@ public class AbstractSamhsaMatcherTest {
             icd9ProcedureCodes,
             icd9DiagnosisCodes,
             icd10DiagnosisCodes,
-            icd10ProcedureCodes);
+            icd10ProcedureCodes,
+            ndcCodes);
 
     assertTrue(method.apply(mockSamhsaMatcher, mockCoding), errorMessage);
   }
@@ -1244,6 +1342,21 @@ public class AbstractSamhsaMatcherTest {
 
     assertEquals(expected, actual.size());
     assertTrue(actual.contains("G0533"));
+  }
+
+  /**
+   * Test to see that {@link AbstractSamhsaMatcher#resourceCsvColumnToList(String, String)} pulls
+   * the expected column data from the given file.
+   */
+  @Test
+  public void testNumberOfNdcCodesReturned() {
+    int expected = 83;
+    List<String> actual =
+        AbstractSamhsaMatcher.resourceCsvColumnToList(
+            "samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)");
+
+    assertEquals(expected, actual.size());
+    assertTrue(actual.contains(HYPHENATED_NDC_CODE));
   }
 
   /**

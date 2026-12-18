@@ -9,6 +9,7 @@ import gov.cms.bfd.server.war.commons.AbstractSamhsaMatcher;
 import gov.cms.bfd.server.war.commons.ClaimType;
 import gov.cms.bfd.server.war.commons.TransformerConstants;
 import gov.cms.bfd.sharedutils.exceptions.BadCodeMonkeyException;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -83,16 +84,29 @@ public final class Stu3EobSamhsaMatcher extends AbstractSamhsaMatcher<Explanatio
         containsSamhsa =
             containsSamhsa
                 || containsSamhsaIcdDiagnosisCode(adapter.getDiagnosis())
-                || containsSamhsaLineItem(adapter.getItem());
-      // fall-through intentional here
+                || containsSamhsaLineItem(adapter.getItem())
+                || containsSamhsaNdcCode(adapter.getNdcCodings());
+        break;
       case PDE:
-        // There are no SAMHSA fields in PDE claims
+        // PDE claims are checked for SAMHSA NDC codes only.
+        containsSamhsa = containsSamhsaNdcCode(adapter.getNdcCodings());
         break;
       default:
         throw new BadCodeMonkeyException("Unsupported claim type: " + claimType);
     }
 
     return containsSamhsa;
+  }
+
+  /**
+   * Checks if the given {@link Coding} list contains any SAMHSA NDC codes.
+   *
+   * @param codings the {@link Coding}s to check
+   * @return {@code true} if any of the specified codings contain SAMHSA data, {@code false}
+   *     otherwise
+   */
+  private boolean containsSamhsaNdcCode(List<Coding> codings) {
+    return codings.stream().anyMatch(this::isSamhsaNdcCode);
   }
 
   /** {@inheritDoc} */
