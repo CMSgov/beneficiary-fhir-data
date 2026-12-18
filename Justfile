@@ -412,7 +412,7 @@ generate-structure-def type="" keepfiles="": upload-sushi
 [doc("Downloads and unzips Fhir Structure Definitions")]
 [group('model')]
 download-fhir-def:
-    cd apps/bfd-model-idr/src/model_tools/generate_structure_def && ./download-fhir-def.sh
+    cd apps/bfd-model-idr/src/generate_structure_def && ./download-fhir-def.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]

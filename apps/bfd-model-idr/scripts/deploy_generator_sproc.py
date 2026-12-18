@@ -12,11 +12,10 @@ from synthetic_data_generator.snowflake_session import create_snowflake_session
 
 def _build_generator_zip(output_dir: Path) -> str:
     project_dir = Path(__file__).resolve().parent.parent
-    src_dir = project_dir / "src"
     apps_dir = project_dir.parent
-    common_dir = apps_dir / "utils" / "model-common" / "src" / "model_common"
+    common_dir = apps_dir / "bfd-model-common" / "src" / "model_common"
+    generator_dir = project_dir / "src" / "synthetic_data_generator"
 
-    generator_dir = src_dir / "synthetic_data_generator"
     security_labels_path = apps_dir / "bfd-server-ng/src/main/resources/security_labels.yml"
     sushi_dir = project_dir / "sushi/fsh-generated/resources"
     ansi_sgntr_path = project_dir / "sample-data/SYNTHETIC_CLM_ANSI_SGNTR.csv"

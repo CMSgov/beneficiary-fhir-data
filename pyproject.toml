@@ -5,6 +5,8 @@
 members = [
   # model
   "apps/bfd-model-idr",
+  # model-common
+  "apps/bfd-model-common",
   # idr-pipeline
   "apps/bfd-pipeline-idr",
   # server-ng-codegen
@@ -15,8 +17,6 @@ members = [
   "apps/utils/idr-bfd-validator",
   # locust-tests
   "apps/utils/locust_tests",
-  # model-common
-  "apps/utils/model-common",
   # samhsa-regression-tests
   "apps/utils/samhsa-regression-tests",
   # synthetic-load-converter
@@ -150,8 +150,8 @@ src = [
   "apps/bfd-server-ng/scripts",
   "apps/utils/idr-bfd-validator",
   "apps/utils/locust_tests",
-  "apps/utils/model-common",
-  "apps/utils/model-common/src",
+  "apps/bfd-model-common",
+  "apps/bfd-model-common/src",
   "apps/utils/samhsa-regression-tests",
   "apps/utils/synthetic-load-converter",
   "hooks",
@@ -241,7 +241,7 @@ venv = ".venv"
 extraPaths = [
   "apps/bfd-model-idr/src",
   "apps/bfd-pipeline-idr/src",
-  "apps/utils/model-common/src",
+  "apps/bfd-model-common/src",
 ]
 # Code outside the uv workspace (legacy scripts, diagram generators, docs assets) is neither
 # linted nor type-checked.

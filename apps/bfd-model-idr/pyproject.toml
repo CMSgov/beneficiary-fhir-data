@@ -24,24 +24,31 @@ dependencies = [
 ]
 
 [project.scripts]
-generate-sample = "model_tools.generate_sample:main"
-augment-sample-resources = "model_tools.generate_sample.augment_sample_resources:main"
-resources = "model_tools.fhir_tools.resources:main"
-map-imports = "model_tools.fhir_tools.map_imports:main"
-conformance-validator = "model_tools.fhir_tools.conformance_validator:main"
-generate-dd = "model_tools.generate_dd:main"
-generate-structure-def = "model_tools.generate_structure_def:main"
+generate-sample = "generate_sample:main"
+augment-sample-resources = "generate_sample.augment_sample_resources:main"
+resources = "fhir_tools.resources:main"
+map-imports = "fhir_tools.map_imports:main"
+conformance-validator = "fhir_tools.conformance_validator:main"
+generate-dd = "generate_dd:main"
+generate-structure-def = "generate_structure_def:main"
 patient-generator = "synthetic_data_generator.patient_generator:main"
 claims-generator = "synthetic_data_generator.claims_generator:main"
-diff-synthetic-files = "model_tools.synthetic_data.diff_synthetic_files:main"
-copy-synthetic-data = "model_tools.synthetic_data.copy_synthetic_data:main"
+diff-synthetic-files = "synthetic_data_tools.diff_synthetic_files:main"
+copy-synthetic-data = "synthetic_data_tools.copy_synthetic_data:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["synthetic_data_generator", "model_tools"]
+module-name = [
+  "fhir_tools",
+  "generate_dd",
+  "generate_sample",
+  "generate_structure_def",
+  "synthetic_data_generator",
+  "synthetic_data_tools",
+]
 
 [tool.uv.sources]
 model-common = { workspace = true }
