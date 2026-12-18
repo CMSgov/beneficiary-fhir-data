@@ -14,9 +14,9 @@ def _build_generator_zip(output_dir: Path) -> str:
     project_dir = Path(__file__).resolve().parent.parent
     src_dir = project_dir / "src"
     apps_dir = project_dir.parent
+    common_dir = apps_dir / "utils" / "model-common" / "src" / "model_common"
 
     generator_dir = src_dir / "synthetic_data_generator"
-    common_dir = src_dir / "common"
     security_labels_path = apps_dir / "bfd-server-ng/src/main/resources/security_labels.yml"
     sushi_dir = project_dir / "sushi/fsh-generated/resources"
     ansi_sgntr_path = project_dir / "sample-data/SYNTHETIC_CLM_ANSI_SGNTR.csv"
@@ -27,7 +27,7 @@ def _build_generator_zip(output_dir: Path) -> str:
             for root, _, files in pkg_dir.walk():
                 for file in files:
                     full_path = Path(root) / file
-                    zipf.write(full_path, full_path.relative_to(src_dir).as_posix())
+                    zipf.write(full_path, full_path.relative_to(pkg_dir.parent).as_posix())
 
         zipf.write(security_labels_path, "synthetic_data_generator/security_labels.yml")
         zipf.write(ansi_sgntr_path, "synthetic_data_generator/SYNTHETIC_CLM_ANSI_SGNTR.csv")
