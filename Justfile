@@ -571,40 +571,37 @@ copy-synthetic-data env source target:
         --source "{{ source }}" \
         --target "{{ target }}"
 
-[arg("source-directory", help="Directory containing the original synthetic CSV files")]
-[arg("target-directory", help="Directory containing the regenerated CSV files to check")]
-[arg("file_name", long="file_name", help="Single synthetic CSV file to diff against its origin/master version")]
-[doc("""Diffs the original and regenerated synthetic CSV files to detect mismatches,
-or diffs a single file against origin/master with --file_name""")]
+[arg("source", help="Original synthetic CSV file or directory")]
+[arg("target", help="Regenerated synthetic CSV file or directory to check (omit with --target-branch)")]
+[arg("target-branch", long="target-branch", help="Git branch to compare a single SOURCE file against, e.g. origin/master")]
+[doc("""Diffs synthetic CSV files to detect mismatches: two directories, two files,
+or one file against its version on --target-branch""")]
 [group('model')]
 [no-cd]
-diff-synthetic-files file_name="" source-directory="" target-directory="": create-db create-mock-idr
+diff-synthetic-files source target="" target-branch="": create-db create-mock-idr
     #!/usr/bin/env bash
     set -Eeuo pipefail
     trap 'just remove-db' EXIT
 
     root="{{ justfile_directory() }}"
-    file={{ quote(file_name) }}
-    source_directory={{ quote(source-directory) }}
-    target_directory={{ quote(target-directory) }}
+    src={{ quote(source) }}
+    tgt={{ quote(target) }}
+    target_branch={{ quote(target-branch) }}
+
+    [[ "$src" = /* ]] || src="$PWD/$src"
+    args=("$src")
+    if [[ -n "$tgt" ]]; then
+        [[ "$tgt" = /* ]] || tgt="$PWD/$tgt"
+        args+=("$tgt")
+    fi
+    if [[ -n "$target_branch" ]]; then
+        args+=(--target-branch "$target_branch")
+    fi
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    if [[ -n "$file" ]]; then
-        if [[ -n "$source_directory" || -n "$target_directory" ]]; then
-            echo "Error: --file_name cannot be combined with source/target directories" >&2
-            exit 2
-        fi
-        [[ "$file" = /* ]] || file="$PWD/$file"
-        cd "$root/apps/bfd-model-idr"
-        uv run bfd-synthetic-generator/diff-synthetic-files.py --file_name "$file"
-    else
-        if [[ -z "$source_directory" || -z "$target_directory" ]]; then
-            echo "Error: provide --file_name, or both source-directory and target-directory" >&2
-            exit 2
-        fi
-        just _diff-synthetic-files "$source_directory" "$target_directory"
-    fi
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "${args[@]}"
 
 _diff-synthetic-files source-directory target-directory:
     #!/usr/bin/env bash

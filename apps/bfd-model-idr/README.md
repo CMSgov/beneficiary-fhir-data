@@ -205,10 +205,11 @@ just patient-generator original-csvs --claims --out-dir regenerated-csvs
 just diff-synthetic-files original-csvs regenerated-csvs
 ```
 
-To diff a single synthetic CSV file against its version on `origin/master`, pass `--file_name` instead of the two directories. The `origin/master` copy is written to `/tmp/<file name>`:
+You can also diff two individual files, or diff one file against its version on a git branch with `--target-branch`. The branch copy is written to `/tmp/<file name>`:
 
 ```sh
-just diff-synthetic-files --file_name path/to/synthetic-file.csv
+just diff-synthetic-files original-csvs/SYNTHETIC_CLM.csv regenerated-csvs/SYNTHETIC_CLM.csv
+just diff-synthetic-files apps/bfd-pipeline-idr/test_samples2/SYNTHETIC_CLM.csv --target-branch origin/master
 ```
 
 Note: If you are regenerating synthetic test data in `test_sample1` or `test_sample2` to insert new fields or remove old fields then the checksum of the affected CSV files would not match, which is expected

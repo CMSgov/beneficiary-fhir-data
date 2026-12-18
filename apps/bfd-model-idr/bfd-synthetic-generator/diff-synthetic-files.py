@@ -34,6 +34,7 @@ def _diff_csv_files(
     original_file: Path,
     regenerated_file: Path,
     primary_keys_per_table: dict[str, list[Any]],
+    show_entire_diff: bool = False,
 ) -> bool:
     """Compare two CSV files with daff, print the result, and return True if they differ."""
     file_name: str = original_file.name
@@ -129,7 +130,8 @@ def _diff_csv_files(
                 if row[0] == action:
                     modified_rows_seen.add(row_idx)
                     sample_changed_rows.append(row)
-                    break
+                    if not show_entire_diff:
+                        break
 
         rows_to_render: list[Any] = [diff[header_idx], *sample_changed_rows]
         # if a table does not have pks then default to showing all columns
@@ -151,33 +153,44 @@ def _fetch_primary_keys() -> dict[str, list[Any]]:
     return {table: list(schema.primary_keys) for table, schema in schemas.items()}
 
 
-# check synthetic-file against match in origin/master with daff
-def _process_file(file_name: Path) -> None:
-    master_file = Path("/tmp") / file_name.name
+def _fetch_primary_keys_or_empty() -> dict[str, list[Any]]:
+    try:
+        return _fetch_primary_keys()
+    except Exception as e:
+        print(f"Note: could not fetch table primary keys ({e}); comparing without them.")
+        return {}
+
+
+# check a local synthetic file against its version on target_branch with daff
+def _compare_with_branch(source: Path, target_branch: str) -> None:
+    branch_file = Path("/tmp") / source.name
     result = subprocess.run(
-        ["git", "show", f"origin/master:./{file_name.name}"],
-        cwd=file_name.resolve().parent,
+        ["git", "show", f"{target_branch}:./{source.name}"],
+        cwd=source.resolve().parent,
         capture_output=True,
         check=False,
     )
     if result.returncode != 0:
         print(
-            f"Error: unable to read '{file_name}' from origin/master: "
+            f"Error: unable to read '{source}' from {target_branch}: "
             + result.stderr.decode(errors="replace").strip()
         )
         sys.exit(1)
-    master_file.write_bytes(result.stdout)
+    branch_file.write_bytes(result.stdout)
 
-    print(f"Comparing '{file_name}' vs origin/master ('{master_file}')")
+    print(f"Comparing {target_branch} ('{branch_file}') vs '{source}'")
     print("==================================================")
 
-    try:
-        primary_keys_per_table = _fetch_primary_keys()
-    except Exception as e:
-        print(f"Note: could not fetch table primary keys ({e}); comparing without them.")
-        primary_keys_per_table = {}
+    if _diff_csv_files(branch_file, source, _fetch_primary_keys_or_empty(), show_entire_diff=True):
+        sys.exit(1)
 
-    if _diff_csv_files(master_file, file_name, primary_keys_per_table):
+
+# compare two local synthetic files with daff
+def _compare_files(source: Path, target: Path) -> None:
+    print(f"Comparing '{source}' vs '{target}'")
+    print("==================================================")
+
+    if _diff_csv_files(source, target, _fetch_primary_keys_or_empty(), show_entire_diff=True):
         sys.exit(1)
 
 
@@ -223,33 +236,37 @@ def _compare_directories(src_dir: Path, regen_dir: Path) -> None:
 
 
 @click.command()
+@click.argument(
+    "source",
+    type=click.Path(exists=True, path_type=Path),
+)
+@click.argument(
+    "target",
+    required=False,
+    type=click.Path(exists=True, path_type=Path),
+)
 @click.option(
-    "--file_name",
-    type=click.Path(exists=True, dir_okay=False, path_type=Path),
-    help="Compare this local CSV file against its origin/master version. "
-    + "Cannot be combined with SRC_DIR/REGEN_DIR.",
+    "--target-branch",
+    help="Git branch to compare a single SOURCE file against, e.g. origin/master.",
 )
-@click.argument(
-    "src_dir",
-    required=False,
-    type=click.Path(exists=True, file_okay=False, path_type=Path),
-)
-@click.argument(
-    "regen_dir",
-    required=False,
-    type=click.Path(exists=True, file_okay=False, path_type=Path),
-)
-def main(src_dir: Path | None, regen_dir: Path | None, file_name: Path | None) -> None:
-    # file_name diff against match in origin/master
-    if file_name is not None:
-        if src_dir is not None or regen_dir is not None:
-            raise click.UsageError("--file_name cannot be combined with SRC_DIR or REGEN_DIR.")
-        _process_file(file_name)
+def main(source: Path, target: Path | None, target_branch: str | None) -> None:
+    # --target-branch: diff the SOURCE file against its version on that branch
+    if target_branch is not None:
+        if target is not None:
+            raise click.UsageError("--target-branch cannot be combined with TARGET.")
+        if not source.is_file():
+            raise click.UsageError("--target-branch only works with a single SOURCE file.")
+        _compare_with_branch(source, target_branch)
         return
-    # otherwise: compare_directories src_dir/table vs regen_dir/table with daff
-    if src_dir is None or regen_dir is None:
-        raise click.UsageError("Provide either --file_name, or both SRC_DIR and REGEN_DIR.")
-    _compare_directories(src_dir, regen_dir)
+    # otherwise: local SOURCE vs TARGET, both files or both directories
+    if target is None:
+        raise click.UsageError("Provide TARGET, or --target-branch.")
+    if source.is_file() and target.is_file():
+        _compare_files(source, target)
+    elif source.is_dir() and target.is_dir():
+        _compare_directories(source, target)
+    else:
+        raise click.UsageError("SOURCE and TARGET must both be files or both be directories.")
 
 
 if __name__ == "__main__":
