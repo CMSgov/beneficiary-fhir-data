@@ -53,6 +53,37 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private static final Map<String, List<SecurityLabel>> SECURITY_LABELS =
       SecurityLabel.getSecurityLabels();
 
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT_NO_SAMHSA =
+      9644464937470L;
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING = 1566745788569L;
+  // begin System: ndc [clm_line_ndc_cd]
+  private static final String NDC_MEDICATION_INSTNL_SNF_SWING = "54868503400";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D = 5213363418300L;
+  private static final String NDC_MEDICATION_RX_PART_D = "51285052302";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT = 9644464937469L;
+  private static final String NDC_MEDICATION_INSTNL_INPATIENT = "54035725";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT = 1071939711299L;
+  private static final String NDC_MEDICATION_INSTNL_OUTPATIENT = "93503501";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS = 3159002171100L;
+  private static final String NDC_MEDICATION_INSTNL_FISS = "93503601";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER = 5312173004040L;
+  private static final String NDC_MEDICATION_PROF_CARRIER = "54035613";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME = 6647624169500L;
+  private static final String NDC_MEDICATION_PROF_DME = "51285052402";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS = 3351266481501L;
+  private static final String NDC_MEDICATION_PROF_MCS = "378414005";
+
+  private static final long CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS = 3351266481500L;
+  private static final String NDC_MEDICATION_PROF_VMS = "378414001";
+  // end System: ndc [clm_line_ndc_cd]
+
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_DIAGNOSIS = 4146709784142L;
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_10_PROCEDURE = 6647624169509L;
   private static final long CLAIM_UNIQUE_ID_FOR_ICD_9_DIAGNOSIS = 5312173004042L;
@@ -70,6 +101,8 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   private static final long BENE_SK3 = 455108118;
   private static final long BENE_SK4 = 167719446;
   private static final long BENE_SK5 = 27590072;
+  // BENE_SK6 == SAMHSA NDC testing
+  private static final long BENE_SK6 = 528858837;
 
   private static final PriorAuthIdentifier NO_SAMHSA_PRIOR_AUTH_BENE_SK2 =
       new PriorAuthIdentifier(String.valueOf(BENE_SK2), "-0Y2K7HP0Y71BO");
@@ -122,6 +155,15 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
 
   protected final List<List<String>> samhsaCodesToCheck =
       List.of(
+          List.of(SystemUrls.NDC, NDC_MEDICATION_RX_PART_D),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_SNF_SWING),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_INPATIENT),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_OUTPATIENT),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_INSTNL_FISS),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_CARRIER),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_DME),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_MCS),
+          List.of(SystemUrls.NDC, NDC_MEDICATION_PROF_VMS),
           List.of(SystemUrls.CMS_MS_DRG, DRG),
           List.of(SystemUrls.CMS_MS_DRG, DRG2),
           List.of(SystemUrls.CMS_MS_DRG, DRG_EXPIRED1),
@@ -246,7 +288,23 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
             List.of(),
             List.of(),
             List.of(SAMHSA_PRIOR_AUTH_BENE_SK5),
-            List.of(NO_SAMHSA_PRIOR_AUTH_BENE_SK5)));
+            List.of(NO_SAMHSA_PRIOR_AUTH_BENE_SK5)),
+        Arguments.of(
+            BENE_SK6,
+            List.of(
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS,
+                CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS),
+            List.of(CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT_NO_SAMHSA),
+            List.of(),
+            List.of(),
+            List.of()));
   }
 
   private boolean isPriorAuthorization(ExplanationOfBenefit eob) {
@@ -283,7 +341,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // verification due to system/code mismatches
     var bundleClaimsToCheck =
         getEobFromBundle(bundle).stream()
-            .filter(eob -> !isSkippedFromBundleCheck(eob, skipBundleVerification))
+            .filter(c -> !isSkippedFromBundleCheck(c, skipBundleVerification))
             .toList();
     // Bundle from endpoint should not contain any sensitive codes
     assertFalse(anyClaimsContainSamhsaCode(bundleClaimsToCheck, true));
@@ -423,7 +481,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
         nonSamhsaPriorAuth);
   }
 
-  @ValueSource(longs = {BENE_SK, BENE_SK2, BENE_SK3, BENE_SK4, BENE_SK5})
+  @ValueSource(longs = {BENE_SK, BENE_SK2, BENE_SK3, BENE_SK4, BENE_SK5, BENE_SK6})
   @ParameterizedTest
   void shouldNotFilterSamhsaIfAllowedCert(long beneSk) {
     var bundle = searchBundle(beneSk, SamhsaCertType.SAMHSA_ALLOWED_CERT).execute();
@@ -539,6 +597,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
   @MethodSource
   @ParameterizedTest
   void ensureHcpcs(long claimId, String code, String system) {
+
     var eob = eobHandler.find(claimId, foundIncludeOptions).get();
     var hcpcs =
         eob.getItem().stream()
@@ -596,6 +655,52 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     assertTrue(hcpcsCptHipps.isPresent());
   }
 
+  private static Stream<Arguments> ensureNdc() {
+    return Stream.of(
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_SNF_SWING,
+            NDC_MEDICATION_INSTNL_SNF_SWING,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_RX_PART_D, NDC_MEDICATION_RX_PART_D, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_OUTPATIENT,
+            NDC_MEDICATION_INSTNL_OUTPATIENT,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_INPATIENT,
+            NDC_MEDICATION_INSTNL_INPATIENT,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_INSTNL_FISS,
+            NDC_MEDICATION_INSTNL_FISS,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_CARRIER,
+            NDC_MEDICATION_PROF_CARRIER,
+            SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_DME, NDC_MEDICATION_PROF_DME, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_MCS, NDC_MEDICATION_PROF_MCS, SystemUrls.NDC),
+        Arguments.of(
+            CLAIM_UNIQUE_ID_FOR_NDC_MEDICATION_PROF_VMS, NDC_MEDICATION_PROF_VMS, SystemUrls.NDC));
+  }
+
+  @MethodSource
+  @ParameterizedTest
+  void ensureNdc(long claimId, String code, String system) {
+    var eob = eobHandler.find(claimId, foundIncludeOptions);
+    assertTrue(eob.isPresent());
+    var ndc =
+        eob.get().getItem().stream()
+            .flatMap(i -> i.getDetail().stream())
+            .flatMap(d -> d.getProductOrService().getCoding().stream())
+            .filter(c -> c.getCode().equals(code) && c.getSystem().equals(system))
+            .findFirst();
+    assertTrue(ndc.isPresent());
+  }
+
   /**
    * Verifies that the security_labels.yml file loads, serializes, and contains expected SAMHSA
    * codes. Ensures the file has the correct number of items and key codes are present.
@@ -610,8 +715,8 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // Check that serialization is not empty
     assertFalse(serialized.isEmpty(), "Serialized YAML should not be empty");
 
-    // security_labels.yml has 846 active and 2 inactive items
-    assertEquals(846, totalItems, "Expected 846 items, got: " + totalItems);
+    // security_labels.yml has 927 active and 2 inactive items
+    assertEquals(929, totalItems, "Expected 929 items, got: " + totalItems);
 
     for (var code : samhsaCodesToCheck) {
       assertTrue(checkSamhsaCode(SecurityLabel.normalize(code.get(1))));
@@ -620,6 +725,7 @@ class EobSamhsaFilterIT extends IntegrationTestBase {
     // Ensure the security labels file doesn't contain any unexpected systems
     var allowedSystems =
         Set.of(
+            SystemUrls.NDC,
             SystemUrls.ICD_9_CM_DIAGNOSIS,
             SystemUrls.CMS_ICD_9_PROCEDURE,
             SystemUrls.ICD_10_CM_DIAGNOSIS,

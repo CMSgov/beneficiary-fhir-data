@@ -17,6 +17,16 @@ import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 @MappedSuperclass
 public abstract class ProcedureBase {
 
+  /**
+   * Gets the procedure code for SAMHSA tests.
+   *
+   * @return procedure code.
+   */
+  public abstract Optional<String> getProcedureCode();
+
+  public abstract Optional<ExplanationOfBenefit.DiagnosisComponent> toFhirDiagnosis(
+      SequenceGenerator sequenceGenerator);
+
   @Convert(converter = NonZeroIntConverter.class)
   @Column(name = "clm_val_sqnc_num_prod")
   private Optional<Integer> sequenceNumber;
@@ -39,9 +49,6 @@ public abstract class ProcedureBase {
     return Optional.empty();
   }
 
-  public abstract Optional<ExplanationOfBenefit.DiagnosisComponent> toFhirDiagnosis(
-      SequenceGenerator sequenceGenerator);
-
   public Optional<ExplanationOfBenefit.DiagnosisComponent> buildBaseDiagnosis(
       SequenceGenerator sequenceGenerator, String typeCode, String typeSystem) {
     if (diagnosisCode.isEmpty() || icdIndicator.isEmpty()) {
@@ -60,14 +67,5 @@ public abstract class ProcedureBase {
                 .setCode(formattedCode)));
 
     return Optional.of(diagnosis);
-  }
-
-  /**
-   * Gets the procedure code.
-   *
-   * @return procedure code.
-   */
-  public Optional<String> getProcedureCode() {
-    return Optional.empty();
   }
 }
