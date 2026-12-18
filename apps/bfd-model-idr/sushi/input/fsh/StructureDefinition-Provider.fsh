@@ -18,6 +18,6 @@ Id: Provider
 * PRVDR_EMPLR_ID_NUM 0..1 string "Provider Employer ID Number" "Provider Employer ID Number"
 * isDuplicate 0..1 string "BFD derived field. If an NPI is present in 2+ fields, this will be 'true' and thus we don't re-create the contained resource."
 * CLM_BLG_PRVDR_ZIP5_CD 0..1 string "Billing Provider Zip 5" "Billing Provider Zip 5"
-* CLM_BLG_PRVDR_TAX_NUM 0..1 string "Provider Tax Number" "Provider Tax Number"
+* CLM_BLG_PRVDR_TAX_NUM 0..1 string "Provider Tax Number" "Federal Taxpayer Identification Number (TIN) identifying a billing provider that was paid for services."
 * PRVDR_ID_QLFYR_CD 0..1 string "Provider Identifier Qualifier Code" "Provider Identifier Qualifier Code"
 * CLM_PRVDR_GNRC_ID_NUM 0..1 string "Provider Generic ID Number" "Indicates the ID number submitted for the provider on a claim. The type of the identifier is noted by PRVDR_ID_QLFYR_CD."
