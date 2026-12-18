@@ -103,11 +103,12 @@ public class PatientHandler {
       return patientMatchBundle(new ArrayList<>());
     }
     var results = beneficiaryRepository.searchPatientMatch(patientMatch.get());
+    var clientIp = MDC.get(logKey(MDC_PREFIX, CLIENT_IP_KEY));
+    var clientName = MDC.get(logKey(MDC_PREFIX, CLIENT_NAME_KEY));
+    var clientId = MDC.get(logKey(MDC_PREFIX, CLIENT_ID_KEY));
+    var certAlias = MDC.get(logKey(MDC_PREFIX, CERTIFICATE_ALIAS));
+    var requestId = MDC.get(logKey(MDC_PREFIX, REQUEST_ID_KEY));
     for (var result : results.results()) {
-      var clientIp = MDC.get(logKey(MDC_PREFIX, CLIENT_IP_KEY));
-      var clientName = MDC.get(logKey(MDC_PREFIX, CLIENT_NAME_KEY));
-      var clientId = MDC.get(logKey(MDC_PREFIX, CLIENT_ID_KEY));
-      var certAlias = MDC.get(logKey(MDC_PREFIX, CERTIFICATE_ALIAS));
       var auditRecord =
           new PatientMatchAuditRecord(
               clientIp,
@@ -116,7 +117,9 @@ public class PatientHandler {
               Instant.now(),
               result.combinations(),
               result.finalDetermination(),
-              certAlias);
+              certAlias,
+              requestId,
+              results.results().size());
       auditLogger.log(auditRecord);
     }
 

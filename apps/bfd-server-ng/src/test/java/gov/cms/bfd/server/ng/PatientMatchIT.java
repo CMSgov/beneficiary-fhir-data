@@ -644,6 +644,13 @@ class PatientMatchIT extends IntegrationTestBase {
                         .getFirst()
                         .getWhat()
                         .getReference()));
+    bundle
+        .getEntry()
+        .forEach(
+            e ->
+                assertEquals(
+                    "24",
+                    ((AuditEvent) e.getResource()).getEntity().getLast().getRole().getCode()));
   }
 
   @Test
