@@ -26,5 +26,5 @@ fi
 	# shellcheck disable=SC2154 # argc variables are generated externally
 	choice="$(uv run resources --resource "$argc_resource")"
 	output="$(echo "$choice" | jq -r ".output")"
-	uv run conformance-test "$output"
+	uv run conformance-validator "$output"
 )
