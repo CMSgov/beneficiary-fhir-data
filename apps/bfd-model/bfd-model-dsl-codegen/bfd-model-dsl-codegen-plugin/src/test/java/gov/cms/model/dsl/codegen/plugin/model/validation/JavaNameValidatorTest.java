@@ -3,8 +3,8 @@ package gov.cms.model.dsl.codegen.plugin.model.validation;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.hibernate.annotations.common.annotationfactory.AnnotationDescriptor;
-import org.hibernate.annotations.common.annotationfactory.AnnotationFactory;
+import jakarta.validation.Payload;
+import java.lang.annotation.Annotation;
 import org.junit.jupiter.api.Test;
 
 /** Unit tests for {@link JavaNameValidator}. */
@@ -62,9 +62,34 @@ public class JavaNameValidatorTest {
    * @return the validator
    */
   private JavaNameValidator createValidator(JavaNameType type) {
-    AnnotationDescriptor annotationDescriptor = new AnnotationDescriptor(JavaName.class);
-    annotationDescriptor.setValue("type", type);
-    JavaName annotation = AnnotationFactory.create(annotationDescriptor);
+    JavaName annotation =
+        new JavaName() {
+          @Override
+          public Class<? extends Annotation> annotationType() {
+            return JavaName.class;
+          }
+
+          @Override
+          public String message() {
+            return "";
+          }
+
+          @Override
+          public JavaNameType type() {
+            return type;
+          }
+
+          @Override
+          public Class<?>[] groups() {
+            return new Class<?>[0];
+          }
+
+          @SuppressWarnings("unchecked")
+          @Override
+          public Class<? extends Payload>[] payload() {
+            return new Class[0];
+          }
+        };
     JavaNameValidator validator = new JavaNameValidator();
     validator.initialize(annotation);
     return validator;

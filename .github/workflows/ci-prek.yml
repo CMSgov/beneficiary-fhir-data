@@ -23,24 +23,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install libxml2-utils
           ./hooks/install-java-format.sh
-      - uses: taiki-e/install-action@v2.90.11
+      - uses: taiki-e/install-action@v2.90.19
         with:
           tool: taplo
-      - uses: taiki-e/install-action@v2.90.11
+      - uses: taiki-e/install-action@v2.90.19
         with:
           tool: fd-find
-      - uses: taiki-e/install-action@v2.90.11
+      - uses: taiki-e/install-action@v2.90.19
         with:
           tool: just
+      - uses: sigoden/install-binary@v1.3.0
+        with:
+          repo: sigoden/argc
       - uses: opentofu/setup-opentofu@v2.0.2
-      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          tofu_version_file: .opentofu-version
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.6"
       - name: "Create the workspace virtual environment"
         run: uv sync --frozen
       - id: changed-files
         uses: tj-actions/changed-files@v47.0.6
-      - uses: j178/prek-action@v3.1.1
+      - uses: j178/prek-action@v3.1.2
         env:
           GH_TOKEN: ${{ github.token }}
         with:

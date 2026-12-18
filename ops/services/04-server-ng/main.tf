@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6"
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -47,7 +38,7 @@ locals {
 }
 
 data "aws_iam_policy_document" "service_assume_role" {
-  for_each = toset(["ecs-tasks", "ecs", "firehose", "lambda"])
+  for_each = toset(["ecs-tasks", "ecs", "firehose", "lambda", "scheduler"])
   statement {
     actions = ["sts:AssumeRole"]
     principals {
