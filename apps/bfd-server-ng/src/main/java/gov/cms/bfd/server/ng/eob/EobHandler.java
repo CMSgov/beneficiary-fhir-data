@@ -268,7 +268,6 @@ public class EobHandler {
 
   private boolean drgIsSamhsa(ClaimBase claim, LocalDate claimDate, long claimUniqueId) {
     var drg = claim.getDrgCode().map(Object::toString).orElse("");
-    drg = StringUtils.stripStart(drg, "0");
     return codeIsSamhsa(
         drg, claimDate, String.valueOf(claimUniqueId), "DRG", List.of(SystemUrls.CMS_MS_DRG));
   }
