@@ -38,6 +38,6 @@ public class ClaimItemProfessionalRegularSharedSystems implements ClaimItemBase 
 
   @Override
   public Optional<ClaimLineNdc> getClaimLineNdc() {
-    return claimLine.getSharedSystemsCore().getClaimLineNdc();
+    return claimLine.getClaimLineNdc();
   }
 }
