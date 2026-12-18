@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from dateutil import parser as date_parser
 
 BENE_HIST_COL = [
     "BENE_MBI_ID",
@@ -411,4 +412,12 @@ def extract_col_str(row: dict[str, str] | None, name: str) -> str | None:
 
 
 def parse_date(date_str: str) -> date:
-    return datetime.strptime(date_str, "%Y-%m-%d").date()
+    if not date_str or not date_str.strip():
+        raise ValueError("date_str must be a non-empty string")
+
+    try:
+        parsed: datetime = date_parser.parse(date_str.strip())
+    except (ValueError, OverflowError) as exc:
+        raise ValueError(f"Unrecognized date format: {date_str!r}") from exc
+
+    return parsed.date()

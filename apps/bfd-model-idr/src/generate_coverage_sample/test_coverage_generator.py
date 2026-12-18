@@ -1,23 +1,24 @@
 import json
 from pathlib import Path
 
-from click.testing import CliRunner
+from click.testing import CliRunner, Result
 
 from generate_coverage_sample import main
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SOURCE_DIR_SAMPLES1 = str(PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples1")
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[3]
+SOURCE_DIR_SAMPLES_PATH: Path = PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples_server"
+SOURCE_DIR_SAMPLES: str = str(SOURCE_DIR_SAMPLES_PATH)
 
 
 def test_generate_coverage_part_a() -> None:
-    sample_bene_sk = "632187879"
-    result = CliRunner().invoke(
-        main,
-        [
+    sample_bene_sk = "178083966"
+    result: Result = CliRunner().invoke(
+        cli=main,
+        args=[
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "part_a_only"),
             "--output-directory",
             "out-test",
             "--parts",
@@ -26,7 +27,7 @@ def test_generate_coverage_part_a() -> None:
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/coverage-ffs-part-A.json")
+    output_file: Path = Path("out-test/coverage-ffs-part-A.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
@@ -38,14 +39,14 @@ def test_generate_coverage_part_a() -> None:
 
 
 def test_generate_coverage_part_b() -> None:
-    sample_bene_sk = "800678894"
-    result = CliRunner().invoke(
-        main,
-        [
+    sample_bene_sk = "365359727"
+    result: Result = CliRunner().invoke(
+        cli=main,
+        args=[
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "part_b_only"),
             "--output-directory",
             "out-test",
             "--parts",
@@ -54,7 +55,7 @@ def test_generate_coverage_part_b() -> None:
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/coverage-ffs-part-B.json")
+    output_file: Path = Path("out-test/coverage-ffs-part-B.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
@@ -66,14 +67,14 @@ def test_generate_coverage_part_b() -> None:
 
 
 def test_generate_coverage_part_c() -> None:
-    sample_bene_sk = "441149422"
-    result = CliRunner().invoke(
-        main,
-        [
+    sample_bene_sk = "405764107"
+    result: Result = CliRunner().invoke(
+        cli=main,
+        args=[
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "all_coverage"),
             "--output-directory",
             "out-test",
             "--parts",
@@ -82,7 +83,7 @@ def test_generate_coverage_part_c() -> None:
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/coverage-part-C.json")
+    output_file: Path = Path("out-test/coverage-part-C.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
@@ -94,14 +95,14 @@ def test_generate_coverage_part_c() -> None:
 
 
 def test_generate_coverage_part_d() -> None:
-    sample_bene_sk = "547437476"
-    result = CliRunner().invoke(
-        main,
-        [
+    sample_bene_sk = "405764107"
+    result: Result = CliRunner().invoke(
+        cli=main,
+        args=[
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "all_coverage"),
             "--output-directory",
             "out-test",
             "--parts",
@@ -110,7 +111,7 @@ def test_generate_coverage_part_d() -> None:
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/coverage-part-D.json")
+    output_file: Path = Path("out-test/coverage-part-D.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
@@ -122,14 +123,14 @@ def test_generate_coverage_part_d() -> None:
 
 
 def test_generate_coverage_part_dual() -> None:
-    sample_bene_sk = "800678894"
-    result = CliRunner().invoke(
-        main,
-        [
+    sample_bene_sk = "405764107"
+    result: Result = CliRunner().invoke(
+        cli=main,
+        args=[
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            str(SOURCE_DIR_SAMPLES_PATH / "all_coverage"),
             "--output-directory",
             "out-test",
             "--parts",
@@ -138,7 +139,7 @@ def test_generate_coverage_part_dual() -> None:
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/coverage-dual.json")
+    output_file: Path = Path("out-test/coverage-dual.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
