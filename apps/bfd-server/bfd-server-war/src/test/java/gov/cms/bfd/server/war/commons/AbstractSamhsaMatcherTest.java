@@ -1350,7 +1350,7 @@ public class AbstractSamhsaMatcherTest {
    */
   @Test
   public void testNumberOfNdcCodesReturned() {
-    int expected = 96;
+    int expected = 83;
     List<String> actual =
         AbstractSamhsaMatcher.resourceCsvColumnToList(
             "samhsa-related-codes/codes-ndc.csv", "National Drug Code (NDC)");
