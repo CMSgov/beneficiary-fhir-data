@@ -8,7 +8,7 @@ from .coverage_generator import MedicarePart, SampleGenerator
 parts_values_str = f"{','.join(str(part.name) for part in MedicarePart)}"
 
 
-@click.command
+@click.command(name="coverage")
 @click.option(
     "--bene-sk",
     type=str,
@@ -43,7 +43,7 @@ parts_values_str = f"{','.join(str(part.name) for part in MedicarePart)}"
     help="Pass the output directory for the result file.",
     default="sample-data",
 )
-def main(
+def coverage_main(
     bene_sk: str, parts: str, current_date: str, source_directory: str, output_directory: str
 ) -> None:
     try:
@@ -60,7 +60,3 @@ def main(
         datetime.strptime(current_date, "%Y-%m-%d").date(),
     )
     generator.run()
-
-
-if __name__ == "__main__":
-    main()

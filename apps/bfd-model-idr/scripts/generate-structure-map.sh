@@ -13,7 +13,7 @@ source "$MODEL_DIR/../utils/scripts/local-constants.sh"
 if [[ -v argc_all ]]; then
 	(
 		cd "$MODEL_DIR"
-		all_resources="$(uv run "$SCRIPT_DIR/resources.py" --type all)"
+		all_resources="$(uv run resources --type all)"
 
 		echo "$all_resources" | jq -r '.[]' | while read -r name; do
 			"$SCRIPT_DIR/gen-structure-map.sh" --type "$name"
@@ -25,7 +25,7 @@ fi
 (
 	cd "$MODEL_DIR"
 	# shellcheck disable=SC2154 # argc variables are generated externally
-	choice="$(uv run "$SCRIPT_DIR/resources.py" --type "$argc_type")"
+	choice="$(uv run resources --type "$argc_type")"
 	map="$(echo "$choice" | jq -r ".map")"
 	resource="$(echo "$choice" | jq -r ".resource")"
 

@@ -1,5 +1,5 @@
 [project]
-name = "synthetic-data-generator"
+name = "model"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -20,21 +20,28 @@ dependencies = [
   "daff",
   "fhir-resources",
   "fhirpathpy",
+  "model-common",
 ]
 
 [project.scripts]
-generate-eob-sample = "model_tools.generate_eob_sample:main"
-generate-bene-sample = "model_tools.generate_bene_sample:main"
+generate-sample = "model_tools.generate_sample:main"
+augment-sample-resources = "model_tools.generate_sample.augment_sample_resources:main"
+resources = "model_tools.fhir_tools.resources:main"
+map-imports = "model_tools.fhir_tools.map_imports:main"
+conformance-test = "model_tools.fhir_tools.conformance_test:main"
 generate-dd = "model_tools.generate_dd:main"
-generate-prior-auth-sample = "model_tools.generate_prior_auth_sample:main"
-generate-coverage-sample = "model_tools.generate_coverage_sample:main"
 generate-structure-def = "model_tools.generate_structure_def:main"
 patient-generator = "synthetic_data_generator.patient_generator:main"
 claims-generator = "synthetic_data_generator.claims_generator:main"
+diff-synthetic-files = "model_tools.synthetic_data.diff_synthetic_files:main"
+copy-synthetic-data = "model_tools.synthetic_data.copy_synthetic_data:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["common", "synthetic_data_generator", "model_tools"]
+module-name = ["synthetic_data_generator", "model_tools"]
+
+[tool.uv.sources]
+model-common = { workspace = true }

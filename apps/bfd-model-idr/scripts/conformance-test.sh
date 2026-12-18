@@ -12,7 +12,7 @@ source "$MODEL_DIR/../utils/scripts/local-constants.sh"
 if [[ -v argc_all ]]; then
 	(
 		cd "$MODEL_DIR"
-		all_resources="$(uv run "$SCRIPT_DIR/resources.py" --resource all)"
+		all_resources="$(uv run resources --resource all)"
 		echo "$all_resources" | jq -r '.[].name' | while read -r name; do
 			"$SCRIPT_DIR/conformance-test.sh" --resource "$name" || true
 		done
@@ -24,7 +24,7 @@ fi
 (
 	cd "$MODEL_DIR"
 	# shellcheck disable=SC2154 # argc variables are generated externally
-	choice="$(uv run "$SCRIPT_DIR/resources.py" --resource "$argc_resource")"
+	choice="$(uv run resources --resource "$argc_resource")"
 	output="$(echo "$choice" | jq -r ".output")"
-	uv run "$SCRIPT_DIR/conformance_test.py" "$output"
+	uv run conformance-test "$output"
 )

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from common.columns import (
+from model_common.columns import (
     BENE_1ST_NAME,
     BENE_BRTH_DT,
     BENE_DEATH_DT,
@@ -31,7 +31,7 @@ from common.columns import (
     IDR_LTST_TRANS_FLG,
     IDR_UPDT_TS,
 )
-from common.synthetic_files import SYNTHETIC_BENE_HSTRY, SYNTHETIC_BENE_MBI_ID
+from model_common.synthetic_files import SYNTHETIC_BENE_HSTRY, SYNTHETIC_BENE_MBI_ID
 
 
 class SampleGenerator:

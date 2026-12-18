@@ -29,7 +29,7 @@ from snowflake.snowpark.functions import (
 from snowflake.snowpark.row import Row
 from snowflake.snowpark.table import WhenNotMatchedClause
 
-from common.columns import (
+from model_common.columns import (
     BENE_SK,
     CLM_DT_SGNTR_SK,
     CLM_LINE_NUM,
@@ -41,7 +41,7 @@ from common.columns import (
     GEO_BENE_SK,
     MBI_NUM,
 )
-from common.synthetic_files import (
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_CMBND_DUAL_MDCR,
     SYNTHETIC_BENE_CMBND_LIS,
     SYNTHETIC_BENE_HSTRY,

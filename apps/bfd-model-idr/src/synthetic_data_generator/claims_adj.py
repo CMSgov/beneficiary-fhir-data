@@ -4,8 +4,8 @@ from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
-import common.columns as f
-from common.claim_type_codes import (
+import model_common.columns as f
+from model_common.claim_type_codes import (
     ADJUDICATED_PROFESSIONAL_NCH_CDS,
     FISS_SS_CDS,
     INSTITUTIONAL_CDS,

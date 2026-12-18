@@ -7,7 +7,7 @@ from typing import Any
 
 import pandas as pd
 
-from common.columns import (
+from model_common.columns import (
     BENE_BUYIN_CD,
     BENE_CMBND_DEEMD_COPMT_LVL_ID,
     BENE_CMBND_DEEMD_IND,
@@ -37,7 +37,7 @@ from common.columns import (
     CNTRCT_PBP_SGMT_NUM,
     CNTRCT_PLAN_CNTCT_TEL_NUM,
 )
-from common.synthetic_files import (
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_CMBND_DUAL_MDCR,
     SYNTHETIC_BENE_CMBND_LIS,
     SYNTHETIC_BENE_HSTRY,

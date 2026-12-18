@@ -21,6 +21,11 @@ def get_referenced_maps(compiled_map_path: str) -> set[str]:
         return set()
 
 
-referenced_maps = get_referenced_maps(sys.argv[1])
-map_imports = " ".join([f"-ig {map_file}" for map_file in referenced_maps])
-print(map_imports)
+def main() -> None:
+    referenced_maps = get_referenced_maps(sys.argv[1])
+    map_imports = " ".join([f"-ig {map_file}" for map_file in referenced_maps])
+    print(map_imports)
+
+
+if __name__ == "__main__":
+    main()

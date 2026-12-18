@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from common import columns as f
-from common.synthetic_files import SYNTHETIC_CLM_ANSI_SGNTR
+from model_common import columns as f
+from model_common.synthetic_files import SYNTHETIC_CLM_ANSI_SGNTR
 
 from .param import Param
 

@@ -5,8 +5,8 @@ from typing import cast
 
 import pandas as pd
 
-from common import columns as f
-from common.synthetic_files import (
+from model_common import columns as f
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_HSTRY,
     SYNTHETIC_BENE_MBI_ID,
     SYNTHETIC_PRAUC,

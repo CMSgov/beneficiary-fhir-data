@@ -1,5 +1,5 @@
-from common import columns as f
-from common.synthetic_files import (
+from model_common import columns as f
+from model_common.synthetic_files import (
     SYNTHETIC_CLM_LINE,
     SYNTHETIC_CLM_LINE_DCMTN,
     SYNTHETIC_CLM_LINE_INSTNL,

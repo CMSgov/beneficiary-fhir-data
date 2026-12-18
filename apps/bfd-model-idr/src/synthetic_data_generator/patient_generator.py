@@ -12,7 +12,7 @@ import click
 import tqdm
 from faker import Faker
 
-from common.synthetic_files import (
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_CMBND_DUAL_MDCR,
     SYNTHETIC_BENE_CMBND_LIS,
     SYNTHETIC_BENE_HSTRY,

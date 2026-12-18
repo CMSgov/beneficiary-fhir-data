@@ -8,15 +8,15 @@ from typing import Any
 import click
 import tqdm
 
-import common.columns as f
-from common.claim_type_codes import (
+import model_common.columns as f
+from model_common.claim_type_codes import (
     FISS_SS_CDS,
     INSTITUTIONAL_CDS,
     MCS_SS_CDS,
     PHARMACY_CDS,
     PROFESSIONAL_CDS,
 )
-from common.synthetic_files import (
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_HSTRY,
     SYNTHETIC_CLM,
     SYNTHETIC_CLM_ANSI_SGNTR,

@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from common import columns as f
-from common.claim_type_codes import (
+from model_common import columns as f
+from model_common.claim_type_codes import (
     ADJUDICATED_PROFESSIONAL_CARRIER_NCH_CDS,
     ADJUDICATED_PROFESSIONAL_DME_NCH_CDS,
     ADJUDICATED_PROFESSIONAL_NCH_CDS,
@@ -21,7 +21,7 @@ from common.claim_type_codes import (
     PHARMACY_CDS,
     VMS_SS_CDS,
 )
-from common.synthetic_files import (
+from model_common.synthetic_files import (
     SYNTHETIC_CLM,
     SYNTHETIC_CLM_DCMTN,
     SYNTHETIC_CLM_DT_SGNTR,

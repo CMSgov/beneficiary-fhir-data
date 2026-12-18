@@ -7,6 +7,12 @@ import requests
 MATCHBOX_SERVER = "http://localhost:18080/matchboxv3"
 
 
+def main() -> None:
+    input_file = sys.argv[1]
+    output_file = input_file.replace(".json", "-validator-output.json")
+    run_conformance_test(input_file, output_file)
+
+
 def run_conformance_test(input_file: str | Path, output_file: str | Path) -> bool | None:
     try:
         print(f"Running conformance testing against {MATCHBOX_SERVER}")
@@ -66,6 +72,4 @@ def run_conformance_test(input_file: str | Path, output_file: str | Path) -> boo
 
 
 if __name__ == "__main__":
-    input = sys.argv[1]
-    output = input.replace(".json", "-validator-output.json")
-    run_conformance_test(input, output)
+    main()

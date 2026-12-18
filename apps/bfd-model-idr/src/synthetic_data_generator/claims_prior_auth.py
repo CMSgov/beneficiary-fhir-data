@@ -3,8 +3,8 @@ import string
 from datetime import date, timedelta
 from typing import Any
 
-import common.columns as f
-from common.synthetic_files import (
+import model_common.columns as f
+from model_common.synthetic_files import (
     SYNTHETIC_BENE_HSTRY,
     SYNTHETIC_CLM,
     SYNTHETIC_CLM_LINE,
@@ -14,39 +14,7 @@ from common.synthetic_files import (
 from synthetic_data_generator.claims_util import four_part_key
 from synthetic_data_generator.generator_util import GeneratorUtil, partition_rows, probability
 from synthetic_data_generator.row_adapter import RowAdapter
-
-PA_INDS = [
-    "H004",
-    "H006",
-    "H002",
-    "H007",
-    "H003",
-    "A009",
-    "H005",
-    "D001",
-    "A007",
-    "D004",
-    "A006",
-    "A008",
-    "B517",
-]
-
-NPI_TYPE_2_NAMES = ["CBS PHARMACY", "WAL-PART PHARMACY", "BITE AID PHARMACY", "HEALTHCARE CENTER"]
-
-CCN_LIST = ["39T14", "001500", "001502", "001503", "001504", "001505", "001509", "001510"]
-
-HCPCS_CODES = [
-    "G0299",
-    "G0151",
-    "G0300",
-    "G0157",
-    "G0495",
-    "G0496",
-    "G0493",
-    "G0494",
-    "G0152",
-    "G0162",
-]
+from synthetic_data_generator.seed_data import CCN_LIST, HCPCS_CODES, NPI_TYPE_2_NAMES, PA_INDS
 
 
 class PriorAuthGeneratorUtil:

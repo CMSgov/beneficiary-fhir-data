@@ -3,7 +3,7 @@ from datetime import date, datetime
 
 from faker import Faker
 
-import common.columns as f
+import model_common.columns as f
 from synthetic_data_generator.row_adapter import RowAdapter
 from synthetic_data_generator.seed_data import NOW
 

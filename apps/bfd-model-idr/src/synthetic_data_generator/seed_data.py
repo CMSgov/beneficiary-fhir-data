@@ -186,6 +186,35 @@ AVAIL_CONTRACT_NAMES = [
     "Wellness Plus",
     "Happy Heart",
 ]
+PA_INDS = [
+    "H004",
+    "H006",
+    "H002",
+    "H007",
+    "H003",
+    "A009",
+    "H005",
+    "D001",
+    "A007",
+    "D004",
+    "A006",
+    "A008",
+    "B517",
+]
+NPI_TYPE_2_NAMES = ["CBS PHARMACY", "WAL-PART PHARMACY", "BITE AID PHARMACY", "HEALTHCARE CENTER"]
+CCN_LIST = ["39T14", "001500", "001502", "001503", "001504", "001505", "001509", "001510"]
+HCPCS_CODES = [
+    "G0299",
+    "G0151",
+    "G0300",
+    "G0157",
+    "G0495",
+    "G0496",
+    "G0493",
+    "G0494",
+    "G0152",
+    "G0162",
+]
 
 
 class BeneficiaryAddress(BaseModel):

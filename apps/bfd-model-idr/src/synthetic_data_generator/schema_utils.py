@@ -1,7 +1,7 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
-from common.synthetic_files import SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR, SYNTHETIC_PRAUC
+from model_common.synthetic_files import SYNTHETIC_CLM_RLT_OCRNC_SGNTR_MBR, SYNTHETIC_PRAUC
 from synthetic_data_generator.local_db_settings import SETTINGS
 
 SYNTHETIC_PREFIX = "SYNTHETIC"

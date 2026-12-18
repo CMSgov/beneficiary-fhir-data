@@ -1,20 +1,20 @@
 import click
 
-from .generate_eob_sample import SampleGenerator
+from .bene_generator import SampleGenerator
 
 
-@click.command
+@click.command(name="beneficiary")
 @click.option(
-    "--clm-uniq-id",
+    "--bene-sk",
     type=str,
     required=True,
-    help="Pass the claim unique ID.",
+    help="Pass the bene unique ID.",
 )
 @click.option(
     "--source-directory",
     type=str,
     required=False,
-    help="Pass the source directory containing the claim files.",
+    help="Pass the source directory containing the bene files.",
     default="out",
 )
 @click.option(
@@ -24,10 +24,6 @@ from .generate_eob_sample import SampleGenerator
     help="Pass the output directory for the result file.",
     default="sample-data",
 )
-def main(clm_uniq_id: str, source_directory: str, output_directory: str) -> None:
+def beneficiary_main(bene_sk: str, source_directory: str, output_directory: str) -> None:
     generator = SampleGenerator(source_directory, output_directory)
-    generator.run(clm_uniq_id=clm_uniq_id)
-
-
-if __name__ == "__main__":
-    main()
+    generator.run(bene_sk=bene_sk)

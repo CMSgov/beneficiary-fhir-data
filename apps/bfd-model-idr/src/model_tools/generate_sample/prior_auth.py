@@ -1,14 +1,14 @@
 import click
 
-from .bene_generator import SampleGenerator
+from .prior_auth_generator import run
 
 
-@click.command
+@click.command(name="prior-auth")
 @click.option(
-    "--bene-sk",
+    "--utn",
     type=str,
     required=True,
-    help="Pass the bene unique ID.",
+    help="Pass the UTN.",
 )
 @click.option(
     "--source-directory",
@@ -24,10 +24,6 @@ from .bene_generator import SampleGenerator
     help="Pass the output directory for the result file.",
     default="sample-data",
 )
-def main(bene_sk: str, source_directory: str, output_directory: str) -> None:
-    generator = SampleGenerator(source_directory, output_directory)
-    generator.run(bene_sk=bene_sk)
-
-
-if __name__ == "__main__":
-    main()
+def prior_auth_main(utn: str, source_directory: str, output_directory: str) -> None:
+    """Generate a prior auth sample JSON from SYNTHETIC_PRAUC.csv based on UTN."""
+    run(utn=utn, source_directory=source_directory, output_directory=output_directory)

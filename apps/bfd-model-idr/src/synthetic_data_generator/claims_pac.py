@@ -2,8 +2,8 @@ import random
 import string
 from collections.abc import Callable
 
-import common.columns as f
-from common.claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
+import model_common.columns as f
+from model_common.claim_type_codes import FISS_SS_CDS, MCS_SS_CDS, VMS_SS_CDS
 from synthetic_data_generator.claims_util import (
     add_meta_timestamps,
     four_part_key,

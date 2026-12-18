@@ -319,7 +319,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 generate-structure-map type="" *all: upload-sushi
-    cd ./apps/bfd-model-idr/scripts && ./generate-structure-map.sh --type="{{ type }}" \
+    ./apps/bfd-model-idr/scripts/generate-structure-map.sh --type="{{ type }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [arg("resource", long, help="Resource to transform")]
@@ -331,7 +331,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 fhir-transform resource="" profile-type="CMS" *all: upload-sushi
-    cd ./apps/bfd-model-idr/scripts && ./fhir-transform.sh --resource "{{ resource }}" \
+    ./apps/bfd-model-idr/scripts/fhir-transform.sh --resource "{{ resource }}" \
         --profile-type "{{ profile-type }}" {{ if all == "1" { "--all" } else { "" } }}
 
 [arg("resource", long, help="Resource to test")]
@@ -341,7 +341,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 conformance-test resource="" *all: upload-sushi
-    cd ./apps/bfd-model-idr/scripts && ./conformance-test.sh --resource "{{ resource }}" \
+    ./apps/bfd-model-idr/scripts/conformance-test.sh --resource "{{ resource }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [doc("Generates the v3 data dictionary")]
@@ -350,7 +350,7 @@ generate-data-dictionary: sushi
     cd ./apps/bfd-model-idr && uv run generate-dd
 
 [no-cd]
-_generate-sample tool source-directory output-directory extra-args:
+_generate-sample subcommand source-directory output-directory extra-args:
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
@@ -367,7 +367,7 @@ _generate-sample tool source-directory output-directory extra-args:
         target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ output-directory }}")"
     fi
 
-    cd "$root/apps/bfd-model-idr" && uv run "{{ tool }}" \
+    cd "$root/apps/bfd-model-idr" && uv run generate-sample "{{ subcommand }}" \
         --source-directory "$source" \
         --output-directory "$target" \
         {{ extra-args }}
@@ -378,7 +378,7 @@ _generate-sample tool source-directory output-directory extra-args:
 [doc("Generates sample prior auth data to feed into the FHIR transform scripts")]
 [group('model')]
 [no-cd]
-generate-prior-auth-sample utn source-directory="" output-directory="": (_generate-sample "generate-prior-auth-sample" source-directory output-directory f"--utn {{ utn }}")
+generate-prior-auth-sample utn source-directory="" output-directory="": (_generate-sample "prior-auth" source-directory output-directory f"--utn {{ utn }}")
 
 [arg("clm-uniq-id", long, help="Claim ID to generate sample with")]
 [arg("source-directory", long, help="Directory to find claim CSV inputs")]
@@ -386,7 +386,7 @@ generate-prior-auth-sample utn source-directory="" output-directory="": (_genera
 [doc("Generates sample EOB data to feed into the FHIR transform scripts")]
 [group('model')]
 [no-cd]
-generate-eob-sample clm-uniq-id source-directory="" output-directory="": (_generate-sample "generate-eob-sample" source-directory output-directory f"--clm-uniq-id {{ clm-uniq-id }}")
+generate-eob-sample clm-uniq-id source-directory="" output-directory="": (_generate-sample "eob" source-directory output-directory f"--clm-uniq-id {{ clm-uniq-id }}")
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
@@ -394,7 +394,7 @@ generate-eob-sample clm-uniq-id source-directory="" output-directory="": (_gener
 [doc("Generates sample bene data to feed into the FHIR transform scripts")]
 [group('model')]
 [no-cd]
-generate-bene-sample bene-sk source-directory="" output-directory="": (_generate-sample "generate-bene-sample" source-directory output-directory f"--bene-sk {{ bene-sk }}")
+generate-bene-sample bene-sk source-directory="" output-directory="": (_generate-sample "beneficiary" source-directory output-directory f"--bene-sk {{ bene-sk }}")
 
 [arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
@@ -405,7 +405,7 @@ generate-structure-def type="" keepfiles="": upload-sushi
     set -Eeuo pipefail
 
     source "./apps/utils/scripts/local-constants.sh"
-    cd apps/bfd-model-idr/scripts && ./generate-profile-structure-def.sh \
+    ./apps/bfd-model-idr/scripts/generate-profile-structure-def.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
@@ -421,7 +421,7 @@ download-fhir-def:
 [doc("Generates sample coverage data to feed into the FHIR transform scripts")]
 [group('model')]
 [no-cd]
-generate-coverage-sample bene-sk parts="" source-directory="" output-directory="": (_generate-sample "generate-coverage-sample" source-directory output-directory f"--bene-sk {{ bene-sk }}" + if parts != "" { f" --parts {{ parts }}" } else { "" })
+generate-coverage-sample bene-sk parts="" source-directory="" output-directory="": (_generate-sample "coverage" source-directory output-directory f"--bene-sk {{ bene-sk }}" + if parts != "" { f" --parts {{ parts }}" } else { "" })
 
 paths_help := """Paths to CSVs or directories including CSVs that will be regenerated/updated with new
     columns. Updates are idempotent, meaning that passing in an existing table/CSV without
@@ -584,8 +584,8 @@ copy-synthetic-data env source target:
     echo "Starting copying Snowflake synthetic data"
     BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
 
-    cd apps/bfd-model-idr/scripts
-    uv run copy_synthetic_data.py \
+    cd apps/bfd-model-idr
+    uv run copy-synthetic-data \
         --source "{{ source }}" \
         --target "{{ target }}"
 
@@ -608,8 +608,8 @@ _diff-synthetic-files source-directory target-directory:
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr/scripts"
-    uv run diff_synthetic_files.py "$source" "$target"
+    cd "$root/apps/bfd-model-idr"
+    uv run diff-synthetic-files "$source" "$target"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]

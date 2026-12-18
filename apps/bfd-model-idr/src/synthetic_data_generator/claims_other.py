@@ -5,7 +5,7 @@ from typing import Any
 import pandas as pd
 from faker import Faker
 
-import common.columns as f
+import model_common.columns as f
 from synthetic_data_generator.generator_util import GeneratorUtil, probability
 from synthetic_data_generator.row_adapter import RowAdapter
 from synthetic_data_generator.seed_data import (
