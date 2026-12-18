@@ -13,7 +13,7 @@ bootstrap: && setup-vscode
     set -Eeuo pipefail
 
     ./hooks/install-java-format.sh
-    ./hooks/install-fhir-validator.sh
+    just install-fhir-validator
     # Install dependencies used in our scripts
     brew install uv yq taplo prek tenv argc bash coreutils fd jq nvm terraform-docs shfmt gh findutils
     # The extension used by the prek hook that checks the Actions lockfile.
@@ -272,7 +272,7 @@ run-backfill-pipeline:
 [doc("installs fhir validator jar to model project")]
 [group('model')]
 install-fhir-validator:
-    ./hooks/install-fhir-validator.sh
+    ./apps/bfd-model-idr/scripts/install-fhir-validator.sh
 
 [doc("installs npm dependencies for the model project")]
 [group('model')]
@@ -295,12 +295,12 @@ start-matchbox:
 [doc("Waits for matchbox to be ready")]
 [group('model')]
 _wait-for-matchbox: start-matchbox
-    cd ./apps/bfd-model-idr && uv run wait_for_matchbox.py
+    cd ./apps/bfd-model-idr/matchbox && uv run wait_for_matchbox.py
 
 [doc("Uploads sushi files to matchbox")]
 [group('model')]
 upload-sushi: sushi _wait-for-matchbox
-    cd ./apps/bfd-model-idr && uv run upload_sushi.py
+    cd ./apps/bfd-model-idr/matchbox && uv run upload_sushi.py
 
 [doc("Stops the matchbox docker compose project")]
 [group('model')]
@@ -319,7 +319,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 generate-structure-map type="" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./gen-structure-map.sh --type="{{ type }}" \
+    ./apps/bfd-model-idr/scripts/generate-structure-map.sh --type="{{ type }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [arg("resource", long, help="Resource to transform")]
@@ -331,7 +331,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 fhir-transform resource="" profile-type="CMS" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./fhir-transform.sh --resource "{{ resource }}" \
+    ./apps/bfd-model-idr/scripts/fhir-transform.sh --resource "{{ resource }}" \
         --profile-type "{{ profile-type }}" {{ if all == "1" { "--all" } else { "" } }}
 
 [arg("resource", long, help="Resource to test")]
@@ -341,64 +341,78 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 conformance-test resource="" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./conformance-test.sh --resource "{{ resource }}" \
+    ./apps/bfd-model-idr/scripts/conformance-test.sh --resource "{{ resource }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [doc("Generates the v3 data dictionary")]
 [group('model')]
 generate-data-dictionary: sushi
-    cd ./apps/bfd-model-idr && uv run gen-dd
+    cd ./apps/bfd-model-idr && uv run generate-dd
+
+[no-cd]
+_generate-sample subcommand source-directory output-directory extra-args:
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    root="{{ justfile_directory() }}"
+    if [[ "{{ source-directory }}" == "" ]]; then
+        source="$root/apps/bfd-model-idr/out"
+    else
+        source="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ source-directory }}")"
+    fi
+
+    if [[ "{{ output-directory }}" == "" ]]; then
+        target="$root/apps/bfd-model-idr/sample-data"
+    else
+        target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ output-directory }}")"
+    fi
+
+    cd "$root/apps/bfd-model-idr" && uv run generate-sample "{{ subcommand }}" \
+        --source-directory "$source" \
+        --output-directory "$target" \
+        {{ extra-args }}
 
 [arg("utn", long, help="UTN to generate sample with")]
 [arg("source-directory", long, help="Directory to find prior auth CSV inputs")]
 [arg("output-directory", long, help="Directory to save the output")]
 [doc("Generates sample prior auth data to feed into the FHIR transform scripts")]
 [group('model')]
-generate-prior-auth-sample utn source-directory="" output-directory="":
-    cd apps/bfd-model-idr && uv run generate-prior-auth-sample \
-        --utn "{{ utn }}" \
-        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
-        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+[no-cd]
+generate-prior-auth-sample utn source-directory="" output-directory="": (_generate-sample "prior-auth" source-directory output-directory f"--utn {{ utn }}")
 
 [arg("clm-uniq-id", long, help="Claim ID to generate sample with")]
 [arg("source-directory", long, help="Directory to find claim CSV inputs")]
 [arg("output-directory", long, help="Directory to save the output")]
 [doc("Generates sample EOB data to feed into the FHIR transform scripts")]
 [group('model')]
-generate-eob-sample clm-uniq-id source-directory="" output-directory="":
-    cd apps/bfd-model-idr && uv run generate-eob-sample \
-        --clm-uniq-id "{{ clm-uniq-id }}" \
-        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
-        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+[no-cd]
+generate-eob-sample clm-uniq-id source-directory="" output-directory="": (_generate-sample "eob" source-directory output-directory f"--clm-uniq-id {{ clm-uniq-id }}")
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
 [arg("output-directory", long, help="Directory to save the output")]
 [doc("Generates sample bene data to feed into the FHIR transform scripts")]
 [group('model')]
-generate-bene-sample bene-sk source-directory="" output-directory="":
-    cd apps/bfd-model-idr && uv run generate-bene-sample \
-        --bene-sk "{{ bene-sk }}" \
-        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
-        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+[no-cd]
+generate-bene-sample bene-sk source-directory="" output-directory="": (_generate-sample "beneficiary" source-directory output-directory f"--bene-sk {{ bene-sk }}")
 
 [arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-gen-structure-def type="" *keepfiles: upload-sushi
+generate-structure-def type="" keepfiles="": upload-sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     source "./apps/utils/scripts/local-constants.sh"
-    cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
+    ./apps/bfd-model-idr/scripts/generate-profile-structure-def.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
 [doc("Downloads and unzips Fhir Structure Definitions")]
 [group('model')]
 download-fhir-def:
-    cd apps/bfd-model-idr/src/gen_structure_def && ./download-fhir-def.sh
+    cd apps/bfd-model-idr/src/generate_structure_def && ./download-fhir-def.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
@@ -406,12 +420,8 @@ download-fhir-def:
 [arg("parts", long, pattern="(A|B|C|D|DUAL)?", help="Parts request comma delimited without spaces.")]
 [doc("Generates sample coverage data to feed into the FHIR transform scripts")]
 [group('model')]
-generate-coverage-sample bene-sk parts="" source-directory="" output-directory="":
-    cd apps/bfd-model-idr && uv run generate-coverage-sample \
-        --bene-sk "{{ bene-sk }}" \
-        {{ if parts != "" { f"--parts {{ parts }}" } else { "" } }} \
-        {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
-        {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+[no-cd]
+generate-coverage-sample bene-sk parts="" source-directory="" output-directory="": (_generate-sample "coverage" source-directory output-directory f"--bene-sk {{ bene-sk }}" + if parts != "" { f" --parts {{ parts }}" } else { "" })
 
 paths_help := """Paths to CSVs or directories including CSVs that will be regenerated/updated with new
     columns. Updates are idempotent, meaning that passing in an existing table/CSV without
@@ -443,7 +453,7 @@ The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
 [group('model')]
 [no-cd]
-patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
+patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: sushi create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
 
 [arg("paths")]
 [arg("claims", long, value="1")]
@@ -452,6 +462,7 @@ patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite=
 [arg("out-dir", long)]
 [arg("overwrite", long)]
 [arg("patients", long, pattern="\\d*")]
+[no-cd]
 _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths:
     #!/usr/bin/env bash
     set -Eeuo pipefail
@@ -467,7 +478,7 @@ _patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/patient_generator.py $paths \
+    cd "$root/apps/bfd-model-idr" && uv run patient-generator $paths \
         --out-dir "$out_dir" \
         {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
         {{ if claims == "1" { "--claims" } else { "" } }} \
@@ -482,7 +493,7 @@ bene_sk_mode_help := """Sets the mode for which input files from which distinct 
     indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
     only from CLM. 'both' indicates loading from both"""
 pac_gen_help := """Generate new partially-adjudicated claims data based on choice. `no` will never generate
-    pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
+    pac data, `if_none` will generate if the input claims data has no pac CLMs, and
     `always` will force the generation always"""
 
 [arg("paths", help=paths_help)]
@@ -514,7 +525,7 @@ claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/claims_generator.py $paths \
+    cd "$root/apps/bfd-model-idr" && uv run claims-generator $paths \
         --out-dir "$out_dir" \
         --bene-sk-mode "{{ bene-sk-mode }}" \
         {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
@@ -543,12 +554,11 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    root="$(git rev-parse --show-toplevel)"
-    export BFD_ENV="{{ env }}"
     {{ if database != "" { "export IDR_DATABASE=\"" + database + "\"" } else { "" } }}
-    source "$root/apps/utils/scripts/load-idr-credentials.sh" synthetic
+    BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
 
-    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/deploy_generator_sproc.py \
+    cd apps/bfd-model-idr/scripts
+    uv run deploy_generator_sproc.py \
         --patients "{{ patients }}" \
         {{ if claims == "1" { "--claims" } else { "" } }} \
         --min-claims "{{ min-claims }}" \
@@ -559,7 +569,8 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
         {{ if truncate == "1" { "--truncate" } else { "" } }} \
         --batch-size "{{ batch-size }}" \
         {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
-        --overwrite "{{ overwrite }}"
+        --overwrite "{{ overwrite }}" \
+        {{ if exclude-empty == "1" { "--exclude-empty" } else { "" } }} \
 
 [arg("source", long, help="Database to clone from e.g. BFD_TEST")]
 [arg("target", long, help="Database to clone to create or replace e.g. BFD_SANDBOX")]
@@ -567,7 +578,14 @@ deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="
 [doc("Copy over all data from one synthetic database environment to the specified environments")]
 [group('model')]
 copy-synthetic-data env source target:
-    cd ./apps/bfd-model-idr/bfd-synthetic-generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    echo "Starting copying Snowflake synthetic data"
+    BFD_ENV="{{ env }}" source "./apps/utils/scripts/load-idr-credentials.sh" synthetic
+
+    cd apps/bfd-model-idr
+    uv run copy-synthetic-data \
         --source "{{ source }}" \
         --target "{{ target }}"
 
@@ -578,6 +596,7 @@ copy-synthetic-data env source target:
 [no-cd]
 diff-synthetic-files source-directory target-directory: create-db create-mock-idr (_diff-synthetic-files source-directory target-directory)
 
+[no-cd]
 _diff-synthetic-files source-directory target-directory:
     #!/usr/bin/env bash
     set -Eeuo pipefail
@@ -590,12 +609,11 @@ _diff-synthetic-files source-directory target-directory:
     source "$root/apps/utils/scripts/local-constants.sh"
 
     cd "$root/apps/bfd-model-idr"
-    uv run bfd-synthetic-generator/diff-synthetic-files.py "$source" "$target"
+    uv run diff-synthetic-files "$source" "$target"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]
 [group('model')]
-[no-cd]
 verify-regeneration-idempotency: create-db create-mock-idr
     #!/usr/bin/env bash
     set -Eeuo pipefail
