@@ -22,7 +22,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hl7.fhir.r4.model.AuditEvent;
 import org.hl7.fhir.r4.model.Coding;
-import org.hl7.fhir.r4.model.IntegerType;
 import org.hl7.fhir.r4.model.Meta;
 import org.hl7.fhir.r4.model.Reference;
 import org.hl7.fhir.r4.model.ResourceType;
@@ -217,7 +216,10 @@ public class AuditEventBase {
               .setDisplay("System Object"));
       requestEntity.addDetail().setType("request-id").setValue(new StringType(getRequestId()));
       if (getMatchCount() != null) {
-        requestEntity.addDetail().setType("match-count").setValue(new IntegerType(getMatchCount()));
+        requestEntity
+            .addDetail()
+            .setType("match-count")
+            .setValue(new StringType(getMatchCount().toString()));
       }
     }
 
