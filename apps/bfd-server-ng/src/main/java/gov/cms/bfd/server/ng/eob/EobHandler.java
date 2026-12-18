@@ -268,6 +268,7 @@ public class EobHandler {
 
   private boolean drgIsSamhsa(ClaimBase claim, LocalDate claimDate, long claimUniqueId) {
     var drg = claim.getDrgCode().map(Object::toString).orElse("");
+    drg = StringUtils.stripStart(drg, "0");
     return codeIsSamhsa(
         drg, claimDate, String.valueOf(claimUniqueId), "DRG", List.of(SystemUrls.CMS_MS_DRG));
   }
@@ -293,7 +294,7 @@ public class EobHandler {
       return false;
     }
     var ndc = lineNdc.get().getNdcCode().orElse("");
-    ndc = StringUtils.stripStart(ndc, "0");
+    ndc = StringUtils.stripStart(SecurityLabel.normalize(ndc), "0");
     return codeIsSamhsa(
         ndc, claimDate, String.valueOf(claimUniqueId), "NDC", List.of(SystemUrls.NDC));
   }
@@ -315,14 +316,14 @@ public class EobHandler {
 
     var procedureHasSamhsa =
         codeIsSamhsa(
-            procedureCode,
+            SecurityLabel.normalize(procedureCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Procedure",
             List.of(icdIndicator.getProcedureSystem()));
     var diagnosisHasSamhsa =
         codeIsSamhsa(
-            diagnosisCode,
+            SecurityLabel.normalize(diagnosisCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Diagnosis",
