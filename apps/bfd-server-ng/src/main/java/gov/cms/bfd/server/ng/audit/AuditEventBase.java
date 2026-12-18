@@ -10,6 +10,7 @@ import static gov.cms.bfd.server.ng.util.LoggerConstants.FINAL_DETERMINATION;
 import static gov.cms.bfd.server.ng.util.LoggerConstants.MATCHED_BENE_SK;
 import static gov.cms.bfd.server.ng.util.LoggerConstants.MATCH_ALGORITHM_VERSION;
 import static gov.cms.bfd.server.ng.util.LoggerConstants.PARTNER_APP_NAME;
+import static gov.cms.bfd.server.ng.util.LoggerConstants.REQUEST_ID_KEY;
 import static gov.cms.bfd.server.ng.util.LoggerConstants.TIMESTAMP;
 
 import gov.cms.bfd.server.ng.util.SystemUrls;
@@ -43,6 +44,10 @@ public class AuditEventBase {
   private String finalDetermination;
   private String matchAlgorithmVersion;
   private String partnerAppName;
+  private String requestId;
+  private Integer matchCount;
+
+  private static final String MATCH_COUNT_KEY = "matchCount";
 
   /**
    * Create Audit Table Schema For DynamoDB. We use this rather than @DynamoDbBean. This annotation
@@ -114,6 +119,18 @@ public class AuditEventBase {
                   a.name(PARTNER_APP_NAME)
                       .getter(AuditEventBase::getPartnerAppName)
                       .setter(AuditEventBase::setPartnerAppName))
+          .addAttribute(
+              String.class,
+              a ->
+                  a.name(REQUEST_ID_KEY)
+                      .getter(AuditEventBase::getRequestId)
+                      .setter(AuditEventBase::setRequestId))
+          .addAttribute(
+              Integer.class,
+              a ->
+                  a.name(MATCH_COUNT_KEY)
+                      .getter(AuditEventBase::getMatchCount)
+                      .setter(AuditEventBase::setMatchCount))
           .build();
 
   /**
@@ -187,6 +204,24 @@ public class AuditEventBase {
             new StringType(
                 Optional.ofNullable(getMatchAlgorithmVersion())
                     .orElse(CURRENT_MATCH_ALGORITHM_VERSION)));
+
+    if (getRequestId() != null) {
+      var requestEntity = ae.addEntity();
+      requestEntity.setRole(
+          new Coding().setSystem(SystemUrls.OBJECT_ROLE).setCode("24").setDisplay("Query"));
+      requestEntity.setType(
+          new Coding()
+              .setSystem(SystemUrls.AUDIT_EVENT_TYPE)
+              .setCode("2")
+              .setDisplay("System Object"));
+      requestEntity.addDetail().setType("request-id").setValue(new StringType(getRequestId()));
+      if (getMatchCount() != null) {
+        requestEntity
+            .addDetail()
+            .setType("match-count")
+            .setValue(new StringType(getMatchCount().toString()));
+      }
+    }
 
     var agent = ae.addAgent();
     agent.setName(getClientName());

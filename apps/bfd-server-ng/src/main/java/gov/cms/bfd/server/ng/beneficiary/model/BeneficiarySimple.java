@@ -1,8 +1,6 @@
 package gov.cms.bfd.server.ng.beneficiary.model;
 
-import gov.cms.bfd.server.ng.converter.DefaultFalseBooleanConverter;
 import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -29,8 +27,4 @@ public class BeneficiarySimple {
 
   @Column(name = "bene_xref_efctv_sk")
   private long xrefSk;
-
-  @Convert(converter = DefaultFalseBooleanConverter.class)
-  @Column(name = "idr_ltst_trans_flg")
-  private Boolean latestTransactionFlag;
 }

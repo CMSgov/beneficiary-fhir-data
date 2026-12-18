@@ -20,4 +20,6 @@ public record PatientMatchAuditRecord(
     Instant timestamp,
     List<MatchCombinationResult> combinationsEvaluated,
     Optional<FinalDetermination> finalDetermination,
-    String certAlias) {}
+    String certAlias,
+    String requestId,
+    Integer matchCount) {}
