@@ -258,15 +258,22 @@ def main(source: Path, target: Path | None, target_branch: str | None) -> None:
             raise click.UsageError("--target-branch only works with a single SOURCE file.")
         _compare_with_branch(source, target_branch)
         return
-    # otherwise: local SOURCE vs TARGET, both files or both directories
+    # target omitted, only source file specified
     if target is None:
-        raise click.UsageError("Provide TARGET, or --target-branch.")
-    if source.is_file() and target.is_file():
-        _compare_files(source, target)
-    elif source.is_dir() and target.is_dir():
-        _compare_directories(source, target)
+        if source.is_file():
+            _compare_with_branch(source, target_branch="origin/master")
+        else:
+            msg: str = "Provide SOURCE file, not directory, for comparison against origin/master"
+            raise click.UsageError(message=msg)
+    # otherwise: local SOURCE vs TARGET, both files or both directories
     else:
-        raise click.UsageError("SOURCE and TARGET must both be files or both be directories.")
+        if source.is_file() and target.is_file():
+            _compare_files(source, target)
+        elif source.is_dir() and target.is_dir():
+            _compare_directories(source, target)
+        else:
+            raise click.UsageError("""When specifying both: SOURCE and TARGET must both be files
+            or both be directories.""")
 
 
 if __name__ == "__main__":
