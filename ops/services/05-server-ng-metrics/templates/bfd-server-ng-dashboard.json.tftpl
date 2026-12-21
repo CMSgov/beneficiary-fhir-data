@@ -8,16 +8,8 @@
             "height": 6,
             "properties": {
                 "metrics": [
-                    [ "${namespace}", "application.claim.fetch_claims_with_claim_type.avg", "claim_type", "ClaimInstitutionalNch", { "region": "${region}", "label": "Avg Institutional NCH", "yAxis": "right" } ],
-                    [ "...", "ClaimInstitutionalSharedSystems", { "region": "${region}", "label": "Avg Institutional Shared Systems", "yAxis": "right" } ],
-                    [ "...", "ClaimProfessionalNch", { "region": "${region}", "label": "Avg Professional NCH", "yAxis": "right" } ],
-                    [ "...", "ClaimProfessionalSharedSystems", { "region": "${region}", "label": "Avg Professional Shared Systems", "yAxis": "right" } ],
-                    [ "...", "ClaimRx", { "region": "${region}", "label": "Avg Rx", "yAxis": "right" } ],
-                    [ ".", "application.claim.fetch_claims_with_claim_type.max", ".", "ClaimInstitutionalNch", { "region": "${region}", "stat": "Maximum", "label": "Max Institutional NCH" } ],
-                    [ "...", "ClaimInstitutionalSharedSystems", { "region": "${region}", "stat": "Maximum", "label": "Max Institutional Shared Systems" } ],
-                    [ "...", "ClaimProfessionalNch", { "region": "${region}", "stat": "Maximum", "label": "Max Professional NCH" } ],
-                    [ "...", "ClaimProfessionalSharedSystems", { "region": "${region}", "stat": "Maximum", "label": "Max Professional Shared Systems" } ],
-                    [ "...", "ClaimRx", { "region": "${region}", "stat": "Maximum", "label": "Max Rx" } ]
+                    [ { "expression": "SEARCH('application.claim.fetch_claims_with_claim_type.avg ${namespace} claim_type', 'Average', 60)", "label": "Avg $${PROP('Dim.claim_type')}", "id": "e1", "region": "${region}", "yAxis": "right" } ],
+                    [ { "expression": "SEARCH('application.claim.fetch_claims_with_claim_type.max ${namespace} claim_type', 'Maximum', 60)", "label": "Max $${PROP('Dim.claim_type')}", "id": "e2", "region": "${region}" } ]
                 ],
                 "view": "timeSeries",
                 "stacked": false,

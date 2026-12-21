@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 

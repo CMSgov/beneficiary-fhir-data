@@ -2,6 +2,7 @@ formatter: markdown table
 sections:
   show:
     - requirements
+    - providers
     - inputs
     - resources
     - outputs
@@ -11,14 +12,18 @@ sections:
 # this `content` string is implemented as a golang template https://pkg.go.dev/text/template
 # updates here correspond to `{{ .Content }}` in `output.template` setting below
 content: |-
-    {{ $warning := `<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-         'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+    {{ $warning := `<!--WARNING: GENERATED CONTENT with terraform-docs.
+         Regenerate with 'just tofu-docs'.
          Manually updating sections between TF_DOCS tags may be overwritten.
+         Look at the repository root .terraform-docs.yml for configuration.
          See https://terraform-docs.io/user-guide/configuration/ for more information.
     -->`}}
 
     {{- $warning }}
     {{ .Requirements }}
+
+    {{ $warning }}
+    {{ .Providers }}
 
     {{ $warning }}
     {{ .Inputs }}

@@ -4,7 +4,7 @@
   <parent>
     <groupId>gov.cms.bfd</groupId>
     <artifactId>bfd-pipeline-parent</artifactId>
-    <version>2.285.0-SNAPSHOT</version>
+    <version>2.297.0-SNAPSHOT</version>
   </parent>
   <artifactId>bfd-pipeline-shared-utils</artifactId>
   <packaging>jar</packaging>
@@ -63,6 +63,12 @@
                 database. -->
       <groupId>org.hibernate.orm</groupId>
       <artifactId>hibernate-core</artifactId>
+    </dependency>
+    <dependency>
+      <!-- Required by Hibernate 7 to discover entities in the persistence.xml units used by
+           PipelineApplicationState. -->
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-scan-jandex</artifactId>
     </dependency>
     <dependency>
       <!-- Functional-reactive programming api for concurrent claim ingestion. -->

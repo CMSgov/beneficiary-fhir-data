@@ -4,7 +4,7 @@
   <parent>
     <groupId>gov.cms.bfd</groupId>
     <artifactId>bfd-server-parent</artifactId>
-    <version>2.285.0-SNAPSHOT</version>
+    <version>2.297.0-SNAPSHOT</version>
   </parent>
   <artifactId>bfd-server-war</artifactId>
   <packaging>war</packaging>
@@ -12,6 +12,12 @@
         The primary WAR for the BFD Server project. Provides a FHIR API.
     </description>
   <dependencies>
+    <dependency>
+      <!-- Required by Hibernate 7 to discover entities in persistence.xml units used by tests. -->
+      <groupId>org.hibernate.orm</groupId>
+      <artifactId>hibernate-scan-jandex</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <!-- BFD Shared Utilities include a wrapper around MDC for logging. -->
       <groupId>gov.cms.bfd</groupId>
@@ -332,8 +338,8 @@
               <target>
                 <unzip src="${project.build.directory}/${project.artifactId}-${project.version}.war" dest="${project.build.directory}/test-webapp-directory">
                   <patternset>
-                    <exclude name="**/lib/*" />
-                    <exclude name="**/classes/**" />
+                    <exclude name="**/lib/*"/>
+                    <exclude name="**/classes/**"/>
                   </patternset>
                 </unzip>
               </target>
@@ -381,7 +387,7 @@
               <executable>java</executable>
               <arguments>
                 <argument>-classpath</argument>
-                <classpath />
+                <classpath/>
                 <argument>gov.cms.bfd.server.war.OpenApiDocs</argument>
                 <argument>${project.version}</argument>
                 <argument>${project.basedir}</argument>

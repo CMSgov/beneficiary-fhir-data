@@ -13,6 +13,10 @@
 !.opentofu-version
 !.mvn
 
+# Track provider lock files for Terraservice roots only.
+!ops/services/*/.terraform.lock.hcl
+!ops/platform/*/.terraform.lock.hcl
+
 # Un-ignore workspace settings for VSCode
 # .vscode is ignored by default via parent .gitignores, so we must unignore the directory
 # (due to .gitignore's handling of directory exclusions, see https://git-scm.com/docs/gitignore#_pattern_format)

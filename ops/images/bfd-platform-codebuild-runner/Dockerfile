@@ -1,6 +1,6 @@
 FROM public.ecr.aws/lambda/provided:al2023.2026.10.22.03-arm64@sha256:b75fdf03150df6f251b59833373dbf708c9e5f96d1f7dc9cbe6eec4d17fd43b3 as dnf
 
-RUN dnf install jq unzip tar gzip libicu aws-cli git gettext java-25-amazon-corretto-headless findutils zip -y && dnf clean all
+RUN dnf install jq unzip tar gzip libicu aws-cli git gettext java-25-amazon-corretto-headless findutils zip clang -y && dnf clean all
 
 FROM dnf as opentofu
 

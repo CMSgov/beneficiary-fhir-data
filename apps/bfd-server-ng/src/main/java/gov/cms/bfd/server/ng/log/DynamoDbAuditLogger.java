@@ -1,7 +1,5 @@
 package gov.cms.bfd.server.ng.log;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gov.cms.bfd.server.ng.audit.AuditEventBase;
 import gov.cms.bfd.server.ng.audit.AuditEventRepository;
 import gov.cms.bfd.server.ng.beneficiary.model.PatientMatchAuditRecord;
@@ -9,13 +7,15 @@ import java.util.HashSet;
 import java.util.Map;
 import lombok.AllArgsConstructor;
 import software.amazon.awssdk.services.dynamodb.model.DynamoDbException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.json.JsonMapper;
 
 /** Logs patient match audit records to DynamoDB table. */
 @AllArgsConstructor
 public class DynamoDbAuditLogger implements AuditLogger {
 
   private final AuditEventRepository auditEventRepository;
-  private final ObjectMapper objectMapper;
+  private final JsonMapper jsonMapper;
   private final Map<String, String> partnerAliases;
 
   @Override
@@ -36,12 +36,12 @@ public class DynamoDbAuditLogger implements AuditLogger {
             partnerAliases.getOrDefault(auditRecord.certAlias(), "Unknown"));
         auditEvent.setClientIp(auditRecord.clientIp());
         auditEvent.setCombinationsEvaluated(
-            objectMapper.writeValueAsString(auditRecord.combinationsEvaluated()));
+            jsonMapper.writeValueAsString(auditRecord.combinationsEvaluated()));
         auditEvent.setFinalDetermination(successfulCombination);
 
         auditEventRepository.putAuditEvent(auditEvent);
       }
-    } catch (JsonProcessingException e) {
+    } catch (JacksonException e) {
       throw new IllegalArgumentException("Failed to serialize patient match audit record", e);
     } catch (DynamoDbException e) {
       throw new IllegalStateException("Failed to persist patient match audit record", e);

@@ -1,13 +1,14 @@
 package gov.cms.bfd.server.ng;
 
 import ca.uhn.fhir.rest.server.RestfulServer;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import gov.cms.bfd.server.ng.audit.AuditEventRepository;
 import gov.cms.bfd.server.ng.config.CertPartnersConfiguration;
 import gov.cms.bfd.server.ng.config.Configuration;
 import gov.cms.bfd.server.ng.log.AuditLogger;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.binder.jvm.ExecutorServiceMetrics;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 import jakarta.servlet.Servlet;
 import java.time.Clock;
 import java.util.Map;
@@ -20,14 +21,16 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.task.SimpleAsyncTaskExecutorBuilder;
-import org.springframework.boot.web.servlet.ServletComponentScan;
+import org.springframework.boot.web.server.servlet.context.ServletComponentScan;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.orm.jpa.SharedEntityManagerCreator;
 import org.springframework.retry.annotation.EnableRetry;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
+import tools.jackson.databind.json.JsonMapper;
 
 /** BFD Server startup class. */
 @ServletComponentScan(basePackageClasses = {RestfulServer.class})
@@ -54,7 +57,20 @@ public class Application {
    */
   @Bean
   public DataSource dataSource(Configuration configuration) {
-    return configuration.getDataSourceFactory().createDataSource();
+    return configuration.createDataSource();
+  }
+
+  /**
+   * Registers a transaction-aware shared {@link EntityManager} bean so our {@code @Repository}
+   * classes can receive it via constructor injection (Lombok's {@code @AllArgsConstructor} includes
+   * their {@code @PersistenceContext} field). Spring Data JPA 3.x registered this bean
+   * automatically; Spring Data JPA 4 no longer does (spring-data-jpa#3926), relying instead on
+   * Spring Framework 7 resolving {@code EntityManager} from the {@code EntityManagerFactory}
+   * factory bean, which did not satisfy our startup wiring.
+   */
+  @Bean
+  public EntityManager entityManager(EntityManagerFactory entityManagerFactory) {
+    return SharedEntityManagerCreator.createSharedEntityManager(entityManagerFactory);
   }
 
   /**
@@ -89,7 +105,7 @@ public class Application {
    *
    * @param configuration app configuration
    * @param auditEventRepository Audit Event Repository
-   * @param objectMapper object mapper
+   * @param jsonMapper JSON mapper
    * @param certPartnersConfiguration certificate configuration
    * @return audit logger
    */
@@ -97,11 +113,11 @@ public class Application {
   public AuditLogger auditLogger(
       Configuration configuration,
       AuditEventRepository auditEventRepository,
-      ObjectMapper objectMapper,
+      JsonMapper jsonMapper,
       CertPartnersConfiguration certPartnersConfiguration) {
     return configuration.getAuditLogger(
         auditEventRepository,
-        objectMapper,
+        jsonMapper,
         certPartnersConfiguration.getPartnerNamesByCertificateAlias());
   }
 
