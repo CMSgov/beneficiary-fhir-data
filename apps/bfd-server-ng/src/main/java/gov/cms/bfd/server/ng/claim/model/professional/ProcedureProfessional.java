@@ -29,4 +29,9 @@ public class ProcedureProfessional extends ProcedureBase {
               return buildBaseDiagnosis(sequenceGenerator, typeCode, typeSystem);
             });
   }
+
+  @Override
+  public Optional<String> getProcedureCode() {
+    return Optional.empty();
+  }
 }
