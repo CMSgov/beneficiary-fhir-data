@@ -3,7 +3,7 @@ FROM ghcr.io/astral-sh/uv:0.13.6-python3.14-alpine@sha256:a069b57ec30ef94da43700
 # Install the project's dependencies using the lockfile and settings
 COPY pyproject.toml uv.lock .python-version /
 COPY apps/bfd-model-idr /apps/bfd-model-idr
-COPY apps/utils/model-common /apps/utils/model-common
+COPY apps/bfd-model-common /apps/bfd-model-common
 RUN apk update && apk add build-base compiler-rt clang
 # building snowpark with gcc produces "error: unrecognized command-line option '--rtlib=compiler-rt'"
 # so we have to force usage of clang here

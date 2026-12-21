@@ -53,7 +53,11 @@ def main(src_dir: Path, regen_dir: Path) -> None:
     print("==================================================")
 
     mismatch_count = 0
-    original_csv_files = [file for file in src_dir.iterdir() if file.suffix == ".csv"]
+    original_csv_files = [
+        file
+        for file in src_dir.iterdir()
+        if file.suffix == ".csv" and file.name.startswith("SYNTHETIC")
+    ]
 
     if len(original_csv_files) == 0:
         print("Source directory does not contain any synthetic CSV files")
