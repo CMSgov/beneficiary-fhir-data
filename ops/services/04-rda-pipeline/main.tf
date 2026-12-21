@@ -148,6 +148,9 @@ module "task_definition" {
 
   ephemeral_storage_size_gib = tonumber(local.rda_disk_size)
 
+  tags = {
+    "${local.service}.image_tag" = local.pipeline_image_tag
+  }
 }
 
 resource "aws_security_group" "rda" {

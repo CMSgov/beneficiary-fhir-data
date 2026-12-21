@@ -10,6 +10,10 @@ locals {
   certstores_image_tag          = coalesce(var.certstores_image_tag_override, local.bfd_version)
   log_router_image_tag          = coalesce(var.log_router_image_tag_override, local.bfd_version)
   server_image_tag              = coalesce(var.server_image_tag_override, local.bfd_version)
+  adot_collector_image_tag = nonsensitive(regex(
+    ":(?P<tag>[^:@/]+)(?:@.*)?$",
+    data.aws_ssm_parameter.adot_collector_image.value
+  ).tag)
 
   server_truststore_path              = "/data/${local.truststore_filename}"
   server_keystore_path                = "/data/${local.keystore_filename}"
@@ -235,6 +239,13 @@ module "task_definition" {
     "certstores",
     "tmp_log_router",
   ]
+
+  tags = {
+    "${local.service}.image_tag" = local.server_image_tag
+    "certstores.image_tag"       = local.certstores_image_tag
+    "log_router.image_tag"       = local.log_router_image_tag
+    "adot-collector.image_tag"   = local.adot_collector_image_tag
+  }
 
   sidecars = [
     {

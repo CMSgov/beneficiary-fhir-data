@@ -228,6 +228,7 @@ def handler(event: dict[Any, Any], context: LambdaContext) -> None:  # noqa: ARG
             taskDefinition=CCW_TASK_DEFINITION_ARN,
             cluster=ECS_CLUSTER_ARN,
             group=CCW_TASK_GROUP,
+            propagateTags="TASK_DEFINITION",
             count=1,
             platformVersion="LATEST",
             networkConfiguration={

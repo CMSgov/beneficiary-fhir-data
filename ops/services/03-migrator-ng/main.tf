@@ -107,7 +107,6 @@ module "task_definition" {
     }
   }
 
-
   tags = {
     "${local.service}.image_tag" = local.migrator_image_tag
   }
