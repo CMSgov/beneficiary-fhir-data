@@ -13723,18 +13723,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[528858837]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
-            "display": "Low Volume Payment Amount"
-          } ]
-        },
-        "amount": {
-          "value": 1108.84,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_MDCR_IP_1ST_YR_RATE_AMT",
             "display": "First Year Rate Amount"
           } ]
@@ -13771,24 +13759,12 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[528858837]=[
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_OPRTNL_DSPRTNT_AMT",
-            "display": "Operating Disproportionate Share Amount"
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
           } ]
         },
         "amount": {
-          "value": 0.00,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_OPRTNL_IME_AMT",
-            "display": "Operating Indirect Medical Education Amount"
-          } ]
-        },
-        "amount": {
-          "value": 0.00,
+          "value": 1108.84,
           "currency": "USD"
         }
       }, {
@@ -24870,18 +24846,6 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[5
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
-            "display": "Low Volume Payment Amount"
-          } ]
-        },
-        "amount": {
-          "value": 1108.84,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
             "code": "CLM_MDCR_IP_1ST_YR_RATE_AMT",
             "display": "First Year Rate Amount"
           } ]
@@ -24918,24 +24882,12 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[5
         "category": {
           "coding": [ {
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_OPRTNL_DSPRTNT_AMT",
-            "display": "Operating Disproportionate Share Amount"
+            "code": "CLM_INSTNL_LOW_VOL_PMT_AMT",
+            "display": "Low Volume Payment Amount"
           } ]
         },
         "amount": {
-          "value": 0.00,
-          "currency": "USD"
-        }
-      }, {
-        "category": {
-          "coding": [ {
-            "system": "https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication",
-            "code": "CLM_OPRTNL_IME_AMT",
-            "display": "Operating Indirect Medical Education Amount"
-          } ]
-        },
-        "amount": {
-          "value": 0.00,
+          "value": 1108.84,
           "currency": "USD"
         }
       }, {
