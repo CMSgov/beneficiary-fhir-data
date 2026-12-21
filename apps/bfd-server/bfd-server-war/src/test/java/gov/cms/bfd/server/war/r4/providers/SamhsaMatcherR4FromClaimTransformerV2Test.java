@@ -61,6 +61,12 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
   /** A non-SAMHSA HCPCS code. */
   private static final String NON_SAMHSA_HCPCS_CODE = "11111";
 
+  /** A blacklisted NDC code. */
+  private static final String BLACKLISTED_NDC_CODE = "54868503400";
+
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
   /** A blacklisted IC9 diagnosis code. */
   private static final String BLACKLISTED_IC9_DIAGNOSIS_CODE = "291.0";
 
@@ -96,6 +102,9 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
 
   /** Claim indicator for Carrier. */
   private static final String CARRIER_CLAIM = "CARRIER";
+
+  /** Claim indicator for Outpatient. */
+  private static final String OUTPATIENT_CLAIM = "OUTPATIENT";
 
   /** Sets up the test. */
   @BeforeEach
@@ -169,6 +178,47 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
         arguments(snfClaimType, snfEob),
         arguments(carrierClaimType, carrierEob),
         arguments(pdeClaimType, pdeEob));
+  }
+
+  /**
+   * Returns the claim data for NDC tests.
+   *
+   * @return the data
+   */
+  public static Stream<Arguments> ndcData() throws IOException {
+    return data()
+        .filter(
+            argument ->
+                Set.of(PART_D_EVENT_CLAIM, CARRIER_CLAIM, DME_CLAIM, OUTPATIENT_CLAIM)
+                    .contains(argument.get()[0]));
+  }
+
+  /**
+   * Verifies that when a transformed claim contains a blacklisted NDC code, the SAMHSA matcher
+   * identifies it as a SAMHSA related ExplanationOfBenefit.
+   *
+   * @param claimType the claim type to test
+   * @param loadedExplanationOfBenefit the loaded explanation of benefit
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("ndcData")
+  public void testR4SamhsaMatcherWhenTransformedClaimHasItemWithBlacklistedNdcCodeExpectMatch(
+      String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
+    verifySamhsaMatcherForNdc(claimType, BLACKLISTED_NDC_CODE, true, loadedExplanationOfBenefit);
+  }
+
+  /**
+   * Verifies that when a transformed claim contains a non-blacklisted NDC code, the SAMHSA matcher
+   * does not identify it as a SAMHSA related ExplanationOfBenefit.
+   *
+   * @param claimType the claim type to test
+   * @param loadedExplanationOfBenefit the loaded explanation of benefit
+   */
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("ndcData")
+  public void testR4SamhsaMatcherWhenTransformedClaimHasItemWithNonBlacklistedNdcCodeExpectNoMatch(
+      String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
+    verifySamhsaMatcherForNdc(claimType, NON_SAMHSA_NDC_CODE, false, loadedExplanationOfBenefit);
   }
 
   /**
@@ -729,6 +779,36 @@ public class SamhsaMatcherR4FromClaimTransformerV2Test {
           String claimType, ExplanationOfBenefit loadedExplanationOfBenefit) {
     verifySamhsaMatcherForProcedureIcd(
         IcdCode.CODING_SYSTEM_ICD_10, NON_BLACKLISTED_IC_CODE, false, loadedExplanationOfBenefit);
+  }
+
+  /**
+   * Verify SAMHSA matcher for an item with the given NDC code and if the expectation is that there
+   * should be a match for this code.
+   *
+   * @param claimType the claim type to test
+   * @param code the code
+   * @param shouldMatch if the matcher should match on this code
+   * @param explanationOfBenefit the explanation of benefit
+   */
+  private void verifySamhsaMatcherForNdc(
+      String claimType,
+      String code,
+      boolean shouldMatch,
+      ExplanationOfBenefit explanationOfBenefit) {
+
+    ExplanationOfBenefit modifiedEob = explanationOfBenefit.copy();
+
+    CodeableConcept productOrService = modifiedEob.getItem().get(0).getProductOrService();
+
+    Coding ndcCoding = new Coding(TransformerConstants.CODING_NDC, code, null);
+
+    if (PART_D_EVENT_CLAIM.equals(claimType)) {
+      productOrService.setCoding(Collections.singletonList(ndcCoding));
+    } else {
+      productOrService.addExtension().setUrl(TransformerConstants.CODING_NDC).setValue(ndcCoding);
+    }
+
+    assertEquals(shouldMatch, samhsaMatcherV2.test(modifiedEob));
   }
 
   /**

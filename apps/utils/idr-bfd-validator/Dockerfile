@@ -7,7 +7,7 @@ FROM bfd-platform-base-python:${base_version} AS deps
 # The base image leaves the build as the non-root user. Package installation here needs root.
 # TODO: Remove git when loguru is no longer installed from GitHub directly
 USER root
-RUN dnf -y install git && \
+RUN dnf -y install git clang && \
   dnf -y clean all && \
   rm -rf /var/cache
 USER nonroot

@@ -5,8 +5,10 @@ locals {
   log_router_repository_default = "bfd-platform-server-fluent-bit"
   log_router_repository_name    = coalesce(var.log_router_repository_override, local.log_router_repository_default)
   server_repository_name        = coalesce(var.server_repository_override, "bfd-server-ng")
-  log_router_version            = coalesce(var.log_router_version_override, local.bfd_version)
-  server_version                = coalesce(var.server_version_override, local.bfd_version)
+  datadog_agent_repository_name = coalesce(var.datadog_agent_repository_override, "bfd-platform-server-datadog-agent")
+  log_router_image_tag          = coalesce(var.log_router_image_tag_override, local.bfd_version)
+  server_image_tag              = coalesce(var.server_image_tag_override, local.bfd_version)
+  datadog_agent_image_tag       = coalesce(var.datadog_agent_image_tag_override, local.bfd_version)
 
   server_ssm_hierarchies              = ["/bfd/${local.env}/${local.service}"]
   server_port                         = 8080
@@ -19,6 +21,9 @@ locals {
   server_healthcheck_client_cert      = replace(urlencode(trimspace(nonsensitive(local.ssm_config["/bfd/${local.service}/test_client_cert"]))), "+", "%20")
   server_healthcheck_bene_id          = nonsensitive(local.ssm_config["/bfd/${local.service}/heathcheck/testing_bene_id"])
   server_healthcheck_uri              = "http://localhost:${local.server_port}/v3/fhir/metadata"
+
+  bcda_account_id            = local.ssm_config["/bcda/common/account_id"]
+  cdap_dd_api_key_secret_arn = "arn:aws:secretsmanager:${local.region}:${local.bcda_account_id}:secret:/cdap/bfd/${local.parent_env}/datadog/agents/api-key"
 }
 
 data "aws_rds_cluster" "main" {
@@ -43,16 +48,20 @@ data "aws_ecr_repository" "log_router" {
 
 data "aws_ecr_image" "log_router" {
   repository_name = data.aws_ecr_repository.log_router.name
-  image_tag       = local.log_router_version
+  image_tag       = local.log_router_image_tag
 }
 
 data "aws_ecr_repository" "server" {
   name = local.server_repository_name
 }
 
-data "aws_ecr_image" "server" {
-  repository_name = data.aws_ecr_repository.server.name
-  image_tag       = local.server_version
+data "aws_ecr_repository" "datadog_agent" {
+  name = local.datadog_agent_repository_name
+}
+
+data "aws_ecr_image" "datadog_agent" {
+  repository_name = data.aws_ecr_repository.datadog_agent.name
+  image_tag       = local.datadog_agent_image_tag
 }
 
 module "log_group_log_router_messages" {
@@ -61,6 +70,13 @@ module "log_group_log_router_messages" {
   kms_key_id         = local.env_key_arn
   log_retention_days = local.ten_year_retention_days
   skip_destroy       = true
+}
+
+module "log_group_datadog_agent_messages" {
+  source       = "../../terraform-modules/general/high-retention-log-group"
+  name         = "/aws/ecs/${data.aws_ecs_cluster.main.cluster_name}/${local.service}/datadog_agent/messages"
+  kms_key_id   = local.env_key_arn
+  skip_destroy = true
 }
 
 module "log_group_service_connect_messages" {
@@ -95,166 +111,189 @@ module "log_group_server_nonjson" {
   skip_destroy       = true
 }
 
-resource "aws_ecs_task_definition" "server" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.execution_role.arn
-  task_role_arn            = aws_iam_role.service_role.arn
-  track_latest             = false
+module "server_task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.server_cpu
-  memory       = local.server_memory
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
+  task_family = local.name_prefix
+  task_cpu    = tonumber(local.server_cpu)
+  task_memory = tonumber(local.server_memory)
+  pid_mode    = "task"
+
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
+
+  execution_role_arn = aws_iam_role.execution_role.arn
+  task_role_arn      = aws_iam_role.service_role.arn
+  iam_path           = local.iam_path
+
+  platform_kms_key_arn = local.platform_key_arn
+
+  container_name                  = local.service
+  container_image_repository_name = local.server_repository_name
+  container_image_tag             = local.server_image_tag
+
+  environment = [
+    {
+      name = "JDK_JAVA_OPTIONS"
+      value = join(" ", [
+        "-XX:+UseContainerSupport",
+        "-XX:MaxRAMPercentage=75.0",
+        "-XX:+PreserveFramePointer",
+        "-XX:+UseCompactObjectHeaders",
+        "-Dnetworkaddress.cache.ttl=5",
+        "-Dsun.net.inetaddr.ttl=0",
+        "-javaagent:/opt/datadog/dd-java-agent.jar"
+      ])
+    },
+    { name = "BFD_ENV", value = local.env },
+    { name = "BFD_DB_IDENTIFIER", value = local.db_cluster_identifier },
+    { name = "SPRING_PROFILES_ACTIVE", value = "aws" },
+    { name = "TZ", value = "UTC" },
+    { name = "DD_SERVICE", value = local.service },
+    { name = "DD_ENV", value = local.env },
+    { name = "DD_VERSION", value = local.server_image_tag },
+    { name = "DD_PROFILING_ENABLED", value = "true" },
+    { name = "DD_INSTRUMENTATION_TELEMETRY_ENABLED", value = "false" },
+  ]
+
+  port_mappings = [{
+    containerPort = tonumber(local.server_port)
+    hostPort      = tonumber(local.server_port)
+    name          = "${local.service}-${local.server_port}-${local.server_protocol}"
+    protocol      = local.server_protocol
+  }]
+
+  container_depends_on = [{
+    containerName = "datadog-agent"
+    condition     = "START"
+  }]
+
+  health_check = {
+    command = [
+      "CMD-SHELL",
+      join("", [
+        "curl --silent --output /dev/null --fail ",
+        "-H 'X-Amzn-Mtls-Clientcert: ${local.server_healthcheck_client_cert}' ",
+        "'${local.server_healthcheck_uri}' || exit 1",
+      ]),
+    ]
+    interval    = 10
+    timeout     = 10
+    retries     = 6
+    startPeriod = 25
   }
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp_log_router"
-  }
+  container_resources = { cpu = 0 }
+  stop_timeout        = 120
+  log_configuration   = { driver = "awsfirelens" }
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp_${local.service}"
-  }
+  volumes = [
+    "tmp_log_router",
+    "datadog_run",
+    "datadog_opt_run",
+    "datadog_tmp",
+    "datadog_etc",
+  ]
 
   tags = {
-    "${local.service}.version" = local.server_version
-    "log_router.version"       = local.log_router_version
+    "${local.service}.image_tag" = local.server_image_tag
+    "log_router.image_tag"       = local.log_router_image_tag
+    "datadog_agent.image_tag"    = local.datadog_agent_image_tag
   }
 
-  container_definitions = jsonencode(
-    [
-      {
-        name              = "log_router"
-        image             = data.aws_ecr_image.log_router.image_uri
-        essential         = true
-        cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)    # Max 1 CPU, min 1/4
-        memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256) # Max 1 GB, min 256 MiB
-        memory            = max(min(1024, floor(0.10 * local.server_memory)), 312) # Max 1 GB, min 312 MiB
-        user              = "0"                                                    # Default; reduces unnecessary terraform diff output
-        environment = [
-          {
-            name  = "AWS_REGION"
-            value = local.region
-          },
-          {
-            name  = "MESSAGES_LOG_GROUP"
-            value = module.log_group_server_messages.name
-          },
-          {
-            name  = "HEALTHCHECK_LOG_GROUP"
-            value = module.log_group_server_healthchecks.name
-          },
-          {
-            name  = "NONJSON_LOG_GROUP"
-            value = module.log_group_server_nonjson.name
-          }
-        ]
-        firelensConfiguration = {
-          type = "fluentbit"
-          options = {
-            "config-file-type"        = "file"
-            "config-file-value"       = "/server-ng-fluentbit.conf"
-            "enable-ecs-log-metadata" = "false"
-          }
+  sidecars = [
+    {
+      name              = "log_router"
+      image             = data.aws_ecr_image.log_router.image_uri
+      essential         = true
+      cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)
+      memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory            = max(min(1024, floor(0.10 * local.server_memory)), 312)
+      user              = "0"
+      environment = [
+        { name = "AWS_REGION", value = local.region },
+        { name = "MESSAGES_LOG_GROUP", value = module.log_group_server_messages.name },
+        { name = "HEALTHCHECK_LOG_GROUP", value = module.log_group_server_healthchecks.name },
+        { name = "NONJSON_LOG_GROUP", value = module.log_group_server_nonjson.name },
+      ]
+      firelensConfiguration = {
+        type = "fluentbit"
+        options = {
+          "config-file-type"        = "file"
+          "config-file-value"       = "/server-ng-fluentbit.conf"
+          "enable-ecs-log-metadata" = "false"
         }
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_log_router_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
+      }
+      logConfiguration = {
+        driver        = "awslogs"
+        log_group     = module.log_group_log_router_messages.name
+        stream_prefix = "messages"
+        buffer = {
+          max_buffer_size = "25m"
+          mode            = "non-blocking"
         }
-        mountPoints = [
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp_log_router"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-      },
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.server.image_uri
-        essential = true
-        cpu       = 0
-        environment = [
-          {
-            name = "JDK_JAVA_OPTIONS"
-            value = join(" ", [
-              "-XX:+UseContainerSupport",
-              "-XX:MaxRAMPercentage=75.0",
-              "-XX:+PreserveFramePointer",
-              "-XX:+UseCompactObjectHeaders",
-              "-Dnetworkaddress.cache.ttl=5",
-              "-Dsun.net.inetaddr.ttl=0"
-            ])
-          },
-          {
-            name  = "BFD_ENV"
-            value = local.env
-          },
-          {
-            name  = "BFD_DB_IDENTIFIER"
-            value = local.db_cluster_identifier
-          },
-          {
-            name  = "SPRING_PROFILES_ACTIVE"
-            value = "aws"
-          },
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-        ]
-        healthCheck = {
-          command     = ["CMD-SHELL", "curl --silent --output /dev/null --fail -H 'X-Amzn-Mtls-Clientcert: ${local.server_healthcheck_client_cert}' '${local.server_healthcheck_uri}' || exit 1"]
-          interval    = 10
-          timeout     = 10
-          retries     = 6
-          startPeriod = 25
+      }
+      mountPoints = [{
+        containerPath = "/tmp"
+        readOnly      = false
+        sourceVolume  = "tmp_log_router"
+      }]
+      readonlyRootFilesystem = true
+    },
+    {
+      name      = "datadog-agent"
+      image     = data.aws_ecr_image.datadog_agent.image_uri
+      essential = false
+      cpu       = 0
+      environment = [
+        { name = "ECS_FARGATE", value = "true" },
+        { name = "DD_SITE", value = "ddog-gov.com" },
+        { name = "DD_ENV", value = local.env },
+        { name = "DD_TAGS", value = "environment:${local.env} application:bfd" },
+        { name = "DD_APM_ENABLED", value = "true" },
+        { name = "DD_APM_NON_LOCAL_TRAFFIC", value = "false" },
+        { name = "DD_LOGS_ENABLED", value = "false" },
+        { name = "DD_ECS_TASK_COLLECTION_ENABLED", value = "true" },
+        { name = "DD_APM_TELEMETRY_ENABLED", value = "false" },
+        { name = "DD_PROCESS_AGENT_PROCESS_COLLECTION_ENABLED", value = "true" },
+      ]
+      secrets = [{
+        name      = "DD_API_KEY"
+        valueFrom = local.cdap_dd_api_key_secret_arn
+      }]
+      logConfiguration = {
+        driver        = "awslogs"
+        log_group     = module.log_group_datadog_agent_messages.name
+        stream_prefix = "messages"
+        buffer = {
+          max_buffer_size = "25m"
+          mode            = "non-blocking"
         }
-        logConfiguration = {
-          logDriver = "awsfirelens"
-          options = {
-            "log-driver-buffer-limit" = "2097152"
-          }
-        }
-        portMappings = [
-          {
-            containerPort = tonumber(local.server_port)
-            hostPort      = tonumber(local.server_port)
-            name          = "${local.service}-${local.server_port}-${local.server_protocol}"
-            protocol      = "${local.server_protocol}"
-          },
-        ]
-        stopTimeout = 120 # Allow enough time for server to gracefully stop on spot termination.
-        mountPoints = [
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp_${local.service}"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        dependsOn      = []
-        systemControls = []
-        volumesFrom    = []
-      },
-    ]
-  )
+      }
+      healthCheck = {
+        command     = ["CMD-SHELL", "agent health"]
+        interval    = 30
+        timeout     = 5
+        retries     = 3
+        startPeriod = 15
+      }
+      mountPoints = [
+        {
+          containerPath = "/var/run/datadog"
+          readOnly      = false
+          sourceVolume  = "datadog_run"
+        },
+        {
+          containerPath = "/opt/datadog-agent/run"
+          readOnly      = false
+          sourceVolume  = "datadog_opt_run"
+        },
+        { containerPath = "/tmp", readOnly = false, sourceVolume = "datadog_tmp" },
+        { containerPath = "/etc/datadog-agent", readOnly = false, sourceVolume = "datadog_etc" },
+      ]
+      readonlyRootFilesystem = true
+    },
+  ]
 }
 
 resource "aws_security_group" "server" {
@@ -330,7 +369,7 @@ resource "aws_ecs_service" "server" {
   name                               = local.service
   propagate_tags                     = "TASK_DEFINITION"
   scheduling_strategy                = "REPLICA"
-  task_definition                    = aws_ecs_task_definition.server.arn
+  task_definition                    = module.server_task_definition.task_definition_arn
   triggers                           = {}
 
   load_balancer {

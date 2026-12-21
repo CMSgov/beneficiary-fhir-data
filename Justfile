@@ -117,6 +117,41 @@ py-rm-venvs yes="" dry_run="":
     ./ops/utils/scripts/py-rm-venvs.sh {{ if yes == "1" { "--yes" } else { "" } }} \
         {{ if dry_run == "1" { "--dry-run" } else { "" } }}
 
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates provider lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Upgrades providers within their constraints for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks-upgrade *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --upgrade {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --check {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates documentation for the given OpenTofu module or Terraservice paths, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks whether the documentation for the given OpenTofu module or Terraservice paths is up to date, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh --check {{ paths }}
+
 [doc("Removes the local db container")]
 [group('database')]
 remove-db:
@@ -234,9 +269,15 @@ idr-bfd-validator env:
 run-backfill-pipeline:
     cd ./ops/services/04-idr-pipeline && ./run-backfill.sh
 
+[doc("installs fhir validator jar to model project")]
+[group('model')]
+install-fhir-validator:
+    ./hooks/install-fhir-validator.sh
+
 [doc("installs npm dependencies for the model project")]
 [group('model')]
 install-model-dependencies:
+    just install-fhir-validator
     cd ./apps/bfd-model-idr && npm install
 
 [doc("Compiles sushi files")]
@@ -248,7 +289,8 @@ sushi: install-model-dependencies
 [group('model')]
 start-matchbox:
     @echo "Starting matchbox. Run 'just matchbox-logs' to see log output\n"
-    cd ./apps/bfd-model-idr && docker-compose up -d
+    docker build -f ./apps/bfd-model-idr/Dockerfile -t setup-matchbox:latest .
+    cd ./apps/bfd-model-idr && docker compose up -d
 
 [doc("Waits for matchbox to be ready")]
 [group('model')]
@@ -263,12 +305,12 @@ upload-sushi: sushi _wait-for-matchbox
 [doc("Stops the matchbox docker compose project")]
 [group('model')]
 stop-matchbox:
-    cd ./apps/bfd-model-idr && docker-compose down
+    cd ./apps/bfd-model-idr && docker compose down
 
 [doc("Shows logs from matchbox")]
 [group('model')]
 matchbox-logs:
-    cd ./apps/bfd-model-idr && docker-compose logs --follow
+    cd ./apps/bfd-model-idr && docker compose logs --follow
 
 [arg("type", long, help="Resource type to generate")]
 [arg("all", long, value="1", help="Generate all resources")]
@@ -299,7 +341,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 conformance-test resource="" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./fhir-transform.sh --resource "{{ resource }}" \
+    cd ./apps/bfd-model-idr && ./conformance-test.sh --resource "{{ resource }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [doc("Generates the v3 data dictionary")]
@@ -339,6 +381,24 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
         --bene-sk "{{ bene-sk }}" \
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
+
+[arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
+[arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
+[doc("Generates CMS Profile Structure Definitions")]
+[group('model')]
+gen-structure-def type="" *keepfiles: upload-sushi
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    source "./apps/utils/scripts/local-constants.sh"
+    cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
+        {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
+        {{ if type != "" { f"--type {{ type }}" } else { "" } }}
+
+[doc("Downloads and unzips Fhir Structure Definitions")]
+[group('model')]
+download-fhir-def:
+    cd apps/bfd-model-idr/src/gen_structure_def && ./download-fhir-def.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
@@ -511,12 +571,37 @@ copy-synthetic-data env source target:
         --source "{{ source }}" \
         --target "{{ target }}"
 
-[arg("source-directory", help="Directory containing the original synthetic CSV files")]
-[arg("target-directory", help="Directory containing the regenerated CSV files to check")]
-[doc("Diffs the original and regenerated synthetic CSV files to detect mismatches")]
+[arg("source", help="Original synthetic CSV file or directory")]
+[arg("target", help="Regenerated synthetic CSV file or directory to check (omit with --target-branch)")]
+[arg("target-branch", long="target-branch", help="Git branch to compare a single SOURCE file against, e.g. origin/master")]
+[doc("""Diffs synthetic CSV files to detect mismatches: two directories, two files,
+or one file against its version on --target-branch""")]
 [group('model')]
 [no-cd]
-diff-synthetic-files source-directory target-directory: create-db create-mock-idr (_diff-synthetic-files source-directory target-directory)
+diff-synthetic-files source target="" target-branch="": create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    src={{ quote(source) }}
+    tgt={{ quote(target) }}
+    target_branch={{ quote(target-branch) }}
+
+    [[ "$src" = /* ]] || src="$PWD/$src"
+    args=("$src")
+    if [[ -n "$tgt" ]]; then
+        [[ "$tgt" = /* ]] || tgt="$PWD/$tgt"
+        args+=("$tgt")
+    fi
+    if [[ -n "$target_branch" ]]; then
+        args+=(--target-branch "$target_branch")
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "${args[@]}"
 
 _diff-synthetic-files source-directory target-directory:
     #!/usr/bin/env bash

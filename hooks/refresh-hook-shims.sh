@@ -11,7 +11,20 @@ hooks_dir="$(git rev-parse --git-path hooks)"
 # A repo that only ran `prek install` has no wrapper to refresh, so build the pair first.
 if [[ ! -f "${hooks_dir}/pre-commit.prek" ]]; then
 	prek install --hook-type pre-commit --force
-	mv "${hooks_dir}/pre-commit" "${hooks_dir}/pre-commit.prek"
+	if prek_cmd="$(git config --get hook.prek-managed-pre-commit.command)"; then
+		# On Git 2.54+, prek 0.6.1 registers hooks in .git/config instead of writing
+		# .git/hooks/pre-commit. As a workaround, we copy the command into pre-commit.prek
+		# for our wrapper to invoke then unset the .git/config hook so Git doesn't run it directly
+		# before our wrapper otherwise any formatting changes would fail and abort a commit
+		# before our wrapper retries
+		printf '#!/usr/bin/env bash\n%s\n' "$prek_cmd" >"${hooks_dir}/pre-commit.prek"
+		chmod +x "${hooks_dir}/pre-commit.prek"
+		git config --unset-all hook.prek-managed-pre-commit.event
+		git config --unset-all hook.prek-managed-pre-commit.command
+		git config --fixed-value --unset-all prek.managedHook pre-commit
+	elif [[ -f "${hooks_dir}/pre-commit" ]]; then
+		mv "${hooks_dir}/pre-commit" "${hooks_dir}/pre-commit.prek"
+	fi
 fi
 
 for pair in "pre-commit run-pre-commit.sh" "pre-commit.rerun rerun-changed.sh"; do

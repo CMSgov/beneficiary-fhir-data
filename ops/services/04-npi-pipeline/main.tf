@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -26,6 +17,7 @@ locals {
   bfd_version              = module.terraservice.bfd_version
   ssm_config               = module.terraservice.ssm_config
   env_key_arn              = module.terraservice.env_key_arn
+  platform_key_arn         = module.terraservice.platform_key_arn
   iam_path                 = module.terraservice.default_iam_path
   permissions_boundary_arn = module.terraservice.default_permissions_boundary_arn
   vpc                      = module.terraservice.vpc
@@ -34,7 +26,7 @@ locals {
   name_prefix = "bfd-${local.env}-${local.service}"
 
   pipeline_repository_name = coalesce(var.pipeline_repository_override, "bfd-pipeline-app")
-  pipeline_version         = coalesce(var.pipeline_version_override, local.bfd_version)
+  pipeline_image_tag       = coalesce(var.pipeline_image_tag_override, local.bfd_version)
 
   db_environment        = coalesce(var.db_environment_override, local.env)
   db_cluster_identifier = "bfd-${local.db_environment}-aurora-cluster"
@@ -63,119 +55,92 @@ module "log_group_messages" {
   skip_destroy = true
 }
 
-resource "aws_ecs_task_definition" "this" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.execution.arn
-  task_role_arn            = aws_iam_role.service.arn
-  track_latest             = false
+module "task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.npi_cpu
-  memory       = local.npi_memory
+  task_family = local.name_prefix
+  task_cpu    = tonumber(local.npi_cpu)
+  task_memory = tonumber(local.npi_memory)
 
-  ephemeral_storage {
-    size_in_gib = local.npi_disk_size
-  }
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
 
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
-  }
+  execution_role_arn = aws_iam_role.execution.arn
+  task_role_arn      = aws_iam_role.service.arn
+  iam_path           = local.iam_path
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp"
-  }
+  platform_kms_key_arn = local.platform_key_arn
 
-  container_definitions = jsonencode(
-    [
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.pipeline.image_uri
-        essential = true
-        cpu       = 0
-        environment = [
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-          {
-            name = "JDK_JAVA_OPTIONS"
-            value = join(" ", [
-              "-XX:+UseContainerSupport",
-              "-XX:MaxRAMPercentage=75.0",
-              "-XX:+PreserveFramePointer",
-              "-XX:+UseStringDeduplication"
-            ])
-          },
-          {
-            name  = "BFD_ENV_NAME"
-            value = local.env
-          },
-          {
-            # This parameter includes "RDA" as this job was historically part of the "RDA Pipeline".
-            # Now that it is distinct, the name of this parameter is nonsensical.
-            name  = "BFD_RDA_NPI_FDA_LOAD_JOB_ENABLED"
-            value = "true"
-          },
-          # CCW Pipeline Job defaults to enabled, so we need to explicitly disable it.
-          {
-            name  = "BFD_CCW_JOB_ENABLED"
-            value = "false"
-          },
-          # Unfortunately, because the "RDA Pipeline" is just a job implemented within the greater
-          # BFD Pipeline applcation, it is subject to some now-defunct assumptions about the
-          # Pipeline itself. One of these is that all Jobs are configured under a common "pipeline"
-          # hierarchy, and so regardless of which Jobs are enabled the Pipeline expects some
-          # Job-specific configuration to exist. This is one of those configuration values
-          # TODO: Remove this when/if Pipeline application configuration loading is fixed
-          {
-            name  = "BFD_CCW_IDEMPOTENCY_ENABLED"
-            value = "true"
-          },
-          {
-            name  = "BFD_DB_URL"
-            value = "jdbc:postgresql://${module.data_db_writer_instance.writer.endpoint}/fhirdb?logServerErrorDetail=false"
-          },
-          {
-            name  = "BFD_LOADER_THREAD_COUNT"
-            value = tostring(max(floor(local.npi_cpu / 1000), 1) * local.npi_loader_thread_multiple)
-          },
-          {
-            name = "CONFIG_SETTINGS_JSON"
-            value = jsonencode(
-              {
-                ssmHierarchies = local.npi_ssm_hierarchies
-              }
-            )
-          },
-        ]
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
+  container_name                  = local.service
+  container_image_repository_name = local.pipeline_repository_name
+  container_image_tag             = local.pipeline_image_tag
+
+  environment = [
+    { name = "TZ", value = "UTC" },
+    {
+      name = "JDK_JAVA_OPTIONS"
+      value = join(" ", [
+        "-XX:+UseContainerSupport",
+        "-XX:MaxRAMPercentage=75.0",
+        "-XX:+PreserveFramePointer",
+        "-XX:+UseStringDeduplication"
+      ])
+    },
+    { name = "BFD_ENV_NAME", value = local.env },
+    # This parameter includes "RDA" as this job was historically part of the "RDA Pipeline".
+    # Now that it is distinct, the name of this parameter is nonsensical.
+    { name = "BFD_RDA_NPI_FDA_LOAD_JOB_ENABLED", value = "true" },
+    # CCW Pipeline Job defaults to enabled, so we need to explicitly disable it.
+    { name = "BFD_CCW_JOB_ENABLED", value = "false" },
+    # Unfortunately, because the "RDA Pipeline" is just a job implemented within the greater
+    # BFD Pipeline applcation, it is subject to some now-defunct assumptions about the
+    # Pipeline itself. One of these is that all Jobs are configured under a common "pipeline"
+    # hierarchy, and so regardless of which Jobs are enabled the Pipeline expects some
+    # Job-specific configuration to exist. This is one of those configuration values
+    # TODO: Remove this when/if Pipeline application configuration loading is fixed
+    { name = "BFD_CCW_IDEMPOTENCY_ENABLED", value = "true" },
+    {
+      name = "BFD_DB_URL"
+      value = join("", [
+        "jdbc:postgresql://",
+        module.data_db_writer_instance.writer.endpoint,
+        "/fhirdb?logServerErrorDetail=false",
+      ])
+    },
+    {
+      name = "BFD_LOADER_THREAD_COUNT"
+      value = tostring(
+        max(floor(local.npi_cpu / 1000), 1) * local.npi_loader_thread_multiple
+      )
+    },
+    {
+      name = "CONFIG_SETTINGS_JSON"
+      value = jsonencode(
+        {
+          ssmHierarchies = local.npi_ssm_hierarchies
         }
-        stopTimeout = 120 # Allow enough time for Pipeline to gracefully stop on spot termination.
-        mountPoints = [
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-    }]
-  )
+      )
+    },
+  ]
+
+  container_resources = { cpu = 0 }
+  stop_timeout        = 120
+
+  log_configuration = {
+    driver        = "awslogs"
+    log_group     = module.log_group_messages.name
+    stream_prefix = "messages"
+    buffer = {
+      max_buffer_size = "25m"
+      mode            = "non-blocking"
+    }
+  }
+
+  ephemeral_storage_size_gib = tonumber(local.npi_disk_size)
+
+  tags = {
+    "${local.service}.image_tag" = local.pipeline_image_tag
+  }
 }
 
 resource "aws_security_group" "this" {
@@ -222,7 +187,7 @@ resource "aws_scheduler_schedule" "this" {
     role_arn = aws_iam_role.schedule.arn
 
     ecs_parameters {
-      task_definition_arn     = aws_ecs_task_definition.this.arn
+      task_definition_arn     = module.task_definition.task_definition_arn
       task_count              = 1
       group                   = local.service
       enable_ecs_managed_tags = true

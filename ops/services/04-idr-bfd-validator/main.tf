@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -36,7 +27,7 @@ locals {
   name_prefix = "bfd-${local.env}-${local.service}"
 
   container_repository_name = coalesce(var.container_repository_override, "bfd-platform-${local.service}")
-  container_version         = coalesce(var.container_version_override, local.bfd_version)
+  container_image_tag       = coalesce(var.container_image_tag_override, local.bfd_version)
 
   db_environment        = coalesce(var.db_environment_override, local.env)
   db_cluster_identifier = "bfd-${local.db_environment}-aurora-cluster"
@@ -59,7 +50,6 @@ locals {
       BFD_DB_PASSWORD  = "/bfd/${local.env}/${local.pipeline_service}/sensitive/db/password"
     } : k => "arn:aws:ssm:${local.region}:${local.account_id}:parameter/${trim(v, "/")}"
   }
-  task_tmp_dir = "/app/.tmp"
 }
 
 resource "aws_cloudwatch_log_group" "messages" {
@@ -95,119 +85,62 @@ resource "aws_vpc_security_group_ingress_rule" "allow_db_access" {
   description                  = "Grants ${local.env} ${local.service} ECS task containers access to the ${local.env} database"
 }
 
-resource "aws_ecs_task_definition" "this" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.execution.arn
-  task_role_arn            = aws_iam_role.task.arn
-  track_latest             = false
+module "task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.cpu
-  memory       = local.memory
+  task_family = local.name_prefix
+  task_cpu    = local.cpu
+  task_memory = local.memory
 
-  ephemeral_storage {
-    size_in_gib = local.disk_size
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
+
+  execution_role_arn = aws_iam_role.execution.arn
+  task_role_arn      = aws_iam_role.task.arn
+  iam_path           = local.iam_path
+
+  platform_kms_key_arn = local.platform_key_arn
+
+  container_name                  = local.service
+  container_image_repository_name = local.container_repository_name
+  container_image_tag             = local.container_image_tag
+
+  environment = [
+    { name = "TZ", value = "UTC" },
+    { name = "UV_CACHE_DIR", value = "/tmp/.cache" },
+    { name = "BFD_ENV", value = local.env },
+    { name = "BFD_DB_ENDPOINT", value = data.aws_rds_cluster.main.reader_endpoint },
+    { name = "IDR_STRUCTURED_LOGS", value = "1" },
+    # TODO: Unexclude these tables when they work correctly
+    { name = "IDR_EXCLUDE_TABLES", value = join(" ", ["idr.prior_auth", "idr.prior_auth_item"]) },
+  ]
+
+  secrets = [
+    for k, v in local.task_ssm :
+    {
+      name      = k
+      valueFrom = v
+    }
+  ]
+
+  container_resources = { cpu = 0 }
+  stop_timeout        = 120
+
+  log_configuration = {
+    driver        = "awslogs"
+    log_group     = aws_cloudwatch_log_group.messages.name
+    stream_prefix = "messages"
+    buffer = {
+      max_buffer_size = "25m"
+      mode            = "non-blocking"
+    }
   }
 
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
-  }
+  ephemeral_storage_size_gib = local.disk_size
 
   tags = {
-    "${local.service}.version" = local.container_version
+    "${local.service}.image_tag" = local.container_image_tag
   }
-
-  container_definitions = jsonencode(
-    [
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.this.image_uri
-        essential = true
-        cpu       = 0
-        secrets = [
-          for k, v in local.task_ssm :
-          {
-            name      = k
-            valueFrom = v
-          }
-        ]
-        environment = [
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-          {
-            name  = "TMPDIR",
-            value = local.task_tmp_dir
-          },
-          {
-            name  = "BFD_ENV"
-            value = local.env
-          },
-          {
-            name  = "BFD_DB_ENDPOINT"
-            value = data.aws_rds_cluster.main.reader_endpoint
-          },
-          {
-            name  = "IDR_STRUCTURED_LOGS",
-            value = "1"
-          },
-          # TODO: Unexclude these tables when they work correctly
-          {
-            name = "IDR_EXCLUDE_TABLES"
-            value = join(" ", [
-              "idr.prior_auth",
-              "idr.prior_auth_item",
-            ])
-          },
-          # TODO: Uncommment this after BFD-4796 resolves known inconsistencies
-          # {
-          #   name  = "ALERT_SNS_TOPIC_ARN",
-          #   value = data.aws_sns_topic.slack.arn
-          # }
-        ]
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = aws_cloudwatch_log_group.messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
-        }
-        stopTimeout = 120
-        linuxParameters = {
-          tmpfs = [
-            {
-              containerPath = "/app/.cache"
-              size          = min(max(128, floor(0.025 * local.memory)), 256) # Min 128 MiB/max 256 MiB
-              mountOptions = [
-                "uid=1001",
-                "gid=1001"
-              ]
-            },
-            {
-              containerPath = local.task_tmp_dir
-              size          = 32 # 32 MiB
-              mountOptions = [
-                "uid=1001",
-                "gid=1001"
-              ]
-            }
-          ]
-        }
-        mountPoints            = []
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-      }
-    ]
-  )
 }
 
 resource "aws_scheduler_schedule_group" "this" {
@@ -236,7 +169,7 @@ resource "aws_scheduler_schedule" "this" {
     role_arn = aws_iam_role.schedule.arn
 
     ecs_parameters {
-      task_definition_arn     = aws_ecs_task_definition.this.arn
+      task_definition_arn     = module.task_definition.task_definition_arn
       task_count              = 1
       group                   = local.service
       enable_ecs_managed_tags = true

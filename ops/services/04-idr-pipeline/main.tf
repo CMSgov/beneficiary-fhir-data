@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -26,6 +17,7 @@ locals {
   bfd_version              = module.terraservice.bfd_version
   ssm_config               = module.terraservice.ssm_config
   env_key_arn              = module.terraservice.env_key_arn
+  platform_key_arn         = module.terraservice.platform_key_arn
   iam_path                 = module.terraservice.default_iam_path
   permissions_boundary_arn = module.terraservice.default_permissions_boundary_arn
   vpc                      = module.terraservice.vpc
@@ -35,7 +27,7 @@ locals {
   name_prefix = "bfd-${local.env}-${local.service}"
 
   pipeline_repository_name = coalesce(var.pipeline_repository_override, "bfd-platform-${local.service}")
-  pipeline_version         = coalesce(var.pipeline_version_override, local.bfd_version)
+  pipeline_image_tag       = coalesce(var.pipeline_image_tag_override, local.bfd_version)
 
   db_environment        = coalesce(var.db_environment_override, local.env)
   db_cluster_identifier = "bfd-${local.db_environment}-aurora-cluster"
@@ -66,7 +58,6 @@ locals {
       BFD_DB_PASSWORD  = "/bfd/${local.env}/${local.service}/sensitive/db/password"
     } : k => "arn:aws:ssm:${local.region}:${local.account_id}:parameter/${trim(v, "/")}"
   }
-  idr_task_tmp_dir = "/app/.tmp"
 }
 
 module "log_group_idr_messages" {
@@ -103,156 +94,77 @@ resource "aws_vpc_security_group_ingress_rule" "idr_allow_db_access" {
   description                  = "Grants ${local.env} ${local.service} ECS task containers access to the ${local.env} database"
 }
 
-resource "aws_ecs_task_definition" "idr" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.idr_execution.arn
-  task_role_arn            = aws_iam_role.idr_task.arn
-  track_latest             = false
+module "task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.idr_cpu
-  memory       = local.idr_memory
+  task_family = local.name_prefix
+  task_cpu    = tonumber(local.idr_cpu)
+  task_memory = tonumber(local.idr_memory)
 
-  ephemeral_storage {
-    size_in_gib = local.idr_disk_size
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
+
+  execution_role_arn = aws_iam_role.idr_execution.arn
+  task_role_arn      = aws_iam_role.idr_task.arn
+  iam_path           = local.iam_path
+
+  platform_kms_key_arn = local.platform_key_arn
+
+  container_name                  = local.service
+  container_image_repository_name = local.pipeline_repository_name
+  container_image_tag             = local.pipeline_image_tag
+
+  environment = [
+    { name = "TZ", value = "UTC" },
+    { name = "UV_CACHE_DIR", value = "/tmp/.cache" },
+    { name = "BFD_ENV", value = local.env },
+    { name = "BFD_DB_ENDPOINT", value = data.aws_rds_cluster.main.endpoint },
+    { name = "IDR_MIN_CLAIM_NCH_TRANSACTION_DATE", value = "2014-06-30" },
+    { name = "IDR_MIN_CLAIM_SS_TRANSACTION_DATE", value = "2021-03-01" },
+    { name = "IDR_LATEST_CLAIMS", value = "0" },
+    { name = "IDR_LOAD_MODE", value = "prod" },
+    { name = "IDR_LOAD_TYPE", value = "incremental" },
+    { name = "IDR_SOURCE", value = "snowflake" },
+    { name = "IDR_JOB_ID", value = "1" },
+    { name = "IDR_ENABLE_DATE_PARTITIONS", value = "0" },
+    { name = "IDR_STRUCTURED_LOGS", value = "1" },
+    { name = "IDR_MAX_TASKS_PER_CHILD", value = "1" },
+    { name = "IDR_PER_BATCH_MIN_CONNECTIONS", value = "20" },
+    { name = "IDR_PER_BATCH_MAX_CONNECTIONS", value = "20" },
+    {
+      name = "CONFIG_SETTINGS_JSON"
+      value = jsonencode(
+        {
+          ssmHierarchies = local.idr_ssm_hierarchies
+        }
+      )
+    },
+  ]
+
+  secrets = [
+    for k, v in local.idr_task_ssm :
+    {
+      name      = k
+      valueFrom = v
+    }
+  ]
+
+  container_resources = { cpu = 0 }
+  stop_timeout        = 120
+
+  log_configuration = {
+    driver        = "awslogs"
+    log_group     = module.log_group_idr_messages.name
+    stream_prefix = "messages"
+    buffer = {
+      max_buffer_size = "25m"
+      mode            = "non-blocking"
+    }
   }
 
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
-  }
+  ephemeral_storage_size_gib = tonumber(local.idr_disk_size)
 
   tags = {
-    "${local.service}.version" = local.pipeline_version
+    "${local.service}.image_tag" = local.pipeline_image_tag
   }
-
-  container_definitions = jsonencode(
-    [
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.pipeline.image_uri
-        essential = true
-        cpu       = 0
-        secrets = [
-          for k, v in local.idr_task_ssm :
-          {
-            name      = k
-            valueFrom = v
-          }
-        ]
-        environment = [
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-          {
-            name  = "TMPDIR",
-            value = local.idr_task_tmp_dir
-          },
-          {
-            name  = "BFD_ENV"
-            value = local.env
-          },
-          {
-            name  = "BFD_DB_ENDPOINT"
-            value = data.aws_rds_cluster.main.endpoint
-          },
-          {
-            name  = "IDR_MIN_CLAIM_NCH_TRANSACTION_DATE"
-            value = "2014-06-30"
-          },
-          {
-            name  = "IDR_MIN_CLAIM_SS_TRANSACTION_DATE"
-            value = "2021-03-01"
-          },
-          {
-            name  = "IDR_LATEST_CLAIMS"
-            value = "0"
-          },
-          {
-            name  = "IDR_LOAD_MODE",
-            value = "prod"
-          },
-          {
-            name  = "IDR_LOAD_TYPE",
-            value = "incremental"
-          },
-          {
-            name  = "IDR_SOURCE",
-            value = "snowflake"
-          },
-          {
-            name  = "IDR_JOB_ID",
-            value = "1"
-          },
-          {
-            name  = "IDR_ENABLE_DATE_PARTITIONS"
-            value = "0"
-          },
-          {
-            name  = "IDR_STRUCTURED_LOGS",
-            value = "1"
-          },
-          {
-            name  = "IDR_MAX_TASKS_PER_CHILD",
-            value = "1"
-          },
-          {
-            name  = "IDR_PER_BATCH_MIN_CONNECTIONS",
-            value = "10",
-          },
-          {
-            name  = "IDR_PER_BATCH_MAX_CONNECTIONS",
-            value = "10"
-          },
-          {
-            name = "CONFIG_SETTINGS_JSON"
-            value = jsonencode(
-              {
-                ssmHierarchies = local.idr_ssm_hierarchies
-              }
-            )
-          },
-        ]
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_idr_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
-        }
-        stopTimeout = 120 # Allow enough time for Pipeline to gracefully stop on spot termination.
-        linuxParameters = {
-          tmpfs = [
-            {
-              containerPath = "/app/.cache"
-              size          = min(max(128, floor(0.025 * local.idr_memory)), 256) # Min 128 MiB/max 256 MiB
-              mountOptions = [
-                "uid=1001",
-                "gid=1001"
-              ]
-            },
-            {
-              containerPath = local.idr_task_tmp_dir
-              size          = 32 # 32 MiB
-              mountOptions = [
-                "uid=1001",
-                "gid=1001"
-              ]
-            }
-          ]
-        }
-        mountPoints            = []
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-      }
-    ]
-  )
 }

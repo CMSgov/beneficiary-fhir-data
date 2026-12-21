@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -27,6 +18,7 @@ locals {
   ssm_config               = module.terraservice.ssm_config
   env_key_alias            = module.terraservice.env_key_alias
   env_key_arn              = module.terraservice.env_key_arn
+  platform_key_arn         = module.terraservice.platform_key_arn
   iam_path                 = module.terraservice.default_iam_path
   permissions_boundary_arn = module.terraservice.default_permissions_boundary_arn
   vpc                      = module.terraservice.vpc
