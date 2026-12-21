@@ -1,7 +1,7 @@
 locals {
   events_repository_default = "bfd-platform-consume-idr-events"
   events_repository_name    = coalesce(var.consume_idr_events_repository_override, local.events_repository_default)
-  events_version            = coalesce(var.consume_idr_events_version_override, local.bfd_version)
+  events_image_tag          = coalesce(var.consume_idr_events_image_tag_override, local.bfd_version)
   events_lambda_name        = "consume-idr-events"
   events_lambda_full_name   = "${local.name_prefix}-${local.events_lambda_name}"
   events_lambda_timeout     = aws_lambda_function.run_idr.timeout * 2
@@ -9,7 +9,7 @@ locals {
 
 data "aws_ecr_image" "events" {
   repository_name = local.events_repository_name
-  image_tag       = local.events_version
+  image_tag       = local.events_image_tag
 }
 
 resource "aws_security_group" "events" {
@@ -55,8 +55,8 @@ resource "aws_lambda_function" "events" {
     "into the v3 database"
   ])
   tags = {
-    Name    = local.events_lambda_full_name,
-    version = local.events_version
+    Name      = local.events_lambda_full_name,
+    image_tag = local.events_image_tag
   }
 
   kms_key_arn = local.env_key_arn
