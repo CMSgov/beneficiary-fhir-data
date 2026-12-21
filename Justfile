@@ -571,12 +571,37 @@ copy-synthetic-data env source target:
         --source "{{ source }}" \
         --target "{{ target }}"
 
-[arg("source-directory", help="Directory containing the original synthetic CSV files")]
-[arg("target-directory", help="Directory containing the regenerated CSV files to check")]
-[doc("Diffs the original and regenerated synthetic CSV files to detect mismatches")]
+[arg("source", help="Original synthetic CSV file or directory")]
+[arg("target", help="Regenerated synthetic CSV file or directory to check (omit with --target-branch)")]
+[arg("target-branch", long="target-branch", help="Git branch to compare a single SOURCE file against, e.g. origin/master")]
+[doc("""Diffs synthetic CSV files to detect mismatches: two directories, two files,
+or one file against its version on --target-branch""")]
 [group('model')]
 [no-cd]
-diff-synthetic-files source-directory target-directory: create-db create-mock-idr (_diff-synthetic-files source-directory target-directory)
+diff-synthetic-files source target="" target-branch="": create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    src={{ quote(source) }}
+    tgt={{ quote(target) }}
+    target_branch={{ quote(target-branch) }}
+
+    [[ "$src" = /* ]] || src="$PWD/$src"
+    args=("$src")
+    if [[ -n "$tgt" ]]; then
+        [[ "$tgt" = /* ]] || tgt="$PWD/$tgt"
+        args+=("$tgt")
+    fi
+    if [[ -n "$target_branch" ]]; then
+        args+=(--target-branch "$target_branch")
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "${args[@]}"
 
 _diff-synthetic-files source-directory target-directory:
     #!/usr/bin/env bash
