@@ -8,6 +8,7 @@ import gov.cms.bfd.server.ng.beneficiary.BeneficiaryRepository;
 import gov.cms.bfd.server.ng.claim.ClaimRepository;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimItemBase;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsCode;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimState;
 import gov.cms.bfd.server.ng.claim.model.common.IcdIndicator;
 import gov.cms.bfd.server.ng.claim.model.common.ProcedureBase;
@@ -29,6 +30,7 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.slf4j.Logger;
@@ -258,7 +260,10 @@ public class EobHandler {
       ClaimItemBase claimItem, LocalDate claimThroughDate, long claimUniqueId) {
     return procedureIsSamhsa(claimItem.getProcedureOptional(), claimThroughDate, claimUniqueId)
         || hcpcsIsSamhsa(
-            claimItem.getClaimLine().getClaimLineHcpcsCode(), claimThroughDate, claimUniqueId);
+            claimItem.getClaimLine().getClaimLineHcpcsCode(), claimThroughDate, claimUniqueId)
+        || medicationNdcIsSamhsa(
+            claimItem.getClaimLine().getClaimLineNdc(), claimThroughDate, claimUniqueId)
+        || medicationNdcIsSamhsa(claimItem.getClaimLineNdc(), claimThroughDate, claimUniqueId);
   }
 
   private boolean drgIsSamhsa(ClaimBase claim, LocalDate claimDate, long claimUniqueId) {
@@ -281,6 +286,18 @@ public class EobHandler {
         List.of(SystemUrls.AMA_CPT, SystemUrls.CMS_HCPCS));
   }
 
+  // Checks NDCs.
+  private boolean medicationNdcIsSamhsa(
+      Optional<ClaimLineNdc> lineNdc, LocalDate claimDate, long claimUniqueId) {
+    if (lineNdc.isEmpty()) {
+      return false;
+    }
+    var ndc = lineNdc.get().getNdcCode().orElse("");
+    ndc = StringUtils.stripStart(SecurityLabel.normalize(ndc), "0");
+    return codeIsSamhsa(
+        ndc, claimDate, String.valueOf(claimUniqueId), "NDC", List.of(SystemUrls.NDC));
+  }
+
   // Checks ICDs.
   private boolean procedureIsSamhsa(
       Optional<? extends ProcedureBase> proc, LocalDate claimDate, long claimUniqueId) {
@@ -298,14 +315,14 @@ public class EobHandler {
 
     var procedureHasSamhsa =
         codeIsSamhsa(
-            procedureCode,
+            SecurityLabel.normalize(procedureCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Procedure",
             List.of(icdIndicator.getProcedureSystem()));
     var diagnosisHasSamhsa =
         codeIsSamhsa(
-            diagnosisCode,
+            SecurityLabel.normalize(diagnosisCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Diagnosis",

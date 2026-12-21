@@ -1,14 +1,19 @@
 package gov.cms.bfd.server.war.adapters.stu3;
 
+import gov.cms.bfd.model.codebook.data.CcwCodebookVariable;
 import gov.cms.bfd.server.war.adapters.CodeableConcept;
 import gov.cms.bfd.server.war.adapters.Coding;
 import gov.cms.bfd.server.war.adapters.DiagnosisComponent;
 import gov.cms.bfd.server.war.adapters.FhirResource;
 import gov.cms.bfd.server.war.adapters.ItemComponent;
 import gov.cms.bfd.server.war.adapters.ProcedureComponent;
+import gov.cms.bfd.server.war.commons.CCWUtils;
+import gov.cms.bfd.server.war.commons.TransformerConstants;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import org.hl7.fhir.dstu3.model.ExplanationOfBenefit;
+import org.hl7.fhir.dstu3.model.Extension;
 
 /**
  * Adapter for creating stu3 FHIR resources from an {@link
@@ -48,6 +53,18 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
   @Override
   public List<ItemComponent> getItem() {
     return eob.getItem().stream().map(ItemComponentAdapter::new).collect(Collectors.toList());
+  }
+
+  /**
+   * Gets the NDC codings associated with the explanation of benefit.
+   *
+   * @return the list of NDC codings
+   */
+  public List<Coding> getNdcCodings() {
+    return eob.getItem().stream()
+        .map(ItemComponentAdapter::new)
+        .flatMap(item -> item.getNdcCodings().stream())
+        .toList();
   }
 
   /** Adapter for creating stu3 FHIR procedure components. */
@@ -125,6 +142,53 @@ public class ExplanationOfBenefitAdapter implements FhirResource {
     @Override
     public CodeableConcept getProductOrService() {
       return new CodeableConceptAdapter(itemComponent.getService());
+    }
+
+    /**
+     * Gets the NDC codings associated with the item component.
+     *
+     * @return the list of NDC codings
+     */
+    public List<Coding> getNdcCodings() {
+      List<Coding> ndcCodings = new ArrayList<>();
+
+      org.hl7.fhir.dstu3.model.CodeableConcept service = itemComponent.getService();
+
+      if (service != null) {
+        // PDE claims contain NDC codings directly on the service.
+        service.getCoding().stream()
+            .filter(coding -> TransformerConstants.CODING_NDC.equals(coding.getSystem()))
+            .map(CodingAdapter::new)
+            .forEach(ndcCodings::add);
+
+        // Outpatient claims contain the NDC in a CCW service extension.
+        String outpatientNdcUrl =
+            CCWUtils.calculateVariableReferenceUrl(CcwCodebookVariable.REV_CNTR_IDE_NDC_UPC_NUM);
+
+        List<Extension> outpatientNdcExtensions = service.getExtensionsByUrl(outpatientNdcUrl);
+
+        // This field may contain an NDC, UPC, or IDE.
+        // Evaluate all candidate codes to avoid under-filtering SAMHSA data.
+        outpatientNdcExtensions.forEach(
+            extension -> {
+              if (extension.getValue() instanceof org.hl7.fhir.dstu3.model.Coding coding) {
+                ndcCodings.add(new CodingAdapter(coding));
+              }
+            });
+      }
+
+      // Carrier and DME claims contain item-level NDC extensions.
+      List<Extension> itemNdcExtensions =
+          itemComponent.getExtensionsByUrl(TransformerConstants.CODING_NDC);
+
+      itemNdcExtensions.forEach(
+          extension -> {
+            if (extension.getValue() instanceof org.hl7.fhir.dstu3.model.Coding coding) {
+              ndcCodings.add(new CodingAdapter(coding));
+            }
+          });
+
+      return ndcCodings;
     }
   }
 

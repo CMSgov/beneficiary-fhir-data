@@ -205,6 +205,13 @@ just patient-generator original-csvs --claims --out-dir regenerated-csvs
 just diff-synthetic-files original-csvs regenerated-csvs
 ```
 
+You can also diff two individual files, or diff one file against its version on a git branch with `--target-branch`. The branch copy is written to `/tmp/<file name>`:
+
+```sh
+just diff-synthetic-files original-csvs/SYNTHETIC_CLM.csv regenerated-csvs/SYNTHETIC_CLM.csv
+just diff-synthetic-files apps/bfd-pipeline-idr/test_samples2/SYNTHETIC_CLM.csv --target-branch origin/master
+```
+
 Note: If you are regenerating synthetic test data in `test_sample1` or `test_sample2` to insert new fields or remove old fields then the checksum of the affected CSV files would not match, which is expected
 
 ## Generating/Regenerating Synthetic Data Directly in Snowflake

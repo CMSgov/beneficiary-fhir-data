@@ -1,6 +1,7 @@
 package gov.cms.bfd.server.ng.claim.model.professional;
 
 import gov.cms.bfd.server.ng.claim.model.common.AdjudicationEmbedded;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.input.ClaimFilterOptions;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
@@ -34,5 +35,10 @@ public class ClaimLineProfessionalRegularNch extends ClaimLineProfessionalRegula
   public List<Extension> getExtensions(ClaimFilterOptions options) {
     return Stream.concat(super.getExtensions(options).stream(), extensionsNch.toFhir().stream())
         .toList();
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return nchCore.getClaimLineNdc();
   }
 }

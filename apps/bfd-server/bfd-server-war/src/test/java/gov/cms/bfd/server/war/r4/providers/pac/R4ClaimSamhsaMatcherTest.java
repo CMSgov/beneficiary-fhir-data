@@ -1,5 +1,6 @@
 package gov.cms.bfd.server.war.r4.providers.pac;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -8,12 +9,14 @@ import static org.mockito.Mockito.when;
 
 import gov.cms.bfd.model.rda.entities.RdaFissClaim;
 import gov.cms.bfd.model.rda.entities.RdaMcsClaim;
+import gov.cms.bfd.server.war.commons.TransformerConstants;
 import gov.cms.bfd.server.war.r4.providers.pac.common.ClaimWithSecurityTags;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.hl7.fhir.r4.model.Claim;
+import org.hl7.fhir.r4.model.Coding;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,6 +29,12 @@ import org.mockito.quality.Strictness;
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 public class R4ClaimSamhsaMatcherTest {
+
+  /** A non-SAMHSA NDC code. */
+  private static final String NON_SAMHSA_NDC_CODE = "99999999999";
+
+  /** A blacklisted NDC code. */
+  private static final String BLACKLISTED_NDC_CODE = "54868503400";
 
   /** The class under test. */
   private R4ClaimSamhsaMatcher samhsaMatcher;
@@ -77,5 +86,59 @@ public class R4ClaimSamhsaMatcherTest {
     boolean hasNoSamhsa = samhsaMatcher.hasNoSamhsaData(claim);
 
     assertTrue(hasNoSamhsa);
+  }
+
+  /** Tests SAMHSA filtering for MCS claims containing NDC codes. */
+  @Test
+  public void testHasNoSamhsaDataWhenMcsClaimResponseWithNdc() {
+    RdaMcsClaim mcsClaim = mock(RdaMcsClaim.class);
+
+    Set<String> tags = new HashSet<>();
+    ClaimWithSecurityTags<?> mcs = new ClaimWithSecurityTags<>(mcsClaim, tags);
+
+    Claim ndcClaim = new Claim();
+    Coding ndcCoding =
+        ndcClaim
+            .addItem()
+            .addDetail()
+            .getProductOrService()
+            .addCoding()
+            .setSystem(TransformerConstants.CODING_NDC)
+            .setCode(NON_SAMHSA_NDC_CODE);
+
+    when(mockClaim.getItem()).thenReturn(ndcClaim.getItem());
+
+    assertTrue(samhsaMatcher.hasNoSamhsaData(mcs));
+
+    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
+
+    assertFalse(samhsaMatcher.hasNoSamhsaData(mcs));
+  }
+
+  /** Tests SAMHSA filtering for FISS claims containing NDC codes. */
+  @Test
+  public void testHasNoSamhsaDataWhenFissClaimResponseWithNdc() {
+    RdaFissClaim fissClaim = mock(RdaFissClaim.class);
+
+    Set<String> tags = new HashSet<>();
+    ClaimWithSecurityTags<?> fiss = new ClaimWithSecurityTags<>(fissClaim, tags);
+
+    Claim ndcClaim = new Claim();
+    Coding ndcCoding =
+        ndcClaim
+            .addItem()
+            .addDetail()
+            .getProductOrService()
+            .addCoding()
+            .setSystem(TransformerConstants.CODING_NDC)
+            .setCode(NON_SAMHSA_NDC_CODE);
+
+    when(mockClaim.getItem()).thenReturn(ndcClaim.getItem());
+
+    assertTrue(samhsaMatcher.hasNoSamhsaData(fiss));
+
+    ndcCoding.setCode(BLACKLISTED_NDC_CODE);
+
+    assertFalse(samhsaMatcher.hasNoSamhsaData(fiss));
   }
 }
