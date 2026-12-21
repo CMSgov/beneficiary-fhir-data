@@ -17,7 +17,7 @@ uv sync
 > [!IMPORTANT]
 >
 > - Make sure you do not have Postgres running locally on your computer as this starts Postgres in a container.
-> - Prior to loading data into your local database, you _may_ need to generate data using the synthetic data generators in `apps/bfd-model-idr`. If you just loading patient data, some synthetic data already exists in `./test_samples`. Consult the `README.md` in `../bfd-model-idr` for further detail generating/regenerating.
+|> - Prior to loading data into your local database, you _may_ need to generate data using the synthetic data generators in `apps/bfd-model-idr`. If you are just loading patient data, synthetic data already exists in `./test_samples_pipeline` and `./test_samples_server`. Consult the `README.md` in `../bfd-model-idr` for further detail generating/regenerating.
 
 To load from `apps/bfd-model-idr/out`, run:
 
