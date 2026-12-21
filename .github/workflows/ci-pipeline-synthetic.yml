@@ -55,6 +55,6 @@ jobs:
           just generate-bene-sample --bene-sk 47347082 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
           just generate-coverage-sample --bene-sk 632187879 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
 
-          for f in "$OUT_DIR"/eob-*.json "$OUT_DIR"/prior-auth-*.json "$OUT_DIR"/bene-*.json "$OUT_DIR"/coverage-*.json; do
+          for f in "$OUT_DIR"/eob-inpatient-nch.json "$OUT_DIR"/eob-prior-auth.json "$OUT_DIR"/beneficiary.json "$OUT_DIR"/coverage-*.json; do
             [ -s "$f" ]
           done
