@@ -123,7 +123,7 @@ just patient-generator --patients <num_patients>
 Or, to load the v3 synthetic data (to add new fields):
 
 ```sh
-just patient-generator ../bfd-pipeline-idr/test_samples/*.csv
+just patient-generator ../bfd-pipeline-idr/test_samples_server/*.csv
 ```
 
 _**NOTE**: the `bene_id` column in `SYNTHETIC_BENE_HSTRY.csv` is to reference the `bene_id` field used in V1/V2. It's not used for sample data generation here._
@@ -139,7 +139,7 @@ The files output will be in the `out` folder:
 - `SYNTHETIC_BENE_XREF.csv`
 - `SYNTHETIC_BENE_CMBND_DUAL_MDCR.csv`
 - `SYNTHETIC_BENE_LIS.csv`
-- `SYNTHETIC_BENE_LIS_CMBND.csv`
+- `SYNTHETIC_BENE_CMBND_LIS.csv`
 - `SYNTHETIC_BENE_MAPD_ENRLMT_RX.csv`
 - `SYNTHETIC_BENE_MAPD_ENRLMT.csv`
 
