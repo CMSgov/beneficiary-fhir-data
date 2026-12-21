@@ -48,3 +48,9 @@ variable "partitions" {
   nullable    = false
   type        = list(string)
 }
+
+variable "powertools_layer_arn" {
+  description = "ARN of the Powertools Lambda layer that the trigger Lambda attaches"
+  nullable    = false
+  type        = string
+}

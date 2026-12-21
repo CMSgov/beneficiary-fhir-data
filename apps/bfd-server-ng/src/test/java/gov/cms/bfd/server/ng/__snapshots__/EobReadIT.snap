@@ -5,7 +5,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadPhase1=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "FISS",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Outpatient-Institutional" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "SharedSystem"
@@ -580,6 +580,10 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadPhase1=[
     }
   } ],
   "item": [ {
+    "extension": [ {
+      "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+      "valueString": "-T324"
+    } ],
     "sequence": 1,
     "revenue": {
       "coding": [ {
@@ -1224,7 +1228,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadPhase2=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "FISS",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Outpatient-Institutional|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Outpatient-Institutional" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "SharedSystem"
@@ -1889,6 +1893,10 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadPhase2=[
     }
   } ],
   "item": [ {
+    "extension": [ {
+      "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+      "valueString": "-T564"
+    } ],
     "sequence": 1,
     "revenue": {
       "coding": [ {
@@ -2533,7 +2541,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadProfessionalClaim=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "VMS",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Professional-NonClinician" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "SharedSystem"
@@ -2584,9 +2592,6 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadProfessionalClaim=[
   }, {
     "system": "https://bluebutton.cms.gov/identifiers/CLM-CNTL-NUM",
     "value": "28977596005798RIF"
-  }, {
-    "system": "https://bluebutton.cms.gov/identifiers/CLM-PTNT-CNTL-NUM",
-    "value": "00000000000002ABC"
   } ],
   "status": "active",
   "type": {
@@ -3202,7 +3207,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadProfessionalClaimBillingOrg=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "NCH",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Professional-NonClinician" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "NationalClaimsHistory"
@@ -4056,7 +4061,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadValidLong=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "NCH",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Inpatient-Institutional" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "NationalClaimsHistory"
@@ -5062,6 +5067,9 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadValidLong=[
         "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
         "code": "2"
       }
+    }, {
+      "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+      "valueString": "-T764"
     } ],
     "sequence": 1,
     "revenue": {
@@ -5743,7 +5751,7 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadValidString=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "NCH",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institutional|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Inpatient-Institutional" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "NationalClaimsHistory"
@@ -6749,6 +6757,9 @@ gov.cms.bfd.server.ng.EobReadIT.eobReadValidString=[
         "system": "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-REV-PMT-MTHD-CD",
         "code": "2"
       }
+    }, {
+      "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-FAC-PRVDR-OSCAR-NUM",
+      "valueString": "-T764"
     } ],
     "sequence": 1,
     "revenue": {

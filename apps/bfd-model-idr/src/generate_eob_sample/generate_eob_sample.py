@@ -3,13 +3,22 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from idr_model.claims_static import (
-    ADJUDICATED_PROFESSIONAL_CARRIER_CLAIM_TYPES,
-    ADJUDICATED_PROFESSIONAL_CLAIM_TYPES_DME,
-    INSTITUTIONAL_CLAIM_TYPES,
-    MCS_CLM_TYPE_CDS,
-    PHARMACY_CLM_TYPE_CDS,
-    VMS_CDS,
+from idr_model.claim_type_codes import (
+    ADJUDICATED_PROFESSIONAL_CARRIER_NCH_CDS,
+    ADJUDICATED_PROFESSIONAL_DME_NCH_CDS,
+    ADJUDICATED_PROFESSIONAL_NCH_CDS,
+    FISS_SS_CDS,
+    INSTITUTIONAL_CDS,
+    INSTITUTIONAL_HHA_NCH_CD,
+    INSTITUTIONAL_HOSPICE_ELECTION_CDS,
+    INSTITUTIONAL_HOSPICE_NCH_CD,
+    INSTITUTIONAL_INPATIENT_NCH_CD,
+    INSTITUTIONAL_MA_NCH_CDS,
+    INSTITUTIONAL_OUTPATIENT_NCH_CD,
+    INSTITUTIONAL_SNF_NCH_CDS,
+    MCS_SS_CDS,
+    PHARMACY_CDS,
+    VMS_SS_CDS,
 )
 
 from .clm_line import ClmLineBuilder
@@ -18,6 +27,7 @@ from .util import (
     extract_col_str,
     read_multi_line_file,
     read_single_line_file,
+    sample_name_for_claim_type,
 )
 
 CLM_COL = [
@@ -35,7 +45,8 @@ CLM_COL = [
     "CLM_ORIG_CNTL_NUM",
     "CLM_SRVC_PRVDR_GNRC_ID_NUM",
     "CLM_PD_DT",
-    "CLM_PRSBNG_PRVDR_GNRC_ID_NUMPRVDR_PRSBNG_ID_QLFYR_CD",
+    "CLM_PRSBNG_PRVDR_GNRC_ID_NUM",
+    "PRVDR_PRSBNG_ID_QLFYR_CD",
     "CLM_BENE_PMT_AMT",
     "CLM_OTHR_TP_PD_AMT",
     "PRVDR_SRVC_ID_QLFYR_CD",
@@ -68,6 +79,8 @@ CLM_COL = [
     "PRVDR_ATNDG_PRVDR_NPI_NUM",
     "PRVDR_OPRTG_PRVDR_NPI_NUM",
     "PRVDR_OTHR_PRVDR_NPI_NUM",
+    "CLM_OTHR_PRVDR_NPI_NUM",
+    "CLM_RNDRG_PRVDR_NPI_NUM",
     "CLM_BLOOD_CHRG_AMT",
     "CLM_BLOOD_NCVRD_CHRG_AMT",
     "CLM_COB_PTNT_RESP_AMT",
@@ -82,7 +95,6 @@ CLM_COL = [
     "CLM_TOT_CNTRCTL_AMT",
     "CLM_ATNDG_FED_PRVDR_SPCLTY_CD",
     "CLM_RLT_COND_SGNTR_SK",
-    "CLM_IDR_LD_DT",
     "CLM_SBMT_FRMT_CD",
     "CLM_SBMTR_CNTRCT_NUM",
     "CLM_SBMTR_CNTRCT_PBP_NUM",
@@ -176,6 +188,10 @@ INST_COL = [
     "DGNS_DRG_OUTLIER_CD",
     "CLM_MDCR_NPMT_RSN_CD",
     "CLM_FI_ACTN_CD",
+    "CLM_MDCR_IP_BENE_DDCTBL_AMT",
+    "CLM_OP_SRVC_TYPE_CD",
+    "CLM_MDCR_INSTNL_BENE_PD_AMT",
+    "CLM_INSTNL_LOW_VOL_PMT_AMT",
 ]
 
 CLM_VAL_COL = [
@@ -194,7 +210,6 @@ RX_LINE_COL = [
     "CLM_LINE_GRS_ABOVE_THRSHLD_AMT",
     "CLM_LINE_GRS_BLW_THRSHLD_AMT",
     "CLM_LINE_LIS_AMT",
-    "CLM_LINE_TROOP_TOT_AMT",
     "CLM_LINE_PLRO_AMT",
     "CLM_RPTD_MFTR_DSCNT_AMT",
     "CLM_LINE_INGRDNT_CST_AMT",
@@ -202,11 +217,8 @@ RX_LINE_COL = [
     "CLM_LINE_SLS_TAX_AMT",
     "CLM_LINE_VCCN_ADMIN_FEE_AMT",
     "CLM_PRCNG_EXCPTN_CD",
-    "CLM_CMS_CALCD_MFTR_DSCNT_AMT",
-    "CLM_LINE_GRS_CVRD_CST_TOT_AMT",
-    "CLM_LINE_REBT_PASSTHRU_POS_AMT",
-    "CLM_PHRMCY_PRICE_DSCNT_AT_POS_AMT",
-    "CLM_LINE_RPTD_GAP_DSCNT_AMTCLM_LINE_AUTHRZD_FILL_NUM",
+    "CLM_LINE_RPTD_GAP_DSCNT_AMT",
+    "CLM_LINE_AUTHRZD_FILL_NUM",
     "CLM_PHRMCY_SRVC_TYPE_CD",
     "CLM_LINE_RX_ORGN_CD",
     "CLM_BRND_GNRC_CD",
@@ -221,9 +233,27 @@ RX_LINE_COL = [
     "CLM_DSPNSNG_STUS_CD",
 ]
 
+SAMPLE_NAME_BY_CLAIM_TYPES: dict[tuple[int, ...], str] = {
+    tuple(PHARMACY_CDS): "eob-pharmacy.json",
+    # professional
+    tuple(ADJUDICATED_PROFESSIONAL_CARRIER_NCH_CDS): "eob-carrier-nch.json",
+    tuple(ADJUDICATED_PROFESSIONAL_DME_NCH_CDS): "eob-dme-nch.json",
+    tuple(MCS_SS_CDS): "eob-carrier-mcs-ss.json",
+    tuple(VMS_SS_CDS): "eob-vms-ss.json",
+    # institutional
+    tuple(INSTITUTIONAL_HHA_NCH_CD): "eob-hha-nch.json",
+    tuple(INSTITUTIONAL_SNF_NCH_CDS): "eob-snf-nch.json",
+    tuple(INSTITUTIONAL_OUTPATIENT_NCH_CD): "eob-outpatient-nch.json",
+    tuple(INSTITUTIONAL_HOSPICE_NCH_CD): "eob-hospice-nch.json",
+    tuple(INSTITUTIONAL_INPATIENT_NCH_CD): "eob-inpatient-nch.json",
+    tuple(INSTITUTIONAL_MA_NCH_CDS): "eob-ma-nch.json",
+    tuple(FISS_SS_CDS): "eob-fiss-ss.json",
+    tuple(INSTITUTIONAL_HOSPICE_ELECTION_CDS): "eob-hospice-election.json",
+}
+
 
 class Result:
-    def __init__(self, result_json: dict[str, Any], output_file: str):
+    def __init__(self, result_json: dict[str, Any], output_file: str) -> None:
         self.result_json = result_json
         self.output_file = output_file
 
@@ -232,7 +262,7 @@ class Result:
 
 
 class SampleGenerator:
-    def __init__(self, source_directory: str, output_directory: str):
+    def __init__(self, source_directory: str, output_directory: str) -> None:
         self.source_directory = source_directory
         self.output_directory = output_directory
 
@@ -252,48 +282,30 @@ class SampleGenerator:
             sys.exit(1)
 
         claim_type = int(claim_type_raw)
-
-        if claim_type in PHARMACY_CLM_TYPE_CDS:
-            result = self.create_base(
-                clm_uniq_id=clm_uniq_id,
-                clm_type_cd=claim_type,
-                claim_row=claim_row,
-                destination_file_name="EOB-Pharmacy-Sample.json",
-            )
+        result = self.create_base(
+            clm_uniq_id=clm_uniq_id,
+            clm_type_cd=claim_type,
+            claim_row=claim_row,
+            destination_file_name=sample_name_for_claim_type(
+                SAMPLE_NAME_BY_CLAIM_TYPES, claim_type
+            ),
+        )
+        # type specific line joins
+        if claim_type in PHARMACY_CDS:
             self.add_rx_line(claim_row=claim_row, result=result)
             result.result_json["resourceType"] = "ExplanationOfBenefit-Pharmacy"
-        elif claim_type in ADJUDICATED_PROFESSIONAL_CARRIER_CLAIM_TYPES:
-            result = self.create_base(
-                clm_uniq_id=clm_uniq_id,
-                clm_type_cd=claim_type,
-                claim_row=claim_row,
-                destination_file_name="EOB-Carrier-Sample.json",
-            )
-        elif claim_type in ADJUDICATED_PROFESSIONAL_CLAIM_TYPES_DME:
-            result = self.create_base(
-                clm_uniq_id=clm_uniq_id,
-                clm_type_cd=claim_type,
-                claim_row=claim_row,
-                destination_file_name="EOB-DME-Sample.json",
-            )
-        elif claim_type in MCS_CLM_TYPE_CDS:
-            result = self.create_base(
-                clm_uniq_id=clm_uniq_id,
-                clm_type_cd=claim_type,
-                claim_row=claim_row,
-                destination_file_name="EOB-Carrier-MCS-Sample.json",
-            )
+        elif claim_type in MCS_SS_CDS:
             self.add_mcs_lines(claim_row=claim_row, result=result)
             self.add_fiss_lines(claim_row=claim_row, result=result)
-        # this a default fallback for institutional claim types at the moment
-        # as this work continues we may add more specific handling
-        # for different institutional claim types
-        # also fall back for known claim types that we do not have a special sample for
-        elif claim_type in INSTITUTIONAL_CLAIM_TYPES or claim_type in VMS_CDS:
-            result = self.create_base(clm_uniq_id, claim_type, claim_row, "EOB-Base-Sample.json")
-            self.add_instl(claim_row=claim_row, result=result)
+        elif claim_type in ADJUDICATED_PROFESSIONAL_NCH_CDS:
+            print("found Carrier or Carrier DME -- no special joins")
+        # INST and fall back for known claim types that we do not have a special sample for
+        elif claim_type in [*INSTITUTIONAL_CDS, *VMS_SS_CDS]:
+            self.add_instnl(claim_row=claim_row, result=result)
             self.add_proc_lines(claim_row=claim_row, result=result)
             self.add_clm_values(claim_row=claim_row, result=result)
+            if claim_type in FISS_SS_CDS:
+                self.add_fiss_lines(claim_row=claim_row, result=result)
         else:
             print("Unknown Type")
             sys.exit(1)
@@ -328,9 +340,14 @@ class SampleGenerator:
         lctn_hist = self.read_lctn_hist(clm_row=claim_row)
         dcmtn = self.read_dcmtn(clm_row=claim_row)
         sig_line = self.read_sig_line(str(claim_row.get("CLM_DT_SGNTR_SK", "")).strip())
-        provider_npi = str(claim_row.get("PRVDR_PRSCRBNG_PRVDR_NPI_NUM", "")).strip()
+        # Resolve the prescribing provider's last name using the retained
+        # generic provider identifier instead of the removed NPI field.
+        provider_id = str(claim_row.get("CLM_PRSBNG_PRVDR_GNRC_ID_NUM", "")).strip()
+        provider_qualifier = str(claim_row.get("PRVDR_PRSBNG_ID_QLFYR_CD", "")).strip()
 
-        prov_row = self.read_provider(provider_npi)
+        prov_row = (
+            self.read_provider(provider_id) if provider_qualifier == "01" and provider_id else {}
+        )
         clm_sbmtr_cntrct_num = str(claim_row.get("CLM_SBMTR_CNTRCT_NUM", "")).strip()
         clm_sbmtr_cntrct_pbp_num = str(claim_row.get("CLM_SBMTR_CNTRCT_PBP_NUM", "")).strip()
 
@@ -343,7 +360,6 @@ class SampleGenerator:
             "CLM_TYPE_CD": clm_type_cd,
             **{col: extract_col_str(claim_row, col) for col in CLM_COL},
             **{col: extract_col_str(prov_row, col) for col in PROV_COL},
-            "PRVDR_PRSCRBNG_PRVDR_NPI_NUM": provider_npi,
             **{col: extract_col_str(ctr_pbp_row, col) for col in CTN_PBP_COL},
             "diagnoses": diagnoses_lines,
             "supportingInfoComponents": [],
@@ -376,7 +392,7 @@ class SampleGenerator:
             }
         )
 
-    def add_instl(self, claim_row: dict[str, str], result: Result) -> None:
+    def add_instnl(self, claim_row: dict[str, str], result: Result) -> None:
         instnl = self.read_instnl(clm_row=claim_row)
         result.result_json["institutionalComponents"] = {
             col: extract_col_str(instnl, col) for col in INST_COL

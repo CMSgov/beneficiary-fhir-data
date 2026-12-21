@@ -1,16 +1,15 @@
 package gov.cms.bfd.server.ng.claim.model.institutional;
 
-import gov.cms.bfd.server.ng.ClaimFilterOptions;
-import gov.cms.bfd.server.ng.claim.model.common.BlueButtonSupportingInfoCategory;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineBase;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsCode;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsModifierCode;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdcQuantity;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineRevenueCenterCode;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineServiceUnitQuantity;
 import gov.cms.bfd.server.ng.claim.model.common.RenderingCareTeamLine;
-import gov.cms.bfd.server.ng.claim.model.common.SupportingInfoFactory;
 import gov.cms.bfd.server.ng.converter.NonZeroIntConverter;
+import gov.cms.bfd.server.ng.input.ClaimFilterOptions;
 import gov.cms.bfd.server.ng.util.DateUtil;
 import gov.cms.bfd.server.ng.util.FhirUtil;
 import jakarta.persistence.Column;
@@ -18,15 +17,12 @@ import jakarta.persistence.Convert;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.MappedSuperclass;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 import lombok.Getter;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.DateType;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.hl7.fhir.r4.model.Period;
-import org.hl7.fhir.r4.model.StringType;
 
 /** Institutional claim line table. */
 @Getter
@@ -40,8 +36,6 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
   @Column(name = "clm_line_rev_ctr_cd")
   private Optional<ClaimLineRevenueCenterCode> revenueCenterCode;
 
-  private Optional<String> trackingNumber;
-
   @Column(name = "clm_line_from_dt")
   private Optional<LocalDate> fromDate;
 
@@ -53,7 +47,7 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
 
   @Embedded private HippsCode hippsCode;
   @Embedded private ClaimLineHcpcsCode hcpcsCode;
-  @Embedded private ClaimLineNdcQuantity ndc;
+  @Embedded private ClaimLineNdcQuantity ndcQuantity;
   @Embedded private ClaimLineServiceUnitQuantity serviceUnitQuantity;
   @Embedded private ClaimLineHcpcsModifierCode hcpcsModifierCode;
   @Embedded private RenderingCareTeamLine claimLineRenderingProvider;
@@ -75,21 +69,6 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
   // endregion
 
   @Override
-  public List<ExplanationOfBenefit.SupportingInformationComponent> toFhirSupportingInfo(
-      SupportingInfoFactory supportingInfoFactory) {
-    return Stream.of(
-            trackingNumber.map(
-                number ->
-                    supportingInfoFactory
-                        .createSupportingInfo()
-                        .setCategory(
-                            BlueButtonSupportingInfoCategory.CLM_LINE_PMD_UNIQ_TRKNG_NUM.toFhir())
-                        .setValue(new StringType(number))))
-        .flatMap(Optional::stream)
-        .toList();
-  }
-
-  @Override
   public Optional<RenderingCareTeamLine> getClaimLineRenderingProvider() {
     return Optional.of(claimLineRenderingProvider);
   }
@@ -108,7 +87,7 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
     getHippsCode().toFhir().ifPresent(productOrService::addCoding);
 
     line.setProductOrService(FhirUtil.checkDataAbsent(productOrService));
-    ndc.toFhirDetail().ifPresent(line::addDetail);
+    ndcQuantity.toFhirDetail().ifPresent(line::addDetail);
     line.setQuantity(serviceUnitQuantity.toFhir());
 
     addRevenue(line);
@@ -134,7 +113,17 @@ public abstract class ClaimLineInstitutionalBase implements ClaimLineBase {
   }
 
   @Override
+  public Optional<String> getClaimLineDiagnosisCode() {
+    return Optional.empty();
+  }
+
+  @Override
   public Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode() {
     return Optional.of(getHcpcsCode());
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return Optional.of(getNdcQuantity().getClaimLineNdc());
   }
 }

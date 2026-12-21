@@ -2,12 +2,15 @@ package gov.cms.bfd.server.ng.claim.model.rx;
 
 import gov.cms.bfd.server.ng.claim.model.common.ClaimItemBase;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimItemId;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineRxNumber;
+import gov.cms.bfd.server.ng.claim.model.common.ProcedureBase;
 import gov.cms.bfd.server.ng.claim.model.common.SupportingInfoFactory;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import lombok.Getter;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 
@@ -30,8 +33,8 @@ public class ClaimItemRxCms implements ClaimItemBase {
    *
    * @return total drug cost from contained adjudication charge
    */
-  public BigDecimal getTotalDrugCost() {
-    return claimLine.getAdjudicationCharge().getTotalDrugCost();
+  public Optional<BigDecimal> getTotalDrugCost() {
+    return claimLine.getAdjudicationCharge().getTotalRxCostAmount();
   }
 
   /**
@@ -43,6 +46,16 @@ public class ClaimItemRxCms implements ClaimItemBase {
   public List<ExplanationOfBenefit.SupportingInformationComponent> claimRxSupportingInfoToFhir(
       SupportingInfoFactory factory) {
     return claimLine.toFhirSupportingInfo(factory);
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return getClaimLine().getClaimLineNdc();
+  }
+
+  @Override
+  public Optional<ProcedureBase> getProcedureOptional() {
+    return Optional.empty();
   }
 
   // endregion

@@ -1,0 +1,6 @@
+*
+!uv.lock
+!pyproject.toml
+!.python-version
+!apps/bfd-model-idr/pyproject.toml
+!apps/bfd-model-idr/setup_matchbox.py

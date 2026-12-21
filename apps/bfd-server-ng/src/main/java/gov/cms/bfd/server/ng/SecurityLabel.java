@@ -1,7 +1,5 @@
 package gov.cms.bfd.server.ng;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
 import java.io.InputStream;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -11,6 +9,8 @@ import java.util.Map;
 import java.util.Objects;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 
 /** A security label created by deserializing the security labels YAML file. */
 @NoArgsConstructor
@@ -117,6 +117,6 @@ public class SecurityLabel {
    * @return boolean
    */
   public static String normalize(String code) {
-    return code.trim().replace(".", "").toLowerCase();
+    return code.trim().replace(".", "").replace("-", "").toLowerCase();
   }
 }

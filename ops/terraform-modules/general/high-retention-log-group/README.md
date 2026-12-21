@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # `high-retention-log-group` General Module
 
 This Terraform Module defines a log group that requires a minimum retention of 7 years.
@@ -5,9 +7,10 @@ This Terraform Module defines a log group that requires a minimum retention of 7
 This module exports the full properties of the created `log_group` resource for any log group.
 
 <!-- BEGIN_TF_DOCS -->
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Requirements
@@ -15,11 +18,23 @@ This module exports the full properties of the created `log_group` resource for 
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.12.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~>6 |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
+     See https://terraform-docs.io/user-guide/configuration/ for more information.
+-->
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
+
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
+     Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Inputs
@@ -32,18 +47,20 @@ This module exports the full properties of the created `log_group` resource for 
 | <a name="input_skip_destroy"></a> [skip\_destroy](#input\_skip\_destroy) | Set true to skip destroying the log group. | `bool` | `true` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the CloudWatch log group. | `map(string)` | `{}` | no |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Modules
 
 No modules.
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Resources
@@ -52,9 +69,10 @@ No modules.
 | ---- | ---- |
 | [aws_cloudwatch_log_group.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 
-<!--WARNING: GENERATED CONTENT with terraform-docs, e.g.
-     'terraform-docs --config "$(git rev-parse --show-toplevel)/.terraform-docs.yml" .'
+<!--WARNING: GENERATED CONTENT with terraform-docs.
+     Regenerate with 'just tofu-docs'.
      Manually updating sections between TF_DOCS tags may be overwritten.
+     Look at the repository root .terraform-docs.yml for configuration.
      See https://terraform-docs.io/user-guide/configuration/ for more information.
 -->
 ## Outputs

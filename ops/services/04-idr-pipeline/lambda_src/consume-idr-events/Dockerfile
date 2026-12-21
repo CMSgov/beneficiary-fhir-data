@@ -1,6 +1,6 @@
-FROM ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b AS uv
+FROM ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85 AS uv
 
-FROM public.ecr.aws/lambda/python:3.14.2026.03.31.12-arm64@sha256:55f1f89e93c4ef72412896b6a3a99fa70fcffd68a4a3f5324992f10552d9b625 AS lambda
+FROM public.ecr.aws/lambda/python:3.15.2026.11.13.18-arm64@sha256:b6f57a390b8448f0dc235de68ad86d12a0b54f92c379250e11232f517fe3acf5 AS lambda
 
 # First, bundle the dependencies into the task root.
 FROM lambda AS builder
@@ -12,18 +12,20 @@ ENV UV_NO_INSTALLER_METADATA=1
 ENV UV_LINK_MODE=copy
 # Bundle the dependencies into the Lambda task root via `uv pip install --target`.
 #
-# Omit any local packages (`--no-emit-workspace`) and development dependencies (`--no-dev`).
-# This ensures that the Docker layer cache is only invalidated when the `pyproject.toml` or `uv.lock`
-# files change, but remains robust to changes in the application code.
-COPY pyproject.toml uv.lock ./
+# Scope the export to this workspace member with --project. Skip development dependencies
+# with --no-dev. This layer changes only when the workspace `uv.lock` or this member's
+# `pyproject.toml` changes.
+COPY pyproject.toml uv.lock .python-version ./
+COPY ops/services/04-idr-pipeline/lambda_src/consume-idr-events/pyproject.toml ops/services/04-idr-pipeline/lambda_src/consume-idr-events/pyproject.toml
 RUN --mount=from=uv,source=/uv,target=/bin/uv \
   --mount=type=cache,target=/root/.cache/uv \
-  uv export --frozen --no-emit-workspace --no-dev --no-editable -o requirements.txt && \
+  uv export --frozen --no-dev --no-editable \
+    --project ops/services/04-idr-pipeline/lambda_src/consume-idr-events -o requirements.txt && \
   uv pip install -r requirements.txt --target "${LAMBDA_TASK_ROOT}"
 
 FROM lambda
 # Copy the runtime dependencies from the builder stage.
 COPY --from=builder ${LAMBDA_TASK_ROOT} ${LAMBDA_TASK_ROOT}
 # Copy the application code.
-COPY app ${LAMBDA_TASK_ROOT}/app
+COPY ops/services/04-idr-pipeline/lambda_src/consume-idr-events/app ${LAMBDA_TASK_ROOT}/app
 CMD [ "app.main.handler" ]

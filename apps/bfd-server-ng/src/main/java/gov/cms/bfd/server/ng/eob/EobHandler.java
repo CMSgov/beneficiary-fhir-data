@@ -3,23 +3,23 @@ package gov.cms.bfd.server.ng.eob;
 import static gov.cms.bfd.server.ng.util.MetricRecorder.SAMHSA_FILTER_MODE;
 
 import ca.uhn.fhir.rest.api.server.RequestDetails;
-import gov.cms.bfd.server.ng.ClaimFilterOptions;
-import gov.cms.bfd.server.ng.ClaimSecurityStatus;
-import gov.cms.bfd.server.ng.SamhsaFilterMode;
 import gov.cms.bfd.server.ng.SecurityLabel;
 import gov.cms.bfd.server.ng.beneficiary.BeneficiaryRepository;
 import gov.cms.bfd.server.ng.claim.ClaimRepository;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimItemBase;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsCode;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.ClaimState;
 import gov.cms.bfd.server.ng.claim.model.common.IcdIndicator;
 import gov.cms.bfd.server.ng.claim.model.common.ProcedureBase;
 import gov.cms.bfd.server.ng.claim.model.common.entities.ClaimBase;
 import gov.cms.bfd.server.ng.claim.model.priorauth.PriorAuthorizationItem;
 import gov.cms.bfd.server.ng.claim.model.priorauth.entities.PriorAuthorization;
+import gov.cms.bfd.server.ng.input.ClaimFilterOptions;
 import gov.cms.bfd.server.ng.input.ClaimIdSearchCriteria;
 import gov.cms.bfd.server.ng.input.ClaimSearchCriteria;
-import gov.cms.bfd.server.ng.input.DateTimeRange;
+import gov.cms.bfd.server.ng.input.ClaimSecurityStatus;
+import gov.cms.bfd.server.ng.input.SamhsaFilterMode;
 import gov.cms.bfd.server.ng.loadprogress.LoadProgressRepository;
 import gov.cms.bfd.server.ng.util.FhirUtil;
 import gov.cms.bfd.server.ng.util.IdrConstants;
@@ -30,6 +30,7 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.slf4j.Logger;
@@ -64,15 +65,7 @@ public class EobHandler {
    * @return an Optional containing the ExplanationOfBenefit if found
    */
   public Optional<ExplanationOfBenefit> find(final Long fhirId, ClaimFilterOptions options) {
-    var eobs =
-        searchByIdsInner(
-            new ClaimIdSearchCriteria(
-                List.of(fhirId),
-                new DateTimeRange(),
-                new DateTimeRange(),
-                Collections.emptyList(),
-                Collections.emptyList()),
-            options);
+    var eobs = searchByIdsInner(new ClaimIdSearchCriteria(List.of(fhirId)), options);
     return eobs.stream().findFirst();
   }
 
@@ -95,22 +88,8 @@ public class EobHandler {
     if (beneSimple.isEmpty() || (beneSimple.get().getXrefSk() != beneSk)) {
       return new Bundle();
     }
-    var beneficiary = beneSimple.get();
 
-    var repositoryCriteria =
-        new ClaimSearchCriteria(
-            beneficiary.getXrefSk(),
-            beneficiary.getMbi(),
-            criteria.claimThroughDate(),
-            criteria.lastUpdated(),
-            criteria.limit(),
-            criteria.offset(),
-            criteria.tagCriteria(),
-            criteria.claimTypeCodes(),
-            criteria.outcomes(),
-            criteria.sources());
-
-    var claimAndAuthResult = claimRepository.findByBeneXrefSk(repositoryCriteria);
+    var claimAndAuthResult = claimRepository.findByBeneXrefSk(criteria, beneSimple.get().getMbi());
     var claims = claimAndAuthResult.claims();
     var priorAuths = claimAndAuthResult.priorAuths();
     var samhsaFilterMode = options.getSamhsaFilterMode();
@@ -127,15 +106,15 @@ public class EobHandler {
                       .map(priorAuth -> transformPriorAuthorizationToFhir(priorAuth, options));
               var combinedResources =
                   Stream.concat(filteredClaims, filteredPriorAuths)
-                      .skip(repositoryCriteria.resolveOffset())
-                      .limit(repositoryCriteria.resolveLimitWithExtra(1));
+                      .skip(criteria.resolveOffset())
+                      .limit(criteria.resolveLimitWithExtra(1));
               return FhirUtil.bundleOrDefault(
                   combinedResources,
                   loadProgressRepository::lastUpdated,
                   requestDetails,
                   // we want the raw limit
-                  Optional.of(repositoryCriteria.resolveLimit()),
-                  Optional.of(repositoryCriteria.resolveOffset()));
+                  Optional.of(criteria.resolveLimit()),
+                  Optional.of(criteria.resolveOffset()));
             },
             _ -> Tags.of(SAMHSA_FILTER_MODE, samhsaFilterMode.name()));
     metricRecorder.recordDistribution(
@@ -281,7 +260,10 @@ public class EobHandler {
       ClaimItemBase claimItem, LocalDate claimThroughDate, long claimUniqueId) {
     return procedureIsSamhsa(claimItem.getProcedureOptional(), claimThroughDate, claimUniqueId)
         || hcpcsIsSamhsa(
-            claimItem.getClaimLine().getClaimLineHcpcsCode(), claimThroughDate, claimUniqueId);
+            claimItem.getClaimLine().getClaimLineHcpcsCode(), claimThroughDate, claimUniqueId)
+        || medicationNdcIsSamhsa(
+            claimItem.getClaimLine().getClaimLineNdc(), claimThroughDate, claimUniqueId)
+        || medicationNdcIsSamhsa(claimItem.getClaimLineNdc(), claimThroughDate, claimUniqueId);
   }
 
   private boolean drgIsSamhsa(ClaimBase claim, LocalDate claimDate, long claimUniqueId) {
@@ -304,6 +286,18 @@ public class EobHandler {
         List.of(SystemUrls.AMA_CPT, SystemUrls.CMS_HCPCS));
   }
 
+  // Checks NDCs.
+  private boolean medicationNdcIsSamhsa(
+      Optional<ClaimLineNdc> lineNdc, LocalDate claimDate, long claimUniqueId) {
+    if (lineNdc.isEmpty()) {
+      return false;
+    }
+    var ndc = lineNdc.get().getNdcCode().orElse("");
+    ndc = StringUtils.stripStart(SecurityLabel.normalize(ndc), "0");
+    return codeIsSamhsa(
+        ndc, claimDate, String.valueOf(claimUniqueId), "NDC", List.of(SystemUrls.NDC));
+  }
+
   // Checks ICDs.
   private boolean procedureIsSamhsa(
       Optional<? extends ProcedureBase> proc, LocalDate claimDate, long claimUniqueId) {
@@ -321,14 +315,14 @@ public class EobHandler {
 
     var procedureHasSamhsa =
         codeIsSamhsa(
-            procedureCode,
+            SecurityLabel.normalize(procedureCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Procedure",
             List.of(icdIndicator.getProcedureSystem()));
     var diagnosisHasSamhsa =
         codeIsSamhsa(
-            diagnosisCode,
+            SecurityLabel.normalize(diagnosisCode),
             claimDate,
             String.valueOf(claimUniqueId),
             "Diagnosis",

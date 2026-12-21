@@ -15,12 +15,11 @@ import pytest
 from loguru import logger
 from psycopg import Connection, sql
 from psycopg.rows import DictRow, TupleRow, dict_row
-from testcontainers.core.config import testcontainers_config  # type: ignore
-
-# https://github.com/testcontainers/testcontainers-python/issues/305
-from testcontainers.postgres import PostgresContainer  # type: ignore
+from testcontainers.community.postgres import PostgresContainer
+from testcontainers.core.config import testcontainers_config
 
 from idr_pipeline import Executor, run
+from idr_pipeline.constants import DEFAULT_JOB_ID
 from idr_pipeline.extractor import PostgresExecutor
 from idr_pipeline.load_events import IdrJobLoadEvent, IdrJobType
 from idr_pipeline.load_partition import LoadType
@@ -70,9 +69,17 @@ def _get_executor() -> Executor:
     return MultiprocessingExecutor(SETTINGS.max_tasks)
 
 
-def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+def _do_run(
+    load_type: LoadType, conn: Connection[DictRow] | None, job_id: int = DEFAULT_JOB_ID
+) -> None:
+    if conn and load_type == LoadType.INITIAL:
+        conn.execute(t"delete from idr.load_progress where job_id={job_id}")
+        conn.commit()
+    run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor(), job_id)
 
+
+def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
+    _do_run(load_type, conn)
     cur = conn.execute("select * from idr.beneficiary order by bene_sk")
     assert cur.rowcount == 29
     rows = cur.fetchmany(2)
@@ -245,7 +252,7 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
     )
     conn.commit()
 
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+    _do_run(load_type, conn)
 
     cur = conn.execute("select * from idr.beneficiary order by bene_sk")
     rows = cur.fetchmany(2)
@@ -373,6 +380,42 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
     rows = cur.fetchmany(1)
     assert rows[0]["clm_uniq_id"] == -8797257401798
 
+    cur = conn.execute("select * from idr.claim_rx where clm_uniq_id = -8797257401798")
+    assert cur.rowcount == 1
+    claim_rx_row = cur.fetchone()
+    assert claim_rx_row is not None
+
+    cur = conn.execute(
+        """
+        select
+            claim_line_rx.clm_line_vccn_admin_fee_amt,
+            claim_line_rx.clm_line_sls_tax_amt,
+            claim_line_rx.clm_line_ingrdnt_cst_amt,
+            claim_line_rx.clm_line_srvc_cst_amt
+        from cms_vdm_view_mdcr_prd.v2_mdcr_clm claim
+        join cms_vdm_view_mdcr_prd.v2_mdcr_clm_line_rx claim_line_rx
+            on claim.geo_bene_sk = claim_line_rx.geo_bene_sk
+            and claim.clm_dt_sgntr_sk = claim_line_rx.clm_dt_sgntr_sk
+            and claim.clm_type_cd = claim_line_rx.clm_type_cd
+            and claim.clm_num_sk = claim_line_rx.clm_num_sk
+        where claim.clm_uniq_id = -8797257401798
+        """
+    )
+    assert cur.rowcount == 1
+    claim_line_rx_row = cur.fetchone()
+    assert claim_line_rx_row is not None
+
+    expected_tot_rx_cst_amt = sum(
+        claim_line_rx_row[field]
+        for field in (
+            "clm_line_vccn_admin_fee_amt",
+            "clm_line_sls_tax_amt",
+            "clm_line_ingrdnt_cst_amt",
+            "clm_line_srvc_cst_amt",
+        )
+    )
+    assert claim_rx_row["bfd_tot_rx_cst_amt"] == expected_tot_rx_cst_amt
+
     cur = conn.execute("select * from idr.claim_item_institutional_nch order by clm_uniq_id")
     if load_type == LoadType.INITIAL:
         assert cur.rowcount == 996
@@ -380,6 +423,14 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
         assert cur.rowcount == 995
     rows = cur.fetchmany(1)
     assert rows[0]["clm_uniq_id"] == -9879437343384
+
+    cur = conn.execute(
+        """select * from idr.claim_item_institutional_nch
+           where clm_uniq_id = -9879437343384 and clm_line_num = 1"""
+    )
+
+    rows = cur.fetchmany(1)
+    assert rows[0]["clm_fac_prvdr_oscar_num"] == "-001503"
 
     # Items for stale non-Part-D claims are pruned on incremental loads
     cur = conn.execute(
@@ -450,7 +501,7 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
     else:
         make_it_stale_ts = datetime.now(UTC) + timedelta(days=60)
         _advance_time(make_it_stale_ts)
-        run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INCREMENTAL, _get_executor())
+        _do_run(LoadType.INCREMENTAL, conn)
         cur = conn.execute("select * from idr.claim_institutional_ss order by clm_uniq_id")
         assert cur.rowcount == 9
         rows = cur.fetchmany(1)
@@ -606,7 +657,7 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
         # Simulate running the pipeline in the middle of an "ongoing load" (NCH + SS claims being
         # added)
         _advance_time(ss_clm_ts)
-        run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+        _do_run(load_type, conn)
 
         # Check to make sure the NCH claim was not loaded as no corresponding event should exist
         # in source_load_events nor has it been 24 hours since the last load of NCH data
@@ -644,7 +695,7 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
         # Run the Pipeline with the NCH event having been inserted indicating that there is NCH
         # data to load
         _advance_time(nch_load_job.event_time)
-        run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+        _do_run(load_type, conn)
 
         # Check for the NCH claim in the v3 idr schema
         cur = conn.execute(
@@ -705,7 +756,7 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
 
         # Run one last time now that the FISS "job" has completed and the SS claim can be loaded
         _advance_time(ss_load_job.event_time)
-        run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+        _do_run(load_type, conn)
 
         # Check for the SS claim in the v3 idr schema
         cur = conn.execute(
@@ -770,7 +821,7 @@ def _do_test_prior_auth_update_and_delete(conn: Connection[DictRow], load_type: 
     conn.commit()
 
     _advance_time(datetime.now() + timedelta(days=1))
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, load_type, _get_executor())
+    _do_run(load_type, conn)
 
     # verify that updated rows by upstream were updated
     cur = conn.execute(
@@ -806,7 +857,7 @@ def _advance_time(timestamp: datetime) -> None:
 
 
 def _do_legacy_npi_type_update(conn: Connection[DictRow]) -> None:
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INITIAL, _get_executor())
+    _do_run(LoadType.INITIAL, conn)
 
     cur = conn.execute("select max(last_ts) as max_ts from idr.load_progress")
     row = cur.fetchone()
@@ -817,32 +868,28 @@ def _do_legacy_npi_type_update(conn: Connection[DictRow]) -> None:
     conn.execute("truncate table idr.load_progress")
     conn.commit()
 
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INITIAL, _get_executor())
+    _do_run(LoadType.INITIAL, conn)
 
     old_update_ts = datetime.fromisoformat("2023-04-02").replace(tzinfo=UTC)
 
     cur = conn.execute("select * from idr.claim_rx where clm_uniq_id = -1784862973911")
     row = cur.fetchone()
     assert row is not None
-    assert row["prvdr_prscrbng_prvdr_npi_num"] == "1789655200"
     assert row["prvdr_prsbng_id_qlfyr_cd"] == "01"
     assert row["bfd_prvdr_prscrbng_npi_type"] == 1
     assert row["bfd_updated_ts"] == old_update_ts
-    assert row["bfd_claim_updated_ts"] == old_update_ts
 
-    cur = conn.execute("select max(bfd_claim_updated_ts) as max_claim_updated_ts from idr.claim_rx")
+    cur = conn.execute("select max(bfd_updated_ts) as max_updated_ts from idr.claim_rx")
     row = cur.fetchone()
     assert row is not None
-    assert row["max_claim_updated_ts"] >= latest_time
+    assert row["max_updated_ts"] >= latest_time
 
     cur = conn.execute("select * from idr.claim_rx where clm_uniq_id = -6260496095505")
     row = cur.fetchone()
     assert row is not None
-    assert row["prvdr_prscrbng_prvdr_npi_num"] == "1820038259"
     assert row["prvdr_prsbng_id_qlfyr_cd"] == "01"
     assert row["bfd_prvdr_prscrbng_npi_type"] is None
     assert row["bfd_updated_ts"] == latest_time
-    assert row["bfd_claim_updated_ts"] == latest_time
 
     cur = conn.execute("select * from idr.claim_institutional_ss where clm_uniq_id = 580550863030")
     row = cur.fetchone()
@@ -879,18 +926,6 @@ def _do_legacy_npi_type_update(conn: Connection[DictRow]) -> None:
     assert row["clm_rndrg_fed_prvdr_spclty_cd"] == ""
     assert row["bfd_prvdr_rndrng_npi_type"] is None
     assert row["bfd_updated_ts"] == old_update_ts
-    # bfd_claim_updated_ts updated in claim -8309297293881 header still since a different
-    # npi_type (prvdr_rndrg_prvdr_npi_num) was actually updated. See above.
-
-    cur = conn.execute(
-        "select * from idr.claim_professional_nch where clm_uniq_id = -8309297293881"
-    )
-    row = cur.fetchone()
-    assert row is not None
-    assert row["prvdr_srvc_prvdr_npi_num"] == "1819676937"
-    assert row["bfd_prvdr_srvc_npi_type"] == 2
-    assert row["bfd_updated_ts"] == latest_time
-    assert row["bfd_claim_updated_ts"] == latest_time
 
 
 def _reset_db(
@@ -1033,11 +1068,11 @@ def test_legacy_npi_type_pipeline_update(postgres_db: tuple[PostgresContainer, s
 
 
 def run_1() -> None:
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INCREMENTAL, _get_executor())
+    _do_run(LoadType.INCREMENTAL, None)
 
 
 def run_2() -> None:
-    run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INITIAL, _get_executor(), 2)
+    _do_run(LoadType.INITIAL, None, 2)
 
 
 def test_concurrent_pipeline_load(postgres_db: tuple[PostgresContainer, str]) -> None:
@@ -1047,7 +1082,7 @@ def test_concurrent_pipeline_load(postgres_db: tuple[PostgresContainer, str]) ->
         sample_dir = Path(__file__).parent.parent.joinpath("./test_samples1")
         _reset_db(conn, sample_dir, postgres)
         _setup_db_config(conn.info)
-        run(Source.POSTGRES, LoadMode.SYNTHETIC, LoadType.INITIAL, _get_executor())
+        _do_run(LoadType.INITIAL, cast(Connection[DictRow], conn))
         with ThreadPoolExecutor(max_workers=2) as executor:
             futures = [
                 executor.submit(run_1),

@@ -26,3 +26,8 @@ data "aws_ram_resource_share" "pace_ca" {
 data "aws_acmpca_certificate_authority" "pace" {
   arn = one(data.aws_ram_resource_share.pace_ca.resource_arns)
 }
+
+data "aws_lambda_layer_version" "powertools" {
+  layer_name              = "bfd-platform-powertools315"
+  compatible_architecture = "arm64"
+}

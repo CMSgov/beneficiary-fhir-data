@@ -1,12 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "6.52.0" # TODO: Replace with "~> 6" when ECS is fixed
-    }
-  }
-}
-
 module "terraservice" {
   source = "../../terraform-modules/bfd/bfd-terraservice"
 
@@ -83,7 +74,7 @@ resource "aws_ecs_cluster_capacity_providers" "this" {
   default_capacity_provider_strategy {
     base              = 1
     weight            = 100
-    capacity_provider = "FARGATE_SPOT"
+    capacity_provider = "FARGATE"
   }
 }
 

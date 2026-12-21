@@ -297,7 +297,7 @@ def normalize_address(address_str: str) -> str:
                 fmt_string = _format_from_dict(parsed_tokens, is_military=is_military)
             if not fmt_string.strip() and line.strip():
                 # Dictionary returned empty for a non-empty line, fallback to raw sequential
-                raw_parsed_fallback: list[tuple[str, str]] = usaddress.parse(line)
+                raw_parsed_fallback = usaddress.parse(line)
                 fmt_string = _format_from_raw(raw_parsed_fallback)
             formatted_lines.append(fmt_string)
         except Exception as e:
@@ -718,7 +718,7 @@ def _apply_pr_exceptions(text: str) -> str:
 
     # Deduplicate Urbanization lines (keep longest to avoid listed duplicates)
     if len(urb_lines) > 1:
-        urb_lines = [sorted(urb_lines, key=len)[-1]]
+        urb_lines = [max(reversed(urb_lines), key=len)]
 
     # Reorder Station lines to be ABOVE delivery lines
     if len(postal_lines) > 1:

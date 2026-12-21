@@ -10,7 +10,7 @@ resources = [
         "name": "Beneficiary",
         "type": "Beneficiary",
         "map": "maps/patient.map",
-        "sample": "sample-data/Beneficiary-Sample.json",
+        "sample": "sample-data/beneficiary.json",
         "output": "out/Patient.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Patient",
     },
@@ -18,7 +18,7 @@ resources = [
         "name": "Coverage - Part A",
         "type": "Coverage",
         "map": "maps/Coverage-Base.map",
-        "sample": "sample-data/Coverage-FFS-Sample.json",
+        "sample": "sample-data/coverage-ffs-part-A.json",
         "output": "out/Coverage-FFS.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Coverage-Base",
     },
@@ -26,7 +26,7 @@ resources = [
         "name": "Coverage - Part B",
         "type": "Coverage",
         "map": "maps/Coverage-Base.map",
-        "sample": "sample-data/Coverage-FFS-Sample-PartB.json",
+        "sample": "sample-data/coverage-ffs-part-B.json",
         "output": "out/Coverage-FFS-PartB.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Coverage-Base",
     },
@@ -34,7 +34,7 @@ resources = [
         "name": "Coverage - Part C",
         "type": "Coverage",
         "map": "maps/Coverage-Base.map",
-        "sample": "sample-data/Coverage-PartC-Sample.json",
+        "sample": "sample-data/coverage-part-C.json",
         "output": "out/Coverage-PartC.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Coverage-Base",
     },
@@ -42,7 +42,7 @@ resources = [
         "name": "Coverage - Part D",
         "type": "Coverage",
         "map": "maps/Coverage-Base.map",
-        "sample": "sample-data/Coverage-PartD-Sample.json",
+        "sample": "sample-data/coverage-part-D.json",
         "output": "out/Coverage-PartD.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Coverage-Base",
     },
@@ -50,15 +50,15 @@ resources = [
         "name": "Coverage - Dual Enrollment",
         "type": "Coverage",
         "map": "maps/Coverage-Base.map",
-        "sample": "sample-data/Coverage-Dual-Sample.json",
+        "sample": "sample-data/coverage-dual.json",
         "output": "out/Coverage-Dual.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/Coverage-Base",
     },
     {
-        "name": "EOB - Base",
+        "name": "EOB - Base (Inpatient-NCH)",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-Base-Sample.json",
+        "sample": "sample-data/eob-inpatient-nch.json",
         "output": "out/ExplanationOfBenefit.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -66,7 +66,7 @@ resources = [
         "name": "EOB - SNF",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-SNF-Sample.json",
+        "sample": "sample-data/eob-snf-nch.json",
         "output": "out/ExplanationOfBenefit-SNF.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -74,7 +74,7 @@ resources = [
         "name": "EOB - HHA",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-HHA-Sample.json",
+        "sample": "sample-data/eob-hha-nch.json",
         "output": "out/ExplanationOfBenefit-HHA.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -82,7 +82,7 @@ resources = [
         "name": "EOB - Hospice",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-Hospice-Sample.json",
+        "sample": "sample-data/eob-hospice-nch.json",
         "output": "out/ExplanationOfBenefit-Hospice.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -90,15 +90,23 @@ resources = [
         "name": "EOB - Outpatient",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-Institutional-Outpatient-Sample.json",
+        "sample": "sample-data/eob-outpatient-nch.json",
         "output": "out/ExplanationOfBenefit-Outpatient.json",
+        "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
+    },
+    {
+        "name": "EOB - FISS",
+        "type": "EOB",
+        "map": "maps/ExplanationOfBenefit-Base.map",
+        "sample": "sample-data/eob-fiss-ss.json",
+        "output": "out/ExplanationOfBenefit-FISS.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
     {
         "name": "EOB - MCS",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-Carrier-MCS-Sample.json",
+        "sample": "sample-data/eob-carrier-mcs-ss.json",
         "output": "out/ExplanationOfBenefit-MCS.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -106,7 +114,7 @@ resources = [
         "name": "EOB - Carrier",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-Carrier-Sample.json",
+        "sample": "sample-data/eob-carrier-nch.json",
         "output": "out/ExplanationOfBenefit-Carrier.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -114,7 +122,7 @@ resources = [
         "name": "EOB - DME",
         "type": "EOB",
         "map": "maps/ExplanationOfBenefit-Base.map",
-        "sample": "sample-data/EOB-DME-Sample.json",
+        "sample": "sample-data/eob-dme-nch.json",
         "output": "out/ExplanationOfBenefit-DME.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Base",
     },
@@ -122,7 +130,7 @@ resources = [
         "name": "EOB - Pharmacy",
         "type": "EOB Pharmacy",
         "map": "maps/ExplanationOfBenefit-Pharmacy.map",
-        "sample": "sample-data/EOB-Pharmacy-Sample.json",
+        "sample": "sample-data/eob-pharmacy.json",
         "output": "out/ExplanationOfBenefit-Pharmacy.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-Pharmacy",
     },
@@ -130,7 +138,7 @@ resources = [
         "name": "Audit Event",
         "type": "Audit",
         "map": "maps/AuditEvent.map",
-        "sample": "sample-data/BFDAuditLog-Sample.json",
+        "sample": "sample-data/bfd-audit-log.json",
         "output": "out/AuditEvent.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/BFDAuditLog",
     },
@@ -138,7 +146,7 @@ resources = [
         "name": "Prior Auth",
         "type": "Prior Auth",
         "map": "maps/ExplanationOfBenefit-PriorAuth.map",
-        "sample": "sample-data/EOB-PriorAuth-Sample.json",
+        "sample": "sample-data/eob-prior-auth.json",
         "output": "out/ExplanationOfBenefit-PriorAuth.json",
         "resource": "https://bfd.cms.gov/MappingLanguage/Maps/ExplanationOfBenefit-PriorAuth",
     },
@@ -163,7 +171,13 @@ def print_resource(resource: str) -> None:
         sys.stdout = prev_stdout
         print(json.dumps(next(r for r in resources if r["name"] == result)))
     else:
-        print(json.dumps(next(r for r in resources if normalize(r["name"]) == normalize(resource))))
+        found_resource = next(
+            (r for r in resources if normalize(r["name"]) == normalize(resource)), None
+        )
+        if found_resource is None:
+            print(f"resource {resource} is not known", file=sys.stderr)
+            sys.exit(1)
+        print(json.dumps(found_resource))
 
 
 def print_type(type: str) -> None:
@@ -180,17 +194,20 @@ def print_type(type: str) -> None:
             show_frame=True,
         )
         sys.stdout = prev_stdout
-        found = next(r for r in resources if r["type"] == result)
+        found = next((r for r in resources if r["type"] == result), None)
 
     else:
-        found = next(r for r in resources if normalize(r["type"]) == normalize(type))
+        found = next((r for r in resources if normalize(r["type"]) == normalize(type)), None)
+    if found is None:
+        print(f"type {type} is not known", file=sys.stderr)
+        sys.exit(1)
     print(json.dumps({"map": found["map"], "resource": found["resource"]}))
 
 
 @click.command
 @click.option("--resource", type=str)
 @click.option("--type", type=str)
-def main(resource: str | None, type: str | None):
+def main(resource: str | None, type: str | None) -> None:
     if resource is not None:
         print_resource(resource)
         return

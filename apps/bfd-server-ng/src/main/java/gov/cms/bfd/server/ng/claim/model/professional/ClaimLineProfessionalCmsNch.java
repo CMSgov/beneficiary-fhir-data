@@ -1,11 +1,11 @@
 package gov.cms.bfd.server.ng.claim.model.professional;
 
-import gov.cms.bfd.server.ng.ClaimFilterOptions;
 import gov.cms.bfd.server.ng.claim.model.common.AdjudicationEmbedded;
-import gov.cms.bfd.server.ng.claim.model.common.ClaimLineBase;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.NchBenefitEnhancementSwitches;
 import gov.cms.bfd.server.ng.claim.model.common.SupportingInfoFactory;
 import gov.cms.bfd.server.ng.converter.NonZeroBigDecimalConverter;
+import gov.cms.bfd.server.ng.input.ClaimFilterOptions;
 import gov.cms.bfd.server.ng.util.SystemUrls;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
@@ -28,7 +28,7 @@ import org.hl7.fhir.r4.model.Quantity;
 @Embeddable
 @Getter
 @AttributeOverride(name = "trackingNumber", column = @Column(name = "clm_line_pmd_uniq_trkng_num"))
-public class ClaimLineProfessionalCmsNch extends ClaimLineProfessionalCms implements ClaimLineBase {
+public class ClaimLineProfessionalCmsNch extends ClaimLineProfessionalCms {
 
   @Embedded private ClaimLineProfessionalNchCore nchCore;
   @Embedded private ClaimLineAdjudicationProfessionalCmsNch adjudicationCharge;
@@ -125,5 +125,10 @@ public class ClaimLineProfessionalCmsNch extends ClaimLineProfessionalCms implem
   @Override
   Optional<AdjudicationEmbedded> getClaimLineAdjudication() {
     return Optional.of(adjudicationCharge);
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return nchCore.getClaimLineNdc();
   }
 }

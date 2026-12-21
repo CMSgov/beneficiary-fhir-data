@@ -26,6 +26,14 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.identifier
+    id: ExplanationOfBenefit.identifier:CLM-CNTL-NUM
+    sliceName: CLM-CNTL-NUM
+    pattern:
+      type: Identifier
+      detail:
+        system: "https://bluebutton.cms.gov/identifiers/CLM-CNTL-NUM"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_TYPE_CD
   appliesTo:
     - Pharmacy
@@ -41,6 +49,19 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.type.coding
+    id: ExplanationOfBenefit.type.coding:clmTypeCd
+    sliceName: clmTypeCd
+    slicing:
+      discriminator:
+        - type: value
+          path: system
+      rules: open
+    pattern:
+      type: Coding
+      detail:
+        system: "https://bluebutton.cms.gov/fhir/CodeSystem/CLM-TYPE-CD"
 - inputPath: ExplanationOfBenefit-Pharmacy.EOB_TYPE
   appliesTo:
     - Pharmacy
@@ -54,6 +75,14 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.type.coding
+    id: ExplanationOfBenefit.type.coding:eobType
+    sliceName: eobType
+    pattern:
+      type: Coding
+      detail:
+        system: "https://bluebutton.cms.gov/fhir/CodeSystem/EOB-TYPE"
 - inputPath: ExplanationOfBenefit-Pharmacy.BENE_SK
   appliesTo:
     - Pharmacy
@@ -69,21 +98,13 @@
     - Pharmacy
   sources:
     - DDPS
+  ccwMapping:
+    - SRVC_DT
+  cclfMapping:
+    - CCLF7.CLM_LINE_FROM_DT
   sourceView: V2_MDCR_CLM
   sourceColumn: CLM_FROM_DT
   fhirPath: ExplanationOfBenefit.billablePeriod.start
-  profiles:
-    - Basis
-    - Regular
-    - CMS
-- inputPath: ExplanationOfBenefit-Pharmacy.CLM_THRU_DT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM
-  sourceColumn: CLM_THRU_DT
-  fhirPath: ExplanationOfBenefit.billablePeriod.end
   profiles:
     - Basis
     - Regular
@@ -102,6 +123,10 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.created
+    id: ExplanationOfBenefit.created
+    min: 1
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_SRC_ID
   appliesTo:
     - Pharmacy
@@ -115,6 +140,10 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.meta.source
+    id: ExplanationOfBenefit.meta.source
+    min: 1
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_SRVC_PRVDR_GNRC_ID_NUM
   appliesTo:
     - Pharmacy
@@ -131,21 +160,28 @@
     - Basis
     - Regular
     - CMS
-- inputPath: ExplanationOfBenefit-Pharmacy.PRVDR_SRVC_PRVDR_NPI_NUM
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping:
-    - SRVC_PRVDR_ID
-  sourceView: V2_MDCR_CLM
-  sourceColumn: PRVDR_SRVC_PRVDR_NPI_NUM
-  fhirPath: ExplanationOfBenefit.contained.where(id = %root.provider.reference.substring(1)).identifier.where(system='http://hl7.org/fhir/sid/us-npi').value
-  notes: CCLF7.CLM_SRVC_PRVDR_GNRC_ID_NUM can provide NCPDP numbers in .008% of instances (among other rare ID types). These are surfaced as generic ID numbers, and may require a different FHIRPath expression (using system = "http://bluebutton.cms.gov/fhir/identifiers/GenericIdNum"). 
-  profiles:
-    - Basis
-    - Regular
-    - CMS
+  structureDef:
+    path: ExplanationOfBenefit.contained
+    id: ExplanationOfBenefit.contained:npiNum
+    sliceName: npiNum
+    type:
+      - code: Practitioner
+    slicing:
+      id: ExplanationOfBenefit.contained
+      path: ExplanationOfBenefit.contained
+      discriminator:
+        - type: profile
+          path: $this
+      rules: open
+    constraint:
+      - key: provider-npi-provider-num-match-1
+        severity: error
+        human: This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider
+        expression: "%context.id = %resource.provider.reference.substring(1)"
+      - key: provider-npi-provider-num-req
+        severity: error
+        human: The contained provider Practitioner must have a us-npi identifier with a value.
+        expression: ($this as Practitioner).identifier.where(system='http://hl7.org/fhir/sid/us-npi').value.exists()
 - inputPath: ExplanationOfBenefit-Pharmacy.PRVDR_SRVC_ID_QLFYR_CD
   appliesTo:
     - Pharmacy
@@ -160,6 +196,21 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.contained
+    id: ExplanationOfBenefit.contained:prvdrIdQlpyrCd
+    sliceName: prvdrIdQlpyrCd
+    type:
+      - code: Practitioner
+    constraint:
+      - key: provider-id-qlfyr-cd-match-1
+        severity: error
+        human: This contained Practitioner's id must match the local reference in ExplanationOfBenefit.provider
+        expression: "%context.id = %resource.provider.reference.substring(1)"
+      - key: provider-id-qlfyr-cd-match-1-req
+        severity: error
+        human: The contained provider Practitioner must have a PRVDR-ID-QLFYR-CD identifier with a value.
+        expression: ($this as Practitioner).identifier.where(system='http://bluebutton.cms.gov/fhir/CodeSystem/PRVDR-ID-QLFYR-CD').value.exists()
 - inputPath: ExplanationOfBenefit-Pharmacy.PRVDR_PRSBNG_ID_QLFYR_CD
   appliesTo:
     - Pharmacy
@@ -174,6 +225,26 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    path: ExplanationOfBenefit.careTeam.provider.identifier.type.coding
+    id: ExplanationOfBenefit.careTeam:prescribing.provider.identifier.type.coding
+    slicing:
+      path: ExplanationOfBenefit.careTeam
+      id: ExplanationOfBenefit.careTeam
+      discriminator:
+        - type: value
+          path: role.coding.code
+      rules: open
+    pattern:
+      type: Coding
+      detail:
+        system: http://bluebutton.cms.gov/fhir/CodeSystem/PRVDR-ID-QLFYR-CD
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.careTeam:prescribing
+        path: ExplanationOfBenefit.careTeam
+        sliceName: prescribing
+        min: 0
+        max: "1"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_PRSBNG_PRVDR_GNRC_ID_NUM
   appliesTo:
     - Pharmacy
@@ -190,21 +261,13 @@
     - Basis
     - Regular
     - CMS
-- inputPath: ExplanationOfBenefit-Pharmacy.PRVDR_PRSCRBNG_PRVDR_NPI_NUM
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping:
-    - PRSCRBR_ID
-  sourceView: V2_MDCR_CLM
-  sourceColumn: PRVDR_PRSCRBNG_PRVDR_NPI_NUM
-  fhirPath: ExplanationOfBenefit.careTeam.where(role.coding.where(code='prescribing').exists()).provider.identifier.where(system='http://hl7.org/fhir/sid/us-npi').value
-  notes: Not all will populate an NPI. Some will be other types, see CLM_PRSBNG_PRVDR_GNRC_ID_NUM. 
-  profiles:
-    - Basis
-    - Regular
-    - CMS
+  structureDef:
+    id: ExplanationOfBenefit.careTeam:prescribing.provider.identifier:genericIdNum
+    path: ExplanationOfBenefit.contained.identifier
+    pattern:
+      type: Identifier
+      detail:
+        system: http://bluebutton.cms.gov/fhir/identifiers/GenericIdNum
 - inputPath: ExplanationOfBenefit-Pharmacy.PRVDR_LAST_NAME
   appliesTo:
     - Pharmacy
@@ -217,6 +280,11 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.careTeam:prescribing.provider.display
+    path: ExplanationOfBenefit.careTeam.provider.display
+    min: 0
+    max: "1"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_PD_DT
   appliesTo:
     - Pharmacy
@@ -231,6 +299,11 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.payment.date
+    path: ExplanationOfBenefit.payment.date
+    min: 0
+    max: "1"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_CMS_PROC_DT
   appliesTo:
     - Pharmacy
@@ -241,6 +314,26 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_CMS_PROC_DT').exists()).timing
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmCmsProcDt.timing[x]
+    path: ExplanationOfBenefit.supportingInfo.timing[x]
+    min: 1
+    type:
+      - code: date
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmCmsProcDt
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmCmsProcDt
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmCmsProcDt.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        max: "1"
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_CMS_PROC_DT
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_SBMT_FRMT_CD
   appliesTo:
     - Pharmacy
@@ -255,6 +348,29 @@
   profiles:
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code.coding.code
+    path: ExplanationOfBenefit.supportingInfo.code.coding.code
+    min: 1
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmSbmtFrmtCd
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_SBMT_FRMT_CD
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code
+        path: ExplanationOfBenefit.supportingInfo.code
+        min: 1
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtFrmtCd.code.coding
+        path: ExplanationOfBenefit.supportingInfo.code.coding
+        min: 1
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_BENE_PMT_AMT
   appliesTo:
     - Pharmacy
@@ -281,6 +397,25 @@
   profiles:
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.total:clmOthrTpPdAmt.amount.value
+    path: ExplanationOfBenefit.total.amount.value
+    min: 0
+    max: "1"
+    slicing:
+      id: ExplanationOfBenefit.total
+      path: ExplanationOfBenefit.total
+      discriminator:
+        - type: value
+          path: category
+      rules: open
+      ordered: false
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.total:clmOthrTpPdAmt
+        path: ExplanationOfBenefit.total
+        min: 0
+        max: "1"
+        sliceName: clmOthrTpPdAmt
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_SBMTR_CNTRCT_NUM
   appliesTo:
     - Pharmacy
@@ -295,6 +430,25 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum.value[x]
+    path: ExplanationOfBenefit.supportingInfo.value[x]
+    min: 0
+    max: "1"
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmSbmtrCntrctNum
+        min: 1
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctNum.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        max: "1"
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_SBMTR_CNTRCT_NUM
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_SBMTR_CNTRCT_PBP_NUM
   appliesTo:
     - Pharmacy
@@ -309,6 +463,25 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum.value[x]
+    path: ExplanationOfBenefit.supportingInfo.value[x]
+    min: 0
+    max: "1"
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmSbmtrCntrctPbpNum
+        min: 1
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmSbmtrCntrctPbpNum.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        max: "1"
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_SBMTR_CNTRCT_PBP_NUM
 - inputPath: ExplanationOfBenefit-Pharmacy.CNTRCT_PBP_NAME
   appliesTo:
     - Pharmacy
@@ -333,22 +506,14 @@
     - Basis
     - Regular
     - CMS
-- inputPath: LineItemComponent.CLM_LINE_FROM_DT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping:
-    - SRVC_DT
-  cclfMapping:
-    - CCLF7.CLM_LINE_FROM_DT
-  sourceView: V2_MDCR_CLM_LINE
-  sourceColumn: CLM_LINE_FROM_DT
-  fhirPath: ExplanationOfBenefit.item.serviced
-  profiles:
-    - Basis
-    - Regular
-    - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.sequence
+    path: ExplanationOfBenefit.item.sequence
+    min: 1
+    proceedingElementDefinition:
+      id: ExplanationOfBenefit.item
+      path: ExplanationOfBenefit.item
+      min: 1
 - inputPath: LineItemComponent.CLM_LINE_NDC_CD
   appliesTo:
     - Pharmacy
@@ -361,11 +526,23 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_LINE_NDC_CD
   fhirPath: (ExplanationOfBenefit.item.productOrService.coding|ExplanationOfBenefit.item.detail.productOrService.coding).where(system = 'http://hl7.org/fhir/sid/ndc').code
-  notes: For deleted PDE claims, this will have a data absent reason. 
+  notes: For deleted PDE claims, this will have a data absent reason.
   profiles:
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item:ndcPrdOrSer.detail.productOrService.coding
+    path: ExplanationOfBenefit.item.detail.productOrService.coding
+    binding:
+      strength: preferred
+      valueSet: http://hl7.org/fhir/sid/ndc
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item:ndcPrdOrSer.productOrService.coding
+        path: ExplanationOfBenefit.item.productOrService.coding
+        binding:
+          strength: preferred
+          valueSet: http://hl7.org/fhir/sid/ndc
 - inputPath: LineItemComponent.CLM_LINE_NDC_QTY
   appliesTo:
     - Pharmacy
@@ -382,6 +559,20 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.detail.quantity.value
+    path: ExplanationOfBenefit.item.detail.quantity.value
+    min: 0
+    preceedingEd:
+      - id: ExplanationOfBenefit.item.quantity
+        path: ExplanationOfBenefit.item.quantity
+        min: 0
+      - id: ExplanationOfBenefit.item.quantity.value
+        path: ExplanationOfBenefit.item.quantity.value
+        min: 0
+      - id: ExplanationOfBenefit.item.detail.quantity
+        path: ExplanationOfBenefit.item.detail.quantity
+        min: 0
 - inputPath: LineItemComponent.CLM_LINE_NDC_QTY_QLFYR_CD
   appliesTo:
     - Pharmacy
@@ -394,19 +585,14 @@
     - Basis
     - Regular
     - CMS
-- inputPath: LineItemComponent.CLM_LINE_CVRD_PD_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping: 
-    - CVRD_D_PLAN_PD_AMT
-  sourceView: V2_MDCR_CLM_LINE
-  sourceColumn: CLM_LINE_CVRD_PD_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='http://terminology.hl7.org/CodeSystem/adjudication' and code='benefit').exists()).amount.value
-  profiles:
-    - Regular
-    - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.detail.quantity.unit
+    path: ExplanationOfBenefit.item.detail.quantity.unit
+    min: 0
+    preceedingEd:
+      - id: ExplanationOfBenefit.item.quantity.value.unit
+        path: ExplanationOfBenefit.item.quantity.value.unit
+        min: 0
 - inputPath: LineItemComponent.CLM_LINE_GRS_ABOVE_THRSHLD_AMT
   appliesTo:
     - Pharmacy
@@ -419,6 +605,24 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_GRS_ABOVE_THRSHLD_AMT').amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:clmLineGrsAboveThrshldAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: CLM_LINE_GRS_ABOVE_THRSHLD_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:clmLineGrsAboveThrshldAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: clmLineGrsAboveThrshldAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.CLM_LINE_GRS_BLW_THRSHLD_AMT
   appliesTo:
     - Pharmacy
@@ -431,6 +635,24 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_GRS_BLW_THRSHLD_AMT').amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:clmLineGrsBlwThrshldAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: CLM_LINE_GRS_BLW_THRSHLD_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:clmLineGrsBlwThrshldAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: clmLineGrsBlwThrshldAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.CLM_LINE_LIS_AMT
   appliesTo:
     - Pharmacy
@@ -443,17 +665,24 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_LIS_AMT').amount.value
   profiles:
     - CMS
-- inputPath: LineItemComponent.CLM_LINE_TROOP_TOT_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_TROOP_TOT_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_TROOP_TOT_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:clmLineLisAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: CLM_LINE_LIS_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:clmLineLisAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: clmLineLisAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.CLM_LINE_PLRO_AMT
   appliesTo:
     - Pharmacy
@@ -466,6 +695,24 @@
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_PLRO_AMT').amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:clmLinePlroAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: CLM_LINE_PLRO_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:clmLinePlroAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: clmLinePlroAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.CLM_RPTD_MFTR_DSCNT_AMT
   appliesTo:
     - Pharmacy
@@ -479,79 +726,42 @@
   suppressInDD: true
   profiles:
     - CMS
-- inputPath: LineItemComponent.CLM_LINE_INGRDNT_CST_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_INGRDNT_CST_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_INGRDNT_CST_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_SRVC_CST_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_SRVC_CST_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_SRVC_CST_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_SLS_TAX_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_SLS_TAX_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_SLS_TAX_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_VCCN_ADMIN_FEE_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_VCCN_ADMIN_FEE_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_VCCN_ADMIN_FEE_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_GRS_CVRD_CST_TOT_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_GRS_CVRD_CST_TOT_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_GRS_CVRD_CST_TOT_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
 - inputPath: LineItemComponent.CLM_LINE_RPTD_GAP_DSCNT_AMT
   appliesTo:
     - Pharmacy
   sources:
     - DDPS
-  ccwMapping: 
+  ccwMapping:
     - RPTD_GAP_DSCNT_NUM
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_LINE_RPTD_GAP_DSCNT_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_RPTD_GAP_DSCNT_AMT').amount.value
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:clmLineRptdGapDscntAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: CLM_LINE_RPTD_GAP_DSCNT_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:clmLineRptdGapDscntAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: clmLineRptdGapDscntAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.TOT_RX_CST_AMT
   appliesTo:
     - Pharmacy
   sources:
     - DDPS
-  ccwMapping: 
+  ccwMapping:
     - TOT_RX_CST_AMT
   bfdDerived: True
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='TOT_RX_CST_AMT')).amount.value
@@ -559,6 +769,24 @@
   profiles:
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.item.adjudication:totRxCstAmt.category
+    path: ExplanationOfBenefit.item.adjudication.category
+    min: 1
+    type:
+      - code: CodeableConcept
+    pattern:
+      type: CodeableConcept
+      detail:
+        coding:
+          - system: http://terminology.hl7.org/CodeSystem/adjudication
+            code: TOT_RX_CST_AMT
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.item.adjudication:totRxCstAmt
+        path: ExplanationOfBenefit.item.adjudication
+        sliceName: totRxCstAmt
+        min: 1
+        max: "1"
 - inputPath: LineItemComponent.CLM_PRCNG_EXCPTN_CD
   appliesTo:
     - Pharmacy
@@ -602,6 +830,25 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information' and code='CLM_PHRMCY_SRVC_TYPE_CD').exists()).code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-PHRMCY-SRVC-TYPE-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd.code.coding
+    path: ExplanationOfBenefit.supportingInfo.code.coding
+    min: 0
+    max: "1"
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmPhrmcySrvcTypeCd
+        min: 1
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmPhrmcySrvcTypeCd.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        max: "1"
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_PHRMCY_SRVC_TYPE_CD
 - inputPath: LineItemComponent.CLM_LINE_RX_ORGN_CD
   appliesTo:
     - Pharmacy
@@ -645,6 +892,20 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-PTNT-RSDNC-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmPtntRsdncCd.code
+    path: ExplanationOfBenefit.supportingInfo.code
+    min: 0
+    max: "1"
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmPtntRsdncCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmPtntRsdncCd
+        min: 0
+        max: "1"
+    binding:
+      strength: preferred
+      valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-PTNT-RSDNC-CD
 - inputPath: LineItemComponent.CLM_LTC_DSPNSNG_MTHD_CD
   appliesTo:
     - Pharmacy
@@ -655,9 +916,23 @@
   referenceTable: CLM_LTC_DSPNSNG_MTHD_CD
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_LTC_DSPNSNG_MTHD_CD
-  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-LTC-DSPNSNG-MTHD-CD').code 
+  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-LTC-DSPNSNG-MTHD-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmLtcDspnsngMthdCd.code
+    path: ExplanationOfBenefit.supportingInfo.code
+    min: 0
+    max: "1"
+    binding:
+      strength: preferred
+      valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-LTC-DSPNSNG-MTHD-CD
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmLtcDspnsngMthdCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmLtcDspnsngMthdCd
+        min: 0
+        max: "1"
 - inputPath: LineItemComponent.CLM_CMPND_CD
   appliesTo:
     - Pharmacy
@@ -716,7 +991,7 @@
     - CCLF7.CLM_DAW_PROD_SLCTN_CD
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_DAW_PROD_SLCTN_CD
-  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='http://terminology.hl7.org/CodeSystem/NCPDPDispensedAsWrittenOrProductSelectionCode').code 
+  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='http://terminology.hl7.org/CodeSystem/NCPDPDispensedAsWrittenOrProductSelectionCode').code
   profiles:
     - Basis
     - Regular
@@ -731,9 +1006,23 @@
   referenceTable: CLM_DRUG_CVRG_STUS_CD
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_DRUG_CVRG_STUS_CD
-  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DRUG-CVRG-STUS-CD').code 
+  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DRUG-CVRG-STUS-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmDrugCvrgStusCd.code
+    path: ExplanationOfBenefit.supportingInfo.code
+    min: 0
+    max: "1"
+    binding:
+      strength: preferred
+      valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DRUG-CVRG-STUS-CD
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmDrugCvrgStusCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmDrugCvrgStusCd
+        min: 0
+        max: "1"
 - inputPath: LineItemComponent.CLM_CTSTRPHC_CVRG_IND_CD
   appliesTo:
     - Pharmacy
@@ -744,9 +1033,23 @@
   referenceTable: CLM_CTSTRPHC_CVRG_IND_CD
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_CTSTRPHC_CVRG_IND_CD
-  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CTSTRPHC-CVRG-IND-CD').code 
+  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CTSTRPHC-CVRG-IND-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmCtstrphcCvrgIndCd.code
+    path: ExplanationOfBenefit.supportingInfo.code
+    min: 0
+    max: "1"
+    binding:
+      strength: preferred
+      valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CTSTRPHC-CVRG-IND-CD
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmCtstrphcCvrgIndCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmCtstrphcCvrgIndCd
+        min: 0
+        max: "1"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_ADJSTMT_TYPE_CD
   appliesTo:
     - Pharmacy
@@ -764,6 +1067,29 @@
     - Basis
     - Regular
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding.code
+    path: ExplanationOfBenefit.supportingInfo.code.coding.code
+    min: 1
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmAdjstmtTypeCd
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_ADJSTMT_TYPE_CD
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code
+        path: ExplanationOfBenefit.supportingInfo.code
+        min: 1
+      - id: ExplanationOfBenefit.supportingInfo:clmAdjstmtTypeCd.code.coding
+        path: ExplanationOfBenefit.supportingInfo.code.coding
+        min: 1
 - inputPath: LineItemComponent.CLM_DSPNSNG_STUS_CD
   appliesTo:
     - Pharmacy
@@ -776,9 +1102,23 @@
   referenceTable: CLM_DSPNSNG_STUS_CD
   sourceView: V2_MDCR_CLM_LINE_RX
   sourceColumn: CLM_DSPNSNG_STUS_CD
-  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DSPNSNG-STUS-CD').code 
+  fhirPath: ExplanationOfBenefit.supportingInfo.code.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DSPNSNG-STUS-CD').code
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmDspnsngStusCd.code
+    path: ExplanationOfBenefit.supportingInfo.code
+    min: 0
+    max: "1"
+    binding:
+      strength: preferred
+      valueSet: https://bluebutton.cms.gov/fhir/CodeSystem/CLM-DSPNSNG-STUS-CD'
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmDspnsngStusCd
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmDspnsngStusCd
+        min: 0
+        max: "1"
 - inputPath: ExplanationOfBenefit-Pharmacy.CLM_IDR_LD_DT
   appliesTo:
     - Pharmacy
@@ -791,6 +1131,34 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information').exists() and category.coding.where(code='CLM_IDR_LD_DT').exists()).timing
   profiles:
     - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmIdrLdDt.timing[x]
+    path: ExplanationOfBenefit.supportingInfo.timing[x]
+    min: 1
+    slicing:
+      id: ExplanationOfBenefit.supportingInfo
+      path: ExplanationOfBenefit.supportingInfo
+      discriminator:
+        - type: value
+          path: category
+      rules: open
+      ordered: false
+    type:
+      - code: date
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmIdrLdDt
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmIdrLdDt
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmIdrLdDt.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        max: "1"
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_IDR_LD_DT
 - inputPath: LineItemComponent.CLM_LINE_RX_NUM
   appliesTo:
     - Pharmacy
@@ -805,60 +1173,19 @@
   fhirPath: ExplanationOfBenefit.supportingInfo.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information' and code='CLM_LINE_RX_NUM').exists()).value
   profiles:
     - CMS
-- inputPath: LineItemComponent.CLM_LINE_NCVRD_PD_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping: 
-    - NCVRD_PLAN_PD_AMT
-  sourceView: V2_MDCR_CLM_LINE
-  sourceColumn: CLM_LINE_NCVRD_PD_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_NCVRD_PD_AMT')).amount.value
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_OTHR_TP_PD_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  ccwMapping:
-    - OTHR_TROOP_AMT
-  sourceView: V2_MDCR_CLM_LINE
-  sourceColumn: CLM_LINE_OTHR_TP_PD_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_OTHR_TP_PD_AMT')).amount.value
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_CMS_CALCD_MFTR_DSCNT_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_CMS_CALCD_MFTR_DSCNT_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_CMS_CALCD_MFTR_DSCNT_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_LINE_REBT_PASSTHRU_POS_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_LINE_REBT_PASSTHRU_POS_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_LINE_REBT_PASSTHRU_POS_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
-- inputPath: LineItemComponent.CLM_PHRMCY_PRICE_DSCNT_AT_POS_AMT
-  appliesTo:
-    - Pharmacy
-  sources:
-    - DDPS
-  sourceView: V2_MDCR_CLM_LINE_RX
-  sourceColumn: CLM_PHRMCY_PRICE_DSCNT_AT_POS_AMT
-  fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication' and category.coding.code='CLM_PHRMCY_PRICE_DSCNT_AT_POS_AMT').amount.value
-  suppressInDD: true
-  profiles:
-    - CMS
+  structureDef:
+    id: ExplanationOfBenefit.supportingInfo:clmLineRxNum.value[x]
+    path: ExplanationOfBenefit.supportingInfo.value[x]
+    proceedingElementDefinition:
+      - id: ExplanationOfBenefit.supportingInfo:clmLineRxNum
+        path: ExplanationOfBenefit.supportingInfo
+        sliceName: clmLineRxNum
+        min: 0
+        max: "1"
+      - id: ExplanationOfBenefit.supportingInfo:clmLineRxNum.category
+        path: ExplanationOfBenefit.supportingInfo.category
+        min: 1
+        patternCodeableConcept:
+          coding:
+            - system: https://bluebutton.cms.gov/fhir/CodeSystem/Supporting-Information
+              code: CLM_LINE_RX_NUM

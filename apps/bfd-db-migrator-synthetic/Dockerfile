@@ -1,4 +1,4 @@
-FROM docker.io/flyway/flyway:12.3.0@sha256:016aca729095ca0bfb1d4f92c4c81a6aff439de826bd05dad712fb0f948671d2
+FROM docker.io/flyway/flyway:13.12.1@sha256:3b4fae57858ee25735230e42f426fd200144fedbe692ea7789aa3e50a7c11657
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends --only-upgrade ca-certificates \

@@ -1,17 +1,26 @@
-FROM public.ecr.aws/amazoncorretto/amazoncorretto:25-al2023-headless-arm64 AS base
+FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261102.0-minimal@sha256:d4495d25da60ef3f2d44bc7f6a2dd2ec1646c14414e0dfaaa44dc3ff653e1c2b AS base
 
-RUN yum -y --security update && \
-    yum -y clean all && \
+RUN dnf -y install java-25-amazon-corretto-headless && \
+    dnf -y upgrade && \
+    dnf -y clean all && \
     rm -rf /var/cache
 
 FROM base AS java
 
 ARG javaagent_dir=/opt/jmx_exporter
-ARG javaagent_version=1.5.0
-ARG javaagent_checksum=0315f3f657876302c6205a98d4036ec775dca529c5d0419ca60ee669c688239f
+ARG javaagent_version=1.7.0
+ARG javaagent_checksum=0ad843261c567d1924a017d542e14c40f2afff523d940c25ee000742fde4b3a9
 
 RUN mkdir -p ${javaagent_dir} \
     && curl -fsSL -o ${javaagent_dir}/jmx_prometheus_javaagent.jar "https://github.com/prometheus/jmx_exporter/releases/download/${javaagent_version}/jmx_prometheus_javaagent-${javaagent_version}.jar" \
     && echo "${javaagent_checksum} ${javaagent_dir}/jmx_prometheus_javaagent.jar" | sha256sum --check --status
 
 ADD opt/jmx_exporter/config.yaml ${javaagent_dir}/config.yaml
+
+ARG datadogagent_dir=/opt/datadog
+ARG datadogagent_version=1.69.1
+ARG datadogagent_checksum=07416b4005ce560893561b6a03d97f0674a8c7e721ecb517e2baeae60e85f673
+
+RUN mkdir -p ${datadogagent_dir} \
+    && curl -fsSL -o ${datadogagent_dir}/dd-java-agent.jar "https://github.com/DataDog/dd-trace-java/releases/download/v${datadogagent_version}/dd-java-agent-${datadogagent_version}.jar" \
+    && echo "${datadogagent_checksum} ${datadogagent_dir}/dd-java-agent.jar" | sha256sum --check --status

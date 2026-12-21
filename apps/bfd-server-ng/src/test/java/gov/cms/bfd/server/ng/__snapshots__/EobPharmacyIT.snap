@@ -5,7 +5,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacy=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "DDPS",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Pharmacy" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "DDPS"
@@ -42,8 +42,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacy=[
       "value": "1548226988"
     } ],
     "name": [ {
-      "family": "Garcia",
-      "given": [ "Indiana" ]
+      "family": "Garcia"
     } ]
   } ],
   "identifier": [ {
@@ -80,7 +79,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacy=[
   },
   "billablePeriod": {
     "start": "2018-08-12",
-    "end": "2018-08-21"
+    "end": "2018-08-12"
   },
   "created": "2025-10-31T00:00:00+00:00",
   "provider": {
@@ -463,7 +462,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacy=[
         } ]
       },
       "amount": {
-        "value": 2256829.86,
+        "value": 2256829.87,
         "currency": "USD"
       }
     }, {
@@ -604,7 +603,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacy=[
       } ]
     },
     "amount": {
-      "value": 2256829.86,
+      "value": 2256829.87,
       "currency": "USD"
     }
   } ],
@@ -622,7 +621,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacyWithOrganization=[
   "meta": {
     "lastUpdated": "9999-12-31T00:00:00.000+00:00",
     "source": "DDPS",
-    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy|2.2.0" ],
+    "profile": [ "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Pharmacy|2.2.0", "https://bluebutton.cms.gov/fhir/StructureDefinition/CMS-ExplanationOfBenefit-Pharmacy" ],
     "tag": [ {
       "system": "https://bluebutton.cms.gov/fhir/CodeSystem/System-Type",
       "code": "DDPS"
@@ -695,7 +694,7 @@ gov.cms.bfd.server.ng.EobPharmacyIT.eobReadPharmacyWithOrganization=[
   },
   "billablePeriod": {
     "start": "2025-08-10",
-    "end": "2025-08-12"
+    "end": "2025-08-10"
   },
   "created": "2025-11-12T00:00:00+00:00",
   "provider": {

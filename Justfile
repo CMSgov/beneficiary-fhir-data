@@ -7,28 +7,35 @@ default:
 
 [doc("""Installs development dependencies in your local machine.
 Should be ran once for new devs or when dependencies change""")]
-bootstrap:
+[group("setup")]
+bootstrap: && setup-vscode
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     ./hooks/install-java-format.sh
     ./hooks/install-fhir-validator.sh
     # Install dependencies used in our scripts
-    brew install uv yq taplo prek tenv argc bash fd jq nvm terraform-docs shfmt
+    brew install uv yq taplo prek tenv argc bash coreutils fd jq nvm terraform-docs shfmt gh findutils
+    # The extension used by the prek hook that checks the Actions lockfile.
+    # Installing an extension that is already present is a no-op.
+    gh extension install github/gh-actions-lock
     # Some people may not have installed VS Code from brew,
     # so skip if it already exists
     if !command -v code >/dev/null 2>&1
     then
         brew install --cask visual-studio-code
     fi
-    # We overwrite the default prek hook with our own script
-    # that will automatically re-add any formatting changes before committing
-    # This is not possible out of the box at the time of writing this
+    # Install prek and overwrite the default prek hook with our own shims and wrapper around it
+    # that will automatically re-add any formatting and specific lockfile changes before
+    # committing. This is not possible out of the box at the time of writing this
     # See https://github.com/j178/prek/issues/1051
-    prek install --force
-    mv .git/hooks/pre-commit .git/hooks/pre-commit.prek
-    cp -p ./hooks/run-pre-commit.sh .git/hooks/pre-commit
-    cp -p ./hooks/rerun-changed.sh .git/hooks/pre-commit.rerun
+    ./hooks/refresh-hook-shims.sh
+
+[doc("Sets up recommended VS Code settings and extensions")]
+[group("setup")]
+setup-vscode:
+    uv run hooks/merge_vscode_settings.py
+    ./hooks/install-recommended-extensions.sh
 
 [arg("env", long, pattern=env_pattern, help=env_help)]
 [doc("""Extracts the certificate from the server.
@@ -52,10 +59,98 @@ bfd-request resource query env samhsa="":
 java-build-all:
     cd ./apps && mvn clean install -DskipITs -DskipTests --threads=1C
 
+[arg("tag", long, help="Tag the image, and any base images built, with this version")]
+[arg("platform", long, help="Target platform, overriding the one in the build matrix")]
+[arg("no_base", long="no-base", value="1", help="Do not build the base images this image needs")]
+[arg("dry_run", long="dry-run", value="1", help="Print the podman command for each image in the chain and stop")]
+[doc("""Builds one of the repository's container images locally with podman.
+The image name is one of the names printed by `just docker-images`. A tag pins derived images to the
+base images built in the same run, so `just docker-build bfd-platform-idr-pipeline --tag 2.999.0`
+builds and tags `bfd-platform-base-python:2.999.0` first.""")]
+[group('docker')]
+docker-build image tag="" platform="" no_base="" dry_run="":
+    ./ops/utils/scripts/build-image.sh "{{ image }}" \
+        {{ if tag != "" { "--tag " + tag } else { "" } }} \
+        {{ if platform != "" { "--platform " + platform } else { "" } }} \
+        {{ if no_base == "1" { "--no-base" } else { "" } }} \
+        {{ if dry_run == "1" { "--dry-run" } else { "" } }}
+
+[doc("Lists the images that `just docker-build` can build")]
+[group('docker')]
+docker-images:
+    ./ops/utils/scripts/build-image.sh --list
+
 [doc("Helper command to remove all containers")]
-[group('utilities')]
+[group('docker')]
 remove-all-containers:
     docker stop $(docker ps -aq) && docker rm $(docker ps -aq)
+
+[arg("no_baseline", long="no-baseline", value="1", help="Run basedpyright with the baseline disabled, listing the findings it normally suppresses")]
+[doc("""Runs every check a Python change must pass: lockfile consistency, lint, formatting and type
+checking. Works from any directory and always checks the workspace root. The same checks, plus the
+workspace member test suites, run as prek hooks on each commit. The `--no-baseline` run reports
+failure by design, since the baselined findings are then visible errors.""")]
+[group('python')]
+py-check no_baseline="":
+    ./ops/utils/scripts/py-check.sh {{ if no_baseline == "1" { "--no-baseline" } else { "" } }}
+
+[arg("member", long, help="Run one member's tests, by project name (e.g. idr-pipeline) or directory (e.g. apps/bfd-pipeline-idr, relative to the current directory)")]
+[arg("list", long, value="1", help="List the names of workspace members that have tests")]
+[doc("""Runs the pytest suites of workspace members. With no arguments, the suite of every member
+that has tests runs. `--member` runs just one, given by project name or directory, and `--list`
+prints the member names that have tests.""")]
+[group('python')]
+[no-cd]
+py-test list="" member="":
+    {{ justfile_directory() }}/ops/utils/scripts/py-test.sh {{ if list == "1" { "--list" } else { "" } }} \
+        {{ if member != "" { f"--member \"{{ member }}\"" } else { "" } }}
+
+[arg("yes", long, value="1", help="Delete every stale environment without asking")]
+[arg("dry_run", long="dry-run", value="1", help="List the environments and their sizes without deleting anything")]
+[doc("""Deletes the per-project virtual environments left over from before the repository became a uv
+workspace, asking before each one. Those environments are inert now that every Python command runs
+from the workspace root, though a bare `uv pip` inside a member still reads that member's `.venv`.
+Only directories named `.venv` below the repository root are considered, and the root `.venv` is
+never offered.""")]
+[group('python')]
+py-rm-venvs yes="" dry_run="":
+    ./ops/utils/scripts/py-rm-venvs.sh {{ if yes == "1" { "--yes" } else { "" } }} \
+        {{ if dry_run == "1" { "--dry-run" } else { "" } }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates provider lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Upgrades providers within their constraints for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks-upgrade *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --upgrade {{ paths }}
+
+[arg("paths", help="Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks lock files for the given Terraservice paths, or all roots if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-locks-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-locks.sh --check {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Regenerates documentation for the given OpenTofu module or Terraservice paths, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh {{ paths }}
+
+[arg("paths", help="OpenTofu module or Terraservice directories, relative to the current directory or absolute")]
+[doc("Checks whether the documentation for the given OpenTofu module or Terraservice paths is up to date, or all of them if none are given")]
+[group('tofu')]
+[no-cd]
+tofu-docs-check *paths:
+    {{ justfile_directory() }}/ops/utils/scripts/update-tofu-docs.sh --check {{ paths }}
 
 [doc("Removes the local db container")]
 [group('database')]
@@ -169,9 +264,20 @@ extract-snowflake env:
 idr-bfd-validator env:
     cd ./apps/utils/idr-bfd-validator && BFD_ENV="{{ env }}" ./run-validator.sh
 
+[doc("Runs the backfill pipeline in prod")]
+[group('pipeline')]
+run-backfill-pipeline:
+    cd ./ops/services/04-idr-pipeline && ./run-backfill.sh
+
+[doc("installs fhir validator jar to model project")]
+[group('model')]
+install-fhir-validator:
+    ./hooks/install-fhir-validator.sh
+
 [doc("installs npm dependencies for the model project")]
 [group('model')]
 install-model-dependencies:
+    just install-fhir-validator
     cd ./apps/bfd-model-idr && npm install
 
 [doc("Compiles sushi files")]
@@ -183,7 +289,8 @@ sushi: install-model-dependencies
 [group('model')]
 start-matchbox:
     @echo "Starting matchbox. Run 'just matchbox-logs' to see log output\n"
-    cd ./apps/bfd-model-idr && docker-compose up -d
+    docker build -f ./apps/bfd-model-idr/Dockerfile -t setup-matchbox:latest .
+    cd ./apps/bfd-model-idr && docker compose up -d
 
 [doc("Waits for matchbox to be ready")]
 [group('model')]
@@ -198,12 +305,12 @@ upload-sushi: sushi _wait-for-matchbox
 [doc("Stops the matchbox docker compose project")]
 [group('model')]
 stop-matchbox:
-    cd ./apps/bfd-model-idr && docker-compose down
+    cd ./apps/bfd-model-idr && docker compose down
 
 [doc("Shows logs from matchbox")]
 [group('model')]
 matchbox-logs:
-    cd ./apps/bfd-model-idr && docker-compose logs --follow
+    cd ./apps/bfd-model-idr && docker compose logs --follow
 
 [arg("type", long, help="Resource type to generate")]
 [arg("all", long, value="1", help="Generate all resources")]
@@ -234,7 +341,7 @@ If `--all` is supplied, all resources will be generated.
 If no arguments are supplied, you can pick the resource interactively.""")]
 [group('model')]
 conformance-test resource="" *all: upload-sushi
-    cd ./apps/bfd-model-idr && ./fhir-transform.sh --resource "{{ resource }}" \
+    cd ./apps/bfd-model-idr && ./conformance-test.sh --resource "{{ resource }}" \
         {{ if all == "1" { "--all" } else { "" } }}
 
 [doc("Generates the v3 data dictionary")]
@@ -275,10 +382,28 @@ generate-bene-sample bene-sk source-directory="" output-directory="":
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
 
+[arg("type", long, help="Type to run. Acceptable values: pharmacy|inpatient|outpatient|outpatient-non-clinician")]
+[arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
+[doc("Generates CMS Profile Structure Definitions")]
+[group('model')]
+gen-structure-def type="" *keepfiles: upload-sushi
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    source "./apps/utils/scripts/local-constants.sh"
+    cd apps/bfd-model-idr && ./gen-profile-structure-def.sh \
+        {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
+        {{ if type != "" { f"--type {{ type }}" } else { "" } }}
+
+[doc("Downloads and unzips Fhir Structure Definitions")]
+[group('model')]
+download-fhir-def:
+    cd apps/bfd-model-idr/src/gen_structure_def && ./download-fhir-def.sh
+
 [arg("bene-sk", long, help="Bene key to generate sample with")]
-[arg("parts", long, pattern="(A|B|C|D|DUAL)?", help="Parts request comma delimited without spaces.")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]
 [arg("output-directory", long, help="Directory to save the output")]
+[arg("parts", long, pattern="(A|B|C|D|DUAL)?", help="Parts request comma delimited without spaces.")]
 [doc("Generates sample coverage data to feed into the FHIR transform scripts")]
 [group('model')]
 generate-coverage-sample bene-sk parts="" source-directory="" output-directory="":
@@ -288,76 +413,242 @@ generate-coverage-sample bene-sk parts="" source-directory="" output-directory="
         {{ if source-directory != "" { f"--source-directory {{ source-directory }}" } else { "" } }} \
         {{ if output-directory != "" { f"--output-directory {{ output-directory }}" } else { "" } }}
 
-[arg("paths", help="""
-Paths to CSVs or directories including CSVs that will be regenerated/updated with new
-        columns. Updates are idempotent, meaning that passing in an existing table/CSV without
-        any new columns being added to the synthetic data generation will result in a
-        byte-identical output file. Take care to avoid providing a partial set of tables with
-        foreign key constraints (e.g. BENE_SK) without providing the root table as this could
-        result in broken output data""")]
-[arg("patients", long, pattern="\\d*", help="""Number of NEW patients to generate.
-Does not affect patients regenerated when a bene_htry file is provided""")]
-[arg("exclude-empty", long, value="1", help="""Treat empty column values as non-existent
-                        and allow the generator to generate new values""")]
-[arg("force-ztm-static-rows", long, value="1", help="""
-Allow \"zero-to-many\" rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
-a file to be generated. This will introduce new rows for patients that previously had
-none. Useful if not all tables for a patient have been generated yet.""")]
+paths_help := """Paths to CSVs or directories including CSVs that will be regenerated/updated with new
+    columns. Updates are idempotent, meaning that passing in an existing table/CSV without
+    any new columns being added to the synthetic data generation will result in a
+    byte-identical output file. Take care to avoid providing a partial set of tables with
+    foreign key constraints (e.g. BENE_SK) without providing the root table as this could
+    result in broken output data"""
+out_dir_help := "Directory to write generated CSV files to"
+overwrite_help := """Overwrites fields when regenerating synthetic data. For Snowflake flow, use comma
+    separated TABLE.FIELD entries e.g. CLM.CLM_PMT_AMT. For CSV flow, use SYNTHETIC_FILE_NAME.FIELD."""
+claims_help := """If this is a regeneration flow, it will automatically regenerate claims after patient
+    generation using the specified paths. If no paths were provided then it generates claims data from scratch only using the
+    freshly generated BENE_HSTRY and CNTRCT_PBP_NUM"""
+force_ztm_help := """Allow zero-to-many rows (e.g. BENE_ENTLMT, c/d data, etc.) for a patient loaded from
+    a file to be generated. This will introduce new rows for patients that previously had none. Useful if not all tables
+    for a patient have been generated yet."""
+patients_help := """Number of NEW patients to generate. Does not affect patients regenerated when a BENE_HSTRY file is provided"""
+exclude_empty_help := """Treat empty column values as non-existent and allow the generator to generate new values"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
+[arg("patients", long, pattern="\\d*", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
 [doc("""Generates patient data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, use `--patients` to generate new patients.""")]
 [group('model')]
 [no-cd]
-patient-generator patients="" exclude-empty="" force-ztm-static-rows="" *paths:
+patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths: create-db create-mock-idr (_patient-generator patients claims exclude-empty force-ztm overwrite out-dir paths) remove-db
+
+[arg("paths")]
+[arg("claims", long, value="1")]
+[arg("exclude-empty", long, value="1")]
+[arg("force-ztm", long, value="1")]
+[arg("out-dir", long)]
+[arg("overwrite", long)]
+[arg("patients", long, pattern="\\d*")]
+_patient-generator patients="" claims="" exclude-empty="" force-ztm="" overwrite="" out-dir="" *paths:
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    root="$(git rev-parse --show-toplevel)"
+    root="{{ justfile_directory() }}"
     paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
-    cd "$root/apps/bfd-model-idr" && uv run patient_generator.py $paths \
-        {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
-        {{ if exclude-empty == "1" { "--exclude-empty" } else { "" } }} \
-        {{ if force-ztm-static-rows == "1" { "--force-ztm-static-rows" } else { "" } }}
 
-[arg("paths", help="Paths to a directory or specific CSV files to generate data from")]
-[arg("enable-samhsa", long, value="1", help="Enables generation of SAMHSA-related data")]
-[arg("min-claims", long, pattern="\\d+", help="Minimum number of claims to generate per person")]
-[arg("max-claims", long, pattern="\\d+", help="Maximum number of claims to generate per person")]
-[arg("pac-gen", long, pattern="(no|if_none|always)", help="""
-"Generate new partially-adjudicated claims data based on choice. `no` will never generate
-pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
-`always` will force the generation always""")]
-[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help="""
-Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
-indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
-only from CLM. 'both' indicates loading from both
-""")]
+    if [[ "{{ out-dir }}" == "" ]]; then
+        out_dir="$root/apps/bfd-model-idr/out"
+    else
+        out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/patient_generator.py $paths \
+        --out-dir "$out_dir" \
+        {{ if patients != "" { f"--patients {{ patients }}" } else { "" } }} \
+        {{ if claims == "1" { "--claims" } else { "" } }} \
+        {{ if exclude-empty == "1" { "--exclude-empty" } else { "" } }} \
+        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
+        --overwrite "{{ overwrite }}"
+
+samhsa_help := "Enable or disable generation of SAMHSA-related data"
+min_claims_help := "Minimum number of claims to generate per person"
+max_claims_help := "Maximum number of claims to generate per person"
+bene_sk_mode_help := """Sets the mode for which input files from which distinct BENE_SKs are read. 'bene_hstry'
+    indicates that BENE_SKs are only loaded from BENE_HSTRY, 'clm' indicates loading from
+    only from CLM. 'both' indicates loading from both"""
+pac_gen_help := """Generate new partially-adjudicated claims data based on choice. `no` will never generate
+    pac data, `if_none`` will generate if the input claims data has no pac CLMs, and
+    `always` will force the generation always"""
+
+[arg("paths", help=paths_help)]
+[arg("out-dir", long, help=out_dir_help)]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
 [doc("""Generates claims data using the IDR schema to feed into the BFD pipeline.
 The `paths` argument can be used to add columns to existing files.
 Alternatively, if no claims files are provided in `paths`, new ones will be generated from scratch.""")]
 [group('model')]
 [no-cd]
-claims-generator min-claims="5" max-claims="10" enable-samhsa="" pac-gen="if_none" bene-sk-mode="both" *paths:
+claims-generator min-claims="5" max-claims="10" samhsa="" pac-gen="if_none" bene-sk-mode="both" overwrite="" out-dir="" *paths: sushi create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
+
+    if [[ "{{ out-dir }}" == "" ]]; then
+        out_dir="$root/apps/bfd-model-idr/out"
+    else
+        out_dir="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ out-dir }}")"
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/claims_generator.py $paths \
+        --out-dir "$out_dir" \
+        --bene-sk-mode "{{ bene-sk-mode }}" \
+        {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
+        --max-claims "{{ max-claims }}" \
+        --min-claims "{{ min-claims }}" \
+        --pac-gen "{{ pac-gen }}" \
+        --overwrite "{{ overwrite }}"
+
+[arg("database", long, help="Optional database name override for testing purposes by bypassing AWS SSM")]
+[arg("overwrite", long, help=overwrite_help)]
+[arg("claims", long, value="1", help=claims_help)]
+[arg("samhsa", long, value="1", help=samhsa_help)]
+[arg("truncate", long, value="1", help="Truncate tables and generate from scratch instead of regenerating")]
+[arg("force-ztm", long, value="1", help=force_ztm_help)]
+[arg("env", long, pattern=env_pattern, help=env_help)]
+[arg("patients", long, pattern="\\d+", help=patients_help)]
+[arg("exclude-empty", long, value="1", help=exclude_empty_help)]
+[arg("min-claims", long, pattern="\\d+", help=min_claims_help)]
+[arg("max-claims", long, pattern="\\d+", help=max_claims_help)]
+[arg("batch-size", long, pattern="\\d+", help="Batch size of benes and claims to process")]
+[arg("pac-gen", long, pattern="(no|if_none|always)", help=pac_gen_help)]
+[arg("bene-sk-mode", long, pattern="(bene_hstry|clm|both)", help=bene_sk_mode_help)]
+[doc("Loads Snowflake synthetic credentials from SSM, then deploys and runs the synthetic generator stored procedure.")]
+[group('model')]
+deploy-generator-sproc env database="" overwrite="" patients="0" exclude-empty="" batch-size="50000" claims="" min-claims="5" max-claims="5" samhsa="" pac-gen="if_none" bene-sk-mode="both" force-ztm="" truncate="": sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     root="$(git rev-parse --show-toplevel)"
-    paths={{ if paths == "" { "" } else { f"$($root/apps/utils/scripts/relative-to-absolute.sh {{ paths }} )" } }}
-    cd "$root/apps/bfd-model-idr" && uv run claims_generator.py $paths \
-        --bene-sk-mode "{{ bene-sk-mode }}" \
-        {{ if enable-samhsa == "1" { "--enable-samhsa" } else { "" } }} \
-        --max-claims "{{ max-claims }}" \
-        --min-claims "{{ min-claims }}" \
-        --pac-gen "{{ pac-gen }}"
+    export BFD_ENV="{{ env }}"
+    {{ if database != "" { "export IDR_DATABASE=\"" + database + "\"" } else { "" } }}
+    source "$root/apps/utils/scripts/load-idr-credentials.sh" synthetic
 
+    cd "$root/apps/bfd-model-idr" && uv run bfd-synthetic-generator/deploy_generator_sproc.py \
+        --patients "{{ patients }}" \
+        {{ if claims == "1" { "--claims" } else { "" } }} \
+        --min-claims "{{ min-claims }}" \
+        --max-claims "{{ max-claims }}" \
+        {{ if samhsa == "1" { "--samhsa" } else { "" } }} \
+        --pac-gen "{{ pac-gen }}" \
+        --bene-sk-mode "{{ bene-sk-mode }}" \
+        {{ if truncate == "1" { "--truncate" } else { "" } }} \
+        --batch-size "{{ batch-size }}" \
+        {{ if force-ztm == "1" { "--force-ztm" } else { "" } }} \
+        --overwrite "{{ overwrite }}"
+
+[arg("source", long, help="Database to clone from e.g. BFD_TEST")]
+[arg("target", long, help="Database to clone to create or replace e.g. BFD_SANDBOX")]
+[arg("env", long, pattern=env_pattern, help=env_help)]
+[doc("Copy over all data from one synthetic database environment to the specified environments")]
+[group('model')]
+copy-synthetic-data env source target:
+    cd ./apps/bfd-model-idr/bfd-synthetic-generator && BFD_ENV="{{ env }}" ./copy-synthetic-data.sh \
+        --source "{{ source }}" \
+        --target "{{ target }}"
+
+[arg("source", help="Original synthetic CSV file or directory")]
+[arg("target", help="Regenerated synthetic CSV file or directory to check (omit with --target-branch)")]
+[arg("target-branch", long="target-branch", help="Git branch to compare a single SOURCE file against, e.g. origin/master")]
+[doc("""Diffs synthetic CSV files to detect mismatches: two directories, two files,
+or one file against its version on --target-branch""")]
+[group('model')]
+[no-cd]
+diff-synthetic-files source target="" target-branch="": create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    src={{ quote(source) }}
+    tgt={{ quote(target) }}
+    target_branch={{ quote(target-branch) }}
+
+    [[ "$src" = /* ]] || src="$PWD/$src"
+    args=("$src")
+    if [[ -n "$tgt" ]]; then
+        [[ "$tgt" = /* ]] || tgt="$PWD/$tgt"
+        args+=("$tgt")
+    fi
+    if [[ -n "$target_branch" ]]; then
+        args+=(--target-branch "$target_branch")
+    fi
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "${args[@]}"
+
+_diff-synthetic-files source-directory target-directory:
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+    trap 'just remove-db' EXIT
+
+    root="{{ justfile_directory() }}"
+    source="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ source-directory }}")"
+    target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ target-directory }}")"
+
+    source "$root/apps/utils/scripts/local-constants.sh"
+
+    cd "$root/apps/bfd-model-idr"
+    uv run bfd-synthetic-generator/diff-synthetic-files.py "$source" "$target"
+
+[doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
+regenerating them, and running the diff script all in one command.""")]
+[group('model')]
+[no-cd]
+verify-regeneration-idempotency: create-db create-mock-idr
+    #!/usr/bin/env bash
+    set -Eeuo pipefail
+
+    patients="100"
+    claims="1"
+    root="{{ justfile_directory() }}"
+    source_directory="apps/bfd-model-idr/temp-original-csvs"
+    target_directory="apps/bfd-model-idr/temp-regenerated-csvs"
+
+    just _patient-generator --patients "$patients" --claims --out-dir "$source_directory"
+    just _patient-generator --claims --out-dir "$target_directory" "$source_directory"
+    just _diff-synthetic-files "$source_directory" "$target_directory"
+
+    echo "Generated files can be found in:"
+    echo "  Original:    $root/$source_directory"
+    echo "  Regenerated: $root/$target_directory"
+
+[arg("users", long, help="Peak number of concurrent Locust users")]
 [arg("tablesample", long, help="Percent of table to sample")]
 [arg("headless", long, value="1", help="Run in headless mode (outputs in the terminal instead of the web UI)")]
 [arg("env", long, pattern=env_pattern, help=env_help)]
 [doc("Runs locust regression tests against the specified env")]
 [group('regression')]
-regression-test env tablesample="0.25" headless="":
+regression-test env users="1" tablesample="" headless="":
     BFD_ENV="{{ env }}" apps/utils/locust_tests/regression.sh \
-        --table-sample-percent "{{ tablesample }}" \
+        --users "{{ users }}" \
+        {{ if tablesample != "" { "--table-sample-percent " + tablesample } else { "" } }} \
         {{ if headless != "" { "--headless" } else { "" } }}
 
 [arg("tablesample", long, help="Percent of the table to sample")]

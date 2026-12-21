@@ -17,3 +17,8 @@ data "aws_route53_zone" "parent_env" {
     "ConfigId" = local.parent_env
   }
 }
+
+data "aws_lambda_layer_version" "powertools" {
+  layer_name              = "bfd-platform-powertools315"
+  compatible_architecture = "arm64"
+}

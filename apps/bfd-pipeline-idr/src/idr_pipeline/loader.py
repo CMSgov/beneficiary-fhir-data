@@ -3,16 +3,16 @@ import itertools
 import operator
 from collections.abc import Awaitable, Callable, Iterator, Sequence
 from datetime import UTC, datetime
-from typing import Any, Generic, cast, override
+from typing import Any, cast, override
 
 import anyio
 import psycopg
-import psycopg_pool
 from loguru import logger
 from psycopg.abc import Params, QueryNoTemplate
 from psycopg.errors import DeadlockDetected, InFailedSqlTransaction
 from psycopg.rows import DictRow, dict_row
-from psycopg_pool.abc import ACT
+
+from idr_pipeline.async_pool_wrapper import AsyncPoolWrapper
 
 from .batch_worker import LoadingBatch, LoadingBatchWorkerClient
 from .constants import DEFAULT_JOB_ID, DEFAULT_MIN_DATE
@@ -62,21 +62,7 @@ class PostgresLoader:
         worker_client: LoadingBatchWorkerClient,
         job_id: int,
     ) -> bool:
-        async with psycopg_pool.AsyncConnectionPool(
-            conninfo=get_connection_string(),
-            min_size=SETTINGS.per_batch_min_connections,
-            max_size=SETTINGS.per_batch_max_connections,
-            # Testing both psycopg and asyncpg by introducing a Timer for the statement that
-            # acquires a connection from either library's implementation of a pool showed that
-            # the majority of the time spent was actually in acquiring a connection, _not_ the
-            # upsert queries themselves. We were unable to determine why this was the case, and
-            # there is little to no information online about this behavior. Thus, we need to
-            # increase the pool timeout or some partitions will fail to load. It does not seem to
-            # matter whether we use a pool or not, either
-            # TODO: Investigate pool timeout further so that this can be removed
-            timeout=SETTINGS.postgres_connection_timeout,
-        ) as pool:
-            await pool.wait()
+        async with AsyncPoolWrapper(get_connection_string()) as pool:
             loader_cls = FullSyncBatchLoader if model.should_delete_missing() else BatchLoader
             return await loader_cls(
                 fetch_results,
@@ -92,12 +78,12 @@ class PostgresLoader:
             ).load()
 
 
-class BatchLoader(Generic[T]):  # noqa: UP046
+class BatchLoader[T: IdrBaseModel]:
     def __init__(
         self,
         fetch_results: Iterator[list[T]],
         model: type[T],
-        pool: psycopg_pool.AsyncConnectionPool[ACT],
+        pool: AsyncPoolWrapper,
         job_start: datetime,
         partition: LoadPartition,
         progress: LoadProgress | None,
@@ -125,18 +111,19 @@ class BatchLoader(Generic[T]):  # noqa: UP046
         if last_updated_col:
             target_updated_date_table = self.model.last_updated_date_table()
             current_table = self.model.table()
-            if current_table == target_updated_date_table:
+            # avoid duplicate column operations with last_updated_col
+            if (
+                current_table == target_updated_date_table
+                and last_updated_col[0] not in self.meta_keys
+            ):
                 self.meta_keys.append(last_updated_col[0])
+
         self.cols_str = ", ".join(self.insert_cols)
         self.meta_keys_str = ", ".join(self.meta_keys)
         self.ordered_pkeys = model.ordered_pkeys()
         self.primary_keys_str = ", ".join(self.ordered_pkeys)
         update_set = [v for v in self.insert_cols if v not in self.ordered_pkeys]
         update_set_str = ", ".join([f"{v}=EXCLUDED.{v}" for v in update_set])
-        on_conflict_where_clause = (
-            f"WHERE ({', '.join(f't.{v}' for v in update_set)}) IS "
-            f"DISTINCT FROM ({', '.join(f'EXCLUDED.{v}' for v in update_set)})"
-        )
         self.npi_type_backfill_map = model.npi_type_backfill_compare_cols()
         self.npi_type_backfill_enabled = SETTINGS.enable_npi_type_backfill_compare and bool(
             self.npi_type_backfill_map
