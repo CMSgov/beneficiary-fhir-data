@@ -12,9 +12,9 @@ variable "pipeline_repository_override" {
   type        = string
 }
 
-variable "pipeline_version_override" {
+variable "pipeline_image_tag_override" {
   default     = null
-  description = "Overrides the version for pipeline container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `npi-pipeline` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
