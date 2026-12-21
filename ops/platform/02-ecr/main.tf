@@ -15,10 +15,10 @@ locals {
 
   # Falcon sensor images in this repository come directly from images published to CMS
   # Artifactory. They are not built automatically, and unlike all other images they are not
-  # tagged by BFD version. It has its own lifecycle policy, defined below, because the
-  # shared 90-day age rule would expire the pinned sensor image.
-  # TODO: Push/build the Falcon sensor image during releases in future work. The separate
-  # lifecycle policy is a temporary workaround for the shared repository policy, which
+  # tagged by BFD version. It is excluded from the shared lifecycle policy below, because
+  # the shared 90-day age rule would expire the pinned sensor image.
+  # TODO: Push/build the Falcon sensor image during releases in future work. Excluding the
+  # Falcon repository from the shared repository policy is a temporary workaround, which
   # expires images older than 90 days.
   falcon_ecr_repository = "bfd-platform-crowdstrike-falcon"
 
@@ -121,29 +121,6 @@ resource "aws_ecr_lifecycle_policy" "this" {
       {
         rulePriority = 2
         description  = "Ensure at least one image is retained"
-        selection = {
-          tagStatus   = "any"
-          countType   = "imageCountMoreThan"
-          countNumber = 1
-        }
-        action = {
-          type = "expire"
-        }
-      }
-    ]
-  })
-}
-
-# The Falcon sensor image is pinned by tag and is not refreshed by BFD releases, so the
-# shared 90-day age rule would expire it. Keep only the newest image, regardless of age.
-resource "aws_ecr_lifecycle_policy" "falcon" {
-  repository = aws_ecr_repository.this[local.falcon_ecr_repository].name
-
-  policy = jsonencode({
-    rules = [
-      {
-        rulePriority = 1
-        description  = "Keep only the newest image"
         selection = {
           tagStatus   = "any"
           countType   = "imageCountMoreThan"
