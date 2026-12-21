@@ -102,7 +102,7 @@ jq -c '
     elif $has_entrypoint then
       { entrypoint: $entrypoint, command: [] }
     elif $has_cmd then
-      { entrypoint: $cmd, command: [] }
+      { entrypoint: [], command: $cmd }
     else
       { entrypoint: [], command: [] }
     end
