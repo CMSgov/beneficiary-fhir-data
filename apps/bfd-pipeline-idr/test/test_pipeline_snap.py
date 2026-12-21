@@ -298,11 +298,11 @@ def _check_fields(conn: Connection[TupleRow], table: TableDetail) -> None:
         query: sql.Composed = sql.SQL(
             obj="""SELECT count(*) as row_count
             FROM {schema_name}.{table}
-            WHERE {col} IS NOT NULL AND TRIM({col}) != ''"""
+            WHERE {col} IS NOT NULL AND TRIM(CAST({col} AS text)) != ''"""
         ).format(
             schema_name=sql.Identifier(SCHEMA_NAME),
             table=sql.Identifier(table.table),
-            col=col,
+            col=sql.Identifier(col),
         )
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(query)
