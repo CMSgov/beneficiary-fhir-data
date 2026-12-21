@@ -13,6 +13,15 @@ locals {
   default_tags = module.terraservice.default_tags
   kms_key_arn  = module.terraservice.key_arn
 
+  # Falcon sensor images in this repository come directly from images published to CMS
+  # Artifactory. They are not built automatically, and unlike all other images they are not
+  # tagged by BFD version. It has its own lifecycle policy, defined below, because the
+  # shared 90-day age rule would expire the pinned sensor image.
+  # TODO: Push/build the Falcon sensor image during releases in future work. The separate
+  # lifecycle policy is a temporary workaround for the shared repository policy, which
+  # expires images older than 90 days.
+  falcon_ecr_repository = "bfd-platform-crowdstrike-falcon"
+
   ecr_container_repositories = toset([
     # utility container image repositories
     "bfd-platform-pipeline-ccw-manifests-verifier-lambda",
@@ -47,10 +56,7 @@ locals {
     # in CI
     "bfd-platform-migrator-synthetic",
 
-    # Falcon sensor images in this repository come directly from images published to CMS
-    # Artifactory. They are not built automatically, and unlike all other images they are not
-    # tagged by BFD version.
-    "bfd-platform-crowdstrike-falcon",
+    local.falcon_ecr_repository,
   ])
 }
 
@@ -92,7 +98,7 @@ resource "aws_ecr_repository_policy" "name" {
 }
 
 resource "aws_ecr_lifecycle_policy" "this" {
-  for_each = local.ecr_container_repositories
+  for_each = setsubtract(local.ecr_container_repositories, [local.falcon_ecr_repository])
 
   repository = aws_ecr_repository.this[each.key].name
 
@@ -115,6 +121,29 @@ resource "aws_ecr_lifecycle_policy" "this" {
       {
         rulePriority = 2
         description  = "Ensure at least one image is retained"
+        selection = {
+          tagStatus   = "any"
+          countType   = "imageCountMoreThan"
+          countNumber = 1
+        }
+        action = {
+          type = "expire"
+        }
+      }
+    ]
+  })
+}
+
+# The Falcon sensor image is pinned by tag and is not refreshed by BFD releases, so the
+# shared 90-day age rule would expire it. Keep only the newest image, regardless of age.
+resource "aws_ecr_lifecycle_policy" "falcon" {
+  repository = aws_ecr_repository.this[local.falcon_ecr_repository].name
+
+  policy = jsonencode({
+    rules = [
+      {
+        rulePriority = 1
+        description  = "Keep only the newest image"
         selection = {
           tagStatus   = "any"
           countType   = "imageCountMoreThan"
