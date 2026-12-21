@@ -8,7 +8,7 @@ This project is a member of the repository-wide `uv` workspace. Install [`uv`](h
 
 ## `synthetic-data`
 
-The `../bfd-pipeline-idr/test_samples` directory contains some synthetic-data.
+The `../bfd-pipeline-idr/test_samples_pipeline` and `../bfd-pipeline-idr/test_samples_server` directories contain synthetic data.
 
 **When adding new fields, take care to pass _every_ CSV into the `patient_generator.py` (see below) or else the resulting data may be invalid.**
 
