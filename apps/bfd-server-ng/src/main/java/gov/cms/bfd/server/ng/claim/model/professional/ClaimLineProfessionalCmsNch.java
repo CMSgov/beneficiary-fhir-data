@@ -1,6 +1,7 @@
 package gov.cms.bfd.server.ng.claim.model.professional;
 
 import gov.cms.bfd.server.ng.claim.model.common.AdjudicationEmbedded;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.NchBenefitEnhancementSwitches;
 import gov.cms.bfd.server.ng.claim.model.common.SupportingInfoFactory;
 import gov.cms.bfd.server.ng.converter.NonZeroBigDecimalConverter;
@@ -124,5 +125,10 @@ public class ClaimLineProfessionalCmsNch extends ClaimLineProfessionalCms {
   @Override
   Optional<AdjudicationEmbedded> getClaimLineAdjudication() {
     return Optional.of(adjudicationCharge);
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return nchCore.getClaimLineNdc();
   }
 }

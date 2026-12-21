@@ -1,6 +1,8 @@
 package gov.cms.bfd.server.ng.claim.model.rx;
 
 import gov.cms.bfd.server.ng.claim.model.common.ClaimLineBase;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineHcpcsCode;
+import gov.cms.bfd.server.ng.claim.model.common.ClaimLineNdc;
 import gov.cms.bfd.server.ng.claim.model.common.RenderingCareTeamLine;
 import gov.cms.bfd.server.ng.claim.model.common.SupportingInfoFactory;
 import gov.cms.bfd.server.ng.input.ClaimFilterOptions;
@@ -41,6 +43,16 @@ public class ClaimLineRxCms implements ClaimLineBase {
   }
 
   @Override
+  public Optional<String> getClaimLineDiagnosisCode() {
+    return Optional.empty();
+  }
+
+  @Override
+  public Optional<ClaimLineHcpcsCode> getClaimLineHcpcsCode() {
+    return Optional.empty();
+  }
+
+  @Override
   public Optional<RenderingCareTeamLine> getClaimLineRenderingProvider() {
     return Optional.empty();
   }
@@ -48,5 +60,10 @@ public class ClaimLineRxCms implements ClaimLineBase {
   @Override
   public Optional<Integer> getClaimLineNumber() {
     return Optional.empty();
+  }
+
+  @Override
+  public Optional<ClaimLineNdc> getClaimLineNdc() {
+    return getClaimLine().getClaimLineNdc();
   }
 }
