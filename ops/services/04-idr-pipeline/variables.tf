@@ -26,23 +26,23 @@ variable "run_idr_pipeline_repository_override" {
   type        = string
 }
 
-variable "pipeline_version_override" {
+variable "pipeline_image_tag_override" {
   default     = null
-  description = "Overrides the version for pipeline container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `idr-pipeline` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "consume_idr_events_version_override" {
+variable "consume_idr_events_image_tag_override" {
   default     = null
-  description = "Overrides the version for consume-idr-events container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `consume-idr-events` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "run_idr_pipeline_version_override" {
+variable "run_idr_pipeline_image_tag_override" {
   default     = null
-  description = "Overrides the version for run-idr-pipeline container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `run-idr-pipeline` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

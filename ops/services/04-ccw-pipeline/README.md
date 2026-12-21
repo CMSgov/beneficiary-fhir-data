@@ -51,12 +51,12 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_ccw_runner_image_tag_override"></a> [ccw\_runner\_image\_tag\_override](#input\_ccw\_runner\_image\_tag\_override) | Overrides the `ccw-runner` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_ccw_runner_repository_override"></a> [ccw\_runner\_repository\_override](#input\_ccw\_runner\_repository\_override) | Overrides the ECR repository for the ccw-runner container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_ccw_runner_version_override"></a> [ccw\_runner\_version\_override](#input\_ccw\_runner\_version\_override) | Overrides the version for ccw-runner container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
+| <a name="input_pipeline_image_tag_override"></a> [pipeline\_image\_tag\_override](#input\_pipeline\_image\_tag\_override) | Overrides the `ccw-pipeline` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_pipeline_repository_override"></a> [pipeline\_repository\_override](#input\_pipeline\_repository\_override) | Overrides the ECR repository for the pipeline container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_pipeline_version_override"></a> [pipeline\_version\_override](#input\_pipeline\_version\_override) | Overrides the version for pipeline container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
 
@@ -75,6 +75,7 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | <a name="module_data_strategies"></a> [data\_strategies](#module\_data\_strategies) | ../../terraform-modules/bfd/bfd-data-ecs-strategies | n/a |
 | <a name="module_log_group_ccw_messages"></a> [log\_group\_ccw\_messages](#module\_log\_group\_ccw\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_ccw_runner"></a> [log\_group\_ccw\_runner](#module\_log\_group\_ccw\_runner) | ../../terraform-modules/general/high-retention-log-group | n/a |
+| <a name="module_task_definition"></a> [task\_definition](#module\_task\_definition) | ../../terraform-modules/bfd/bfd-falcon-ecs-task-definition | n/a |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -87,7 +88,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Type |
 | ---- | ---- |
-| [aws_ecs_task_definition.ccw](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_task_definition) | resource |
 | [aws_iam_policy.ccw_execution_ecr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.ccw_execution_logs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.ccw_kms](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
@@ -125,7 +125,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_vpc_security_group_ingress_rule.allow_ccw_runner_rds_cluster](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_vpc_security_group_ingress_rule.ccw_allow_db_access](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_ecr_image.ccw_runner](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.pipeline](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.pipeline](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecs_cluster.main](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecs_cluster) | data source |
 | [aws_iam_policy_document.ccw_execution_ecr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |
