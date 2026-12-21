@@ -46,6 +46,11 @@ locals {
     # to avoid errors when building all images
     # in CI
     "bfd-platform-migrator-synthetic",
+
+    # Falcon sensor images in this repository come directly from images published to CMS
+    # Artifactory. They are not built automatically, and unlike all other images they are not
+    # tagged by BFD version.
+    "bfd-platform-crowdstrike-falcon",
   ])
 }
 
