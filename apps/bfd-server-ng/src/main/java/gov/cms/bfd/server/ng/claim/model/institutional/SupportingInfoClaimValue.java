@@ -6,7 +6,6 @@ import gov.cms.bfd.server.ng.util.SystemUrls;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 import lombok.AllArgsConstructor;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 import org.hl7.fhir.r4.model.SimpleQuantity;
@@ -40,24 +39,23 @@ public class SupportingInfoClaimValue {
   public static List<ExplanationOfBenefit.SupportingInformationComponent> toFhir(
       List<ClaimValue> claimValues, SupportingInfoFactory supportingInfoFactory) {
     var sumsByCode = new HashMap<String, Integer>();
-    claimValues.forEach(
-        claimValue ->
-            claimValue
-                .getClaimValueCode()
-                .ifPresent(
-                    code ->
-                        claimValue
-                            .getClaimValueQuantity(code)
-                            .ifPresent(qty -> sumsByCode.merge(code, qty, Integer::sum))));
+
+    for (ClaimValue claimValue : claimValues) {
+      String code = claimValue.getClaimValueCode().orElse(null);
+      if (code == null) {
+        continue;
+      }
+      claimValue
+          .getClaimValueQuantity(code)
+          .ifPresent(qty -> sumsByCode.merge(code, qty, Integer::sum));
+    }
 
     return Arrays.stream(SupportingInfoValueCode.values())
-        .flatMap(
+        .filter(valueCode -> sumsByCode.containsKey(valueCode.code))
+        .map(
             valueCode ->
-                Optional.ofNullable(sumsByCode.get(valueCode.code))
-                    .map(
-                        quantity ->
-                            toFhirSupportingInformation(quantity, valueCode, supportingInfoFactory))
-                    .stream())
+                toFhirSupportingInformation(
+                    sumsByCode.get(valueCode.code), valueCode, supportingInfoFactory))
         .toList();
   }
 

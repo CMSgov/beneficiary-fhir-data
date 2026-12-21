@@ -5,7 +5,6 @@ import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
 import lombok.AllArgsConstructor;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
 
@@ -39,22 +38,20 @@ public class AdjudicationClaimValue {
   public static List<ExplanationOfBenefit.AdjudicationComponent> toFhir(
       List<ClaimValue> claimValues) {
     var sumsByCode = new HashMap<String, BigDecimal>();
-    claimValues.forEach(
-        claimValue ->
-            claimValue
-                .getClaimValueCode()
-                .ifPresent(
-                    code ->
-                        claimValue
-                            .getClaimValueAmount(code)
-                            .ifPresent(amount -> sumsByCode.merge(code, amount, BigDecimal::add))));
+
+    for (ClaimValue claimValue : claimValues) {
+      String code = claimValue.getClaimValueCode().orElse(null);
+      if (code == null) {
+        continue;
+      }
+      claimValue
+          .getClaimValueAmount(code)
+          .ifPresent(amount -> sumsByCode.merge(code, amount, BigDecimal::add));
+    }
 
     return Arrays.stream(AdjudicationClaimValueCode.values())
-        .flatMap(
-            valueCode ->
-                Optional.ofNullable(sumsByCode.get(valueCode.code))
-                    .map(valueCode.category::toFhirAdjudication)
-                    .stream())
+        .filter(valueCode -> sumsByCode.containsKey(valueCode.code))
+        .map(valueCode -> valueCode.category.toFhirAdjudication(sumsByCode.get(valueCode.code)))
         .toList();
   }
 }
