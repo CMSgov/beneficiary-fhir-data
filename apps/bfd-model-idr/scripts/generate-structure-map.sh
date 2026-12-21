@@ -16,7 +16,7 @@ if [[ -v argc_all ]]; then
 		all_resources="$(uv run resources --type all)"
 
 		echo "$all_resources" | jq -r '.[]' | while read -r name; do
-			"$SCRIPT_DIR/gen-structure-map.sh" --type "$name"
+			"$SCRIPT_DIR/generate-structure-map.sh" --type "$name"
 		done
 	)
 	exit 0

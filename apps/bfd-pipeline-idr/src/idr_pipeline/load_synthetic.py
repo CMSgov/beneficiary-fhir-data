@@ -27,7 +27,7 @@ tables = [
         "table": SETTINGS.idr_bene_combined_dual_table,
     },
     {
-        "csv_name": "SYNTHETIC_BENE_LIS_CMBND.csv",
+        "csv_name": "SYNTHETIC_BENE_CMBND_LIS.csv",
         "table": SETTINGS.idr_bene_low_income_subsidy_cmbnd_table,
     },
     {"csv_name": "SYNTHETIC_BENE_MAPD_ENRLMT.csv", "table": SETTINGS.idr_bene_ma_part_d_table},

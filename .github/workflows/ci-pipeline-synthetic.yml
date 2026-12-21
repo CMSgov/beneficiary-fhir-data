@@ -5,6 +5,7 @@ on:
     paths:
       - "apps/bfd-model-idr/**"
       - "apps/bfd-pipeline-idr/**"
+      - "apps/bfd-model-common/**"
       - ".github/workflows/ci-pipeline-synthetic.yml"
   merge_group:
 
@@ -53,3 +54,7 @@ jobs:
           just generate-prior-auth-sample --utn -X3QFSBY07ICRD --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
           just generate-bene-sample --bene-sk 47347082 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
           just generate-coverage-sample --bene-sk 632187879 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
+
+          for f in "$OUT_DIR"/eob-*.json "$OUT_DIR"/prior-auth-*.json "$OUT_DIR"/bene-*.json "$OUT_DIR"/coverage-*.json; do
+            [ -s "$f" ]
+          done

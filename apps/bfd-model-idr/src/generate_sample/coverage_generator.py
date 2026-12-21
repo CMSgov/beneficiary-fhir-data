@@ -364,7 +364,11 @@ class SampleGenerator:
 
     def read_bene_cmbnd(self) -> dict[str, str]:
         return self.read_single_line_file(
-            SYNTHETIC_BENE_CMBND_LIS,
+            (
+                SYNTHETIC_BENE_CMBND_LIS
+                if (Path(self.source_directory) / f"{SYNTHETIC_BENE_CMBND_LIS}.csv").exists()
+                else "SYNTHETIC_BENE_LIS_CMBND"
+            ),
             False,
             [Param("BENE_SK", self.bene_sk), Param("IDR_LTST_TRANS_FLG", "Y")],
         )

@@ -596,45 +596,32 @@ copy-synthetic-data env source target:
 or one file against its version on --target-branch""")]
 [group('model')]
 [no-cd]
-diff-synthetic-files source target="" target-branch="": create-db create-mock-idr
+diff-synthetic-files source target="" target-branch="": create-db create-mock-idr (_diff-synthetic-files source target target-branch) remove-db
+
+[arg("source")]
+[arg("target")]
+[arg("target-branch", long="target-branch")]
+[no-cd]
+_diff-synthetic-files source target="" target-branch="":
     #!/usr/bin/env bash
     set -Eeuo pipefail
-    trap 'just remove-db' EXIT
 
     root="{{ justfile_directory() }}"
-    src={{ quote(source) }}
-    tgt={{ quote(target) }}
-    target_branch={{ quote(target-branch) }}
-
-    [[ "$src" = /* ]] || src="$PWD/$src"
+    src="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ source }}")"
     args=("$src")
-    if [[ -n "$tgt" ]]; then
-        [[ "$tgt" = /* ]] || tgt="$PWD/$tgt"
+
+    if [[ "{{ target }}" != "" ]]; then
+        tgt="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ target }}")"
         args+=("$tgt")
     fi
-    if [[ -n "$target_branch" ]]; then
-        args+=(--target-branch "$target_branch")
+
+    if [[ "{{ target-branch }}" != "" ]]; then
+        args+=(--target-branch "{{ target-branch }}")
     fi
 
     source "$root/apps/utils/scripts/local-constants.sh"
 
-    cd "$root/apps/bfd-model-idr"
-    uv run bfd-synthetic-generator/diff-synthetic-files.py "${args[@]}"
-
-[no-cd]
-_diff-synthetic-files source-directory target-directory:
-    #!/usr/bin/env bash
-    set -Eeuo pipefail
-    trap 'just remove-db' EXIT
-
-    root="{{ justfile_directory() }}"
-    source="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ source-directory }}")"
-    target="$("$root/apps/utils/scripts/relative-to-absolute.sh" "{{ target-directory }}")"
-
-    source "$root/apps/utils/scripts/local-constants.sh"
-
-    cd "$root/apps/bfd-model-idr"
-    uv run diff-synthetic-files "$source" "$target"
+    cd "$root/apps/bfd-model-idr" && uv run diff-synthetic-files "${args[@]}"
 
 [doc("""Ensure synthetic data regeneration remains idempotent by generating data from scratch,
 regenerating them, and running the diff script all in one command.""")]

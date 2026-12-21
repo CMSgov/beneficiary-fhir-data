@@ -216,7 +216,7 @@ Note: If you are regenerating synthetic test data in `test_sample1` or `test_sam
 
 ## Generating/Regenerating Synthetic Data Directly in Snowflake
 
-We have a script `deploy_generator_sproc.py` that zips up the generator code under `bfd-synthetic-generator`, uploads it to a stage, and registers/updates the stored procedure `generate_synthetic_data` as a Snowflake python stored procedure. It also creates an event table since Snowflake collects telemetry data so logging from a python stored procedure in an event table. We can then query the event table to view the logs.
+We have a script `deploy_generator_sproc.py` that zips up the generator code under `synthetic_data_generator`, uploads it to a stage, and registers/updates the stored procedure `generate_synthetic_data` as a Snowflake python stored procedure. It also creates an event table since Snowflake collects telemetry data so logging from a python stored procedure in an event table. We can then query the event table to view the logs.
 
 ### Granting Permissions
 

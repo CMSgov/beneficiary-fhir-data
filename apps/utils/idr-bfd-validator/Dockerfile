@@ -15,6 +15,7 @@ USER nonroot
 # Install the project's dependencies using the lockfile and settings
 COPY pyproject.toml uv.lock .python-version ./
 COPY apps/utils/idr-bfd-validator/pyproject.toml apps/utils/idr-bfd-validator/pyproject.toml
+COPY apps/bfd-model-common /app/apps/bfd-model-common
 COPY apps/bfd-pipeline-idr/pyproject.toml apps/bfd-pipeline-idr/pyproject.toml
 COPY apps/bfd-pipeline-idr/src apps/bfd-pipeline-idr/src
 RUN --mount=type=cache,target=/root/.cache/uv \

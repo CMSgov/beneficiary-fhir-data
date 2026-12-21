@@ -100,11 +100,11 @@ def main(**kwargs: Any) -> None:  # noqa: ANN401
 
     # Check if an instance of the synthetic data generator stored procedure is already running
     # before executing
-    active_sproc = session.sql("""
+    active_sproc = session.sql(f"""
         SELECT COUNT(*) as ACTIVE_COUNT
         FROM table(information_schema.query_history())
         WHERE execution_status = 'RUNNING'
-            AND query_text ILIKE 'CALL generate_synthetic_data%'
+            AND query_text ILIKE 'CALL {db_name}.{schema_name}.generate_synthetic_data%'
     """).collect()
 
     if cast(int, active_sproc[0]["ACTIVE_COUNT"]) > 0:

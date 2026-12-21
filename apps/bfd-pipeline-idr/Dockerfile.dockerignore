@@ -2,6 +2,8 @@
 !pyproject.toml
 !uv.lock
 !.python-version
+!apps/bfd-model-common/pyproject.toml
+!apps/bfd-model-common/src/**/*.py
 !apps/bfd-pipeline-idr/pyproject.toml
 !apps/bfd-pipeline-idr/src/idr_pipeline/*.py
 !apps/bfd-pipeline-idr/src/idr_pipeline/matching/*.py
