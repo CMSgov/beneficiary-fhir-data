@@ -105,18 +105,8 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>tools.jackson.dataformat</groupId>
-      <artifactId>jackson-dataformat-yaml</artifactId>
-      <version>${jackson-v3.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>tools.jackson.core</groupId>
-      <artifactId>jackson-core</artifactId>
-      <version>${jackson-v3.version}</version>
-    </dependency>
-    <dependency>
       <!-- We need to be able to retry our Provider entrypoint methods upon
-            failover of a node in our Aurora Clusters-->
+                  failover of a node in our Aurora Clusters-->
       <groupId>org.springframework.retry</groupId>
       <artifactId>spring-retry</artifactId>
       <version>${spring-retry.version}</version>
@@ -273,15 +263,15 @@
     </dependency>
     <dependency>
       <!-- Used to transmit metrics to CloudWatch for alerts and dashboards.
-                CloudWatch2 is required for the AWS SDK v2 -->
+                      CloudWatch2 is required for the AWS SDK v2 -->
       <groupId>io.micrometer</groupId>
       <artifactId>micrometer-registry-cloudwatch2</artifactId>
     </dependency>
     <dependency>
       <!-- Used to collect metrics for virtual threads.
-            Note that java21 refers to the minimum required java version
-            for this package, not the exact version.
-            -->
+                  Note that java21 refers to the minimum required java version
+                  for this package, not the exact version.
+                  -->
       <groupId>io.micrometer</groupId>
       <artifactId>micrometer-java21</artifactId>
       <version>${micrometer.version}</version>
