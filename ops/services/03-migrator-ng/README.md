@@ -52,8 +52,8 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
+| <a name="input_migrator_image_tag_override"></a> [migrator\_image\_tag\_override](#input\_migrator\_image\_tag\_override) | Overrides the `migrator-ng` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_migrator_repository_override"></a> [migrator\_repository\_override](#input\_migrator\_repository\_override) | Overrides the ECR repository for the migrator container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_migrator_version_override"></a> [migrator\_version\_override](#input\_migrator\_version\_override) | Overrides the version for migrator container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
@@ -71,6 +71,7 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | <a name="module_data_db_writer_instance"></a> [data\_db\_writer\_instance](#module\_data\_db\_writer\_instance) | ../../terraform-modules/general/data-db-writer-instance | n/a |
 | <a name="module_data_strategies"></a> [data\_strategies](#module\_data\_strategies) | ../../terraform-modules/bfd/bfd-data-ecs-strategies | n/a |
 | <a name="module_log_group_messages"></a> [log\_group\_messages](#module\_log\_group\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
+| <a name="module_task_definition"></a> [task\_definition](#module\_task\_definition) | ../../terraform-modules/bfd/bfd-falcon-ecs-task-definition | n/a |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -83,7 +84,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Type |
 | ---- | ---- |
-| [aws_ecs_task_definition.this](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_task_definition) | resource |
 | [aws_iam_policy.execution_ecr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.execution_logs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.execution_ssm_params](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
@@ -94,7 +94,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_vpc_security_group_egress_rule.allow_all_traffic_ipv4](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_egress_rule) | resource |
 | [aws_vpc_security_group_ingress_rule.allow_db_access](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [null_resource.start_migrator](https://registry.terraform.io/providers/hashicorp/null/3.3.2/docs/resources/resource) | resource |
-| [aws_ecr_image.migrator](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.migrator](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecs_cluster.main](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecs_cluster) | data source |
 | [aws_iam_policy_document.ecs_tasks_assume_role](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/iam_policy_document) | data source |

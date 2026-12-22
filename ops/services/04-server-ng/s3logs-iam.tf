@@ -103,6 +103,12 @@ data "aws_iam_policy_document" "s3logs_cw_firehose" {
     actions   = ["firehose:PutRecord"]
     resources = [aws_kinesis_firehose_delivery_stream.s3logs.arn]
   }
+
+  statement {
+    sid       = "AllowKmsGenerateDataKeyAndDecrypt"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
+    resources = [local.env_key_arn]
+  }
 }
 
 resource "aws_iam_policy" "s3logs_cw_firehose" {

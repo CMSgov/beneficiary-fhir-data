@@ -34,23 +34,23 @@ variable "server_repository_override" {
   type        = string
 }
 
-variable "certstores_version_override" {
+variable "certstores_image_tag_override" {
   default     = null
-  description = "Overrides the version for certstores container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `certstores` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "log_router_version_override" {
+variable "log_router_image_tag_override" {
   default     = null
-  description = "Overrides the version for log_router container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `log_router` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "server_version_override" {
+variable "server_image_tag_override" {
   default     = null
-  description = "Overrides the version for server container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `server` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
