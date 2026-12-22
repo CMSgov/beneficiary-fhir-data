@@ -58,6 +58,11 @@ EXCLUDED_COLUMN: dict[str, list[str]] = {
         "bfd_updated_ts",
         "resource_id",
     ],
+    "claim_institutional_nch": [
+        # any after here are set to be deprecated
+        "clm_alowd_chrg_amt",
+        "clm_bene_pd_amt",
+    ],
 }
 
 DIFF_OUTPUT_DIR: Path = Path("snapshot_diffs")
@@ -266,7 +271,7 @@ def _test_snap(
 
         for table in sorted(tables, key=lambda t: t.table):
             data: list[dict[str, object]] = get_table_rows(conn=conn, table=table)
-            assert data == db_snapshot(name=f"{directory}-{table.table}")
+            assert data == db_snapshot(name=f"{table.table}")
 
 
 def _test_for_all_values(postgres_db: tuple[PostgresContainer, str], directory: str) -> None:
@@ -294,9 +299,10 @@ def _test_for_all_values(postgres_db: tuple[PostgresContainer, str], directory: 
 
 
 def _check_fields(conn: Connection[TupleRow], table: TableDetail) -> None:
+    empty_cols: list[str] = []
     for col in _column_names(conn, table):
-        query: sql.Composed = sql.SQL(
-            obj="""SELECT count(*) as row_count
+        query = sql.SQL(
+            """SELECT count(*) AS row_count
             FROM {schema_name}.{table}
             WHERE {col} IS NOT NULL AND TRIM(CAST({col} AS text)) != ''"""
         ).format(
@@ -306,9 +312,14 @@ def _check_fields(conn: Connection[TupleRow], table: TableDetail) -> None:
         )
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(query)
-            row: DictRow | None = cur.fetchone()
-            if row:
-                assert int(row["row_count"]) > 0
+            row = cur.fetchone()
+            if row is None or int(row["row_count"]) == 0:
+                empty_cols.append(col)
+
+    assert not empty_cols, (
+        f"Table '{SCHEMA_NAME}.{table.table}' has columns with no populated values:\n"
+        f"{'\n'.join(empty_cols)}"
+    )
 
 
 def _run_1() -> None:

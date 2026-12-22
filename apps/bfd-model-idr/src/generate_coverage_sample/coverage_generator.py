@@ -321,7 +321,7 @@ class SampleGenerator:
 
     def read_bene_cmbnd(self) -> dict[str, str]:
         return self.read_single_line_file(
-            "SYNTHETIC_BENE_LIS_CMBND",
+            "SYNTHETIC_BENE_CMBND_LIS",
             False,
             [Param("BENE_SK", self.bene_sk), Param("IDR_LTST_TRANS_FLG", "Y")],
         )
