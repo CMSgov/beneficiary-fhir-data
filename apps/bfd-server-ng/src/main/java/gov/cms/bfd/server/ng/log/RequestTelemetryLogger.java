@@ -16,17 +16,15 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lombok.AllArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
 /** Logs request telemetry logs. */
+@Slf4j
 @AllArgsConstructor
 @Component
 public class RequestTelemetryLogger {
-
-  private static final Logger LOGGER = LoggerFactory.getLogger(RequestTelemetryLogger.class);
 
   private static final String OBFUSCATED_MBI = "*********";
 
@@ -112,7 +110,7 @@ public class RequestTelemetryLogger {
     recordMetrics(request, response);
 
     var reuquestLogBuilder =
-        LOGGER.atInfo().setMessage("Request Completed").addKeyValue(LOG_TYPE, "requestTelemetry");
+        log.atInfo().setMessage("Request Completed").addKeyValue(LOG_TYPE, "requestTelemetry");
     var queryParams = request.getAttribute(REQUEST_QUERY_PARAMETERS);
     if (queryParams != null) {
       reuquestLogBuilder = reuquestLogBuilder.addKeyValue(REQUEST_QUERY_PARAMETERS, queryParams);
@@ -169,8 +167,8 @@ public class RequestTelemetryLogger {
     // If there's a valid status code < 500, it's an invalid input
     var logBuilder =
         exception.getStatusCode() > 0 && exception.getStatusCode() < 500
-            ? LOGGER.atWarn()
-            : LOGGER.atError();
+            ? log.atWarn()
+            : log.atError();
     logBuilder
         .setMessage(exception.getMessage())
         .addKeyValue(LOG_TYPE, "requestException")

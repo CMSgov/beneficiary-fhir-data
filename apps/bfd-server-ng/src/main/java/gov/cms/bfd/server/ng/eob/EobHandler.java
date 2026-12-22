@@ -30,21 +30,20 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Stream;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.ExplanationOfBenefit;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 /**
  * Handler methods for the ExplanationOfBenefit resource. This is called after the FHIR inputs from
  * the resource provider are converted into input types that are easier to work with.
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class EobHandler {
-  private static final Logger LOGGER = LoggerFactory.getLogger(EobHandler.class);
 
   private final BeneficiaryRepository beneficiaryRepository;
   private final ClaimRepository claimRepository;
@@ -230,8 +229,7 @@ public class EobHandler {
     }
     var isSamhsa = isClaimDateWithinBounds(claimDate, entry) && entry.matches(targetCode);
     if (isSamhsa) {
-      LOGGER
-          .atInfo()
+      log.atInfo()
           .setMessage("SAMHSA eob filtered: type=" + type)
           .addKeyValue("type", type)
           .addKeyValue("id", id)

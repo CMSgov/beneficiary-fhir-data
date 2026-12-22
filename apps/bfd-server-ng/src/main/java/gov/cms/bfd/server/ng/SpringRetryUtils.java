@@ -1,9 +1,8 @@
 package gov.cms.bfd.server.ng;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.hibernate.exception.JDBCConnectionException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.retry.annotation.Retryable;
 import software.amazon.jdbc.plugin.failover.FailoverSQLException;
 
@@ -12,9 +11,8 @@ import software.amazon.jdbc.plugin.failover.FailoverSQLException;
  * expressions for matching on criteria that determine whether a {@link Retryable} annotated
  * operation can be retried.
  */
+@Slf4j
 public final class SpringRetryUtils {
-  /** Logger for this class. */
-  static final Logger LOGGER = LoggerFactory.getLogger(SpringRetryUtils.class);
 
   /** Private constructor stopping instantiation of this class. */
   private SpringRetryUtils() {
@@ -38,7 +36,7 @@ public final class SpringRetryUtils {
    *     JDBCConnectionException}, or any of its causes are either. {@code false} otherwise
    */
   public static boolean shouldRetryIfFailoverOrConnectionException(Exception ex) {
-    LOGGER.warn("Retrying operation due to exception.", ex);
+    log.warn("Retrying operation due to exception.", ex);
     var throwableList = ExceptionUtils.getThrowableList(ex);
     return ex instanceof JDBCConnectionException
         || ex instanceof FailoverSQLException
