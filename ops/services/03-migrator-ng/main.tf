@@ -17,6 +17,7 @@ locals {
   bfd_version              = module.terraservice.bfd_version
   ssm_config               = module.terraservice.ssm_config
   env_key_arn              = module.terraservice.env_key_arn
+  platform_key_arn         = module.terraservice.platform_key_arn
   iam_path                 = module.terraservice.default_iam_path
   permissions_boundary_arn = module.terraservice.default_permissions_boundary_arn
   vpc                      = module.terraservice.vpc
@@ -25,7 +26,7 @@ locals {
   name_prefix = "bfd-${local.env}-${local.service}"
 
   migrator_repository_name = coalesce(var.migrator_repository_override, "bfd-platform-migrator-ng")
-  migrator_version         = coalesce(var.migrator_version_override, local.bfd_version)
+  migrator_image_tag       = coalesce(var.migrator_image_tag_override, local.bfd_version)
 
   db_environment        = coalesce(var.db_environment_override, local.env)
   db_cluster_identifier = "bfd-${local.db_environment}-aurora-cluster"
@@ -54,79 +55,61 @@ module "log_group_messages" {
   skip_destroy = true
 }
 
-resource "aws_ecs_task_definition" "this" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.execution.arn
-  task_role_arn            = aws_iam_role.task.arn
-  track_latest             = false
+module "task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.cpu
-  memory       = local.memory
+  task_family = local.name_prefix
+  task_cpu    = tonumber(local.cpu)
+  task_memory = tonumber(local.memory)
 
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
-  }
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp"
+  execution_role_arn = aws_iam_role.execution.arn
+  task_role_arn      = aws_iam_role.task.arn
+  iam_path           = local.iam_path
+
+  platform_kms_key_arn = local.platform_key_arn
+
+  container_name                  = local.service
+  container_image_repository_name = local.migrator_repository_name
+  container_image_tag             = local.migrator_image_tag
+
+  environment = [
+    { name = "TZ", value = "UTC" },
+    {
+      name = "FLYWAY_URL"
+      value = join("", [
+        "jdbc:postgresql://",
+        module.data_db_writer_instance.writer.endpoint,
+        "/fhirdb?logServerErrorDetail=false",
+      ])
+    },
+  ]
+
+  secrets = [
+    for k, v in local.migrator_task_ssm :
+    {
+      name      = k
+      valueFrom = v
+    }
+  ]
+
+  container_resources = { cpu = 0 }
+
+  log_configuration = {
+    driver        = "awslogs"
+    log_group     = module.log_group_messages.name
+    stream_prefix = "messages"
+    buffer = {
+      max_buffer_size = "25m"
+      mode            = "non-blocking"
+    }
   }
 
   tags = {
-    "${local.service}.version" = local.migrator_version
+    "${local.service}.image_tag" = local.migrator_image_tag
   }
-
-  container_definitions = jsonencode(
-    [
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.migrator.image_uri
-        essential = true
-        cpu       = 0
-        secrets = [
-          for k, v in local.migrator_task_ssm :
-          {
-            name      = k
-            valueFrom = v
-          }
-        ]
-        environment = [
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-          {
-            name  = "FLYWAY_URL"
-            value = "jdbc:postgresql://${module.data_db_writer_instance.writer.endpoint}/fhirdb?logServerErrorDetail=false"
-          },
-        ]
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
-        }
-        mountPoints = [
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-    }]
-  )
 }
 
 resource "aws_security_group" "this" {
@@ -164,7 +147,7 @@ resource "null_resource" "start_migrator" {
   ]
 
   triggers = {
-    task_definition_revision = aws_ecs_task_definition.this.revision
+    task_definition_revision = module.task_definition.task_definition_revision
   }
 
   provisioner "local-exec" {
@@ -173,8 +156,8 @@ resource "null_resource" "start_migrator" {
       TASK_NAME              = local.service
       CONTAINER_NAME         = local.service
       CLUSTER_NAME           = data.aws_ecs_cluster.main.cluster_name
-      TASK_DEFINITION_ARN    = aws_ecs_task_definition.this.arn
-      TASK_DEFINITION_FAMILY = aws_ecs_task_definition.this.family
+      TASK_DEFINITION_ARN    = module.task_definition.task_definition_arn
+      TASK_DEFINITION_FAMILY = module.task_definition.task_definition_family
       CAPACITY_PROVIDER_STRATEGIES = jsonencode([
         for strategy in local.capacity_provider_strategies
         : {

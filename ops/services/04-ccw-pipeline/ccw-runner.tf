@@ -1,7 +1,7 @@
 locals {
   ccw_runner_repository_default = "bfd-platform-pipeline-ccw-runner"
   ccw_runner_repository_name    = coalesce(var.ccw_runner_repository_override, local.ccw_runner_repository_default)
-  ccw_runner_version            = coalesce(var.ccw_runner_version_override, local.bfd_version)
+  ccw_runner_image_tag          = coalesce(var.ccw_runner_image_tag_override, local.bfd_version)
   ccw_runner_lambda_name        = "ccw-runner"
   ccw_runner_lambda_full_name   = "${local.name_prefix}-${local.ccw_runner_lambda_name}"
   ccw_runner_schedule_expr      = nonsensitive(local.ssm_config["/bfd/${local.service}/runner_lambda/schedule_expression"])
@@ -9,7 +9,7 @@ locals {
 
 data "aws_ecr_image" "ccw_runner" {
   repository_name = local.ccw_runner_repository_name
-  image_tag       = local.ccw_runner_version
+  image_tag       = local.ccw_runner_image_tag
 }
 
 resource "aws_security_group" "ccw_runner" {
@@ -73,7 +73,7 @@ resource "aws_lambda_function" "ccw_runner" {
       DB_ENDPOINT                           = data.aws_rds_cluster.main.reader_endpoint
       CCW_BUCKET                            = module.bucket_ccw.bucket.bucket
       ECS_CLUSTER_ARN                       = data.aws_ecs_cluster.main.arn
-      CCW_TASK_DEFINITION_ARN               = aws_ecs_task_definition.ccw.arn
+      CCW_TASK_DEFINITION_ARN               = module.task_definition.task_definition_arn
       CCW_TASK_GROUP                        = local.service
       CCW_TASK_SUBNETS                      = join(",", local.writer_adjacent_subnets)
       CCW_TASK_SECURITY_GROUP_ID            = aws_security_group.ccw_runner.id
@@ -140,5 +140,3 @@ resource "aws_lambda_permission" "ccw_runner_allow_s3" {
   source_arn     = module.bucket_ccw.bucket.arn
   source_account = local.account_id
 }
-
-

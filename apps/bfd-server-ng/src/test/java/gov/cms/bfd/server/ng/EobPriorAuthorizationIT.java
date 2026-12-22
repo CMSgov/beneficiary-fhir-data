@@ -156,8 +156,23 @@ class EobPriorAuthorizationIT extends IntegrationTestBase {
             SystemUrls.EXT_SVC_RENDER_ST_URL);
 
     for (var item : eob.getItem()) {
-      var urls = item.getExtension().stream().map(Extension::getUrl).collect(Collectors.toSet());
+      var extensions = item.getExtension();
+      var urls = extensions.stream().map(Extension::getUrl).collect(Collectors.toSet());
       assertTrue(urls.containsAll(extensionsAlwaysPopulated));
+
+      // The reason code extension is optional and is validated separately.
+      var reasonExtensions =
+          extensions.stream()
+              .filter(ext -> SystemUrls.EXT_PR_REASON_CODE_1_URL.equals(ext.getUrl()))
+              .toList();
+
+      if (item.getSequence() == 1) {
+        assertEquals(1, reasonExtensions.size());
+        var reasonCode = assertInstanceOf(Coding.class, reasonExtensions.getFirst().getValue());
+        assertEquals("50", reasonCode.getCode());
+      } else {
+        assertTrue(reasonExtensions.isEmpty());
+      }
     }
   }
 

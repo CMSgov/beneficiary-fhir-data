@@ -63,17 +63,17 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_certstores_image_tag_override"></a> [certstores\_image\_tag\_override](#input\_certstores\_image\_tag\_override) | Overrides the `certstores` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_certstores_repository_override"></a> [certstores\_repository\_override](#input\_certstores\_repository\_override) | Overrides the ECR repository for the certstores container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_certstores_version_override"></a> [certstores\_version\_override](#input\_certstores\_version\_override) | Overrides the version for certstores container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
 | <a name="input_ephemeral_regression_override"></a> [ephemeral\_regression\_override](#input\_ephemeral\_regression\_override) | Enables the execution and creation of the regression-wrapper during CodeDeploy deployment. Applies _only_ to ephemeral environments, ignored in established environments | `bool` | `false` | no |
+| <a name="input_log_router_image_tag_override"></a> [log\_router\_image\_tag\_override](#input\_log\_router\_image\_tag\_override) | Overrides the `log_router` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_log_router_repository_override"></a> [log\_router\_repository\_override](#input\_log\_router\_repository\_override) | Overrides the ECR repository for the log\_router container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_log_router_version_override"></a> [log\_router\_version\_override](#input\_log\_router\_version\_override) | Overrides the version for log\_router container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
+| <a name="input_server_image_tag_override"></a> [server\_image\_tag\_override](#input\_server\_image\_tag\_override) | Overrides the `server` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_server_repository_override"></a> [server\_repository\_override](#input\_server\_repository\_override) | Overrides the ECR repository for the server container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_server_version_override"></a> [server\_version\_override](#input\_server\_version\_override) | Overrides the version for server container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
      Regenerate with 'just tofu-docs'.
@@ -94,6 +94,7 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | <a name="module_log_group_regression_wrapper"></a> [log\_group\_regression\_wrapper](#module\_log\_group\_regression\_wrapper) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_server_access"></a> [log\_group\_server\_access](#module\_log\_group\_server\_access) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_server_messages"></a> [log\_group\_server\_messages](#module\_log\_group\_server\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
+| <a name="module_task_definition"></a> [task\_definition](#module\_task\_definition) | ../../terraform-modules/bfd/bfd-falcon-ecs-task-definition | n/a |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -111,7 +112,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_codedeploy_app.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/codedeploy_app) | resource |
 | [aws_codedeploy_deployment_group.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/codedeploy_deployment_group) | resource |
 | [aws_ecs_service.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_service) | resource |
-| [aws_ecs_task_definition.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_task_definition) | resource |
 | [aws_iam_policy.certstores_s3](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.codedeploy_ecs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.codedeploy_elbv2](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
@@ -155,7 +155,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_ec2_managed_prefix_list.vpn](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ec2_managed_prefix_list) | data source |
 | [aws_ecr_image.certstores](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_image.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.certstores](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
