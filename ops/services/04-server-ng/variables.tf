@@ -26,23 +26,23 @@ variable "datadog_agent_repository_override" {
   type        = string
 }
 
-variable "log_router_version_override" {
+variable "log_router_image_tag_override" {
   default     = null
-  description = "Overrides the version for log_router container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `log_router` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "server_version_override" {
+variable "server_image_tag_override" {
   default     = null
-  description = "Overrides the version for server container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `server` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "datadog_agent_version_override" {
+variable "datadog_agent_image_tag_override" {
   default     = null
-  description = "Overrides the version for datadog_agent container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `datadog_agent` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
@@ -70,9 +70,9 @@ variable "samhsa_regression_repository_override" {
   type        = string
 }
 
-variable "samhsa_regression_version_override" {
+variable "samhsa_regression_image_tag_override" {
   default     = null
-  description = "Overrides the version for 'samhsa-regression' container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `samhsa-regression` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

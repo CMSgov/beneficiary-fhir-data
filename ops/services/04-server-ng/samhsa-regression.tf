@@ -1,16 +1,19 @@
 locals {
   samhsa_regression_repository_default = "bfd-platform-samhsa-regression"
   samhsa_regression_repository_name    = coalesce(var.samhsa_regression_repository_override, local.samhsa_regression_repository_default)
-  samhsa_regression_version            = coalesce(var.samhsa_regression_version_override, local.bfd_version)
-  samhsa_regression_lambda_name        = "samhsa-regression"
-  samhsa_regression_lambda_full_name   = "${local.name_prefix}-${local.samhsa_regression_lambda_name}"
+  samhsa_regression_image_tag = coalesce(
+    var.samhsa_regression_image_tag_override,
+    local.bfd_version
+  )
+  samhsa_regression_lambda_name      = "samhsa-regression"
+  samhsa_regression_lambda_full_name = "${local.name_prefix}-${local.samhsa_regression_lambda_name}"
 }
 
 data "aws_ecr_image" "samhsa_regression" {
   count = local.samhsa_hook_enabled ? 1 : 0
 
   repository_name = local.samhsa_regression_repository_name
-  image_tag       = local.samhsa_regression_version
+  image_tag       = local.samhsa_regression_image_tag
 }
 
 resource "aws_security_group" "samhsa_regression" {

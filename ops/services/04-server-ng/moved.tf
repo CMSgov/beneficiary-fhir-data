@@ -27,3 +27,8 @@ moved {
   from = aws_cloudwatch_log_group.server_nonjson
   to   = module.log_group_server_nonjson.aws_cloudwatch_log_group.this
 }
+
+moved {
+  from = aws_ecs_task_definition.server
+  to   = module.server_task_definition.aws_ecs_task_definition.task
+}
