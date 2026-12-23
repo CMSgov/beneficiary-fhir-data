@@ -300,7 +300,7 @@ jobs:
         run: just generate-data-dictionary
 
       - name: Generate Structure V3 Profile Structure Definitions
-        run: just generate-structure-def
+        run: just generate-structure-definition
 
       - name: Prepare artifacts
         env:

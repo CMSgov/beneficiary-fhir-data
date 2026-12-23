@@ -96,7 +96,7 @@ run_generator() {
 		source_args+=(--sources "$item")
 	done
 
-	uv run generate-structure-def --source-yaml "$SCRIPT_DIR/dictionary-support-files/$yaml" \
+	uv run generate-structure-definition --source-yaml "$SCRIPT_DIR/dictionary-support-files/$yaml" \
 		--ig-file "$ig_file" \
 		--differential-file "$diff_file" \
 		--profile "$profile" \

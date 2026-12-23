@@ -8,12 +8,11 @@ default:
 [doc("""Installs development dependencies in your local machine.
 Should be ran once for new devs or when dependencies change""")]
 [group("setup")]
-bootstrap: && setup-vscode
+bootstrap: install-fhir-validator && setup-vscode
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     ./hooks/install-java-format.sh
-    just install-fhir-validator
     # Install dependencies used in our scripts
     brew install uv yq taplo prek tenv argc bash coreutils fd jq nvm terraform-docs shfmt gh findutils
     # The extension used by the prek hook that checks the Actions lockfile.
@@ -347,7 +346,7 @@ conformance-test resource="" *all: upload-sushi
 [doc("Generates the v3 data dictionary")]
 [group('model')]
 generate-data-dictionary: sushi
-    cd ./apps/bfd-model-idr && uv run generate-dd
+    cd ./apps/bfd-model-idr && uv run generate-data-dictionary
 
 [no-cd]
 _generate-sample subcommand source-directory output-directory extra-args:
@@ -400,19 +399,19 @@ generate-bene-sample bene-sk source-directory="" output-directory="": (_generate
 [arg("keepfiles", long, value="1", help="Boolean to delete temp files for debugging.")]
 [doc("Generates CMS Profile Structure Definitions")]
 [group('model')]
-generate-structure-def type="" keepfiles="": upload-sushi
+generate-structure-definition type="" keepfiles="": upload-sushi
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
     source "./apps/utils/scripts/local-constants.sh"
-    ./apps/bfd-model-idr/scripts/generate-profile-structure-def.sh \
+    ./apps/bfd-model-idr/scripts/generate-profile-structure-definition.sh \
         {{ if keepfiles == "1" { f"--keep-tmp-files" } else { "" } }} \
         {{ if type != "" { f"--type {{ type }}" } else { "" } }}
 
 [doc("Downloads and unzips Fhir Structure Definitions")]
 [group('model')]
 download-fhir-def:
-    cd apps/bfd-model-idr/src/generate_structure_def && ./download-fhir-def.sh
+    cd apps/bfd-model-idr/src/generate_structure_definition && ./download-fhir-definition.sh
 
 [arg("bene-sk", long, help="Bene key to generate sample with")]
 [arg("source-directory", long, help="Directory to find bene CSV inputs")]

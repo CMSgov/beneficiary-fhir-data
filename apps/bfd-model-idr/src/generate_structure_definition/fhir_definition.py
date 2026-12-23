@@ -13,7 +13,7 @@ class FHIRDefinitions:
 
     def __load(self) -> None:
         script_dir: Path = Path(__file__).resolve().parent
-        for path in ["r4-def/profiles-resources.json", "r4-def/profiles-types.json"]:
+        for path in ["r4-definition/profiles-resources.json", "r4-definition/profiles-types.json"]:
             full_path: Path = script_dir / path
             with full_path.open(encoding="utf-8") as f:
                 bundle = json.load(fp=f)

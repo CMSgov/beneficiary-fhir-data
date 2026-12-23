@@ -1,6 +1,6 @@
 import click
 
-from .gen_def import StructureDefinitionGenerator
+from .generate_definition import StructureDefinitionGenerator
 
 EOB_YAML: str = "ExplanationOfBenefit.yaml"
 

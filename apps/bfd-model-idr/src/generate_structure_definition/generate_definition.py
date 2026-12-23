@@ -19,7 +19,7 @@ from fhir.resources.R4B.structuredefinition import (
 )
 from requests.models import Response
 
-from .fhir_def import FHIRDefinitions
+from .fhir_definition import FHIRDefinitions
 
 
 class StructureDefinitionGenerator:

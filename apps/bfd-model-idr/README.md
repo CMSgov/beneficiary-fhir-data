@@ -317,7 +317,7 @@ We have CMS specific profiles that we use from our partner API. The profiles are
 To generate the profiles:
 
 ```
-just generate-structure-def
+just generate-structure-definition
 ```
 
 The adding of a data element is controlled by adding a structureDef node. A full breakdown of the

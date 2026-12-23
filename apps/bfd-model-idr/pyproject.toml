@@ -29,8 +29,8 @@ augment-sample-resources = "generate_sample.augment_sample_resources:main"
 resources = "fhir_tools.resources:main"
 map-imports = "fhir_tools.map_imports:main"
 conformance-validator = "fhir_tools.conformance_validator:main"
-generate-dd = "generate_dd:main"
-generate-structure-def = "generate_structure_def:main"
+generate-data-dictionary = "generate_data_dictionary:main"
+generate-structure-definition = "generate_structure_definition:main"
 patient-generator = "synthetic_data_generator.patient_generator:main"
 claims-generator = "synthetic_data_generator.claims_generator:main"
 diff-synthetic-files = "synthetic_data_tools.diff_synthetic_files:main"
@@ -43,9 +43,9 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = [
   "fhir_tools",
-  "generate_dd",
+  "generate_data_dictionary",
   "generate_sample",
-  "generate_structure_def",
+  "generate_structure_definition",
   "synthetic_data_generator",
   "synthetic_data_tools",
 ]
