@@ -16,6 +16,7 @@
   cclfMapping:
     - CCLF8.BENE_LAST_NAME
   fhirPath: Patient.name.family
+  notes: Name may include titles or suffixes.
   sourceView: V2_MDCR_BENE_HSTRY
   sourceColumn: BENE_LAST_NAME
 - inputPath: Beneficiary.BENE_MIDL_NAME

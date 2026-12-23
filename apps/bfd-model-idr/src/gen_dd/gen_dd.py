@@ -173,11 +173,14 @@ for walk_info in os.walk(dd_support_folder):
                             entry["Description"] = structure_def_names_descriptions[
                                 entry["inputPath"]
                             ]["definition"]
-                    # nameOverride and definitionOverride only exist when a field is derived IN fml.
+                    # nameOverride (with definitionOverride) exists when a field is derived IN fml.
                     if "nameOverride" in entry:
                         entry["Field Name"] = entry["nameOverride"]
+                    # definitionOverride alone replaces a shared StructureDefinition element's
+                    # definition for this entry only (e.g. Pharmacy-specific wording).
+                    if "definitionOverride" in entry:
                         entry["Description"] = entry["definitionOverride"]
-                    elif "Description" not in entry or not entry["Description"]:
+                    if "Description" not in entry or not entry["Description"]:
                         raise ValueError(
                             f"Entry {entry.get('inputPath', 'Unknown')} has no definition. "
                         )
