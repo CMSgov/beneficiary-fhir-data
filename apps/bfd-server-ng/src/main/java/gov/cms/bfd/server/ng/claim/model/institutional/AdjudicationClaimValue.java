@@ -40,13 +40,13 @@ public class AdjudicationClaimValue {
     var sumsByCode = new HashMap<String, BigDecimal>();
 
     for (ClaimValue claimValue : claimValues) {
-      String code = claimValue.getClaimValueCode().orElse(null);
-      if (code == null) {
-        continue;
-      }
       claimValue
-          .getClaimValueAmount(code)
-          .ifPresent(amount -> sumsByCode.merge(code, amount, BigDecimal::add));
+          .getClaimValueCode()
+          .ifPresent(
+              code ->
+                  claimValue
+                      .getClaimValueAmount(code)
+                      .ifPresent(amount -> sumsByCode.merge(code, amount, BigDecimal::add)));
     }
 
     return Arrays.stream(AdjudicationClaimValueCode.values())

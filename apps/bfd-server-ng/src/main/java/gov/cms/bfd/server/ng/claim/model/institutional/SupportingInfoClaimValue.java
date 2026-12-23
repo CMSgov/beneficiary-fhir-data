@@ -41,13 +41,13 @@ public class SupportingInfoClaimValue {
     var sumsByCode = new HashMap<String, Integer>();
 
     for (ClaimValue claimValue : claimValues) {
-      String code = claimValue.getClaimValueCode().orElse(null);
-      if (code == null) {
-        continue;
-      }
       claimValue
-          .getClaimValueQuantity(code)
-          .ifPresent(qty -> sumsByCode.merge(code, qty, Integer::sum));
+          .getClaimValueCode()
+          .ifPresent(
+              code ->
+                  claimValue
+                      .getClaimValueQuantity(code)
+                      .ifPresent(qty -> sumsByCode.merge(code, qty, Integer::sum)));
     }
 
     return Arrays.stream(SupportingInfoValueCode.values())
