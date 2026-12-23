@@ -1,0 +1,112 @@
+[
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "Z0003",
+    "cntrct_pbp_name": "Wellness",
+    "cntrct_pbp_num": "003",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -812203845049,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "09"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0010",
+    "cntrct_pbp_name": "Happy Heart",
+    "cntrct_pbp_num": "005",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -616854935652,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "02"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0008",
+    "cntrct_pbp_name": "Wellness",
+    "cntrct_pbp_num": "005",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -595755672632,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "10"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "Z0007",
+    "cntrct_pbp_name": "Vitality Plan",
+    "cntrct_pbp_num": "010",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -401598492159,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "09"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "Z0002",
+    "cntrct_pbp_name": "Happy Heart",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -274480346424,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "10"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0006",
+    "cntrct_pbp_name": "Health Plan",
+    "cntrct_pbp_num": "004",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -235296712535,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "48"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0001",
+    "cntrct_pbp_name": "Wellness Plus",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -166298985750,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "01"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "Y",
+    "cntrct_num": "Z0005",
+    "cntrct_pbp_name": "Wellness Plus",
+    "cntrct_pbp_num": "006",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -93525478797,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "18"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0007",
+    "cntrct_pbp_name": "Vitality Plan",
+    "cntrct_pbp_num": "001",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -44653843024,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "18"
+  },
+  {
+    "bfd_created_ts": "2023-04-02T00:00:00+00:00",
+    "cntrct_drug_plan_ind_cd": "N",
+    "cntrct_num": "Z0009",
+    "cntrct_pbp_name": "Health Plan",
+    "cntrct_pbp_num": "004",
+    "cntrct_pbp_sgmt_num": "",
+    "cntrct_pbp_sk": -40930425377,
+    "cntrct_pbp_sk_obslt_dt": null,
+    "cntrct_pbp_type_cd": "10"
+  }
+]

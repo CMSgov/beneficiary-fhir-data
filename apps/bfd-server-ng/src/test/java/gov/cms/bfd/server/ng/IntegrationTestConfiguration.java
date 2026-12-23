@@ -91,7 +91,7 @@ public class IntegrationTestConfiguration {
             "--load-type",
             "initial",
             "--seed-from",
-            "./test_samples2");
+            "./test_samples_server");
         postgresContainer = container;
       }
     }

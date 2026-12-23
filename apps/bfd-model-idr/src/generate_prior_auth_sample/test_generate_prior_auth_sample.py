@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SOURCE_DIR = str(PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples1")
+SOURCE_DIR = str(PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples_server" / "samhsa")
 
 
 def test_generate_prior_auth_sample_runs_successfully() -> None:
@@ -12,7 +12,7 @@ def test_generate_prior_auth_sample_runs_successfully() -> None:
             "run",
             "generate-prior-auth-sample",
             "--utn",
-            "-X3QFSBY07ICRD",
+            "-3OLQHZNY90TAU",
             "--output-directory",
             "./out-test",
             "--source-directory",

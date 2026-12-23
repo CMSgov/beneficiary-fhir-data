@@ -250,7 +250,12 @@ pipeline env="local" source-env="" seed-from="" sql-log="0" log-level="info" tab
 [group("pipeline")]
 pipeline-tests test-name="":
     cd ./apps/bfd-pipeline-idr && uv run pytest \
-    {{ if test-name != "" { f"test/test_pipeline.py::{{ test-name }}" } else { "" } }}
+    {{ if test-name != "" { f"test/test_pipeline_snap.py::{{ test-name }}" } else { "" } }}
+
+[doc("Runs tests for the IDR pipeline")]
+[group("pipeline")]
+pipeline-test-snap-update:
+    cd ./apps/bfd-pipeline-idr && uv run pytest --snapshot-update
 
 [arg("env", long, pattern=env_pattern, help=env_help)]
 [doc("Dump all data from the Snowflake database into local CSVs")]

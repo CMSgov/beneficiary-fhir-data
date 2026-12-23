@@ -95,11 +95,11 @@ class AdjudicatedGeneratorUtil:
             parts=[(string.digits, 14), (string.ascii_uppercase, 3)],
         )
         # PDE -> diff Claim control number process.
+        clm[f.CLM_ORIG_CNTL_NUM] = gen_utils.id_gen.multipart_id(
+            field=f.CLM_ORIG_CNTL_NUM,
+            parts=[(string.digits, 14), (string.ascii_uppercase, 3)],
+        )
         if clm_type_cd in PHARMACY_CDS:
-            clm[f.CLM_ORIG_CNTL_NUM] = gen_utils.id_gen.multipart_id(
-                field=f.CLM_ORIG_CNTL_NUM,
-                parts=[(string.digits, 14), (string.ascii_uppercase, 3)],
-            )
             clm[f.CLM_RLT_COND_SGNTR_SK] = -1
             clm[f.META_SRC_SK] = 1
 
@@ -108,7 +108,9 @@ class AdjudicatedGeneratorUtil:
 
         clm[f.CLM_EFCTV_DT] = str(date.today())
         clm[f.CLM_IDR_LD_DT] = random_date(clm[f.CLM_FROM_DT], max_date)
-        clm[f.CLM_OBSLT_DT] = "9999-12-31"
+        clm[f.CLM_OBSLT_DT] = (
+            "9999-12-31" if random.random() < 0.9 else random_date(clm[f.CLM_FROM_DT], max_date)
+        )
         clm[f.GEO_BENE_SK] = gen_utils.id_gen.numeric_id(field=f.GEO_BENE_SK)
         clm[f.CLM_NUM_SK] = gen_utils.id_gen.claim_num_sk(
             clm_type_cd, clm[f.CLM_DT_SGNTR_SK], clm[f.GEO_BENE_SK]
@@ -116,15 +118,16 @@ class AdjudicatedGeneratorUtil:
         clm[f.BENE_SK] = bene_sk
         clm[f.CLM_DISP_CD] = random.choice(gen_utils.code_systems[f.CLM_DISP_CD])
         clm[f.CLM_ADJSTMT_TYPE_CD] = random.choice(gen_utils.code_systems[f.CLM_ADJSTMT_TYPE_CD])
+        clm[f.CLM_PD_DT] = random_date(clm[f.CLM_FROM_DT], clm[f.CLM_THRU_DT])
 
         if clm_type_cd not in PHARMACY_CDS:
+            clm[f.PRVDR_SRVC_PRVDR_NPI_NUM] = random.choice(type_1_npis)
             clm[f.CLM_QUERY_CD] = random.choice(gen_utils.code_systems[f.CLM_QUERY_CD])
         else:
             clm[f.CLM_SRVC_PRVDR_GNRC_ID_NUM] = random.choice(type_2_npis)
             clm[f.PRVDR_SRVC_ID_QLFYR_CD] = random.choice(
                 gen_utils.code_systems[f.PRVDR_ID_QLFYR_CD]
             )
-            clm[f.CLM_PD_DT] = random_date(clm[f.CLM_FROM_DT], clm[f.CLM_THRU_DT])
             clm[f.PRVDR_PRSBNG_ID_QLFYR_CD] = "01"
             clm[f.CLM_PRSBNG_PRVDR_GNRC_ID_NUM] = random.choice(type_1_npis)
             clm[f.CLM_SBMT_CHRG_AMT] = round(random.uniform(1, 1000000), 2)
@@ -200,26 +203,14 @@ class AdjudicatedGeneratorUtil:
             clm[f.CLM_ATNDG_FED_PRVDR_SPCLTY_CD] = random.choice(
                 gen_utils.code_systems[f.CLM_PRVDR_SPCLTY_CD]
             )
+            clm[f.CLM_RFRG_FED_PRVDR_SPCLTY_CD] = random.choice(
+                gen_utils.code_systems[f.CLM_PRVDR_SPCLTY_CD]
+            )
             clm[f.CLM_ATNDG_PRVDR_NAME] = random.choice(["Random last, First", "~"])
             clm[f.CLM_BLG_PRVDR_OSCAR_NUM] = random.choice(AVAIL_OSCAR_CODES_INSTITUTIONAL)
             clm[f.CLM_MDCR_COINSRNC_AMT] = round(random.uniform(0, 25), 2)
             clm[f.CLM_BLG_PRVDR_ZIP5_CD] = random.choice(["75205", "77550", "77005"])
             clm[f.CLM_RLT_COND_SGNTR_SK] = random.choice(AVAIL_CLM_RLT_COND_SK)
-
-            if probability(0.5):
-                enhancement_options = ["", "1", "2", "3", "4", "5", "7"]
-                used_enhancements: set[str] = set()
-                for i in range(1, 6):
-                    field_key = getattr(f, f"CLM_BNFT_ENHNCMT_{i}_CD")
-                    val = random.choice(enhancement_options)
-                    clm[field_key] = val
-                    used_enhancements.add(val)
-                clm[f.CLM_NGACO_PBPMT_SW] = "Y" if "1" in used_enhancements else "N"
-                clm[f.CLM_NGACO_PDSCHRG_HCBS_SW] = "Y" if "3" in used_enhancements else "N"
-                clm[f.CLM_NGACO_SNF_WVR_SW] = "Y" if "4" in used_enhancements else "N"
-                clm[f.CLM_NGACO_TLHLTH_SW] = "Y" if "2" in used_enhancements else "N"
-                clm[f.CLM_NGACO_CPTATN_SW] = "Y" if "5" in used_enhancements else "N"
-                clm[f.CLM_ACO_CARE_MGMT_HCBS_SW] = "Y" if "7" in used_enhancements else "N"
 
         if clm_type_cd == 40 or (clm_type_cd > 70 and clm_type_cd <= 82):
             clm[f.PRVDR_RFRG_PRVDR_NPI_NUM] = random.choice(type_1_npis)
@@ -499,6 +490,37 @@ class AdjudicatedGeneratorUtil:
             field=f.CLM_PTNT_CNTL_NUM,
             parts=[(string.digits, 14), (string.ascii_uppercase, 3)],
         )
+
+        clm_dcmtn[f.CLM_BNFT_ENHNCMT_1_CD] = random.choice(
+            gen_utils.code_systems[f.CLM_BNFT_ENHNCMT_CD]
+        )
+        clm_dcmtn[f.CLM_BNFT_ENHNCMT_2_CD] = random.choice(
+            gen_utils.code_systems[f.CLM_BNFT_ENHNCMT_CD]
+        )
+        clm_dcmtn[f.CLM_BNFT_ENHNCMT_3_CD] = random.choice(
+            gen_utils.code_systems[f.CLM_BNFT_ENHNCMT_CD]
+        )
+        clm_dcmtn[f.CLM_BNFT_ENHNCMT_4_CD] = random.choice(
+            gen_utils.code_systems[f.CLM_BNFT_ENHNCMT_CD]
+        )
+        clm_dcmtn[f.CLM_BNFT_ENHNCMT_5_CD] = random.choice(
+            gen_utils.code_systems[f.CLM_BNFT_ENHNCMT_CD]
+        )
+
+        if probability(0.5):
+            enhancement_options = ["", "1", "2", "3", "4", "5", "7"]
+            used_enhancements: set[str] = set()
+            for i in range(1, 6):
+                field_key = getattr(f, f"CLM_BNFT_ENHNCMT_{i}_CD")
+                val = random.choice(enhancement_options)
+                clm[field_key] = val
+                used_enhancements.add(val)
+            clm_dcmtn[f.CLM_NGACO_PBPMT_SW] = "Y" if "1" in used_enhancements else "N"
+            clm_dcmtn[f.CLM_NGACO_PDSCHRG_HCBS_SW] = "Y" if "3" in used_enhancements else "N"
+            clm_dcmtn[f.CLM_NGACO_SNF_WVR_SW] = "Y" if "4" in used_enhancements else "N"
+            clm_dcmtn[f.CLM_NGACO_TLHLTH_SW] = "Y" if "2" in used_enhancements else "N"
+            clm_dcmtn[f.CLM_NGACO_CPTATN_SW] = "Y" if "5" in used_enhancements else "N"
+            clm_dcmtn[f.CLM_ACO_CARE_MGMT_HCBS_SW] = "Y" if "7" in used_enhancements else "N"
 
         add_meta_timestamps(clm_dcmtn, clm)
 

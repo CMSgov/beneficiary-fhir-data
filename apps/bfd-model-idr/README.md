@@ -8,7 +8,7 @@ This project is a member of the repository-wide `uv` workspace. Install [`uv`](h
 
 ## `synthetic-data`
 
-The `../bfd-pipeline-idr/test_samples1` directory contains some synthetic-data, along with `../bfd-pipeline-idr/test_samples2`.
+The `../bfd-pipeline-idr/test_samples_pipeline` and `../bfd-pipeline-idr/test_samples_server` directories contain synthetic data.
 
 **When adding new fields, take care to pass _every_ CSV into the `patient_generator.py` (see below) or else the resulting data may be invalid.**
 
@@ -123,7 +123,7 @@ just patient-generator --patients <num_patients>
 Or, to load the v3 synthetic data (to add new fields):
 
 ```sh
-just patient-generator ../bfd-pipeline-idr/test_samples1/*.csv
+just patient-generator ../bfd-pipeline-idr/test_samples_server/*.csv
 ```
 
 _**NOTE**: the `bene_id` column in `SYNTHETIC_BENE_HSTRY.csv` is to reference the `bene_id` field used in V1/V2. It's not used for sample data generation here._

@@ -5,26 +5,28 @@ from click.testing import CliRunner
 
 from generate_bene_sample import main
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-SOURCE_DIR_SAMPLES1 = str(PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples1")
+PROJECT_ROOT: Path = Path(__file__).resolve().parents[3]
+SOURCE_DIR_SAMPLES: str = str(
+    PROJECT_ROOT / "bfd-pipeline-idr" / "test_samples_server" / "all_coverage"
+)
 
 
 def test_generate_bene_sample_for_beneficiary() -> None:
-    sample_bene_sk = "47347082"
+    sample_bene_sk = "405764107"
     result = CliRunner().invoke(
         main,
         [
             "--bene-sk",
             sample_bene_sk,
             "--source-directory",
-            SOURCE_DIR_SAMPLES1,
+            SOURCE_DIR_SAMPLES,
             "--output-directory",
             "out-test",
         ],
     )
 
     assert result.exit_code == 0
-    output_file = Path("out-test/beneficiary.json")
+    output_file: Path = Path("out-test/beneficiary.json")
     assert output_file.exists(), f"Expected output file not found: {output_file}"
 
     with output_file.open("r", encoding="utf-8") as f:
