@@ -8,6 +8,7 @@ import java.util.regex.Pattern;
 import lombok.SneakyThrows;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 
+/** Class to fix non-deterministic output and array ordering. */
 public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
 
   private static final String UUID_REGEX =
@@ -49,11 +50,20 @@ public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
       patchFile.delete();
     }
 
+    return super.apply(toJson((IBaseResource) object), snapshotSerializerContext);
+  }
+
+  /**
+   * Serializes a resource to JSON and replaces values that change between test runs.
+   *
+   * @param resource the resource to serialize
+   * @return the JSON
+   */
+  public static String toJson(IBaseResource resource) {
     FhirContext ctx = FhirContext.forR4();
     // First, we use the default FHIR JSON serializer. This is important to ensure we're starting
     // with the specific output that our endpoints use.
     // You can also set specific properties to be ignored or replaced here.
-    var resource = (IBaseResource) object;
     var json = ctx.newJsonParser().setPrettyPrint(true).encodeResourceToString(resource);
 
     // Replace nondeterministic values
@@ -75,8 +85,6 @@ public class JsonSnapshotSerializer extends ToStringSnapshotSerializer {
             .matcher(json)
             .replaceAll("\"lastUpdated\": \"9999-12-31T00:00:00.000+00:00\"");
 
-    json = CLAIM_IDR_LOAD_DATE_REGEX.matcher(json).replaceAll("$19999-12-31$2");
-
-    return super.apply(json, snapshotSerializerContext);
+    return CLAIM_IDR_LOAD_DATE_REGEX.matcher(json).replaceAll("$19999-12-31$2");
   }
 }
