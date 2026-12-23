@@ -34,7 +34,7 @@ As new versions of IGs are released, they may have multiple nested dependencies.
 
 ### Generating Sample JSON from Synthetic CSVs
 
-To generate or update sample data files from the generated synthetic CSVs (located in `out/`), you can use the sample generation scripts. This only exists for prior auth data for now - it will be expanded to other use cases gradually.
+To generate or update sample data files from the generated synthetic CSVs (located in `out/`), you can use the sample generation scripts.
 
 #### Prior Authorization Sample Generator
 
@@ -216,7 +216,7 @@ Note: If you are regenerating synthetic test data in `test_sample1` or `test_sam
 
 ## Generating/Regenerating Synthetic Data Directly in Snowflake
 
-We have a script `deploy_generator_sproc.py` that zips up the generator code under `bfd-synthetic-generator`, uploads it to a stage, and registers/updates the stored procedure `generate_synthetic_data` as a Snowflake python stored procedure. It also creates an event table since Snowflake collects telemetry data so logging from a python stored procedure in an event table. We can then query the event table to view the logs.
+We have a script `deploy_generator_sproc.py` that zips up the generator code under `synthetic_data_generator`, uploads it to a stage, and registers/updates the stored procedure `generate_synthetic_data` as a Snowflake python stored procedure. It also creates an event table since Snowflake collects telemetry data so logging from a python stored procedure in an event table. We can then query the event table to view the logs.
 
 ### Granting Permissions
 
@@ -317,7 +317,7 @@ We have CMS specific profiles that we use from our partner API. The profiles are
 To generate the profiles:
 
 ```
-just gen-structure-def
+just generate-structure-definition
 ```
 
 The adding of a data element is controlled by adding a structureDef node. A full breakdown of the

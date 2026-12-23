@@ -3,8 +3,10 @@
 # Run `uv sync` from here for the whole workspace, or `uv sync --package <name>` for one member.
 [tool.uv.workspace]
 members = [
-  # synthetic-data-generator
+  # model
   "apps/bfd-model-idr",
+  # model-common
+  "apps/bfd-model-common",
   # idr-pipeline
   "apps/bfd-pipeline-idr",
   # server-ng-codegen
@@ -148,6 +150,8 @@ src = [
   "apps/bfd-server-ng/scripts",
   "apps/utils/idr-bfd-validator",
   "apps/utils/locust_tests",
+  "apps/bfd-model-common",
+  "apps/bfd-model-common/src",
   "apps/utils/samhsa-regression-tests",
   "apps/utils/synthetic-load-converter",
   "hooks",
@@ -231,10 +235,14 @@ failOnWarnings = true
 venvPath = "."
 venv = ".venv"
 # pyright searches the workspace root, a root-level src directory, and the venv by default.
-# The paths below are the two built packages.
+# The paths below are the three built packages.
 # Without their source dirs listed here, their imports resolve through the editable installs in
 # .venv and are checked as third-party code.
-extraPaths = ["apps/bfd-model-idr/src", "apps/bfd-pipeline-idr/src"]
+extraPaths = [
+  "apps/bfd-model-idr/src",
+  "apps/bfd-pipeline-idr/src",
+  "apps/bfd-model-common/src",
+]
 # Code outside the uv workspace (legacy scripts, diagram generators, docs assets) is neither
 # linted nor type-checked.
 exclude = [

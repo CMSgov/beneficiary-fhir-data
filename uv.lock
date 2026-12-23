@@ -25,6 +25,8 @@ members = [
     "idr-pipeline",
     "locust-tests",
     "log-retention-checker",
+    "model",
+    "model-common",
     "repository-hooks",
     "run-idr-pipeline",
     "samhsa-regression-tests",
@@ -36,7 +38,6 @@ members = [
     "server-ng-scripts",
     "server-regression-wrapper",
     "slack-alerter",
-    "synthetic-data-generator",
     "synthetic-load-converter",
     "trigger-glue-trigger",
 ]
@@ -988,6 +989,7 @@ dependencies = [
     { name = "click" },
     { name = "cryptography" },
     { name = "loguru" },
+    { name = "model-common" },
     { name = "psycopg", extra = ["binary", "pool"] },
     { name = "pydantic" },
     { name = "python-dateutil" },
@@ -1004,6 +1006,7 @@ requires-dist = [
     { name = "click" },
     { name = "cryptography" },
     { name = "loguru", git = "https://github.com/Delgan/loguru?rev=2a17be730e111cf874d0bf967c4c5da15b7e4670" },
+    { name = "model-common", editable = "apps/bfd-model-common" },
     { name = "psycopg", extras = ["binary", "pool"] },
     { name = "pydantic" },
     { name = "python-dateutil" },
@@ -1195,6 +1198,54 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/33/05/55884815414c9706a23deca150b72c25a62109e65b0b6ce232077802c719/markupsafe-3.0.4-cp315-cp315t-win_amd64.whl", hash = "sha256:4f6e0852a0283b1b1fd776eeb7b766a5f440b3e2bd31ab51af3b400585f3965c", size = 14522, upload-time = "2026-10-02T23:06:54.729Z" },
     { url = "https://files.pythonhosted.org/packages/92/f9/ecbde7149e95b8a0f18e16d5d747f7dc06049d5da2e4f77f6f5e4a1f46a8/markupsafe-3.0.4-cp315-cp315t-win_arm64.whl", hash = "sha256:39dbacefc411633db5b4378b066a9aca70a3d7e2922c9e578d825f844026eeba", size = 14417, upload-time = "2026-10-02T23:06:56.246Z" },
 ]
+
+[[package]]
+name = "model"
+version = "0.1.0"
+source = { editable = "apps/bfd-model-idr" }
+dependencies = [
+    { name = "click" },
+    { name = "cryptography" },
+    { name = "daff" },
+    { name = "faker" },
+    { name = "fhir-resources" },
+    { name = "fhirpathpy" },
+    { name = "model-common" },
+    { name = "pandas" },
+    { name = "prompt-toolkit" },
+    { name = "psycopg" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "requests" },
+    { name = "snowflake-snowpark-python" },
+    { name = "tqdm" },
+    { name = "xlsxwriter" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "click" },
+    { name = "cryptography" },
+    { name = "daff" },
+    { name = "faker" },
+    { name = "fhir-resources" },
+    { name = "fhirpathpy" },
+    { name = "model-common", editable = "apps/bfd-model-common" },
+    { name = "pandas" },
+    { name = "prompt-toolkit" },
+    { name = "psycopg" },
+    { name = "pydantic" },
+    { name = "pyyaml" },
+    { name = "requests" },
+    { name = "snowflake-snowpark-python" },
+    { name = "tqdm" },
+    { name = "xlsxwriter" },
+]
+
+[[package]]
+name = "model-common"
+version = "0.1.0"
+source = { editable = "apps/bfd-model-common" }
 
 [[package]]
 name = "msgpack"
@@ -2209,47 +2260,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz", hash = "sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88", size = 30594, upload-time = "2021-05-16T22:03:42.897Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl", hash = "sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0", size = 29575, upload-time = "2021-05-16T22:03:41.177Z" },
-]
-
-[[package]]
-name = "synthetic-data-generator"
-version = "0.1.0"
-source = { editable = "apps/bfd-model-idr" }
-dependencies = [
-    { name = "click" },
-    { name = "cryptography" },
-    { name = "daff" },
-    { name = "faker" },
-    { name = "fhir-resources" },
-    { name = "fhirpathpy" },
-    { name = "pandas" },
-    { name = "prompt-toolkit" },
-    { name = "psycopg" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "requests" },
-    { name = "snowflake-snowpark-python" },
-    { name = "tqdm" },
-    { name = "xlsxwriter" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "click" },
-    { name = "cryptography" },
-    { name = "daff" },
-    { name = "faker" },
-    { name = "fhir-resources" },
-    { name = "fhirpathpy" },
-    { name = "pandas" },
-    { name = "prompt-toolkit" },
-    { name = "psycopg" },
-    { name = "pydantic" },
-    { name = "pyyaml" },
-    { name = "requests" },
-    { name = "snowflake-snowpark-python" },
-    { name = "tqdm" },
-    { name = "xlsxwriter" },
 ]
 
 [[package]]
