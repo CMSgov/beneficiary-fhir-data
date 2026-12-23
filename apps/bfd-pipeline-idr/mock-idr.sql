@@ -832,6 +832,7 @@ CREATE TABLE cms_edp_view_cvm_prau_prd.prauc (
     pa_dt_updated DATE,
     service_cnts INT NOT NULL,
     pa_decision VARCHAR(1) NOT NULL,
+    pr_reason_code_1 VARCHAR,
     pa_req_sub_dt DATE NOT NULL,
     pa_req_rec_dt DATE NOT NULL,
     pa_decision_dt DATE,
