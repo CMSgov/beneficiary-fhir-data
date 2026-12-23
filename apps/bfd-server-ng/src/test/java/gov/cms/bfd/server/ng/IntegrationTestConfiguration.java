@@ -7,14 +7,17 @@ import gov.cms.bfd.server.ng.log.AuditLogger;
 import gov.cms.bfd.server.ng.log.DynamoDbAuditLogger;
 import gov.cms.bfd.server.ng.log.LogStreamAuditLogger;
 import gov.cms.bfd.server.ng.testUtil.TransientJdbcExceptionDataSource;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.net.URI;
 import java.nio.file.Paths;
 import java.time.*;
 import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import javax.sql.DataSource;
+import lombok.extern.slf4j.Slf4j;
 import org.flywaydb.core.Flyway;
 import org.junit.platform.commons.util.StringUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -34,6 +37,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import tools.jackson.databind.json.JsonMapper;
 
+@Slf4j
 @TestConfiguration
 public class IntegrationTestConfiguration {
   @Value("${project.basedir}")
@@ -50,7 +54,6 @@ public class IntegrationTestConfiguration {
 
   @Bean
   @ServiceConnection
-  @SuppressWarnings("resource")
   public PostgreSQLContainer postgres(Clock clock) throws IOException, InterruptedException {
     synchronized (IntegrationTestConfiguration.class) {
       if (postgresContainer == null) {
@@ -77,7 +80,6 @@ public class IntegrationTestConfiguration {
 
         var date = clock.instant().truncatedTo(ChronoUnit.DAYS);
 
-        runPython(container, date, "uv", "sync");
         runPython(
             container,
             date,
@@ -140,15 +142,40 @@ public class IntegrationTestConfiguration {
 
     processBuilder
         .directory(new File(Paths.get(baseDir, "../bfd-pipeline-idr").toString()))
-        // Redirect streams to prevent excessive logs from filling up the internal buffer and
-        // causing the process to hang
-        .redirectOutput(ProcessBuilder.Redirect.INHERIT)
-        .redirectError(ProcessBuilder.Redirect.INHERIT);
+        .redirectErrorStream(true);
     var process = processBuilder.start();
+    var pipelineLogger = startLogger(process);
+    pipelineLogger.join();
     var code = process.waitFor();
     if (code > 0) {
       throw new RuntimeException("Command failed. See logs for details.");
     }
+  }
+
+  private static Thread startLogger(Process process) {
+    var inputStream = process.getInputStream();
+    // Run logger in a separate thread to prevent excessive logs from filling up the internal buffer
+    // and causing the process to hang
+    var consumer =
+        new Thread(
+            () -> {
+              try (var reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                  if (line.contains("| ERROR")) {
+                    log.error(line);
+                  } else if (line.contains("| WARN")) {
+                    log.warn(line);
+                  } else {
+                    log.info(line);
+                  }
+                }
+              } catch (IOException e) {
+                log.error("Error reading process output", e);
+              }
+            });
+    consumer.start();
+    return consumer;
   }
 
   @Bean

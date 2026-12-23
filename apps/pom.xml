@@ -116,7 +116,7 @@
     <git-build-hook-maven-plugin.version>3.6.0</git-build-hook-maven-plugin.version>
     <aws-java-sdk-bom.version>2.52.0</aws-java-sdk-bom.version>
     <aws.crt.version>0.48.3</aws.crt.version>
-    <aws-advanced-jdbc-wrapper.version>2.6.5</aws-advanced-jdbc-wrapper.version>
+    <aws-advanced-jdbc-wrapper.version>4.8.0</aws-advanced-jdbc-wrapper.version>
     <spring-data-jpa.version>4.0.9</spring-data-jpa.version>
     <spring-framework.version>7.0.12</spring-framework.version>
     <spring-retry.version>2.0.13</spring-retry.version>

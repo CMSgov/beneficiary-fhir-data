@@ -297,7 +297,7 @@ public abstract class BaseConfiguration {
       // Default plugin list is the same as the default list of plugins when left unspecified
       final var wrapperPluginsCsv =
           config.stringValue(
-              SSM_PATH_DB_WRAPPER_PLUGINS_CSV, "auroraConnectionTracker,failover,efm2");
+              SSM_PATH_DB_WRAPPER_PLUGINS_CSV, "auroraConnectionTracker,failover,efm3");
       final var wrapperHostSelectorStrategy =
           config.stringValue(SSM_PATH_DB_WRAPPER_HOST_SELECTOR_STRATEGY, "roundRobin");
       final var wrapperClusterTopologyRefreshRateMs =

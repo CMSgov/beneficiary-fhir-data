@@ -16,7 +16,7 @@ import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.regions.providers.AwsRegionProvider;
 import software.amazon.jdbc.plugin.AuroraConnectionTrackerPluginFactory;
 import software.amazon.jdbc.plugin.AuroraInitialConnectionStrategyPluginFactory;
-import software.amazon.jdbc.plugin.efm2.HostMonitoringConnectionPluginFactory;
+import software.amazon.jdbc.plugin.efm.v3.HostMonitoringConnectionPluginV3Factory;
 import software.amazon.jdbc.plugin.failover2.FailoverConnectionPluginFactory;
 
 /** Unit tests for binding database configuration properties onto {@link Configuration}. */
@@ -36,7 +36,7 @@ public class ConfigurationOptionsTest {
           "bfd.nonsensitive.db.hikari.validation_timeout_ms=1000",
           "bfd.nonsensitive.db.hikari.max_connection_lifetime_ms=1800000",
           "bfd.nonsensitive.db.wrapper.base_preset=E",
-          "bfd.nonsensitive.db.wrapper.plugins_csv=singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm2",
+          "bfd.nonsensitive.db.wrapper.plugins_csv=singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm3",
           "bfd.nonsensitive.db.wrapper.host_selector_strategy=leastConnections",
           "bfd.nonsensitive.db.wrapper.cluster_topology_refresh_rate_ms=10000",
           "bfd.nonsensitive.db.wrapper.instance_state_monitor_refresh_rate_ms=5000");
@@ -58,7 +58,7 @@ public class ConfigurationOptionsTest {
             AuroraInitialConnectionStrategyPluginFactory.class,
             AuroraConnectionTrackerPluginFactory.class,
             FailoverConnectionPluginFactory.class,
-            HostMonitoringConnectionPluginFactory.class);
+            HostMonitoringConnectionPluginV3Factory.class);
     var expectedHikari =
         DatabaseOptions.HikariOptions.builder()
             .maximumPoolSize(80)

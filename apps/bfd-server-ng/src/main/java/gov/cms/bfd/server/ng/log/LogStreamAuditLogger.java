@@ -5,15 +5,13 @@ import static gov.cms.bfd.server.ng.util.LoggerConstants.*;
 import gov.cms.bfd.server.ng.beneficiary.model.PatientMatchAuditRecord;
 import java.util.HashMap;
 import lombok.AllArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Logs patient match audit records to regular log stream. */
+@Slf4j
 @AllArgsConstructor
 public class LogStreamAuditLogger implements AuditLogger {
-
-  private static final Logger LOGGER = LoggerFactory.getLogger(LogStreamAuditLogger.class);
 
   private final JsonMapper jsonMapper;
 
@@ -24,8 +22,7 @@ public class LogStreamAuditLogger implements AuditLogger {
       if (matchedBeneSk.isPresent()) {
         var beneSksFound = PatientMatchAuditUtil.getBeneSksFound(auditRecord);
         var successfulCombination = PatientMatchAuditUtil.getSuccessfulCombination(auditRecord);
-        LOGGER
-            .atInfo()
+        log.atInfo()
             .setMessage(PATIENT_MATCH_REQUESTED)
             .addKeyValue(LOG_TYPE, "patientMatchAudit")
             .addKeyValue(logKey(AUDIT_PREFIX, MATCHED_BENE_SK), matchedBeneSk.get().toString())
@@ -42,7 +39,7 @@ public class LogStreamAuditLogger implements AuditLogger {
             .log();
       }
     } catch (Exception e) {
-      LOGGER.warn("Failed to serialize audit record", e);
+      log.warn("Failed to serialize audit record", e);
     }
   }
 }

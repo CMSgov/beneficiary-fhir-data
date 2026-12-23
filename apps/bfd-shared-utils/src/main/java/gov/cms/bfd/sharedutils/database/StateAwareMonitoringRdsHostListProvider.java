@@ -7,19 +7,19 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import software.amazon.awssdk.services.rds.RdsClient;
 import software.amazon.jdbc.AwsWrapperProperty;
-import software.amazon.jdbc.dialect.Dialect;
 import software.amazon.jdbc.ds.AwsWrapperDataSource;
-import software.amazon.jdbc.hostlistprovider.monitoring.ClusterTopologyMonitor;
-import software.amazon.jdbc.hostlistprovider.monitoring.ClusterTopologyMonitorImpl;
-import software.amazon.jdbc.hostlistprovider.monitoring.MonitoringRdsHostListProvider;
+import software.amazon.jdbc.hostlistprovider.ClusterTopologyMonitor;
+import software.amazon.jdbc.hostlistprovider.ClusterTopologyMonitorImpl;
+import software.amazon.jdbc.hostlistprovider.RdsHostListProvider;
+import software.amazon.jdbc.hostlistprovider.TopologyUtils;
 import software.amazon.jdbc.util.FullServicesContainer;
 
 /**
- * "State aware" {@link MonitoringRdsHostListProvider}. This variant creates the {@link
+ * "State aware" host list provider. This variant creates the {@link
  * StateAwareClusterTopologyMonitor} when it initializes a {@link ClusterTopologyMonitor} in {@link
- * #initMonitor()}.
+ * #getOrCreateMonitor()}.
  */
-public class StateAwareMonitoringRdsHostListProvider extends MonitoringRdsHostListProvider {
+public class StateAwareMonitoringRdsHostListProvider extends RdsHostListProvider {
 
   /**
    * AWS Wrapper property that is read from the {@link AwsWrapperDataSource} {@link Properties} that
@@ -52,40 +52,26 @@ public class StateAwareMonitoringRdsHostListProvider extends MonitoringRdsHostLi
   /**
    * Creates an instance of {@link StateAwareMonitoringRdsHostListProvider}.
    *
+   * @param topologyUtils {@link TopologyUtils}
    * @param properties the {@link AwsWrapperDataSource} properties
    * @param originalUrl the original JDBC URL
-   * @param servicesContainer the {@link FullServicesContainer} as determined by the {@link Dialect}
-   * @param topologyQuery the SQL query that returns the cluster topology
-   * @param nodeIdQuery the SQL query that returns the instance identifier of the database that is
-   *     queried
-   * @param isReaderQuery the SQL query that returns whether the current database is a reader
-   * @param writerTopologyQuery the SQL query that returns whether the current database is a writer
+   * @param servicesContainer {@link FullServicesContainer}
    * @param rdsClient {@link RdsClient} used to check instance status
    */
   public StateAwareMonitoringRdsHostListProvider(
-      Properties properties,
-      String originalUrl,
-      FullServicesContainer servicesContainer,
-      String topologyQuery,
-      String nodeIdQuery,
-      String isReaderQuery,
-      String writerTopologyQuery,
+      final TopologyUtils topologyUtils,
+      final Properties properties,
+      final String originalUrl,
+      final FullServicesContainer servicesContainer,
       RdsClient rdsClient) {
-    super(
-        properties,
-        originalUrl,
-        servicesContainer,
-        topologyQuery,
-        nodeIdQuery,
-        isReaderQuery,
-        writerTopologyQuery);
+    super(topologyUtils, properties, originalUrl, servicesContainer);
     this.rdsClient = rdsClient;
     this.instanceStateMonitorRefreshRateMs =
         INSTANCE_STATE_MONITOR_REFRESH_RATE_MS.getLong(properties);
   }
 
   @Override
-  protected ClusterTopologyMonitor initMonitor() throws SQLException {
+  protected ClusterTopologyMonitor getOrCreateMonitor() throws SQLException {
     return this.servicesContainer
         .getMonitorService()
         .runIfAbsent(
@@ -101,17 +87,15 @@ public class StateAwareMonitoringRdsHostListProvider extends MonitoringRdsHostLi
             this.properties,
             servicesContainer ->
                 new StateAwareClusterTopologyMonitor(
-                    servicesContainer,
-                    clusterId,
                     clusterToHostsStateMap,
+                    servicesContainer,
+                    topologyUtils,
+                    clusterId,
                     initialHostSpec,
                     properties,
-                    clusterInstanceTemplate,
+                    instanceTemplate,
                     refreshRateNano,
                     highRefreshRateNano,
-                    topologyQuery,
-                    writerTopologyQuery,
-                    nodeIdQuery,
                     instanceStateMonitorRefreshRateMs,
                     rdsClient));
   }

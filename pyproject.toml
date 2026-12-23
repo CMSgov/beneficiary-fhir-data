@@ -88,7 +88,7 @@ constraint-dependencies = [
   "idna>=3.20",
   "jinja2>=3.1.6",
   "locust>=2.47.0",
-  "loguru>=0.7.3",
+  "loguru>=0.8.0",
   "pandas>=3.1.0",
   "pandas-stubs>=3.1.0.261029",
   "prompt-toolkit>=3.0.53",
@@ -117,9 +117,6 @@ constraint-dependencies = [
   "fhir-resources>=7.0.0",
   "fhirpathpy>=2.2.4",
 ]
-
-[tool.uv.sources]
-loguru = { git = "https://github.com/Delgan/loguru", rev = "2a17be730e111cf874d0bf967c4c5da15b7e4670" }
 
 [tool.ruff]
 line-length = 100
