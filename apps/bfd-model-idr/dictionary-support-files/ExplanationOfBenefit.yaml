@@ -1599,6 +1599,7 @@
   sourceView: V2_MDCR_CLM_LINE
   sourceColumn: CLM_LINE_NCVRD_CHRG_AMT
   fhirPath: ExplanationOfBenefit.item.adjudication.where(category.coding.where(system='https://bluebutton.cms.gov/fhir/CodeSystem/Adjudication') and category.coding.where(code='CLM_LINE_NCVRD_CHRG_AMT')).amount.value
+  notes: Prior to National Claims History (NCH) version H, the field size was S9(7)V99 and the element was only present on the inpatient/Skilled Nursing Facility (SNF) format. This field was added to all institutional claim types as of NCH weekly process date 10/3/97.
   profiles:
     - Regular
     - CMS
