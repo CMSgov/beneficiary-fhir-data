@@ -175,7 +175,7 @@ jobs:
     steps:
       - name: "Generate an App Token"
         id: generate_token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           app-id: ${{ secrets.BFD_RELEASE_APP_ID }}
           private-key: ${{ secrets.BFD_RELEASE_APP_KEY }}
@@ -285,7 +285,7 @@ jobs:
         with:
           version: "0.13.6"
 
-      - uses: taiki-e/install-action@v2.91.3
+      - uses: taiki-e/install-action@v2.91.8
         with:
           tool: just
       - uses: sigoden/install-binary@v1.3.0
