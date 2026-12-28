@@ -53,8 +53,8 @@
     <module>report-aggregate</module>
   </modules>
   <properties>
-    <surefire.jvm.args />
-    <failsafe.jvm.args />
+    <surefire.jvm.args/>
+    <failsafe.jvm.args/>
     <!-- As specified in
         http://docs.codehaus.org/display/MAVENUSER/POM+Element+for+Source+File+Encoding,
             this property is used by many different plugins to specify the source file
@@ -118,10 +118,10 @@
     <aws.crt.version>0.48.3</aws.crt.version>
     <aws-advanced-jdbc-wrapper.version>2.6.5</aws-advanced-jdbc-wrapper.version>
     <spring-data-jpa.version>4.0.9</spring-data-jpa.version>
-    <spring-framework.version>7.0.11</spring-framework.version>
+    <spring-framework.version>7.0.12</spring-framework.version>
     <spring-retry.version>2.0.13</spring-retry.version>
     <spring-boot.version>4.0.10</spring-boot.version>
-    <spring-cloud.version>5.0.5</spring-cloud.version>
+    <spring-cloud.version>5.0.6</spring-cloud.version>
     <spring-cloud-aws.version>4.1.1</spring-cloud-aws.version>
     <hibernate.version>7.2.25.Final</hibernate.version>
     <junit.version>6.0.3</junit.version>
@@ -131,20 +131,20 @@
     <testcontainers-ministack.version>0.1.5</testcontainers-ministack.version>
     <!-- Jackson versions should be kept in sync when possible but can diverge slightly
             when vulnerabilities or other fixes affect some but not all components -->
-    <jackson-databind.version>2.22.4</jackson-databind.version>
-    <jackson-datatype-jdk8.version>2.22.4</jackson-datatype-jdk8.version>
-    <jackson-dataformat-yaml.version>2.22.4</jackson-dataformat-yaml.version>
-    <jackson-datatype-jsr310.version>2.22.4</jackson-datatype-jsr310.version>
+    <jackson-databind.version>2.23.1</jackson-databind.version>
+    <jackson-datatype-jdk8.version>2.23.1</jackson-datatype-jdk8.version>
+    <jackson-dataformat-yaml.version>2.23.1</jackson-dataformat-yaml.version>
+    <jackson-datatype-jsr310.version>2.23.1</jackson-datatype-jsr310.version>
     <jackson-v3.version>3.3.1</jackson-v3.version>
-    <jackson-annotations.version>2.22</jackson-annotations.version>
+    <jackson-annotations.version>2.23</jackson-annotations.version>
     <!-- This snakeyaml version overrides the one normally imported by jackson-dataformat-yaml. -->
     <snakeyaml.version>2.6</snakeyaml.version>
     <jakarta.xml.bind.api.version>4.0.5</jakarta.xml.bind.api.version>
-    <org.glassfish.jaxb.runtime.version>4.0.9</org.glassfish.jaxb.runtime.version>
+    <org.glassfish.jaxb.runtime.version>4.0.10</org.glassfish.jaxb.runtime.version>
     <jakarta.annotation.api.version>3.0.0</jakarta.annotation.api.version>
     <logback.jackson.version>0.1.5</logback.jackson.version>
     <logback.json.classic.version>0.1.5</logback.json.classic.version>
-    <mockito.version>5.23.0</mockito.version>
+    <mockito.version>5.25.0</mockito.version>
     <byte-buddy.version>1.18.11-jdk5</byte-buddy.version>
     <rest-assured.version>6.3.0</rest-assured.version>
     <assertj.version>3.27.7</assertj.version>
@@ -156,7 +156,7 @@
     <hikari.version>7.1.0</hikari.version>
     <flyway.version>13.12.1</flyway.version>
     <checkstyle.version>13.10.0</checkstyle.version>
-    <guava.version>33.7.2-jre</guava.version>
+    <guava.version>33.8.0-jre</guava.version>
     <!-- Guava 33 no longer exports jsr305; needed for javax.annotation.concurrent / Nullable. -->
     <jsr305.version>3.0.2</jsr305.version>
     <!--
@@ -173,7 +173,7 @@
     <expressly.version>6.0.0</expressly.version>
     <poi.version>5.4.0</poi.version>
     <javapoet.version>1.13.0</javapoet.version>
-    <netty.version>4.1.138.Final</netty.version>
+    <netty.version>4.1.142.Final</netty.version>
     <jetty.version>12.1.14</jetty.version>
     <org.apache.httpcomponents.httpclient.version>4.5.14</org.apache.httpcomponents.httpclient.version>
     <httpcore5.version>5.4.4</httpcore5.version>
@@ -192,12 +192,12 @@
     <commons.csv.version>1.14.1</commons.csv.version>
     <commons.io.version>2.22.0</commons.io.version>
     <commons.collections4.version>4.6.0</commons.collections4.version>
-    <commons-codec.version>1.22.1</commons-codec.version>
+    <commons-codec.version>1.23.0</commons-codec.version>
     <commons-text.version>1.15.0</commons-text.version>
     <hamcrest-library.version>2.2</hamcrest-library.version>
     <awaitility.version>4.3.0</awaitility.version>
     <lombok.version>1.18.46</lombok.version>
-    <asm.version>9.10.1</asm.version>
+    <asm.version>9.11.1</asm.version>
     <jaxb.java.time.adapters.version>1.1.3</jaxb.java.time.adapters.version>
     <javax.activation.version>1.1.1</javax.activation.version>
     <commons-cli.version>1.6.0</commons-cli.version>
@@ -214,8 +214,8 @@
     <!-- Note: See gov.cms.bfd.model.rif.schema.DatabaseTestHelper for details
             on the default 'jdbc:bfd-test:' URL here. -->
     <its.db.url>jdbc:bfd-test:tc</its.db.url>
-    <its.db.username />
-    <its.db.password />
+    <its.db.username/>
+    <its.db.password/>
     <!-- Docker image used with testcontainers to provide a working database for testing. -->
     <!-- This has a default value in gov.cms.bfd.DatabaseTestUtils that must also be changed
         when changing this property. -->
@@ -252,7 +252,7 @@
     <!-- Additional image tag for images built by jib.  (e.g. release number or commit hash)-->
     <jib.tag>${project.version}</jib.tag>
     <!-- Optional image namespace. -->
-    <jib.namespace />
+    <jib.namespace/>
     <!-- Skip by default.  Override to allow images to be built. -->
     <jib.skip>true</jib.skip>
     <!-- Skip by default.  Override to let open api documents be generated. -->
@@ -275,7 +275,7 @@
     <maven.jacoco.plugin.version>${jacoco.version}</maven.jacoco.plugin.version>
     <maven-plugin-annotations.version>3.10.2</maven-plugin-annotations.version>
     <maven-plugin-api.version>3.9.8</maven-plugin-api.version>
-    <maven.plugin.version>3.15.1</maven.plugin.version>
+    <maven.plugin.version>3.16.0</maven.plugin.version>
     <build.helper.maven.plugin.version>3.6.1</build.helper.maven.plugin.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <exec.maven.plugin.version>3.1.1</exec.maven.plugin.version>
@@ -391,6 +391,13 @@
         <groupId>com.fasterxml.jackson.core</groupId>
         <artifactId>jackson-core</artifactId>
         <version>${jackson-databind.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>tools.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson-v3.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
       <!-- Fix for CVE-2026-45292 (opentelemetry-api resource exhaustion), transitive via hapi-fhir-base -->
       <dependency>
