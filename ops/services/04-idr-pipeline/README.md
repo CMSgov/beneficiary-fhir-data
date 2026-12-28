@@ -135,15 +135,15 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_consume_idr_events_image_tag_override"></a> [consume\_idr\_events\_image\_tag\_override](#input\_consume\_idr\_events\_image\_tag\_override) | Overrides the `consume-idr-events` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_consume_idr_events_repository_override"></a> [consume\_idr\_events\_repository\_override](#input\_consume\_idr\_events\_repository\_override) | Overrides the ECR repository for the consume-idr-events container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_consume_idr_events_version_override"></a> [consume\_idr\_events\_version\_override](#input\_consume\_idr\_events\_version\_override) | Overrides the version for consume-idr-events container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
+| <a name="input_pipeline_image_tag_override"></a> [pipeline\_image\_tag\_override](#input\_pipeline\_image\_tag\_override) | Overrides the `idr-pipeline` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_pipeline_repository_override"></a> [pipeline\_repository\_override](#input\_pipeline\_repository\_override) | Overrides the ECR repository for the pipeline container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_pipeline_version_override"></a> [pipeline\_version\_override](#input\_pipeline\_version\_override) | Overrides the version for pipeline container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
+| <a name="input_run_idr_pipeline_image_tag_override"></a> [run\_idr\_pipeline\_image\_tag\_override](#input\_run\_idr\_pipeline\_image\_tag\_override) | Overrides the `run-idr-pipeline` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_run_idr_pipeline_repository_override"></a> [run\_idr\_pipeline\_repository\_override](#input\_run\_idr\_pipeline\_repository\_override) | Overrides the ECR repository for the run-idr-pipeline container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_run_idr_pipeline_version_override"></a> [run\_idr\_pipeline\_version\_override](#input\_run\_idr\_pipeline\_version\_override) | Overrides the version for run-idr-pipeline container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -161,6 +161,7 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | <a name="module_log_group_events"></a> [log\_group\_events](#module\_log\_group\_events) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_idr_messages"></a> [log\_group\_idr\_messages](#module\_log\_group\_idr\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_run_idr"></a> [log\_group\_run\_idr](#module\_log\_group\_run\_idr) | ../../terraform-modules/general/high-retention-log-group | n/a |
+| <a name="module_task_definition"></a> [task\_definition](#module\_task\_definition) | ../../terraform-modules/bfd/bfd-falcon-ecs-task-definition | n/a |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -173,7 +174,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Type |
 | ---- | ---- |
-| [aws_ecs_task_definition.idr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_task_definition) | resource |
 | [aws_iam_policy.events_kms](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.events_lambda](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.events_logs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
@@ -221,7 +221,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_vpc_security_group_ingress_rule.allow_events_rds_cluster](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_vpc_security_group_ingress_rule.idr_allow_db_access](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_ecr_image.events](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.pipeline](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_image.run_idr](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.pipeline](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecs_cluster.main](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecs_cluster) | data source |

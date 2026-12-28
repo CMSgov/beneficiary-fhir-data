@@ -12,9 +12,9 @@ variable "container_repository_override" {
   type        = string
 }
 
-variable "container_version_override" {
+variable "container_image_tag_override" {
   default     = null
-  description = "Overrides the version for validator container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `idr-bfd-validator` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

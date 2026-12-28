@@ -1,7 +1,8 @@
 FROM public.ecr.aws/amazonlinux/amazonlinux:2023.12.20261102.0-minimal@sha256:d4495d25da60ef3f2d44bc7f6a2dd2ec1646c14414e0dfaaa44dc3ff653e1c2b AS base
 
-RUN dnf -y install java-25-amazon-corretto-headless && \
-    dnf -y upgrade && \
+# shadow-utils provides groupadd and useradd.
+RUN dnf -y upgrade && \
+    dnf -y install java-25-amazon-corretto-headless shadow-utils && \
     dnf -y clean all && \
     rm -rf /var/cache
 
@@ -24,3 +25,22 @@ ARG datadogagent_checksum=07416b4005ce560893561b6a03d97f0674a8c7e721ecb517e2baea
 RUN mkdir -p ${datadogagent_dir} \
     && curl -fsSL -o ${datadogagent_dir}/dd-java-agent.jar "https://github.com/DataDog/dd-trace-java/releases/download/v${datadogagent_version}/dd-java-agent-${datadogagent_version}.jar" \
     && echo "${datadogagent_checksum} ${datadogagent_dir}/dd-java-agent.jar" | sha256sum --check --status
+
+ENV USER=nonroot
+ENV UID=1001
+ENV GID=1001
+# Java task definitions use a read-only root filesystem and mount a writable task
+# volume at `/tmp`. ECS has no ownership setting for this task-scoped volume.
+# Without `VOLUME ["/tmp"]`, root owns the task volume and `nonroot` cannot write
+# to `/tmp`. A tmpfs is not suitable for every task because some tasks (for
+# example, `ccw-pipeline`) download multi-GiB files to `/tmp`. Mode `1777` is the
+# usual mode for `/tmp`.
+RUN groupadd --system --gid ${GID} ${USER} \
+  && useradd --system --gid ${GID} --uid ${UID} --create-home ${USER} \
+  && mkdir -p /app \
+  && chown -R ${USER}:${USER} /app \
+  && chown ${USER}:${USER} /tmp \
+  && chmod 1777 /tmp
+
+USER nonroot
+VOLUME ["/tmp"]

@@ -1,5 +1,7 @@
 /bfd/platform/common/nonsensitive/alarm_lambda_error_stats_runbook_url: https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Evaluate-statistics-for-generic-%22Lambda-Error%22-Alerts-posted-to-Slack
 /bfd/platform/common/sensitive/snyk/organization_id: ENC[AES256_GCM,data:gINzRvLbB+oIR1G6ScQFKgQ3I96g71OcdbikiJMAhbLkDJ7D,iv:STidVEfBGPiXO4teQW/n4IBuOyu1BB0DY2BAIjNArLk=,tag:csFk/b0PfrJ4wNFjx2eEwA==,type:str]
+/bfd/platform/common/sensitive/crowdstrike_falcon/cid: ENC[AES256_GCM,data:Wkm1Ck9HIEs5ysUHKI5oP0wmxyPZbon7LxJMjaaQpffFQrM=,iv:qobXk95tu/ovs50IZNNplXDZGuRuXSuPm55N/RoC/TA=,tag:/Nh6V3S9ixg7x7ZUeJbQqQ==,type:str]
+/bfd/platform/common/sensitive/crowdstrike_falcon/provisioning_token: ENC[AES256_GCM,data:9TLDgQBn/u0=,iv:v0qQPHNC1ipiKp68xJ93u4jDBEQk/xkxGWlXGChDro4=,tag:GYFVui5rHPZ8Er2MbWoF6g==,type:str]
 /bfd/platform/alerting/sensitive/splunk_on_call_subscription_url: ENC[AES256_GCM,data:3ZRtLF6n35eFxNy9aUIoOkbc/NmAlprL4Zdv8Br0VOJ6VJxj+W2AufoSpGxeGZAW7ceCuMBcT2z3Ywk1LgBwHhLOmSDvjbR1rBst6epnx/4x9wXjgmMZd7A7x8YO9f/nHB9yI31j9hHojHM=,iv:kvNdUjxyX1W2YXJ8rJqSYZ56JLMzCpox2QQROpCCvXo=,tag:2bIjeEn0GtvBU9C3w04cKw==,type:str]
 /bfd/platform/alerting/nonsensitive/slack/channels_list_json: |-
   [
@@ -24,24 +26,24 @@
 sops:
   kms:
     - arn: arn:aws:kms:us-east-1:${ACCOUNT_ID}:alias/bfd-mgmt-config-cmk
+      aws_profile: ""
       created_at: "2025-05-28T23:15:52Z"
       enc: AQICAHje54t884PQ3I3HmEfbyeDxeth8IxFtXCHA9cZvNPo2hQEJD7ZEoMVeGKJ8MWmvcA3pAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMJwZKRCZ2TcPJ2mKqAgEQgDsbnq7XUPbvi0AclEJouK7IIUQ4otEO63SlcIcqLVHFYdKQk7w6B/NaM9ArvXwQuWbYiSlFtA7db1InfA==
-      aws_profile: ""
     - arn: arn:aws:kms:us-east-1:${ACCOUNT_ID}:alias/bfd-platform-cmk
+      aws_profile: ""
       created_at: "2025-05-28T22:40:31Z"
       enc: AQICAHjxly34ZBDoNlpGiKxZCgGefcvFT75wuI0miwFqykz7tQEDMYnwf+pwSZRdRFjrCQ+XAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMcs3Ismu0ywUKfoS0AgEQgDsDw4be7GtfROXOsZqIXyx+EZnHC75wdvKi0kVrfJHKL+QwHI+Rl+upx6Y4KeMYZM+BTH3N1J3mFNM5zg==
-      aws_profile: ""
     - arn: arn:aws:kms:us-west-2:${ACCOUNT_ID}:alias/bfd-platform-cmk
+      aws_profile: ""
       created_at: "2025-06-16T18:58:23Z"
       enc: AQICAHg4lseGbAt9RybBF1VZvUEr9DQG36gKCucJoGCH1eiXJAGDHAYKtYcutmHq+0+n7e2SAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMzow2k6dIycaRK96ZAgEQgDuNhbK+XjaEcKXHI9DEOrJ8Oa5jqwmkasBtSWQe/u1qZCC51BcFr6AyKWXP6cY59IWARbEUwN5+bXAmVA==
-      aws_profile: ""
     - arn: arn:aws:kms:us-east-1:${ACCOUNT_ID}:alias/bfd-platform-cmk
+      aws_profile: ""
       created_at: "2025-06-16T18:57:42Z"
       enc: AQICAHhfOyfG21CaEsyppnyWH5WGgx5DhYc4Ue0JLa+mNx8TlwGs30dQeZWHeuq8v2DCn+t5AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMFf8ERx7uUYE2XQOvAgEQgDtrl7yHjYJozdpTuFpAVhKK/dXcr5UfZvwQ64JJ/d9IKPKWuiLJQiDJYuyGA0GEdS6REN94vQnJi414/A==
-      aws_profile: ""
     - arn: arn:aws:kms:us-west-2:${ACCOUNT_ID}:alias/bfd-platform-cmk
+      aws_profile: ""
       created_at: "2025-06-16T18:57:54Z"
       enc: AQICAHiUQJFGKP8gsiLp3u7hZwa9ETwwJmmjpmZLPLYGrqKCcAGinCW88IJKa1YMds+tAPKYAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMkiGfjxOqCGB5h5u7AgEQgDs7PKwY9REq9KzuEoYy134TyFUryM4tLxtaWW0o24idNcg8LqYmOsr+s3Sqx7ksAa+grw0qLdBh7HX8Jw==
-      aws_profile: ""
   unencrypted_regex: /nonsensitive/
-  version: 3.11.0
+  version: 3.13.3

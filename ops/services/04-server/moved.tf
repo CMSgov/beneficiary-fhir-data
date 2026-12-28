@@ -32,3 +32,8 @@ moved {
   from = aws_cloudwatch_log_group.adot_metrics
   to   = module.log_group_adot_metrics.aws_cloudwatch_log_group.this
 }
+
+moved {
+  from = aws_ecs_task_definition.server
+  to   = module.task_definition.aws_ecs_task_definition.task
+}

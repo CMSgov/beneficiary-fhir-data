@@ -24,11 +24,6 @@ data "aws_ecr_repository" "migrator" {
   name = local.migrator_repository_name
 }
 
-data "aws_ecr_image" "migrator" {
-  repository_name = data.aws_ecr_repository.migrator.name
-  image_tag       = local.migrator_version
-}
-
 data "aws_security_group" "aurora_cluster" {
   filter {
     name   = "tag:Name"

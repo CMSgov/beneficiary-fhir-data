@@ -37,12 +37,6 @@ module "log_group_this" {
 resource "aws_ecs_cluster" "this" {
   name = local.full_name
 
-  # This may or may not be necessary, but it does not hurt to include. We do not manage GuardDuty
-  # Runtime Monitoring configuration, but we can at least tag this cluster as opting into Runtime
-  # Monitoring.
-  tags = {
-    GuardDutyManaged = true
-  }
 
   setting {
     name  = "containerInsights"

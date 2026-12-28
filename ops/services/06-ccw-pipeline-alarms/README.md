@@ -50,8 +50,8 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_manifests_verifier_image_tag_override"></a> [manifests\_verifier\_image\_tag\_override](#input\_manifests\_verifier\_image\_tag\_override) | Overrides the `manifests-verifier` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_manifests_verifier_repository_override"></a> [manifests\_verifier\_repository\_override](#input\_manifests\_verifier\_repository\_override) | Overrides the ECR repository for the manifests-verifier container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_manifests_verifier_version_override"></a> [manifests\_verifier\_version\_override](#input\_manifests\_verifier\_version\_override) | Overrides the version for manifests-verifier container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |

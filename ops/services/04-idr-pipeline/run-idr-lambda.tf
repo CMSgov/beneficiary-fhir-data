@@ -1,14 +1,14 @@
 locals {
   run_idr_repository_default = "bfd-platform-run-idr-pipeline"
   run_idr_repository_name    = coalesce(var.run_idr_pipeline_repository_override, local.run_idr_repository_default)
-  run_idr_version            = coalesce(var.run_idr_pipeline_version_override, local.bfd_version)
+  run_idr_image_tag          = coalesce(var.run_idr_pipeline_image_tag_override, local.bfd_version)
   run_idr_lambda_name        = "run-idr-pipeline"
   run_idr_lambda_full_name   = "${local.name_prefix}-${local.run_idr_lambda_name}"
 }
 
 data "aws_ecr_image" "run_idr" {
   repository_name = local.run_idr_repository_name
-  image_tag       = local.run_idr_version
+  image_tag       = local.run_idr_image_tag
 }
 
 module "log_group_run_idr" {
@@ -31,8 +31,8 @@ resource "aws_lambda_function" "run_idr" {
     "${local.service} Task"
   ])
   tags = {
-    Name    = local.run_idr_lambda_full_name,
-    version = local.run_idr_version
+    Name      = local.run_idr_lambda_full_name,
+    image_tag = local.run_idr_image_tag
   }
 
   kms_key_arn = local.env_key_arn
@@ -54,7 +54,7 @@ resource "aws_lambda_function" "run_idr" {
     variables = {
       BFD_ENVIRONMENT                            = local.env
       ECS_CLUSTER_ARN                            = data.aws_ecs_cluster.main.arn
-      IDR_TASK_DEFINITION_ARN                    = aws_ecs_task_definition.idr.arn
+      IDR_TASK_DEFINITION_ARN                    = module.task_definition.task_definition_arn
       IDR_CONTAINER_NAME                         = local.service
       IDR_TASK_GROUP                             = local.service
       IDR_TASK_SUBNET_IDS_JSON                   = jsonencode(local.writer_adjacent_subnets)
@@ -86,4 +86,3 @@ resource "aws_scheduler_schedule" "run_idr" {
     role_arn = aws_iam_role.run_idr_scheduler.arn
   }
 }
-

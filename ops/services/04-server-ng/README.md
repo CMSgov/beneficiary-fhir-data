@@ -79,20 +79,20 @@ The Lambda will return the following `payload` response schema:
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_datadog_agent_image_tag_override"></a> [datadog\_agent\_image\_tag\_override](#input\_datadog\_agent\_image\_tag\_override) | Overrides the `datadog_agent` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_datadog_agent_repository_override"></a> [datadog\_agent\_repository\_override](#input\_datadog\_agent\_repository\_override) | Overrides the ECR repository for the datadog\_agent container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_datadog_agent_version_override"></a> [datadog\_agent\_version\_override](#input\_datadog\_agent\_version\_override) | Overrides the version for datadog\_agent container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
 | <a name="input_ephemeral_locust_hook_override"></a> [ephemeral\_locust\_hook\_override](#input\_ephemeral\_locust\_hook\_override) | Enables the execution and creation of the locust-hook Lambda during ECS deployment. Applies _only_ to ephemeral environments, ignored in established environments | `bool` | `false` | no |
 | <a name="input_ephemeral_samhsa_hook_override"></a> [ephemeral\_samhsa\_hook\_override](#input\_ephemeral\_samhsa\_hook\_override) | Enables the execution and creation of the samhsa-hook Lambda during ECS deployment. Applies _only_ to ephemeral environments, ignored in established environments | `bool` | `false` | no |
+| <a name="input_log_router_image_tag_override"></a> [log\_router\_image\_tag\_override](#input\_log\_router\_image\_tag\_override) | Overrides the `log_router` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_log_router_repository_override"></a> [log\_router\_repository\_override](#input\_log\_router\_repository\_override) | Overrides the ECR repository for the log\_router container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_log_router_version_override"></a> [log\_router\_version\_override](#input\_log\_router\_version\_override) | Overrides the version for log\_router container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
+| <a name="input_samhsa_regression_image_tag_override"></a> [samhsa\_regression\_image\_tag\_override](#input\_samhsa\_regression\_image\_tag\_override) | Overrides the `samhsa-regression` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_samhsa_regression_repository_override"></a> [samhsa\_regression\_repository\_override](#input\_samhsa\_regression\_repository\_override) | Overrides the ECR repository for the 'samhsa-regression' container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_samhsa_regression_version_override"></a> [samhsa\_regression\_version\_override](#input\_samhsa\_regression\_version\_override) | Overrides the version for 'samhsa-regression' container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
+| <a name="input_server_image_tag_override"></a> [server\_image\_tag\_override](#input\_server\_image\_tag\_override) | Overrides the `server` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_server_repository_override"></a> [server\_repository\_override](#input\_server\_repository\_override) | Overrides the ECR repository for the server container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_server_version_override"></a> [server\_version\_override](#input\_server\_version\_override) | Overrides the version for server container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
      Regenerate with 'just tofu-docs'.
@@ -116,6 +116,7 @@ The Lambda will return the following `payload` response schema:
 | <a name="module_log_group_server_messages"></a> [log\_group\_server\_messages](#module\_log\_group\_server\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_server_nonjson"></a> [log\_group\_server\_nonjson](#module\_log\_group\_server\_nonjson) | ../../terraform-modules/general/high-retention-log-group | n/a |
 | <a name="module_log_group_service_connect_messages"></a> [log\_group\_service\_connect\_messages](#module\_log\_group\_service\_connect\_messages) | ../../terraform-modules/general/high-retention-log-group | n/a |
+| <a name="module_server_task_definition"></a> [server\_task\_definition](#module\_server\_task\_definition) | ../../terraform-modules/bfd/bfd-falcon-ecs-task-definition | n/a |
 | <a name="module_terraservice"></a> [terraservice](#module\_terraservice) | ../../terraform-modules/bfd/bfd-terraservice | n/a |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.
@@ -134,7 +135,6 @@ The Lambda will return the following `payload` response schema:
 | [aws_cloudwatch_log_subscription_filter.s3logs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/cloudwatch_log_subscription_filter) | resource |
 | [aws_dynamodb_table.patient_match_audit_table](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/dynamodb_table) | resource |
 | [aws_ecs_service.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_service) | resource |
-| [aws_ecs_task_definition.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/ecs_task_definition) | resource |
 | [aws_iam_policy.deploy_ecs](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.deploy_elbv2](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
 | [aws_iam_policy.deploy_iam](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/resources/iam_policy) | resource |
@@ -216,7 +216,6 @@ The Lambda will return the following `payload` response schema:
 | [aws_ecr_image.datadog_agent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_image.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_image.samhsa_regression](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.datadog_agent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |

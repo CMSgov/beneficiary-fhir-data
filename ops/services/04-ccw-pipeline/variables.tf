@@ -19,16 +19,16 @@ variable "ccw_runner_repository_override" {
   type        = string
 }
 
-variable "pipeline_version_override" {
+variable "pipeline_image_tag_override" {
   default     = null
-  description = "Overrides the version for pipeline container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `ccw-pipeline` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
 
-variable "ccw_runner_version_override" {
+variable "ccw_runner_image_tag_override" {
   default     = null
-  description = "Overrides the version for ccw-runner container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `ccw-runner` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

@@ -1,7 +1,7 @@
 locals {
   run_locust_repository_default = "bfd-platform-run-locust"
   run_locust_repository_name    = coalesce(var.run_locust_repository_override, local.run_locust_repository_default)
-  run_locust_version            = coalesce(var.run_locust_version_override, local.bfd_version)
+  run_locust_image_tag          = coalesce(var.run_locust_image_tag_override, local.bfd_version)
   run_locust_lambda_name        = "run-locust"
   run_locust_lambda_full_name   = "${local.name_prefix}-${local.run_locust_lambda_name}"
 }
@@ -12,7 +12,7 @@ data "aws_rds_cluster" "main" {
 
 data "aws_ecr_image" "run_locust" {
   repository_name = local.run_locust_repository_name
-  image_tag       = local.run_locust_version
+  image_tag       = local.run_locust_image_tag
 }
 
 resource "aws_security_group" "run_locust" {

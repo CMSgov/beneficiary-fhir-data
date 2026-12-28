@@ -24,11 +24,6 @@ data "aws_ecr_repository" "pipeline" {
   name = local.pipeline_repository_name
 }
 
-data "aws_ecr_image" "pipeline" {
-  repository_name = data.aws_ecr_repository.pipeline.name
-  image_tag       = local.pipeline_version
-}
-
 data "aws_security_group" "aurora_cluster" {
   filter {
     name   = "tag:Name"

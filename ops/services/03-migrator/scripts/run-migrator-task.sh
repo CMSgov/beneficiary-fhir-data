@@ -20,41 +20,40 @@
 #######################################
 
 task_id="$(
-  aws ecs run-task \
-    --group "$TASK_NAME" \
-    --cluster "$CLUSTER_NAME" \
-    --task-definition "$TASK_DEFINITION_ARN" \
-    --count 1 \
-    --platform-version "LATEST" \
-    --capacity-provider-strategy "$CAPACITY_PROVIDER_STRATEGIES" \
-    --network-configuration "$NETWORK_CONFIG_JSON" \
-    --tags "$TASK_TAGS_JSON" \
-    --query "tasks[0].taskArn" \
-    --output text
+	aws ecs run-task \
+		--group "$TASK_NAME" \
+		--cluster "$CLUSTER_NAME" \
+		--task-definition "$TASK_DEFINITION_ARN" \
+		--propagate-tags TASK_DEFINITION \
+		--count 1 \
+		--platform-version "LATEST" \
+		--capacity-provider-strategy "$CAPACITY_PROVIDER_STRATEGIES" \
+		--network-configuration "$NETWORK_CONFIG_JSON" \
+		--tags "$TASK_TAGS_JSON" \
+		--query "tasks[0].taskArn" \
+		--output text
 )"
 
 echo "Started $TASK_NAME ($task_id) in $CLUSTER_NAME. Waiting until it has completed or failed..."
 
-until [[
-  $(aws ecs describe-tasks \
-    --cluster "$CLUSTER_NAME" \
-    --tasks "$task_id" \
-    --query "tasks[0].lastStatus" \
-    --output text) == "STOPPED" ]] \
-  ; do
-  echo "$TASK_NAME has not yet completed. Waiting 5 seconds before checking again..."
-  sleep 5
+until [[ $(aws ecs describe-tasks \
+	--cluster "$CLUSTER_NAME" \
+	--tasks "$task_id" \
+	--query "tasks[0].lastStatus" \
+	--output text) == "STOPPED" ]]; do
+	echo "$TASK_NAME has not yet completed. Waiting 5 seconds before checking again..."
+	sleep 5
 done
 
 task_exit_code=$(aws ecs describe-tasks \
-  --cluster "$CLUSTER_NAME" \
-  --tasks "$task_id" \
-  --query "tasks[0].containers[?name=='$CONTAINER_NAME'].exitCode" \
-  --output text)
+	--cluster "$CLUSTER_NAME" \
+	--tasks "$task_id" \
+	--query "tasks[0].containers[?name=='$CONTAINER_NAME'].exitCode" \
+	--output text)
 
 if [[ $task_exit_code != "0" ]]; then
-  echo "$TASK_NAME failed. Check CloudWatch Logs (aws logs tail '$LOG_GROUP_NAME') for more information"
-  exit 1
+	echo "$TASK_NAME failed. Check CloudWatch Logs (aws logs tail '$LOG_GROUP_NAME') for more information"
+	exit 1
 fi
 
 echo "$TASK_NAME ran successfully. Check CloudWatch Logs (aws logs tail '$LOG_GROUP_NAME') for more information"

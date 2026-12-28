@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2154 # argc variables are generated externally
 set -Eeuo pipefail
 
 # @option	--resource=''

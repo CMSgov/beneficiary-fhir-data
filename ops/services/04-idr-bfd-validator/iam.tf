@@ -176,7 +176,7 @@ data "aws_iam_policy_document" "schedule_ecs" {
   statement {
     sid       = "AllowRunEcsTask"
     actions   = ["ecs:RunTask"]
-    resources = [aws_ecs_task_definition.this.arn]
+    resources = [module.task_definition.task_definition_arn]
 
     condition {
       test     = "ArnEquals"

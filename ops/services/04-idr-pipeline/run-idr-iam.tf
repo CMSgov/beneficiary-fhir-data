@@ -104,7 +104,7 @@ data "aws_iam_policy_document" "run_idr_ecs" {
   statement {
     sid       = "AllowRunPipelineIDREcsTaskIn${title(replace(local.env, "-", ""))}Cluster"
     actions   = ["ecs:RunTask"]
-    resources = [aws_ecs_task_definition.idr.arn]
+    resources = [module.task_definition.task_definition_arn]
 
     condition {
       test     = "ArnEquals"

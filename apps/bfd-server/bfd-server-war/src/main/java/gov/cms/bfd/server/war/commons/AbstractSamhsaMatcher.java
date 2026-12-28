@@ -483,7 +483,7 @@ public abstract class AbstractSamhsaMatcher<T> implements Predicate<T> {
    */
   protected boolean isSamhsaCptCode(Coding coding) {
     /*
-     * Note: per XXX all codes in icd10DiagnosisCodes are already normalized.
+     * Note: CPT codes loaded from the CSV are already normalized.
      */
     return coding.getCode() != null && cptCodes.contains(normalizeHcpcsCode(coding.getCode()));
   }

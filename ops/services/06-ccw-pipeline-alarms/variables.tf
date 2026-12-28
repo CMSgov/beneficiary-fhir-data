@@ -5,9 +5,9 @@ variable "manifests_verifier_repository_override" {
   type        = string
 }
 
-variable "manifests_verifier_version_override" {
+variable "manifests_verifier_image_tag_override" {
   default     = null
-  description = "Overrides the version for manifests-verifier container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `manifests-verifier` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

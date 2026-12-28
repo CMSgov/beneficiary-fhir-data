@@ -88,8 +88,8 @@ The Lambda, if successful (note, that doesn't mean _Locust_ is successful, just 
 | ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_parent_env"></a> [parent\_env](#input\_parent\_env) | The parent environment of the current solution. Will correspond with `terraform.workspace`".<br/>Necessary on `tofu init` and `tofu workspace select` \_only\_. In all other situations, parent env<br/>will be divined from `terraform.workspace`. | `string` | `null` | no |
 | <a name="input_region"></a> [region](#input\_region) | n/a | `string` | `"us-east-1"` | no |
+| <a name="input_run_locust_image_tag_override"></a> [run\_locust\_image\_tag\_override](#input\_run\_locust\_image\_tag\_override) | Overrides the `run-locust` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_run_locust_repository_override"></a> [run\_locust\_repository\_override](#input\_run\_locust\_repository\_override) | Overrides the ECR repository for the 'run-locust' container image. If not provided, the default will be used | `string` | `null` | no |
-| <a name="input_run_locust_version_override"></a> [run\_locust\_version\_override](#input\_run\_locust\_version\_override) | Overrides the version for 'run-locust' container image resolution. If not provided, the latest BFD version will be used | `string` | `null` | no |
 | <a name="input_secondary_region"></a> [secondary\_region](#input\_secondary\_region) | n/a | `string` | `"us-west-2"` | no |
 
 <!--WARNING: GENERATED CONTENT with terraform-docs.

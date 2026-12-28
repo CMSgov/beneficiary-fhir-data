@@ -61,7 +61,7 @@ resource "aws_codedeploy_deployment_group" "server" {
 resource "null_resource" "codedeploy_server" {
   depends_on = [aws_iam_role.codedeploy, aws_iam_role_policy_attachment.codedeploy]
   triggers = {
-    task_definition_revision = aws_ecs_task_definition.server.revision
+    task_definition_revision = module.task_definition.task_definition_revision
   }
 
   provisioner "local-exec" {
@@ -71,7 +71,7 @@ resource "null_resource" "codedeploy_server" {
       APPSPEC_YAML = templatefile("${path.module}/templates/server-appspec.yaml.tftpl", {
         application_name             = aws_codedeploy_app.server.name
         deployment_group_name        = aws_codedeploy_deployment_group.server.deployment_group_name
-        task_definition_arn          = aws_ecs_task_definition.server.arn
+        task_definition_arn          = module.task_definition.task_definition_arn
         container_name               = local.service
         container_port               = local.server_port
         capacity_provider_strategies = local.server_capacity_provider_strategies

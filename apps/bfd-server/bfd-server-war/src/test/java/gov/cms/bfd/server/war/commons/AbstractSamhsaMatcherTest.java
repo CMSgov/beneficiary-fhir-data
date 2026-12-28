@@ -1312,9 +1312,9 @@ public class AbstractSamhsaMatcherTest {
     Set<String> icd9DiagnosisCodes =
         "icd9DiagnosisCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     Set<String> icd10ProcedureCodes =
-        "icd10DiagnosisCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
-    Set<String> icd10DiagnosisCodes =
         "icd10ProcedureCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
+    Set<String> icd10DiagnosisCodes =
+        "icd10DiagnosisCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     Set<String> ndcCodes = "ndcCodes".equals(codePropertyName) ? testCodes : new HashSet<>();
     MockSamhsaMatcher mockSamhsaMatcher =
         new MockSamhsaMatcher(
@@ -1322,8 +1322,8 @@ public class AbstractSamhsaMatcherTest {
             drgCodes,
             icd9ProcedureCodes,
             icd9DiagnosisCodes,
-            icd10DiagnosisCodes,
             icd10ProcedureCodes,
+            icd10DiagnosisCodes,
             ndcCodes);
 
     assertTrue(method.apply(mockSamhsaMatcher, mockCoding), errorMessage);
@@ -1410,7 +1410,7 @@ public class AbstractSamhsaMatcherTest {
    */
   @Test
   public void testNumberOfIcd10DiagnosisCodesReturned() {
-    int expected = 447;
+    int expected = 569;
     List<String> actual =
         AbstractSamhsaMatcher.resourceCsvColumnToList(
             "samhsa-related-codes/codes-icd-10-diagnosis.csv", "ICD-10-CM Diagnosis Code");

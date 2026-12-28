@@ -7,9 +7,13 @@ locals {
   log_router_repository_default = "bfd-platform-server-fluent-bit"
   log_router_repository_name    = coalesce(var.log_router_repository_override, local.log_router_repository_default)
   server_repository_name        = coalesce(var.server_repository_override, "bfd-server")
-  certstores_version            = coalesce(var.certstores_version_override, local.bfd_version)
-  log_router_version            = coalesce(var.log_router_version_override, local.bfd_version)
-  server_version                = coalesce(var.server_version_override, local.bfd_version)
+  certstores_image_tag          = coalesce(var.certstores_image_tag_override, local.bfd_version)
+  log_router_image_tag          = coalesce(var.log_router_image_tag_override, local.bfd_version)
+  server_image_tag              = coalesce(var.server_image_tag_override, local.bfd_version)
+  adot_collector_image_tag = nonsensitive(regex(
+    ":(?P<tag>[^:@/]+)(?:@.*)?$",
+    data.aws_ssm_parameter.adot_collector_image.value
+  ).tag)
 
   server_truststore_path              = "/data/${local.truststore_filename}"
   server_keystore_path                = "/data/${local.keystore_filename}"
@@ -56,7 +60,7 @@ data "aws_ecr_repository" "certstores" {
 
 data "aws_ecr_image" "certstores" {
   repository_name = data.aws_ecr_repository.certstores.name
-  image_tag       = local.certstores_version
+  image_tag       = local.certstores_image_tag
 }
 
 data "aws_ecr_repository" "log_router" {
@@ -65,16 +69,11 @@ data "aws_ecr_repository" "log_router" {
 
 data "aws_ecr_image" "log_router" {
   repository_name = data.aws_ecr_repository.log_router.name
-  image_tag       = local.log_router_version
+  image_tag       = local.log_router_image_tag
 }
 
 data "aws_ecr_repository" "server" {
   name = local.server_repository_name
-}
-
-data "aws_ecr_image" "server" {
-  repository_name = data.aws_ecr_repository.server.name
-  image_tag       = local.server_version
 }
 
 module "log_group_certstores_messages" {
@@ -119,318 +118,244 @@ module "log_group_adot_metrics" {
   skip_destroy = true
 }
 
-resource "aws_ecs_task_definition" "server" {
-  family                   = local.name_prefix
-  requires_compatibilities = ["FARGATE"]
-  execution_role_arn       = aws_iam_role.execution_role.arn
-  task_role_arn            = aws_iam_role.service_role.arn
-  track_latest             = false
+module "task_definition" {
+  source = "../../terraform-modules/bfd/bfd-falcon-ecs-task-definition"
 
-  network_mode = "awsvpc"
-  cpu          = local.server_cpu
-  memory       = local.server_memory
-  runtime_platform {
-    cpu_architecture        = "ARM64"
-    operating_system_family = "LINUX"
-  }
+  task_family = local.name_prefix
+  task_cpu    = tonumber(local.server_cpu)
+  task_memory = tonumber(local.server_memory)
 
-  volume {
-    configure_at_launch = false
-    name                = "certstores"
-  }
+  bfd_env      = local.env
+  cluster_name = data.aws_ecs_cluster.main.cluster_name
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp_log_router"
-  }
+  execution_role_arn = aws_iam_role.execution_role.arn
+  task_role_arn      = aws_iam_role.service_role.arn
+  iam_path           = local.iam_path
 
-  volume {
-    configure_at_launch = false
-    name                = "tmp_${local.service}"
-  }
+  platform_kms_key_arn = local.platform_key_arn
 
-  container_definitions = jsonencode(
-    [
-      {
-        name      = "certstores"
-        image     = data.aws_ecr_image.certstores.image_uri
-        essential = false
-        cpu       = 0
-        environment = [
-          {
-            name  = "BFD_ENV"
-            value = local.env
-          },
-          {
-            name  = "BUCKET"
-            value = module.bucket_certstores.bucket.bucket
-          },
-          {
-            name  = "TRUSTSTORE_KEY"
-            value = local.truststore_s3_key
-          },
-          {
-            name  = "KEYSTORE_KEY"
-            value = local.keystore_s3_key
-          },
-          {
-            name  = "TRUSTSTORE_OUTPUT_PATH"
-            value = local.server_truststore_path
-          },
-          {
-            name  = "KEYSTORE_OUTPUT_PATH"
-            value = local.server_keystore_path
-          },
-          {
-            name  = "HEALTHCHECK_CERT_OUTPUT_PATH"
-            value = local.server_healthcheck_pem_path
-          },
-          {
-            name  = "REGION"
-            value = local.region
-          }
-        ]
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_certstores_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
+  container_name                  = local.service
+  container_image_repository_name = local.server_repository_name
+  container_image_tag             = local.server_image_tag
+
+  environment = [
+    {
+      name = "JDK_JAVA_OPTIONS"
+      value = join(" ", [
+        "-Dlogback.configurationFile=all-stdout.logback.xml",
+        "-XX:+UseContainerSupport",
+        "-XX:+AlwaysPreTouch",
+        "-Xms${floor(local.server_memory * 0.70)}m",
+        "-Xmx${floor(local.server_memory * 0.70)}m",
+        "-XX:+UseCompactObjectHeaders",
+        # TODO: Re-enable when possible
+        # "-XX:+UseZGC",
+        "-Dnetworkaddress.cache.ttl=5",
+        "-Dsun.net.inetaddr.ttl=0"
+      ])
+    },
+    {
+      name = "JAVA_TOOL_OPTIONS"
+      value = join("", [
+        "-javaagent:/opt/jmx_exporter/jmx_prometheus_javaagent.jar=",
+        tostring(local.server_jmx_export_port),
+        ":",
+        local.server_jmx_export_config_path,
+      ])
+    },
+    {
+      name = "BFD_DB_URL"
+      value = join("", [
+        "jdbc:postgresql://",
+        data.aws_rds_cluster.main.reader_endpoint,
+        ":5432/fhirdb?logServerErrorDetail=false",
+      ])
+    },
+    { name = "BFD_ENV_NAME", value = local.env },
+    { name = "BFD_PATHS_FILES_KEYSTORE", value = local.server_keystore_path },
+    { name = "BFD_PATHS_FILES_TRUSTSTORE", value = local.server_truststore_path },
+    { name = "BFD_PORT", value = local.server_port },
+    {
+      name = "CONFIG_SETTINGS_JSON"
+      value = jsonencode(
+        {
+          ssmHierarchies = local.server_ssm_hierarchies
         }
-        # The image runs as uid 1001.
-        # A bind mount volume is owned by root unless the image declares a VOLUME at the same path.
-        # The sidecar scratch space is therefore a tmpfs owned by that uid.
-        linuxParameters = {
-          tmpfs = [
-            {
-              containerPath = "/tmp"
-              size          = 32 # 32 MiB
-              mountOptions = [
-                "uid=1001",
-                "gid=1001"
-              ]
-            }
-          ]
-        }
-        mountPoints = [
-          {
-            containerPath = "/data"
-            readOnly      = false
-            sourceVolume  = "certstores"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-      },
-      {
-        name      = "adot-collector"
-        image     = nonsensitive(data.aws_ssm_parameter.adot_collector_image.value)
-        essential = false
+      )
+    },
+    { name = "TZ", value = "UTC" },
+  ]
 
-        dependsOn = [
-          {
-            containerName = local.service
-            condition     = "HEALTHY"
-          }
-        ]
+  port_mappings = [
+    {
+      containerPort = tonumber(local.server_port)
+      hostPort      = tonumber(local.server_port)
+      name          = "${local.service}-${local.server_port}-${local.server_protocol}"
+      protocol      = local.server_protocol
+    },
+    {
+      containerPort = local.server_jmx_export_port
+      name          = "prometheus-jmx"
+      hostPort      = local.server_jmx_export_port
+      protocol      = "tcp"
+    },
+  ]
 
-        environment = [
-          {
-            name = "ADOT_CONFIG"
-            value = templatefile(
-              "${path.module}/adot/collector.yaml", {
-                cluster_name   = data.aws_ecs_cluster.main.cluster_name
-                log_group_name = module.log_group_adot_metrics.name
-                region         = local.region
-                service        = local.service
-                name_prefix    = local.name_prefix
-                port           = local.server_jmx_export_port
-            })
-          }
-        ]
+  mount_points = [
+    {
+      sourceVolume  = "certstores"
+      containerPath = "/data"
+      readOnly      = true
+    },
+  ]
 
-        command                = ["--config=env:ADOT_CONFIG"]
-        readonlyRootFilesystem = true
+  container_depends_on = [{
+    containerName = "certstores"
+    condition     = "COMPLETE"
+  }]
 
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_adot_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-          }
-        }
-      },
-      {
-        name              = "log_router"
-        image             = data.aws_ecr_image.log_router.image_uri
-        essential         = true
-        cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)    # Max 1 CPU, min 1/4
-        memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256) # Max 1 GB, min 256 MiB
-        memory            = max(min(1024, floor(0.10 * local.server_memory)), 312) # Max 1 GB, min 312 MiB
-        user              = "0"                                                    # Default; reduces unnecessary terraform diff output
-        environment = [
-          {
-            name  = "AWS_REGION"
-            value = local.region
-          },
-          {
-            name  = "MESSAGES_LOG_GROUP"
-            value = module.log_group_server_messages.name
-          },
-          {
-            name  = "ACCESS_LOG_GROUP"
-            value = module.log_group_server_access.name
-          },
-        ]
-        firelensConfiguration = {
-          type = "fluentbit"
-          options = {
-            "config-file-type"        = "file"
-            "config-file-value"       = "/server-fluentbit.conf"
-            "enable-ecs-log-metadata" = "false"
-          }
-        }
-        logConfiguration = {
-          logDriver = "awslogs"
-          options = {
-            awslogs-group         = module.log_group_log_router_messages.name
-            awslogs-stream-prefix = "messages"
-            awslogs-region        = local.region
-            max-buffer-size       = "25m"
-            mode                  = "non-blocking"
-          }
-        }
-        mountPoints = [
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp_log_router"
-          }
-        ]
-        readonlyRootFilesystem = true
-        # Empty declarations reduce Terraform diff noise
-        portMappings   = []
-        systemControls = []
-        volumesFrom    = []
-      },
-      {
-        name      = local.service
-        image     = data.aws_ecr_image.server.image_uri
-        essential = true
-        cpu       = 0
-        dependsOn = [
-          {
-            condition     = "COMPLETE"
-            containerName = "certstores"
-          }
-        ]
-        environment = [
-          {
-            name = "JDK_JAVA_OPTIONS"
-            value = join(" ", [
-              "-Dlogback.configurationFile=all-stdout.logback.xml",
-              "-XX:+UseContainerSupport",
-              "-XX:+AlwaysPreTouch",
-              "-Xms${floor(local.server_memory * 0.70)}m",
-              "-Xmx${floor(local.server_memory * 0.70)}m",
-              "-XX:+UseCompactObjectHeaders",
-              # TODO: Re-enable when possible
-              # "-XX:+UseZGC",
-              "-Dnetworkaddress.cache.ttl=5",
-              "-Dsun.net.inetaddr.ttl=0"
-            ])
-          },
-          {
-            name  = "JAVA_TOOL_OPTIONS"
-            value = "-javaagent:/opt/jmx_exporter/jmx_prometheus_javaagent.jar=${local.server_jmx_export_port}:${local.server_jmx_export_config_path}"
-          },
-          {
-            name  = "BFD_DB_URL"
-            value = "jdbc:postgresql://${data.aws_rds_cluster.main.reader_endpoint}:5432/fhirdb?logServerErrorDetail=false"
-          },
-          {
-            name  = "BFD_ENV_NAME"
-            value = local.env
-          },
-          {
-            name  = "BFD_PATHS_FILES_KEYSTORE"
-            value = local.server_keystore_path
-          },
-          {
-            name  = "BFD_PATHS_FILES_TRUSTSTORE"
-            value = local.server_truststore_path
-          },
-          {
-            name  = "BFD_PORT"
-            value = local.server_port
-          },
-          {
-            name = "CONFIG_SETTINGS_JSON"
-            value = jsonencode(
-              {
-                ssmHierarchies = local.server_ssm_hierarchies
-              }
-            )
-          },
-          {
-            name  = "TZ"
-            value = "UTC"
-          },
-        ]
-        healthCheck = {
-          command     = ["CMD-SHELL", "curl --silent --insecure --cert '${local.server_healthcheck_pem_path}' --output /dev/null --fail '${local.server_healthcheck_uri}' || exit 1"]
-          interval    = 10
-          timeout     = 10
-          retries     = 6
-          startPeriod = 60
-        }
-        logConfiguration = {
-          logDriver = "awsfirelens"
-          options = {
-            "log-driver-buffer-limit" = "2097152"
-          }
-        }
-        mountPoints = [
-          {
-            containerPath = "/data"
-            readOnly      = true
-            sourceVolume  = "certstores"
-          },
-          {
-            containerPath = "/tmp"
-            readOnly      = false
-            sourceVolume  = "tmp_${local.service}"
-          }
-        ]
-        readonlyRootFilesystem = true
-        portMappings = [
-          {
-            containerPort = tonumber(local.server_port)
-            hostPort      = tonumber(local.server_port)
-            name          = "${local.service}-${local.server_port}-${local.server_protocol}"
-            protocol      = "${local.server_protocol}"
-          },
-          {
-            containerPort = local.server_jmx_export_port
-            name          = "prometheus-jmx"
-            hostPort      = local.server_jmx_export_port
-            protocol      = "tcp"
-          }
-        ]
-        stopTimeout = 120 # Allow enough time for server to gracefully stop on spot termination.
-        # Empty declarations reduce Terraform diff noise
-        systemControls = []
-        volumesFrom    = []
-      }
+  health_check = {
+    command = [
+      "CMD-SHELL",
+      join("", [
+        "curl --silent --insecure --cert '",
+        local.server_healthcheck_pem_path,
+        "' --output /dev/null --fail '",
+        local.server_healthcheck_uri,
+        "' || exit 1",
+      ]),
     ]
-  )
+    interval    = 10
+    timeout     = 10
+    retries     = 6
+    startPeriod = 60
+  }
+
+  container_resources = { cpu = 0 }
+  stop_timeout        = 120
+  log_configuration   = { driver = "awsfirelens" }
+
+  volumes = [
+    "certstores",
+    "tmp_log_router",
+  ]
+
+  tags = {
+    "${local.service}.image_tag" = local.server_image_tag
+    "certstores.image_tag"       = local.certstores_image_tag
+    "log_router.image_tag"       = local.log_router_image_tag
+    "adot-collector.image_tag"   = local.adot_collector_image_tag
+  }
+
+  sidecars = [
+    {
+      name      = "certstores"
+      image     = data.aws_ecr_image.certstores.image_uri
+      essential = false
+      cpu       = 0
+      environment = [
+        { name = "BFD_ENV", value = local.env },
+        { name = "BUCKET", value = module.bucket_certstores.bucket.bucket },
+        { name = "TRUSTSTORE_KEY", value = local.truststore_s3_key },
+        { name = "KEYSTORE_KEY", value = local.keystore_s3_key },
+        { name = "TRUSTSTORE_OUTPUT_PATH", value = local.server_truststore_path },
+        { name = "KEYSTORE_OUTPUT_PATH", value = local.server_keystore_path },
+        { name = "HEALTHCHECK_CERT_OUTPUT_PATH", value = local.server_healthcheck_pem_path },
+        { name = "REGION", value = local.region },
+      ]
+      logConfiguration = {
+        driver        = "awslogs"
+        log_group     = module.log_group_certstores_messages.name
+        stream_prefix = "messages"
+        buffer = {
+          max_buffer_size = "25m"
+          mode            = "non-blocking"
+        }
+      }
+      tmpfs = [
+        {
+          containerPath = "/tmp"
+          size          = 32
+          mountOptions  = ["uid=1001", "gid=1001"]
+        }
+      ]
+      mountPoints = [{
+        containerPath = "/data"
+        readOnly      = false
+        sourceVolume  = "certstores"
+      }]
+      readonlyRootFilesystem = true
+    },
+    {
+      name      = "adot-collector"
+      image     = nonsensitive(data.aws_ssm_parameter.adot_collector_image.value)
+      essential = false
+      dependsOn = [{
+        containerName = local.service
+        condition     = "HEALTHY"
+      }]
+      environment = [
+        {
+          name = "ADOT_CONFIG"
+          value = templatefile(
+            "${path.module}/adot/collector.yaml",
+            {
+              cluster_name   = data.aws_ecs_cluster.main.cluster_name
+              log_group_name = module.log_group_adot_metrics.name
+              region         = local.region
+              service        = local.service
+              name_prefix    = local.name_prefix
+              port           = local.server_jmx_export_port
+            }
+          )
+        },
+      ]
+      command                = ["--config=env:ADOT_CONFIG"]
+      readonlyRootFilesystem = true
+      logConfiguration = {
+        driver        = "awslogs"
+        log_group     = module.log_group_adot_messages.name
+        stream_prefix = "messages"
+      }
+    },
+    {
+      name              = "log_router"
+      image             = data.aws_ecr_image.log_router.image_uri
+      essential         = true
+      cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)
+      memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory            = max(min(1024, floor(0.10 * local.server_memory)), 312)
+      user              = "0"
+      environment = [
+        { name = "AWS_REGION", value = local.region },
+        { name = "MESSAGES_LOG_GROUP", value = module.log_group_server_messages.name },
+        { name = "ACCESS_LOG_GROUP", value = module.log_group_server_access.name },
+      ]
+      firelensConfiguration = {
+        type = "fluentbit"
+        options = {
+          "config-file-type"        = "file"
+          "config-file-value"       = "/server-fluentbit.conf"
+          "enable-ecs-log-metadata" = "false"
+        }
+      }
+      logConfiguration = {
+        driver        = "awslogs"
+        log_group     = module.log_group_log_router_messages.name
+        stream_prefix = "messages"
+        buffer = {
+          max_buffer_size = "25m"
+          mode            = "non-blocking"
+        }
+      }
+      mountPoints = [{
+        containerPath = "/tmp"
+        readOnly      = false
+        sourceVolume  = "tmp_log_router"
+      }]
+      readonlyRootFilesystem = true
+    },
+  ]
 }
 
 resource "aws_security_group" "server" {
@@ -498,7 +423,7 @@ resource "aws_ecs_service" "server" {
   name                               = local.service
   propagate_tags                     = "TASK_DEFINITION"
   scheduling_strategy                = "REPLICA"
-  task_definition                    = aws_ecs_task_definition.server.arn
+  task_definition                    = module.task_definition.task_definition_arn
   triggers                           = {}
 
   load_balancer {

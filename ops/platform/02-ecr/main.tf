@@ -13,6 +13,15 @@ locals {
   default_tags = module.terraservice.default_tags
   kms_key_arn  = module.terraservice.key_arn
 
+  # Falcon sensor images in this repository come directly from images published to CMS
+  # Artifactory. They are not built automatically, and unlike all other images they are not
+  # tagged by BFD version. It is excluded from the shared lifecycle policy below, because
+  # the shared 90-day age rule would expire the pinned sensor image.
+  # TODO: Push/build the Falcon sensor image during releases in future work. Excluding the
+  # Falcon repository from the shared repository policy is a temporary workaround, which
+  # expires images older than 90 days.
+  falcon_ecr_repository = "bfd-platform-crowdstrike-falcon"
+
   ecr_container_repositories = toset([
     # utility container image repositories
     "bfd-platform-pipeline-ccw-manifests-verifier-lambda",
@@ -46,6 +55,8 @@ locals {
     # to avoid errors when building all images
     # in CI
     "bfd-platform-migrator-synthetic",
+
+    local.falcon_ecr_repository,
   ])
 }
 
@@ -87,7 +98,7 @@ resource "aws_ecr_repository_policy" "name" {
 }
 
 resource "aws_ecr_lifecycle_policy" "this" {
-  for_each = local.ecr_container_repositories
+  for_each = setsubtract(local.ecr_container_repositories, [local.falcon_ecr_repository])
 
   repository = aws_ecr_repository.this[each.key].name
 

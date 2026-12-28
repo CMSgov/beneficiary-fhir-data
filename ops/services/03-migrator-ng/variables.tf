@@ -12,9 +12,9 @@ variable "migrator_repository_override" {
   type        = string
 }
 
-variable "migrator_version_override" {
+variable "migrator_image_tag_override" {
   default     = null
-  description = "Overrides the version for migrator container image resolution. If not provided, the latest BFD version will be used"
+  description = "Overrides the `migrator-ng` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }
