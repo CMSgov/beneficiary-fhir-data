@@ -615,8 +615,18 @@ class IdrBaseModel(BaseModel, ABC):
         return key
 
     @classmethod
+    def _is_date_field(cls, key: str) -> bool:
+        annotation = cls.model_fields[key].annotation
+        return annotation is date or annotation == (date | None)
+
+    @classmethod
     def _get_column_map_alias(cls, key: str) -> str:
         alias = cls._format_column_alias(key)
+        if cls._is_date_field(key):
+            # Snowflake allows year 0000 dates which crash the Snowflake driver when converting
+            # rows to Python date objects (the minimum allowed year is 1)
+            # before Pydantic validators can run
+            alias = f"CASE WHEN EXTRACT(YEAR FROM {alias}) < 1 THEN NULL ELSE {alias} END"
         return f"{alias} AS {key}"
 
     @classmethod
