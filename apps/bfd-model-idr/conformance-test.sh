@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2154 # argc variables are generated externally
 set -Eeuo pipefail
 
 # @option	--resource=''
@@ -22,7 +23,6 @@ fi
 
 (
 	cd "$SCRIPT_DIR"
-	# shellcheck disable=SC2154 # argc variables are generated externally
 	choice="$(uv run resources.py --resource "$argc_resource")"
 	output="$(echo "$choice" | jq -r ".output")"
 	uv run conformance_test.py "$output"
