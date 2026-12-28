@@ -18,7 +18,7 @@ public record PriorAuthorizationReasonCode(String code) {
     if (code == null || code.isBlank()) {
       return Optional.empty();
     }
-    return Optional.of(new PriorAuthorizationReasonCode(code));
+    return Optional.of(new PriorAuthorizationReasonCode(code.trim()));
   }
 
   /**
