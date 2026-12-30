@@ -228,9 +228,8 @@ module "task_definition" {
     startPeriod = 60
   }
 
-  container_resources = { cpu = 0 }
-  stop_timeout        = 120
-  log_configuration   = { driver = "awsfirelens" }
+  stop_timeout      = 120
+  log_configuration = { driver = "awsfirelens" }
 
   volumes = [
     "certstores",

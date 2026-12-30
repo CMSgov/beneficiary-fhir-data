@@ -164,7 +164,7 @@ variable "health_check" {
 }
 
 variable "container_resources" {
-  default     = null
+  default     = { cpu = 0 }
   description = "Container-level CPU and memory settings for the main container."
   type = object({
     cpu               = optional(number)

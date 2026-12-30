@@ -103,7 +103,6 @@ module "task_definition" {
     },
   ]
 
-  container_resources = { cpu = 0 }
 
   log_configuration = {
     driver        = "awslogs"

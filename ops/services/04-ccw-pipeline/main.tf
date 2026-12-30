@@ -134,8 +134,7 @@ module "task_definition" {
     },
   ]
 
-  container_resources = { cpu = 0 }
-  stop_timeout        = 120
+  stop_timeout = 120
 
   log_configuration = {
     driver        = "awslogs"

@@ -173,9 +173,8 @@ module "server_task_definition" {
     startPeriod = 25
   }
 
-  container_resources = { cpu = 0 }
-  stop_timeout        = 120
-  log_configuration   = { driver = "awsfirelens" }
+  stop_timeout      = 120
+  log_configuration = { driver = "awsfirelens" }
 
   volumes = [
     "datadog_run",
