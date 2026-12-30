@@ -30,7 +30,10 @@ variable "task_role_arn" {
 
 variable "tags" {
   default     = {}
-  description = "Tags to apply to the Task Definition. The module adds a `falcon.image_tag` tag."
+  description = <<-EOF
+    Additional tags for the Task Definition. The module adds `*.image_tag`
+    tags for each wrapped container and a `falcon.image_tag` tag.
+  EOF
   type        = map(string)
 }
 

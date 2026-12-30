@@ -11,6 +11,14 @@ locals {
     [for sidecar in var.sidecars : sidecar.name]
   )
 
+  # One `<name>.image_tag` tag per wrapped container, derived from the image
+  # inputs. Added to caller-supplied tags; the derived values take precedence
+  # so each tag always names the image actually pulled.
+  image_tag_tags = merge(
+    { "${var.container_name}.image_tag" = var.container_image_tag },
+    { for sidecar in var.sidecars : "${sidecar.name}.image_tag" => sidecar.image_tag }
+  )
+
   # One tmp volume per wrapped container, mounted at /tmp. Each volume is
   # initialized from its own container's image, so ownership and mode match
   # that container's user regardless of container start order.
@@ -405,7 +413,7 @@ resource "aws_ecs_task_definition" "task" {
     }
   }
 
-  tags = merge(var.tags, {
+  tags = merge(var.tags, local.image_tag_tags, {
     "falcon.image_tag" = var.falcon_image_tag
   })
 

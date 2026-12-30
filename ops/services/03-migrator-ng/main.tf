@@ -95,7 +95,6 @@ module "task_definition" {
     }
   ]
 
-
   log_configuration = {
     driver        = "awslogs"
     log_group     = module.log_group_messages.name
@@ -104,10 +103,6 @@ module "task_definition" {
       max_buffer_size = "25m"
       mode            = "non-blocking"
     }
-  }
-
-  tags = {
-    "${local.service}.image_tag" = local.migrator_image_tag
   }
 }
 

@@ -136,10 +136,6 @@ module "task_definition" {
   }
 
   ephemeral_storage_size_gib = tonumber(local.npi_disk_size)
-
-  tags = {
-    "${local.service}.image_tag" = local.pipeline_image_tag
-  }
 }
 
 resource "aws_security_group" "this" {

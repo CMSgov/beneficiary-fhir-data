@@ -235,13 +235,6 @@ module "task_definition" {
     "certstores",
   ]
 
-  tags = {
-    "${local.service}.image_tag" = local.server_image_tag
-    "certstores.image_tag"       = local.certstores_image_tag
-    "log_router.image_tag"       = local.log_router_image_tag
-    "adot-collector.image_tag"   = local.adot_collector_image_tag
-  }
-
   sidecars = [
     {
       name                  = "certstores"

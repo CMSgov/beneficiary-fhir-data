@@ -162,8 +162,4 @@ module "task_definition" {
   }
 
   ephemeral_storage_size_gib = tonumber(local.idr_disk_size)
-
-  tags = {
-    "${local.service}.image_tag" = local.pipeline_image_tag
-  }
 }

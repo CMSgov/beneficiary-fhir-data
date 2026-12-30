@@ -183,12 +183,6 @@ module "server_task_definition" {
     "datadog_etc",
   ]
 
-  tags = {
-    "${local.service}.image_tag" = local.server_image_tag
-    "log_router.image_tag"       = local.log_router_image_tag
-    "datadog_agent.image_tag"    = local.datadog_agent_image_tag
-  }
-
   sidecars = [
     {
       name                  = "log_router"
