@@ -46,22 +46,12 @@ data "aws_ecr_repository" "log_router" {
   name = local.log_router_repository_name
 }
 
-data "aws_ecr_image" "log_router" {
-  repository_name = data.aws_ecr_repository.log_router.name
-  image_tag       = local.log_router_image_tag
-}
-
 data "aws_ecr_repository" "server" {
   name = local.server_repository_name
 }
 
 data "aws_ecr_repository" "datadog_agent" {
   name = local.datadog_agent_repository_name
-}
-
-data "aws_ecr_image" "datadog_agent" {
-  repository_name = data.aws_ecr_repository.datadog_agent.name
-  image_tag       = local.datadog_agent_image_tag
 }
 
 module "log_group_log_router_messages" {
@@ -188,7 +178,6 @@ module "server_task_definition" {
   log_configuration   = { driver = "awsfirelens" }
 
   volumes = [
-    "tmp_log_router",
     "datadog_run",
     "datadog_opt_run",
     "datadog_tmp",
@@ -203,13 +192,14 @@ module "server_task_definition" {
 
   sidecars = [
     {
-      name              = "log_router"
-      image             = data.aws_ecr_image.log_router.image_uri
-      essential         = true
-      cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)
-      memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256)
-      memory            = max(min(1024, floor(0.10 * local.server_memory)), 312)
-      user              = "0"
+      name                  = "log_router"
+      image_repository_name = local.log_router_repository_name
+      image_tag             = local.log_router_image_tag
+      essential             = true
+      cpu                   = max(min(1024, floor(0.05 * local.server_cpu)), 256)
+      memoryReservation     = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory                = max(min(1024, floor(0.10 * local.server_memory)), 312)
+      user                  = "0"
       environment = [
         { name = "AWS_REGION", value = local.region },
         { name = "MESSAGES_LOG_GROUP", value = module.log_group_server_messages.name },
@@ -233,18 +223,14 @@ module "server_task_definition" {
           mode            = "non-blocking"
         }
       }
-      mountPoints = [{
-        containerPath = "/tmp"
-        readOnly      = false
-        sourceVolume  = "tmp_log_router"
-      }]
       readonlyRootFilesystem = true
     },
     {
-      name      = "datadog-agent"
-      image     = data.aws_ecr_image.datadog_agent.image_uri
-      essential = false
-      cpu       = 0
+      name                  = "datadog-agent"
+      image_repository_name = local.datadog_agent_repository_name
+      image_tag             = local.datadog_agent_image_tag
+      essential             = false
+      cpu                   = 0
       environment = [
         { name = "ECS_FARGATE", value = "true" },
         { name = "DD_SITE", value = "ddog-gov.com" },
@@ -288,7 +274,6 @@ module "server_task_definition" {
           readOnly      = false
           sourceVolume  = "datadog_opt_run"
         },
-        { containerPath = "/tmp", readOnly = false, sourceVolume = "datadog_tmp" },
         { containerPath = "/etc/datadog-agent", readOnly = false, sourceVolume = "datadog_etc" },
       ]
       readonlyRootFilesystem = true

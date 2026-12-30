@@ -9,7 +9,7 @@ Used in `ops/services/server` ECS Task Definitions for the `server` ECS Service 
 
 The image runs as uid `1001`, the `nonroot` user created in `ops/images/bfd-platform-base-python/Dockerfile`.
 
-`main.py` writes the certstores into `/data`. The BFD Server container mounts the same task volume read-only at the same path. Amazon ECS builds that volume from the `/data` directory in this image and takes its ownership and permissions. The `Dockerfile` therefore creates the directory as that user and leaves it world-writable. The task definition in `ops/services/04-server/service.tf` mounts a tmpfs at `/tmp` with matching uid and gid mount options. A task volume at that path would be owned by root and unwritable to this container.
+`main.py` writes the certstores into `/data`. The BFD Server container mounts the same task volume read-only at the same path. Amazon ECS builds that volume from the `/data` directory in this image and takes its ownership and permissions. The `Dockerfile` therefore creates the directory as that user and leaves it world-writable. The `bfd-falcon-ecs-task-definition` module mounts a per-container task volume at `/tmp` for each container, and this image inherits `VOLUME ["/tmp"]` from `bfd-platform-base-python`, so the volume is initialized from the image with the same ownership and permissions.
 
 ## Developer Environment Setup
 

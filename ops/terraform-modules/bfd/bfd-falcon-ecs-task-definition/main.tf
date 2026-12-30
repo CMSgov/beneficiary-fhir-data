@@ -2,12 +2,27 @@ locals {
   falcon_image_repository_name = "bfd-platform-crowdstrike-falcon"
   falcon_init_name             = "crowdstrike-falcon-init-container"
 
-  tmp_volume_name               = "tmp"
   falcon_volume_name            = "crowdstrike-falcon-volume"
   falcon_mount_path             = "/tmp/CrowdStrike"
-  falcon_private_volume_name    = "crowdstrike-private-${var.container_name}"
-  falcon_private_init_path      = "/tmp/CrowdStrike-private-${var.container_name}"
   falcon_private_container_path = "/tmp/CrowdStrike-private"
+
+  wrapped_container_names = concat(
+    [var.container_name],
+    [for sidecar in var.sidecars : sidecar.name]
+  )
+
+  # One tmp volume per wrapped container, mounted at /tmp. Each volume is
+  # initialized from its own container's image, so ownership and mode match
+  # that container's user regardless of container start order.
+  tmp_volume_names = {
+    for name in local.wrapped_container_names : name => "tmp-${name}"
+  }
+
+  # One private Falcon volume per wrapped container, mounted by the init container
+  # at a per-container init path and by the wrapped container at /tmp/CrowdStrike-private.
+  falcon_private_volume_names = {
+    for name in local.wrapped_container_names : name => "crowdstrike-private-${name}"
+  }
 
   falcon_cid_ssm_parameter_path = join("", [
     "/bfd/platform/common/sensitive/crowdstrike_falcon/",
@@ -18,14 +33,16 @@ locals {
     "provisioning_token",
   ])
 
-  falcon_init_command = join(" && ", [
-    "chmod u+rwx ${local.falcon_mount_path}",
-    "mkdir -p ${local.falcon_mount_path}/rootfs/lib",
-    "cp /lib/ld-linux-aarch64.so.1 ${local.falcon_mount_path}/rootfs/lib/",
-    "cp -r /bin /etc /lib64 /usr /entrypoint-ecs.sh ${local.falcon_mount_path}/rootfs",
-    "chmod -R a=rX ${local.falcon_mount_path}",
-    "chmod -R a=rwX ${local.falcon_private_init_path}",
-  ])
+  falcon_init_command = join(" && ", concat(
+    [
+      "chmod u+rwx ${local.falcon_mount_path}",
+      "mkdir -p ${local.falcon_mount_path}/rootfs/lib",
+      "cp /lib/ld-linux-aarch64.so.1 ${local.falcon_mount_path}/rootfs/lib/",
+      "cp -r /bin /etc /lib64 /usr /entrypoint-ecs.sh ${local.falcon_mount_path}/rootfs",
+      "chmod -R a=rX ${local.falcon_mount_path}",
+    ],
+    [for name in local.wrapped_container_names : "chmod -R a=rwX /tmp/CrowdStrike-private-${name}"]
+  ))
 
   # ARM64 dynamic-loader prefix from the CMS patching utility output. The init command above
   # copies the aarch64 loader into rootfs/lib so this prefix can call it.
@@ -49,6 +66,26 @@ locals {
   container_image_config = jsondecode(data.external.app_image_config.result.json)
   container_entrypoint   = local.container_image_config.entrypoint
   container_command      = local.container_image_config.command
+
+  sidecar_image_configs = {
+    for name, config in data.external.sidecar_image_config : name => jsondecode(config.result.json)
+  }
+
+  # Image Cmd per sidecar, or null when the image declares none.
+  sidecar_image_cmds = {
+    for name, config in local.sidecar_image_configs :
+    name => length(config.command) > 0 ? config.command : null
+  }
+
+  # Resolved command per sidecar. A caller-supplied command takes precedence,
+  # otherwise the image's Cmd. ECS drops the image Cmd when entryPoint is set,
+  # so it must be reproduced here.
+  sidecar_cmds = {
+    for sidecar in var.sidecars :
+    sidecar.name => length(sidecar.command) > 0 ? sidecar.command : (
+      local.sidecar_image_cmds[sidecar.name]
+    )
+  }
   wrapped_container_entrypoint = concat(
     local.falcon_entrypoint_prefix,
     local.container_entrypoint
@@ -108,22 +145,64 @@ locals {
     for sidecar in var.sidecars : {
       for key, value in {
         name      = sidecar.name
-        image     = sidecar.image
+        image     = data.aws_ecr_image.sidecar[sidecar.name].image_uri
         essential = sidecar.essential
 
-        environment  = sidecar.environment
-        secrets      = sidecar.secrets
-        mountPoints  = sidecar.mountPoints
+        entryPoint = concat(
+          local.falcon_entrypoint_prefix,
+          local.sidecar_image_configs[sidecar.name].entrypoint
+        )
+        command = local.sidecar_cmds[sidecar.name]
+
+        environment = concat(
+          sidecar.environment,
+          [{ name = local.falcon_env_tags, value = local.falcon_tags }]
+        )
+        secrets = concat(
+          sidecar.secrets,
+          [
+            {
+              name      = local.falcon_env_cid
+              valueFrom = data.aws_ssm_parameter.falcon_cid.arn
+            },
+            {
+              name      = local.falcon_env_token
+              valueFrom = data.aws_ssm_parameter.falcon_provisioning_token.arn
+            },
+          ]
+        )
+        mountPoints = concat(
+          sidecar.mountPoints,
+          [
+            {
+              sourceVolume  = local.tmp_volume_names[sidecar.name]
+              containerPath = "/tmp"
+              readOnly      = false
+            },
+            {
+              sourceVolume  = local.falcon_volume_name
+              containerPath = local.falcon_mount_path
+              readOnly      = true
+            },
+            {
+              sourceVolume  = local.falcon_private_volume_names[sidecar.name]
+              containerPath = local.falcon_private_container_path
+              readOnly      = false
+            },
+          ]
+        )
         portMappings = []
-        # AWS omits dependsOn when empty, so only include it when non-empty.
-        dependsOn = length(sidecar.dependsOn) > 0 ? sidecar.dependsOn : null
+        # The init container must complete before any wrapped container starts.
+        dependsOn = concat(
+          [{ containerName = local.falcon_init_name, condition = "SUCCESS" }],
+          sidecar.dependsOn
+        )
 
         readonlyRootFilesystem = sidecar.readonlyRootFilesystem
 
         systemControls = []
         volumesFrom    = []
 
-        command           = sidecar.command
         user              = sidecar.user
         cpu               = sidecar.cpu
         memory            = sidecar.memory
@@ -140,23 +219,30 @@ locals {
           local.normalized_log_configurations[sidecar.name]
         ) : null
 
-        linuxParameters = length(sidecar.tmpfs) > 0 ? {
-          tmpfs = [
-            for tmpfs in sidecar.tmpfs : {
-              for tmpfs_key, tmpfs_value in {
-                containerPath = tmpfs.containerPath
-                size          = tmpfs.size
-                mountOptions  = tmpfs.mountOptions
-              } : tmpfs_key => tmpfs_value if tmpfs_value != null
-            }
-          ]
-        } : null
+        linuxParameters = {
+          for key, value in {
+            # AWS adds an empty drop array when only add is set.
+            capabilities = { add = ["SYS_PTRACE"], drop = [] }
+            tmpfs = length(sidecar.tmpfs) > 0 ? [
+              for tmpfs in sidecar.tmpfs : {
+                for tmpfs_key, tmpfs_value in {
+                  containerPath = tmpfs.containerPath
+                  size          = tmpfs.size
+                  mountOptions  = tmpfs.mountOptions
+                } : tmpfs_key => tmpfs_value if tmpfs_value != null
+              }
+            ] : null
+          } : key => value if value != null
+        }
       } : key => value if value != null
     }
   ]
 
   # Fargate reserves the init container's CPU and memory reservations for the Task's entire
   # lifetime, so we give the init container the absolute minimum.
+  # Note that this does not mean these resource allocations are gone for the lifetime of the
+  # Task. Once the init container stops, these reservations are available to the main
+  # container again.
   falcon_init_cpu          = 256
   falcon_init_memory       = 512
   falcon_init_start_period = 120
@@ -171,18 +257,18 @@ locals {
 
     entryPoint = ["/bin/bash", "-c", local.falcon_init_command]
 
-    mountPoints = [
-      {
+    mountPoints = concat(
+      [{
         containerPath = local.falcon_mount_path
         sourceVolume  = local.falcon_volume_name
         readOnly      = false
-      },
-      {
-        containerPath = local.falcon_private_init_path
-        sourceVolume  = local.falcon_private_volume_name
+      }],
+      [for name in local.wrapped_container_names : {
+        containerPath = "/tmp/CrowdStrike-private-${name}"
+        sourceVolume  = local.falcon_private_volume_names[name]
         readOnly      = false
-      },
-    ]
+      }]
+    )
 
     startTimeout           = local.falcon_init_start_period
     readonlyRootFilesystem = true
@@ -198,7 +284,7 @@ locals {
     var.mount_points,
     [
       {
-        sourceVolume  = local.tmp_volume_name
+        sourceVolume  = local.tmp_volume_names[var.container_name]
         containerPath = "/tmp"
         readOnly      = false
       },
@@ -208,7 +294,7 @@ locals {
         readOnly      = true
       },
       {
-        sourceVolume  = local.falcon_private_volume_name
+        sourceVolume  = local.falcon_private_volume_names[var.container_name]
         containerPath = local.falcon_private_container_path
         readOnly      = false
       },
@@ -274,7 +360,9 @@ locals {
   }
 
   volume_names = sort(distinct(concat(
-    [local.tmp_volume_name, local.falcon_volume_name, local.falcon_private_volume_name],
+    [local.falcon_volume_name],
+    values(local.tmp_volume_names),
+    values(local.falcon_private_volume_names),
     var.volumes
   )))
 }

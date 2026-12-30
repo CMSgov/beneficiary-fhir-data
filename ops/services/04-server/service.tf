@@ -3,17 +3,24 @@ locals {
   db_cluster_identifier = "bfd-${local.db_environment}-aurora-cluster"
 
   certstores_repository_default = "bfd-platform-mount-certstores"
-  certstores_repository_name    = coalesce(var.certstores_repository_override, local.certstores_repository_default)
+  certstores_repository_name = coalesce(
+    var.certstores_repository_override, local.certstores_repository_default
+  )
   log_router_repository_default = "bfd-platform-server-fluent-bit"
-  log_router_repository_name    = coalesce(var.log_router_repository_override, local.log_router_repository_default)
-  server_repository_name        = coalesce(var.server_repository_override, "bfd-server")
-  certstores_image_tag          = coalesce(var.certstores_image_tag_override, local.bfd_version)
-  log_router_image_tag          = coalesce(var.log_router_image_tag_override, local.bfd_version)
-  server_image_tag              = coalesce(var.server_image_tag_override, local.bfd_version)
-  adot_collector_image_tag = nonsensitive(regex(
-    ":(?P<tag>[^:@/]+)(?:@.*)?$",
-    data.aws_ssm_parameter.adot_collector_image.value
-  ).tag)
+  log_router_repository_name = coalesce(
+    var.log_router_repository_override, local.log_router_repository_default
+  )
+  server_repository_name            = coalesce(var.server_repository_override, "bfd-server")
+  adot_collector_repository_default = "bfd-platform-adot-collector"
+  adot_collector_repository_name = coalesce(
+    var.adot_collector_repository_override, local.adot_collector_repository_default
+  )
+  certstores_image_tag = coalesce(var.certstores_image_tag_override, local.bfd_version)
+  log_router_image_tag = coalesce(var.log_router_image_tag_override, local.bfd_version)
+  server_image_tag     = coalesce(var.server_image_tag_override, local.bfd_version)
+  adot_collector_image_tag = coalesce(
+    var.adot_collector_image_tag_override, local.bfd_version
+  )
 
   server_truststore_path              = "/data/${local.truststore_filename}"
   server_keystore_path                = "/data/${local.keystore_filename}"
@@ -50,30 +57,20 @@ module "data_strategies" {
   cluster_name = data.aws_ecs_cluster.main.cluster_name
 }
 
-data "aws_ssm_parameter" "adot_collector_image" {
-  name = "/bfd/platform/otel-collector/nonsensitive/image"
-}
-
 data "aws_ecr_repository" "certstores" {
   name = local.certstores_repository_name
-}
-
-data "aws_ecr_image" "certstores" {
-  repository_name = data.aws_ecr_repository.certstores.name
-  image_tag       = local.certstores_image_tag
 }
 
 data "aws_ecr_repository" "log_router" {
   name = local.log_router_repository_name
 }
 
-data "aws_ecr_image" "log_router" {
-  repository_name = data.aws_ecr_repository.log_router.name
-  image_tag       = local.log_router_image_tag
-}
-
 data "aws_ecr_repository" "server" {
   name = local.server_repository_name
+}
+
+data "aws_ecr_repository" "adot_collector" {
+  name = local.adot_collector_repository_name
 }
 
 module "log_group_certstores_messages" {
@@ -237,7 +234,6 @@ module "task_definition" {
 
   volumes = [
     "certstores",
-    "tmp_log_router",
   ]
 
   tags = {
@@ -249,10 +245,11 @@ module "task_definition" {
 
   sidecars = [
     {
-      name      = "certstores"
-      image     = data.aws_ecr_image.certstores.image_uri
-      essential = false
-      cpu       = 0
+      name                  = "certstores"
+      image_repository_name = local.certstores_repository_name
+      image_tag             = local.certstores_image_tag
+      essential             = false
+      cpu                   = 0
       environment = [
         { name = "BFD_ENV", value = local.env },
         { name = "BUCKET", value = module.bucket_certstores.bucket.bucket },
@@ -272,13 +269,6 @@ module "task_definition" {
           mode            = "non-blocking"
         }
       }
-      tmpfs = [
-        {
-          containerPath = "/tmp"
-          size          = 32
-          mountOptions  = ["uid=1001", "gid=1001"]
-        }
-      ]
       mountPoints = [{
         containerPath = "/data"
         readOnly      = false
@@ -287,9 +277,10 @@ module "task_definition" {
       readonlyRootFilesystem = true
     },
     {
-      name      = "adot-collector"
-      image     = nonsensitive(data.aws_ssm_parameter.adot_collector_image.value)
-      essential = false
+      name                  = "adot-collector"
+      image_repository_name = local.adot_collector_repository_name
+      image_tag             = local.adot_collector_image_tag
+      essential             = false
       dependsOn = [{
         containerName = local.service
         condition     = "HEALTHY"
@@ -319,13 +310,14 @@ module "task_definition" {
       }
     },
     {
-      name              = "log_router"
-      image             = data.aws_ecr_image.log_router.image_uri
-      essential         = true
-      cpu               = max(min(1024, floor(0.05 * local.server_cpu)), 256)
-      memoryReservation = max(min(1024, floor(0.08 * local.server_memory)), 256)
-      memory            = max(min(1024, floor(0.10 * local.server_memory)), 312)
-      user              = "0"
+      name                  = "log_router"
+      image_repository_name = local.log_router_repository_name
+      image_tag             = local.log_router_image_tag
+      essential             = true
+      cpu                   = max(min(1024, floor(0.05 * local.server_cpu)), 256)
+      memoryReservation     = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory                = max(min(1024, floor(0.10 * local.server_memory)), 312)
+      user                  = "0"
       environment = [
         { name = "AWS_REGION", value = local.region },
         { name = "MESSAGES_LOG_GROUP", value = module.log_group_server_messages.name },
@@ -348,11 +340,6 @@ module "task_definition" {
           mode            = "non-blocking"
         }
       }
-      mountPoints = [{
-        containerPath = "/tmp"
-        readOnly      = false
-        sourceVolume  = "tmp_log_router"
-      }]
       readonlyRootFilesystem = true
     },
   ]

@@ -63,7 +63,11 @@ variable "ephemeral_storage_size_gib" {
 
 variable "volumes" {
   default     = []
-  description = "Additional empty volume names to declare on the Task. The module always declares a `tmp` volume mounted at `/tmp`."
+  description = <<-EOF
+    Additional empty volume names to declare on the Task. The module always
+    declares a per-container `tmp-<name>` volume mounted at `/tmp` for each
+    wrapped container.
+  EOF
   type        = list(string)
 }
 
@@ -118,7 +122,10 @@ variable "port_mappings" {
 
 variable "mount_points" {
   default     = []
-  description = "Additional volume mounts for the main container. The module always mounts a `tmp` volume at `/tmp` and adds the Falcon volumes."
+  description = <<-EOF
+    Additional volume mounts for the main container. The module always mounts
+    a per-container `tmp-<name>` volume at `/tmp` and adds the Falcon volumes.
+  EOF
   type = list(object({
     sourceVolume  = string
     containerPath = string
@@ -196,9 +203,10 @@ variable "sidecars" {
   description = "Sidecar containers to run alongside the main container."
   type = list(object({
     name                   = string
-    image                  = string
+    image_repository_name  = string
+    image_tag              = string
     essential              = optional(bool, false)
-    command                = optional(list(string))
+    command                = optional(list(string), [])
     cpu                    = optional(number)
     memory                 = optional(number)
     memoryReservation      = optional(number)
