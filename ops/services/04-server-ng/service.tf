@@ -179,7 +179,6 @@ module "server_task_definition" {
   volumes = [
     "datadog_run",
     "datadog_opt_run",
-    "datadog_tmp",
     "datadog_etc",
   ]
 
