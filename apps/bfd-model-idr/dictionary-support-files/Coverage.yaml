@@ -9,6 +9,7 @@
     - PartA
     - PartB
   fhirPath: Coverage.subscriberId
+  notes: "The MBI replaced the previous Health Insurance Claim Number (HICN). Its 11-character format contains the following values: 1) numeric value 1-9. 2) alphabetic value A-Z (minus S, L, O, I, B, Z). 3) alphanumeric value 0-9 and A-Z (minus S, L, O, I, B, Z). 4) numeric values 0-9. 5) alphabetic value A-Z (minus S, L, O, I, B, Z). 6) alphanumeric value 0-9 and a-z (minus S, L, O, I, B, Z). 7) numeric value 0-9. 8) alphabetic value A-Z (minus S, L, O, I, B, Z). 9) alphabetic value A-Z (minus S, L, O, I, B, Z). 10) numeric value 0-9. 11) numeric value 0-9."
   sourceView: V2_MDCR_BENE
   sourceColumn: BENE_MBI_ID
 - inputPath: Coverage-Base.XREF_EFCTV_BENE_SK
@@ -121,7 +122,7 @@
   sourceView: V2_MDCR_BENE_MDCR_STUS_CD
   sourceColumn: BENE_ESRD_STUS_ID
   nameOverride: Beneficiary ESRD Status ID
-  definitionOverride: A beneficiary's end stage renal disease status indicator.
+  definitionOverride: Indicates whether a beneficiary is impacted by End Stage Renal Disease (ESRD).
 - inputPath: Coverage-Base.BENE_DSBLD_STUS_ID
   appliesTo:
     - PartA
@@ -131,7 +132,7 @@
   sourceView: V2_MDCR_BENE_MDCR_STUS_CD
   sourceColumn: BENE_DSBLD_STUS_ID
   nameOverride: Beneficiary Disabled Status Code
-  definitionOverride: AN IDENTIFIER INDICATING WHETHER DISABILITY IS A REASON FOR A BENEFICIARYS ENTITLEMENT TO MEDICARE.
+  definitionOverride: Indicates whether disability is the reason for a beneficiary's Medicare eligibility.
 - inputPath: Coverage-Base.BENE_DUAL_STUS_CD
   appliesTo:
     - DUAL
@@ -255,6 +256,7 @@
     - PTD_PBP_ID_11
     - PTD_PBP_ID_12
   fhirPath: Coverage.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/BENE-PBP-NUM').value
+  notes: Values beginning with 8 identify employer group plans. A value of 999 identifies contractors who don't offer a prescription drug benefit.
   sourceView: V2_MDCR_BENE_MAPD_ENRLMT
   sourceColumn: BENE_PBP_NUM
 - inputPath: Coverage-Base.BENE_CVRG_TYPE_CD
@@ -374,6 +376,7 @@
     - CST_SHR_GRP_CD_11
     - CST_SHR_GRP_CD_12
   fhirPath: Coverage.extension.where(url='https://bluebutton.cms.gov/fhir/StructureDefinition/BENE-CMBND-DEEMD-PRM-PCT').value
+  notes: This amount is based on a sliding scale linked to the Federal Poverty Level (FPL) percentage. If the beneficiary is under 135% FPL, the premium subsidy percent is 100%. If they're at 136-140% FPL the premium subsidy percent is 75%. For those at 141-145% FPL the premium subsidy is 50%. At 146-149% FPL the premium subsidy is 25%.
   sourceView: V2_MDCR_BENE_CMBND_LIS
   sourceColumn: BENE_CMBND_DEEMD_PRM_PCT
 - inputPath: Coverage-Base.CNTRCT_PBP_SGMT_NUM
