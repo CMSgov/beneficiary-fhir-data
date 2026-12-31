@@ -30,7 +30,10 @@ variable "task_role_arn" {
 
 variable "tags" {
   default     = {}
-  description = "Tags to apply to the Task Definition. The module adds a `falcon.image_tag` tag."
+  description = <<-EOF
+    Additional tags for the Task Definition. The module adds `*.image_tag`
+    tags for each wrapped container and a `falcon.image_tag` tag.
+  EOF
   type        = map(string)
 }
 
@@ -63,7 +66,11 @@ variable "ephemeral_storage_size_gib" {
 
 variable "volumes" {
   default     = []
-  description = "Additional empty volume names to declare on the Task. The module always declares a `tmp` volume mounted at `/tmp`."
+  description = <<-EOF
+    Additional empty volume names to declare on the Task. The module always
+    declares a per-container `tmp-<name>` volume mounted at `/tmp` for each
+    wrapped container.
+  EOF
   type        = list(string)
 }
 
@@ -118,7 +125,10 @@ variable "port_mappings" {
 
 variable "mount_points" {
   default     = []
-  description = "Additional volume mounts for the main container. The module always mounts a `tmp` volume at `/tmp` and adds the Falcon volumes."
+  description = <<-EOF
+    Additional volume mounts for the main container. The module always mounts
+    a per-container `tmp-<name>` volume at `/tmp` and adds the Falcon volumes.
+  EOF
   type = list(object({
     sourceVolume  = string
     containerPath = string
@@ -135,15 +145,6 @@ variable "container_depends_on" {
   }))
 }
 
-variable "tmpfs" {
-  default     = []
-  description = "Temporary file systems for the main container. `size` is in MiB."
-  type = list(object({
-    containerPath = string
-    size          = optional(number)
-  }))
-}
-
 variable "health_check" {
   default     = null
   description = "Docker health check for the main container."
@@ -157,12 +158,12 @@ variable "health_check" {
 }
 
 variable "container_resources" {
-  default     = null
+  default     = { cpu = 0 }
   description = "Container-level CPU and memory settings for the main container."
   type = object({
-    cpu               = optional(number)
-    memory            = optional(number)
-    memoryReservation = optional(number)
+    cpu                = optional(number)
+    memory             = optional(number)
+    memory_reservation = optional(number)
   })
 }
 
@@ -195,15 +196,16 @@ variable "sidecars" {
   default     = []
   description = "Sidecar containers to run alongside the main container."
   type = list(object({
-    name                   = string
-    image                  = string
-    essential              = optional(bool, false)
-    command                = optional(list(string))
-    cpu                    = optional(number)
-    memory                 = optional(number)
-    memoryReservation      = optional(number)
-    user                   = optional(string)
-    readonlyRootFilesystem = optional(bool, true)
+    name                     = string
+    image_repository_name    = string
+    image_tag                = string
+    essential                = optional(bool, false)
+    command                  = optional(list(string), [])
+    cpu                      = optional(number)
+    memory                   = optional(number)
+    memory_reservation       = optional(number)
+    user                     = optional(string)
+    readonly_root_filesystem = optional(bool, true)
 
     environment = optional(list(object({
       name  = string
@@ -215,24 +217,18 @@ variable "sidecars" {
       valueFrom = string
     })), [])
 
-    mountPoints = optional(list(object({
+    mount_points = optional(list(object({
       sourceVolume  = string
       containerPath = string
       readOnly      = optional(bool, false)
     })), [])
 
-    tmpfs = optional(list(object({
-      containerPath = string
-      size          = optional(number)
-      mountOptions  = optional(list(string), ["uid=1001", "gid=1001"])
-    })), [])
-
-    dependsOn = optional(list(object({
+    depends_on = optional(list(object({
       containerName = string
       condition     = string
     })), [])
 
-    healthCheck = optional(object({
+    health_check = optional(object({
       command     = list(string)
       interval    = optional(number)
       timeout     = optional(number)
@@ -240,12 +236,12 @@ variable "sidecars" {
       startPeriod = optional(number)
     }))
 
-    firelensConfiguration = optional(object({
+    firelens_configuration = optional(object({
       type    = optional(string, "fluentbit")
       options = optional(map(string), {})
     }))
 
-    logConfiguration = optional(object({
+    log_configuration = optional(object({
       driver        = optional(string, "awslogs")
       log_group     = optional(string)
       stream_prefix = optional(string)

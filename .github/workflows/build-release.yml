@@ -431,6 +431,7 @@ jobs:
         bfd-platform-mount-certstores,
         bfd-platform-server-fluent-bit,
         bfd-platform-server-datadog-agent,
+        bfd-platform-adot-collector,
         bfd-platform-idr-pipeline,
         bfd-platform-migrator-ng,
         bfd-platform-run-locust,

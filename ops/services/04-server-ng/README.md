@@ -213,8 +213,6 @@ The Lambda will return the following `payload` response schema:
 | [archive_file.samhsa_hook_src](https://registry.terraform.io/providers/hashicorp/archive/2.8.1/docs/data-sources/file) | data source |
 | [aws_acmpca_certificate_authority.pace](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/acmpca_certificate_authority) | data source |
 | [aws_ec2_managed_prefix_list.vpn](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ec2_managed_prefix_list) | data source |
-| [aws_ecr_image.datadog_agent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_image.samhsa_regression](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
 | [aws_ecr_repository.datadog_agent](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |

@@ -34,6 +34,13 @@ variable "server_repository_override" {
   type        = string
 }
 
+variable "adot_collector_repository_override" {
+  default     = null
+  description = "Overrides the ECR repository for the `adot-collector` image."
+  sensitive   = false
+  type        = string
+}
+
 variable "certstores_image_tag_override" {
   default     = null
   description = "Overrides the `certstores` image tag. Defaults to the latest BFD version."
@@ -51,6 +58,13 @@ variable "log_router_image_tag_override" {
 variable "server_image_tag_override" {
   default     = null
   description = "Overrides the `server` image tag. Defaults to the latest BFD version."
+  sensitive   = false
+  type        = string
+}
+
+variable "adot_collector_image_tag_override" {
+  default     = null
+  description = "Overrides the `adot-collector` image tag. Defaults to the latest BFD version."
   sensitive   = false
   type        = string
 }

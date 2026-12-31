@@ -44,6 +44,7 @@ locals {
     "bfd-platform-mount-certstores",
     "bfd-platform-server-fluent-bit",
     "bfd-platform-server-datadog-agent",
+    "bfd-platform-adot-collector",
     # application container image repositories
     "bfd-platform-idr-pipeline",
     "bfd-platform-migrator-ng",

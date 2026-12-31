@@ -96,6 +96,12 @@
     "platform": "linux/arm64"
   },
   {
+    "name": "bfd-platform-adot-collector",
+    "dockerfile": "ops/images/bfd-platform-adot-collector/Dockerfile",
+    "contextDir": "ops/images/bfd-platform-adot-collector",
+    "platform": "linux/arm64"
+  },
+  {
     "name": "bfd-platform-samhsa-regression",
     "dockerfile": "apps/utils/samhsa-regression-tests/Dockerfile",
     "contextDir": ".",

@@ -163,6 +163,7 @@ data "aws_iam_policy_document" "execution_ecr" {
       data.aws_ecr_repository.certstores.arn,
       data.aws_ecr_repository.log_router.arn,
       data.aws_ecr_repository.server.arn,
+      data.aws_ecr_repository.adot_collector.arn,
       "arn:aws:ecr:us-east-1:593207742271:repository/aws-guardduty-agent-fargate",
       "arn:aws:ecr:us-west-2:733349766148:repository/aws-guardduty-agent-fargate"
     ]

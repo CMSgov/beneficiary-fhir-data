@@ -123,8 +123,7 @@ module "task_definition" {
     }
   ]
 
-  container_resources = { cpu = 0 }
-  stop_timeout        = 120
+  stop_timeout = 120
 
   log_configuration = {
     driver        = "awslogs"
@@ -137,10 +136,6 @@ module "task_definition" {
   }
 
   ephemeral_storage_size_gib = local.disk_size
-
-  tags = {
-    "${local.service}.image_tag" = local.container_image_tag
-  }
 }
 
 resource "aws_scheduler_schedule_group" "this" {

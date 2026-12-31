@@ -63,6 +63,8 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 
 | Name | Description | Type | Default | Required |
 | ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_adot_collector_image_tag_override"></a> [adot\_collector\_image\_tag\_override](#input\_adot\_collector\_image\_tag\_override) | Overrides the `adot-collector` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
+| <a name="input_adot_collector_repository_override"></a> [adot\_collector\_repository\_override](#input\_adot\_collector\_repository\_override) | Overrides the ECR repository for the `adot-collector` image. | `string` | `null` | no |
 | <a name="input_certstores_image_tag_override"></a> [certstores\_image\_tag\_override](#input\_certstores\_image\_tag\_override) | Overrides the `certstores` image tag. Defaults to the latest BFD version. | `string` | `null` | no |
 | <a name="input_certstores_repository_override"></a> [certstores\_repository\_override](#input\_certstores\_repository\_override) | Overrides the ECR repository for the certstores container image. If not provided, the default will be used | `string` | `null` | no |
 | <a name="input_db_environment_override"></a> [db\_environment\_override](#input\_db\_environment\_override) | For use in database maintenance contexts or in ephemeral environments only | `string` | `null` | no |
@@ -153,8 +155,7 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [terraform_data.keystore_object_size](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [archive_file.regression_wrapper_src](https://registry.terraform.io/providers/hashicorp/archive/2.8.1/docs/data-sources/file) | data source |
 | [aws_ec2_managed_prefix_list.vpn](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ec2_managed_prefix_list) | data source |
-| [aws_ecr_image.certstores](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
-| [aws_ecr_image.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_image) | data source |
+| [aws_ecr_repository.adot_collector](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.certstores](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.log_router](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
 | [aws_ecr_repository.server](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ecr_repository) | data source |
@@ -185,7 +186,6 @@ _Note: This does not include transitive dependencies (dependencies of dependenci
 | [aws_rds_cluster.main](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/rds_cluster) | data source |
 | [aws_route53_zone.parent_env](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/route53_zone) | data source |
 | [aws_security_groups.aurora_cluster](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/security_groups) | data source |
-| [aws_ssm_parameter.adot_collector_image](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ssm_parameter) | data source |
 | [aws_ssm_parameter.zone_name](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/data-sources/ssm_parameter) | data source |
 | [external_external.keystore_object_size](https://registry.terraform.io/providers/hashicorp/external/2.4.2/docs/data-sources/external) | data source |
 | [external_external.truststore_object_size](https://registry.terraform.io/providers/hashicorp/external/2.4.2/docs/data-sources/external) | data source |
