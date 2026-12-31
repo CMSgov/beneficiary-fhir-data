@@ -18,6 +18,8 @@ import org.hl7.fhir.r4.model.CapabilityStatement;
 import org.hl7.fhir.r4.model.Coverage;
 import org.hl7.fhir.r4.model.Patient;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
@@ -89,6 +91,20 @@ class ServerConfigurationIT extends IntegrationTestBase {
         fhirClient.read().resource("ExplanationOfBenefit").withId(CLAIM_ID_ADJUDICATED);
     var thrown = assertThrows(AuthenticationException.class, readRequest::execute);
     assertEquals(RESOURCE_NOT_ALLOWED_MESSAGE_FRAGMENT, thrown.getResponseBody());
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {"/%45xplanationOfBenefit", "/ExplanationOf%42enefit", "//ExplanationOfBenefit"})
+  void disabledEndpointRejectsAlternatePaths(String path) {
+    given()
+        .urlEncodingEnabled(false)
+        .header(CertificateUtil.LEAF_CERT_HEADER, "bad_cert")
+        .when()
+        .get(getServerUrl() + path + "/" + CLAIM_ID_ADJUDICATED)
+        .then()
+        .statusCode(401)
+        .body(containsString(RESOURCE_NOT_ALLOWED_MESSAGE_FRAGMENT));
   }
 
   @Test
