@@ -196,7 +196,13 @@
       "url" : "https://bluebutton.cms.gov/fhir/StructureDefinition/PA-DECISION",
       "valueCoding" : {
         "system" : "https://bluebutton.cms.gov/fhir/CodeSystem/PA-DECISION",
-        "code" : "P"
+        "code" : "N"
+      }
+    },
+    {
+      "url" : "https://bluebutton.cms.gov/fhir/StructureDefinition/PR-REASON-CODE-1",
+      "valueCoding" : {
+        "code" : "50"
       }
     },
     {

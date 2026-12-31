@@ -222,6 +222,11 @@ gov.cms.bfd.server.ng.EobPriorAuthorizationIT.eobSearchPriorAuthorizationByPatie
             "display": "Non-affirmed"
           }
         }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PR-REASON-CODE-1",
+          "valueCoding": {
+            "code": "50"
+          }
+        }, {
           "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PA-DT-ADDED",
           "valueDate": "2026-01-26"
         }, {

@@ -786,6 +786,17 @@ def _do_test_pipeline(conn: Connection[DictRow], load_type: LoadType) -> None:
 
 def _do_test_prior_auth_update_and_delete(conn: Connection[DictRow], load_type: LoadType) -> None:
     cur = conn.execute(
+        """select * from idr.prior_auth_item
+           where mbi_num = '4B11RX3WE99' and utn = '-UHZFRTX1N7OD3'
+           and current_segment in (1, 2)
+           order by current_segment"""
+    )
+    assert cur.rowcount == 2
+    rows = cur.fetchmany(2)
+    assert rows[0]["pr_reason_code_1"] == "50"
+    assert rows[1]["pr_reason_code_1"] == ""
+
+    cur = conn.execute(
         "select * from idr.prior_auth where mbi_num = '7ZM6HW2AT68' and utn = '-OTENCJLOQRAKA'"
     )
     assert cur.rowcount == 1

@@ -8,6 +8,8 @@ from claims_util import four_part_key
 from generator_util import GeneratorUtil, partition_rows, probability
 from row_adapter import RowAdapter
 
+SYNTHETIC_DENIAL_REASON_CODE = "50"
+
 PA_INDS = [
     "H004",
     "H006",
@@ -141,6 +143,9 @@ class PriorAuthGeneratorUtil:
         segment[f.SERVICE_CNTS] = random.randint(1, 15)
         segment[f.PA_DECISION] = random.choice(
             gen_utils.code_systems.get("PA_DECISION", ["A", "P", "N"])
+        )
+        segment[f.PR_REASON_CODE_1] = (
+            SYNTHETIC_DENIAL_REASON_CODE if segment[f.PA_DECISION] == "N" else ""
         )
         segment[f.ORDER_REFER_NPI] = (
             random.choice(type_1_npis) if type_1_npis else gen_utils.id_gen.npi_id("PRVDR_SK")

@@ -14273,6 +14273,11 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaNoCert[794471559]=[
             "display": "Non-affirmed"
           }
         }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PR-REASON-CODE-1",
+          "valueCoding": {
+            "code": "50"
+          }
+        }, {
           "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PA-DT-ADDED",
           "valueDate": "2026-01-26"
         }, {
@@ -25490,6 +25495,11 @@ gov.cms.bfd.server.ng.EobSamhsaFilterIT.shouldFilterSamhsaSamhsaNotAllowedCert[7
             "system": "https://bluebutton.cms.gov/fhir/CodeSystem/PA-DECISION",
             "code": "N",
             "display": "Non-affirmed"
+          }
+        }, {
+          "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PR-REASON-CODE-1",
+          "valueCoding": {
+            "code": "50"
           }
         }, {
           "url": "https://bluebutton.cms.gov/fhir/StructureDefinition/PA-DT-ADDED",
