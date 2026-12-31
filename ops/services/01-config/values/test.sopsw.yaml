@@ -208,7 +208,7 @@
 /bfd/${env}/server/nonsensitive/db/wrapper/use_custom_preset: "true"
 /bfd/${env}/server/nonsensitive/db/wrapper/base_preset: E
 #ENC[AES256_GCM,data:behF8JEzGoLEPLGJmavlEfLnvQuMvCD9YDGJyze/5gJVNil8p1cog4kDsJoOMJe87rSdbJzwCsl2iRVlyJesRxssgX0Zcd3EbwoQekD/uqF1COkxlMNKgMQ=,iv:rzt3Llr8xPaZZqhBb5+SFCDAS/UTcJnlJyRuwoHY4HI=,tag:0nfDaYx6QzRZxmB4Kz0gCw==,type:comment]
-/bfd/${env}/server/nonsensitive/db/wrapper/plugins_csv: singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm2
+/bfd/${env}/server/nonsensitive/db/wrapper/plugins_csv: singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm3
 /bfd/${env}/server/nonsensitive/db/wrapper/host_selector_strategy: leastConnections
 /bfd/${env}/server/nonsensitive/db/wrapper/cluster_topology_refresh_rate_ms: 10000
 /bfd/${env}/server/nonsensitive/db/wrapper/instance_state_monitor_refresh_rate_ms: 5000
@@ -517,7 +517,7 @@
 /bfd/${env}/server-ng/nonsensitive/db/wrapper/use_custom_preset: "true"
 /bfd/${env}/server-ng/nonsensitive/db/wrapper/base_preset: E
 #ENC[AES256_GCM,data:behF8JEzGoLEPLGJmavlEfLnvQuMvCD9YDGJyze/5gJVNil8p1cog4kDsJoOMJe87rSdbJzwCsl2iRVlyJesRxssgX0Zcd3EbwoQekD/uqF1COkxlMNKgMQ=,iv:rzt3Llr8xPaZZqhBb5+SFCDAS/UTcJnlJyRuwoHY4HI=,tag:0nfDaYx6QzRZxmB4Kz0gCw==,type:comment]
-/bfd/${env}/server-ng/nonsensitive/db/wrapper/plugins_csv: singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm2
+/bfd/${env}/server-ng/nonsensitive/db/wrapper/plugins_csv: singleNodeHostOverride,initialConnection,auroraConnectionTracker,failover2,efm3
 /bfd/${env}/server-ng/nonsensitive/db/wrapper/host_selector_strategy: leastConnections
 /bfd/${env}/server-ng/nonsensitive/db/wrapper/cluster_topology_refresh_rate_ms: 10000
 /bfd/${env}/server-ng/nonsensitive/db/wrapper/instance_state_monitor_refresh_rate_ms: 5000

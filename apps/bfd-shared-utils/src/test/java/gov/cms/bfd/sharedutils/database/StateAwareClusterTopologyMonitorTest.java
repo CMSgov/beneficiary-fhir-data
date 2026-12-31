@@ -42,10 +42,13 @@ import software.amazon.awssdk.services.rds.model.DescribeDbInstancesResponse;
 import software.amazon.awssdk.services.rds.model.Filter;
 import software.amazon.jdbc.HostSpec;
 import software.amazon.jdbc.HostSpecBuilder;
+import software.amazon.jdbc.PluginService;
 import software.amazon.jdbc.hostavailability.HostAvailability;
 import software.amazon.jdbc.hostavailability.HostAvailabilityStrategy;
+import software.amazon.jdbc.hostlistprovider.TopologyUtils;
 import software.amazon.jdbc.util.FullServicesContainer;
 import software.amazon.jdbc.util.RdsUrlType;
+import software.amazon.jdbc.util.events.EventPublisher;
 
 /** Unit tests for {@link StateAwareClusterTopologyMonitor}. */
 class StateAwareClusterTopologyMonitorTest {
@@ -117,7 +120,7 @@ class StateAwareClusterTopologyMonitorTest {
     final var refreshRateMs = 1000L;
 
     // Act
-    try (var ignored = createMonitor(new ConcurrentHashMap<>(), refreshRateMs)) {
+    try (var _ = createMonitor(new ConcurrentHashMap<>(), refreshRateMs)) {
       // Assert
       verify(mockInstanceStateMonitorExecutor, times(1))
           .scheduleAtFixedRate(
@@ -325,18 +328,21 @@ class StateAwareClusterTopologyMonitorTest {
       ConcurrentHashMap<String, Map<String, String>> instanceStateMap,
       long instanceStateRefreshRateMs,
       RdsClient mockRdsClient) {
+    var mockServices = mock(FullServicesContainer.class);
+    var mockPluginService = mock(PluginService.class);
+    var mockEventPublisher = mock(EventPublisher.class);
+    when(mockServices.getPluginService()).thenReturn(mockPluginService);
+    when(mockServices.getEventPublisher()).thenReturn(mockEventPublisher);
     return new StateAwareClusterTopologyMonitor(
-        mock(FullServicesContainer.class),
-        DEFAULT_MOCK_CLUSTER_ID,
         instanceStateMap,
+        mockServices,
+        mock(TopologyUtils.class),
+        DEFAULT_MOCK_CLUSTER_ID,
         mock(HostSpec.class),
         mock(Properties.class),
         mock(HostSpec.class),
         0L,
         0L,
-        "",
-        "",
-        "",
         instanceStateRefreshRateMs,
         mockRdsClient);
   }

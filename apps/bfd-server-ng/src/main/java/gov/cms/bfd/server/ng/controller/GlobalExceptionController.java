@@ -6,17 +6,16 @@ import gov.cms.bfd.server.ng.util.CertificateUtil;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.webmvc.error.ErrorController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /** Handles any error redirects and redacts information that shouldn't be returned to the user. */
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 public class GlobalExceptionController implements ErrorController {
-  private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionController.class);
 
   private final CertificateUtil certificateUtil;
 
@@ -33,7 +32,7 @@ public class GlobalExceptionController implements ErrorController {
     // Note: this doesn't include the query string
     var originalUri = request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);
     var certificateAlias = certificateUtil.getAliasFromCert(request);
-    var logBuilder = LOGGER.atError();
+    var logBuilder = log.atError();
     // Unexpected errors could contain anything, so we should not return the text to the user.
     var responseMessage = "an unknown error occurred";
 
@@ -47,7 +46,7 @@ public class GlobalExceptionController implements ErrorController {
           responseMessage = message.toString();
         }
         // Sub-500 response codes indicate a bad request rather than an internal failure
-        logBuilder = LOGGER.atWarn();
+        logBuilder = log.atWarn();
       }
       logBuilder = logBuilder.addKeyValue("statusCode", statusCode);
     }

@@ -32,7 +32,7 @@ public class AwsWrapperDataSourceFactoryTest {
                 DatabaseOptions.AwsJdbcWrapperOptions.builder()
                     .basePresetCode("E")
                     .useCustomPreset(true)
-                    .pluginsCsv("efm2,failover")
+                    .pluginsCsv("efm3,failover")
                     .hostSelectorStrategy("leastConnections")
                     .clusterTopologyRefreshRateMs(100L)
                     .instanceStateMonitorRefreshRateMs(50L)

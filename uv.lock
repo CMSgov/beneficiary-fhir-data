@@ -62,7 +62,7 @@ constraints = [
     { name = "idna", specifier = ">=3.20" },
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "locust", specifier = ">=2.47.0" },
-    { name = "loguru", git = "https://github.com/Delgan/loguru?rev=2a17be730e111cf874d0bf967c4c5da15b7e4670" },
+    { name = "loguru", specifier = ">=0.8" },
     { name = "pandas", specifier = ">=3.1.0" },
     { name = "pandas-stubs", specifier = ">=3.1.0.261029" },
     { name = "prompt-toolkit", specifier = ">=3.0.53" },
@@ -975,7 +975,7 @@ requires-dist = [
     { name = "boto3" },
     { name = "click" },
     { name = "idr-pipeline", editable = "apps/bfd-pipeline-idr" },
-    { name = "loguru", git = "https://github.com/Delgan/loguru?rev=2a17be730e111cf874d0bf967c4c5da15b7e4670" },
+    { name = "loguru" },
     { name = "pydantic-partial" },
 ]
 
@@ -1003,7 +1003,7 @@ requires-dist = [
     { name = "anyio" },
     { name = "click" },
     { name = "cryptography" },
-    { name = "loguru", git = "https://github.com/Delgan/loguru?rev=2a17be730e111cf874d0bf967c4c5da15b7e4670" },
+    { name = "loguru" },
     { name = "psycopg", extras = ["binary", "pool"] },
     { name = "pydantic" },
     { name = "python-dateutil" },
@@ -1146,11 +1146,15 @@ requires-dist = [{ name = "boto3", specifier = ">=1.37.19" }]
 
 [[package]]
 name = "loguru"
-version = "0.7.3"
-source = { git = "https://github.com/Delgan/loguru?rev=2a17be730e111cf874d0bf967c4c5da15b7e4670#2a17be730e111cf874d0bf967c4c5da15b7e4670" }
+version = "0.8.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "win32-setctime", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/61/ce/b5bb93d4d9fc7a067f69140b3bb3782f6ad6360bc76e99b6e3d386cb1320/loguru-0.8.0.tar.gz", hash = "sha256:fb3e4623288e37700a0577f6e0ce776cc1860b5d95c657d67f07a2476b304867", size = 71232, upload-time = "2026-11-11T18:50:26.248Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/00/9ee7c8da7342b1a5524bca9d036f89e7d1d1e5a6345c9623763eeeac941f/loguru-0.8.0-py3-none-any.whl", hash = "sha256:e0fba09d6f76ba2d2f4bd1757122942f5a670c702e988b5efaeab99dacba0069", size = 69409, upload-time = "2026-11-11T18:50:24.148Z" },
 ]
 
 [[package]]

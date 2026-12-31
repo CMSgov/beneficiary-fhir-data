@@ -195,8 +195,6 @@ public class ClaimRepository {
                         d.getProfileFilters(criteria.profile(), paramBuilders)))
             .toList();
 
-    CompletableFuture.allOf(claimFutures.toArray(new CompletableFuture[0])).join();
-
     Stream<ClaimBase> allClaims = claimFutures.stream().flatMap(f -> f.join().stream());
     return allClaims.toList();
   }

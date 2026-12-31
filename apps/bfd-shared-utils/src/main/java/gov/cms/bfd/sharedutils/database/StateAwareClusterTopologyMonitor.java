@@ -12,16 +12,16 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import software.amazon.awssdk.awscore.exception.AwsServiceException;
 import software.amazon.awssdk.services.rds.RdsClient;
 import software.amazon.awssdk.services.rds.model.DBInstance;
 import software.amazon.awssdk.services.rds.model.Filter;
 import software.amazon.jdbc.HostSpec;
 import software.amazon.jdbc.ds.AwsWrapperDataSource;
-import software.amazon.jdbc.hostlistprovider.monitoring.ClusterTopologyMonitor;
-import software.amazon.jdbc.hostlistprovider.monitoring.ClusterTopologyMonitorImpl;
+import software.amazon.jdbc.hostlistprovider.ClusterTopologyMonitor;
+import software.amazon.jdbc.hostlistprovider.ClusterTopologyMonitorImpl;
+import software.amazon.jdbc.hostlistprovider.TopologyUtils;
 import software.amazon.jdbc.util.FullServicesContainer;
 import software.amazon.jdbc.util.RdsUtils;
 
@@ -52,51 +52,43 @@ public class StateAwareClusterTopologyMonitor extends ClusterTopologyMonitorImpl
   /**
    * Creates an instance of {@link StateAwareClusterTopologyMonitor}.
    *
-   * @param servicesContainer the {@link FullServicesContainer}
-   * @param clusterId the cluster identifier of the current RDS cluster
    * @param clusterToHostsStateMap the map of cluster IDs to an immutable {@link Map} of instance
    *     IDs to their status
+   * @param servicesContainer {@link FullServicesContainer}
+   * @param topologyUtils {@link TopologyUtils}
+   * @param clusterId the cluster identifier of the current RDS cluster
    * @param initialHostSpec the initial host to connect to (cluster URL)
    * @param properties the {@link AwsWrapperDataSource} properties
-   * @param clusterInstanceTemplate host template used to generate {@link HostSpec}s from the
-   *     topology
-   * @param refreshRateNano the normal refresh rate at which to update the topology cache, in
+   * @param instanceTemplate host template used to generate {@link HostSpec}s from the topology
+   * @param refreshRateNano the normal refresh rate at which to update the topology cache, in *
    *     nanoseconds
-   * @param highRefreshRateNano the high refresh rate, after failover, at which to update the
+   * @param highRefreshRateNano the high refresh rate, after failover, at which to update the *
    *     topology cache, in nanoseconds
-   * @param topologyQuery the SQL query that returns the cluster topology
-   * @param writerTopologyQuery the SQL query that returns whether the current database is a writer
-   * @param nodeIdQuery the SQL query that returns the instance identifier of the database that is
-   *     queried
    * @param instanceStateMonitorRefreshRateMs the rate, in milliseconds, at which the {@link
    *     InstanceStateMonitor} queries the RDS API for instance status
    * @param rdsClient {@link RdsClient} used to check instance status
    */
   public StateAwareClusterTopologyMonitor(
-      FullServicesContainer servicesContainer,
-      String clusterId,
       ConcurrentMap<String, Map<String, String>> clusterToHostsStateMap,
+      FullServicesContainer servicesContainer,
+      TopologyUtils topologyUtils,
+      String clusterId,
       HostSpec initialHostSpec,
       Properties properties,
-      HostSpec clusterInstanceTemplate,
+      HostSpec instanceTemplate,
       long refreshRateNano,
       long highRefreshRateNano,
-      String topologyQuery,
-      String writerTopologyQuery,
-      String nodeIdQuery,
       long instanceStateMonitorRefreshRateMs,
       RdsClient rdsClient) {
     super(
         servicesContainer,
+        topologyUtils,
         clusterId,
         initialHostSpec,
         properties,
-        clusterInstanceTemplate,
+        instanceTemplate,
         refreshRateNano,
-        highRefreshRateNano,
-        topologyQuery,
-        writerTopologyQuery,
-        nodeIdQuery);
+        highRefreshRateNano);
     this.clusterToHostsStateMap = clusterToHostsStateMap;
     this.rdsClient = rdsClient;
 
@@ -201,12 +193,10 @@ public class StateAwareClusterTopologyMonitor extends ClusterTopologyMonitorImpl
    *
    * @param topologyMonitor {@link StateAwareClusterTopologyMonitor} that spawned this task.
    */
+  @Slf4j
   @VisibleForTesting
   record InstanceStateMonitor(StateAwareClusterTopologyMonitor topologyMonitor)
       implements Runnable {
-
-    /** Logger for this class. */
-    private static final Logger LOGGER = LoggerFactory.getLogger(InstanceStateMonitor.class);
 
     /**
      * Used to extract RDS details like Cluster or Instance ID from the hostname given by {@link
@@ -241,14 +231,13 @@ public class StateAwareClusterTopologyMonitor extends ClusterTopologyMonitorImpl
                     Collectors.toUnmodifiableMap(
                         DBInstance::dbInstanceIdentifier, DBInstance::dbInstanceStatus));
         if (dbInstancesStateMap.isEmpty()) {
-          LOGGER.error(
-              "DescribeDBInstances returned no valid results when monitoring instance state");
+          log.error("DescribeDBInstances returned no valid results when monitoring instance state");
           return;
         }
 
         topologyMonitor.clusterToHostsStateMap.put(topologyMonitor.clusterId, dbInstancesStateMap);
       } catch (AwsServiceException e) {
-        LOGGER.error("Unable to retrieve instance state of current RDS cluster from RDS API", e);
+        log.error("Unable to retrieve instance state of current RDS cluster from RDS API", e);
       }
     }
 

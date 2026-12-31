@@ -27,12 +27,14 @@ import software.amazon.jdbc.plugin.AuroraConnectionTrackerPluginFactory;
 import software.amazon.jdbc.plugin.AuroraInitialConnectionStrategyPluginFactory;
 import software.amazon.jdbc.plugin.AwsSecretsManagerConnectionPluginFactory;
 import software.amazon.jdbc.plugin.ConnectTimeConnectionPluginFactory;
-import software.amazon.jdbc.plugin.DataCacheConnectionPluginFactory;
 import software.amazon.jdbc.plugin.DriverMetaDataConnectionPluginFactory;
 import software.amazon.jdbc.plugin.ExecutionTimeConnectionPluginFactory;
 import software.amazon.jdbc.plugin.LogQueryConnectionPluginFactory;
+import software.amazon.jdbc.plugin.cache.DataLocalCacheConnectionPluginFactory;
 import software.amazon.jdbc.plugin.dev.DeveloperConnectionPluginFactory;
-import software.amazon.jdbc.plugin.efm.HostMonitoringConnectionPluginFactory;
+import software.amazon.jdbc.plugin.efm.v1.HostMonitoringConnectionPluginV1Factory;
+import software.amazon.jdbc.plugin.efm.v2.HostMonitoringConnectionPluginV2Factory;
+import software.amazon.jdbc.plugin.efm.v3.HostMonitoringConnectionPluginV3Factory;
 import software.amazon.jdbc.plugin.failover.FailoverConnectionPluginFactory;
 import software.amazon.jdbc.plugin.federatedauth.FederatedAuthPluginFactory;
 import software.amazon.jdbc.plugin.federatedauth.OktaAuthPluginFactory;
@@ -272,11 +274,10 @@ public class DatabaseOptions {
             Map.ofEntries(
                 entry("executionTime", ExecutionTimeConnectionPluginFactory.class),
                 entry("logQuery", LogQueryConnectionPluginFactory.class),
-                entry("dataCache", DataCacheConnectionPluginFactory.class),
-                entry("efm", HostMonitoringConnectionPluginFactory.class),
-                entry(
-                    "efm2",
-                    software.amazon.jdbc.plugin.efm2.HostMonitoringConnectionPluginFactory.class),
+                entry("dataCache", DataLocalCacheConnectionPluginFactory.class),
+                entry("efm", HostMonitoringConnectionPluginV1Factory.class),
+                entry("efm2", HostMonitoringConnectionPluginV2Factory.class),
+                entry("efm3", HostMonitoringConnectionPluginV3Factory.class),
                 entry("failover", FailoverConnectionPluginFactory.class),
                 entry(
                     "failover2",
@@ -353,7 +354,7 @@ public class DatabaseOptions {
      *     #instanceStateMonitorRefreshRateMs}. If unspecified the default of 5000 (5 seconds) is
      *     chosen
      */
-    @Builder()
+    @Builder
     private AwsJdbcWrapperOptions(
         boolean useCustomPreset,
         @Nullable String basePresetCode,

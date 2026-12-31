@@ -13,11 +13,10 @@ import java.util.Properties;
 import java.util.stream.Stream;
 import lombok.AllArgsConstructor;
 import software.amazon.awssdk.services.rds.RdsClient;
+import software.amazon.jdbc.Driver;
 import software.amazon.jdbc.HikariPooledConnectionProvider;
-import software.amazon.jdbc.HostListProvider;
 import software.amazon.jdbc.HostSpec;
 import software.amazon.jdbc.PropertyDefinition;
-import software.amazon.jdbc.dialect.DialectManager;
 import software.amazon.jdbc.ds.AwsWrapperDataSource;
 import software.amazon.jdbc.hostlistprovider.RdsHostListProvider;
 import software.amazon.jdbc.plugin.AuroraInitialConnectionStrategyPlugin;
@@ -46,7 +45,7 @@ public class AwsWrapperDataSourceFactory implements DataSourceFactory {
 
   /**
    * Configuration settings for {@link RdsClient}s used in the "state aware" {@link
-   * HostListProvider}s.
+   * RdsHostListProvider}s.
    */
   private final AwsClientConfig awsClientConfig;
 
@@ -86,7 +85,7 @@ public class AwsWrapperDataSourceFactory implements DataSourceFactory {
           customPresetProfile.getName(), customPresetProfile);
     }
 
-    DialectManager.setCustomDialect(StateAwareAuroraPgDialect.createWithAwsConfig(awsClientConfig));
+    Driver.setCustomDialect(StateAwareAuroraPgDialect.createWithAwsConfig(awsClientConfig));
 
     final var targetDataSourceProps = getProperties(wrapperOptions);
     dataSource.setTargetDataSourceProperties(mergeProperties(properties, targetDataSourceProps));

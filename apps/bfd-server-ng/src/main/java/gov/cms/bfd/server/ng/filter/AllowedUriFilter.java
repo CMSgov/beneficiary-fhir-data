@@ -8,9 +8,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -18,14 +17,13 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /**
  * Rejects the request if the URI is in the denylist and the certificate is not on the allowlist.
  */
+@Slf4j
 @Component
 @RequiredArgsConstructor
 // This should run directly after the metadata filter
 @Order(2)
 public class AllowedUriFilter extends OncePerRequestFilter {
   private static final String NOT_ALLOWED_MSG = "Resource not allowed.";
-
-  private static final Logger LOGGER = LoggerFactory.getLogger(AllowedUriFilter.class);
 
   private final CertificateUtil certificateUtil;
   private final Configuration configuration;
@@ -46,8 +44,7 @@ public class AllowedUriFilter extends OncePerRequestFilter {
     var isUriDisabled =
         disabledUris.stream().anyMatch(r -> requestUri.toLowerCase().startsWith(r.toLowerCase()));
     if (isUriDisabled) {
-      LOGGER
-          .atInfo()
+      log.atInfo()
           .setMessage("request URI disabled")
           .addKeyValue("requestUri", requestUri)
           .addKeyValue("disabledUris", disabledUris)
@@ -55,7 +52,7 @@ public class AllowedUriFilter extends OncePerRequestFilter {
           .log();
     }
     if (!internalCerts.contains(certAlias) && isUriDisabled) {
-      LOGGER.warn("Disallowing disabled URI");
+      log.warn("Disallowing disabled URI");
       response.sendError(401, NOT_ALLOWED_MSG);
       return;
     }
