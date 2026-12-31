@@ -1,5 +1,5 @@
 [project]
-name = "synthetic-data-generator"
+name = "model"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -20,15 +20,21 @@ dependencies = [
   "daff",
   "fhir-resources",
   "fhirpathpy",
+  "model-common",
 ]
 
 [project.scripts]
-generate-eob-sample = "generate_eob_sample:main"
-generate-bene-sample = "generate_bene_sample:main"
-gen-dd = "gen_dd:main"
-generate-prior-auth-sample = "generate_prior_auth_sample:main"
-generate-coverage-sample = "generate_coverage_sample:main"
-gen-structure-def = "gen_structure_def:main"
+generate-sample = "generate_sample:main"
+augment-sample-resources = "generate_sample.augment_sample_resources:main"
+resources = "fhir_tools.resources:main"
+map-imports = "fhir_tools.map_imports:main"
+conformance-validator = "fhir_tools.conformance_validator:main"
+generate-data-dictionary = "generate_data_dictionary:main"
+generate-structure-definition = "generate_structure_definition:main"
+patient-generator = "synthetic_data_generator.patient_generator:main"
+claims-generator = "synthetic_data_generator.claims_generator:main"
+diff-synthetic-files = "synthetic_data_tools.diff_synthetic_files:main"
+copy-synthetic-data = "synthetic_data_tools.copy_synthetic_data:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14"]
@@ -36,11 +42,13 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-name = [
-  "idr_model",
-  "generate_eob_sample",
-  "generate_bene_sample",
-  "gen_dd",
-  "generate_prior_auth_sample",
-  "generate_coverage_sample",
-  "gen_structure_def",
+  "fhir_tools",
+  "generate_data_dictionary",
+  "generate_sample",
+  "generate_structure_definition",
+  "synthetic_data_generator",
+  "synthetic_data_tools",
 ]
+
+[tool.uv.sources]
+model-common = { workspace = true }

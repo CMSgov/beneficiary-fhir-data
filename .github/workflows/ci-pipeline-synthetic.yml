@@ -5,6 +5,7 @@ on:
     paths:
       - "apps/bfd-model-idr/**"
       - "apps/bfd-pipeline-idr/**"
+      - "apps/bfd-model-common/**"
       - ".github/workflows/ci-pipeline-synthetic.yml"
   merge_group:
 
@@ -38,7 +39,7 @@ jobs:
       - name: Generate v3 Data Dictionary
         run: just generate-data-dictionary
       - name: Generate Structure V3 Profile Structure Definitions
-        run: just gen-structure-def
+        run: just generate-structure-definition
       - name: Ensure synthetic data pipeline runs
         run: |
           just patient-generator --patients 100 --claims
@@ -46,3 +47,14 @@ jobs:
       - name: Ensure synthetic data regeneration remains idempotent
         run: |
           just verify-regeneration-idempotency
+      - name: Verify generating sample JSON files from synthetic CSVs
+        run: |
+          OUT_DIR=$(mktemp -d -p .)
+          just generate-eob-sample --clm-uniq-id 8520736890144 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
+          just generate-prior-auth-sample --utn -X3QFSBY07ICRD --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
+          just generate-bene-sample --bene-sk 47347082 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
+          just generate-coverage-sample --bene-sk 632187879 --source-directory ./apps/bfd-pipeline-idr/test_samples1 --output-directory "$OUT_DIR"
+
+          for f in "$OUT_DIR"/eob-inpatient-nch.json "$OUT_DIR"/eob-prior-auth.json "$OUT_DIR"/beneficiary.json "$OUT_DIR"/coverage-*.json; do
+            [ -s "$f" ]
+          done

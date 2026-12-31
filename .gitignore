@@ -47,9 +47,8 @@
 .terraform/
 node_modules/
 
-# Ignore test and generator output written when commands run from the repository root
+# Ignore generator output written when commands run from the repository root
 /out/
-/out-test/
 __pycache__/
 *.pyc
 
