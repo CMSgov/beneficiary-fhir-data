@@ -49,7 +49,7 @@ public class AllowedUriFilter extends OncePerRequestFilter {
     final boolean isUriDisabled;
     try {
       isUriDisabled = isDisabled(requestUri, disabledUris);
-    } catch (IllegalArgumentException e) {
+    } catch (IllegalArgumentException _) {
       response.sendError(HttpServletResponse.SC_BAD_REQUEST);
       return;
     }
