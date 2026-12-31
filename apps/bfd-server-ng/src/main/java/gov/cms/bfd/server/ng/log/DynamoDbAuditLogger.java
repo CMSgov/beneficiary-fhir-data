@@ -38,6 +38,8 @@ public class DynamoDbAuditLogger implements AuditLogger {
         auditEvent.setCombinationsEvaluated(
             jsonMapper.writeValueAsString(auditRecord.combinationsEvaluated()));
         auditEvent.setFinalDetermination(successfulCombination);
+        auditEvent.setRequestId(auditRecord.requestId());
+        auditEvent.setMatchCount(auditRecord.matchCount());
 
         auditEventRepository.putAuditEvent(auditEvent);
       }

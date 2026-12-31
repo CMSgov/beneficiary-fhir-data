@@ -1280,6 +1280,10 @@ public class SystemUrls {
   /** Resource Type code system URL. */
   public static final String RESOURCE_TYPE = "http://hl7.org/fhir/resource-types";
 
+  /** Audit Event Type code system URL. */
+  public static final String AUDIT_EVENT_TYPE =
+      "http://terminology.hl7.org/CodeSystem/audit-entity-type";
+
   /** Structure Definition URL for the FHIR AuditEvent resource. */
   public static final String AUDIT_EVENT_STRUCTURE_DEF =
       "http://hl7.org/fhir/StructureDefinition/AuditEvent";
