@@ -145,16 +145,6 @@ variable "container_depends_on" {
   }))
 }
 
-variable "tmpfs" {
-  default     = []
-  description = "Temporary file systems for the main container. `size` is in MiB."
-  type = list(object({
-    containerPath = string
-    size          = optional(number)
-    mountOptions  = optional(list(string), ["uid=1001", "gid=1001"])
-  }))
-}
-
 variable "health_check" {
   default     = null
   description = "Docker health check for the main container."
@@ -231,12 +221,6 @@ variable "sidecars" {
       sourceVolume  = string
       containerPath = string
       readOnly      = optional(bool, false)
-    })), [])
-
-    tmpfs = optional(list(object({
-      containerPath = string
-      size          = optional(number)
-      mountOptions  = optional(list(string), ["uid=1001", "gid=1001"])
     })), [])
 
     depends_on = optional(list(object({

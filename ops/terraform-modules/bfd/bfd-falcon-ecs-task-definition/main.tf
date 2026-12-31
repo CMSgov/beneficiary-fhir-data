@@ -183,7 +183,6 @@ locals {
         firelens_configuration   = null
         log_configuration        = var.log_configuration
         port_mappings            = var.port_mappings
-        tmpfs                    = var.tmpfs
       }],
       var.sidecars
       ) : merge(
@@ -232,20 +231,6 @@ locals {
     ]
   }
 
-  # Normalized tmpfs mounts per wrapped container.
-  normalized_tmpfs = {
-    for input in local.wrapped_container_inputs :
-    input.name => length(input.tmpfs) > 0 ? [
-      for tmpfs in input.tmpfs : {
-        for key, value in {
-          containerPath = tmpfs.containerPath
-          size          = tmpfs.size
-          mountOptions  = tmpfs.mountOptions
-        } : key => value if value != null
-      }
-    ] : null
-  }
-
   normalized_health_checks = {
     for input in local.wrapped_container_inputs :
     input.name => input.health_check != null ? {
@@ -253,16 +238,12 @@ locals {
     } : null
   }
 
-  # Linux parameters for every wrapped container. SYS_PTRACE for the sensor
-  # and its tmpfs mounts, if any.
+  # Linux parameters for every wrapped container. SYS_PTRACE for the sensor.
   linux_parameters = {
     for name in local.wrapped_container_names :
     name => {
-      for key, value in {
-        # AWS adds an empty drop array when only add is set.
-        capabilities = { add = ["SYS_PTRACE"], drop = [] }
-        tmpfs        = local.normalized_tmpfs[name]
-      } : key => value if value != null
+      # AWS adds an empty drop array when only add is set.
+      capabilities = { add = ["SYS_PTRACE"], drop = [] }
     }
   }
 
