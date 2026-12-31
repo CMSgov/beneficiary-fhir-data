@@ -1,5 +1,6 @@
 package gov.cms.bfd.server.ng.filter;
 
+import ca.uhn.fhir.util.UrlPathTokenizer;
 import gov.cms.bfd.server.ng.config.Configuration;
 import gov.cms.bfd.server.ng.util.CertificateUtil;
 import jakarta.servlet.FilterChain;
@@ -7,6 +8,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
@@ -36,15 +38,21 @@ public class AllowedUriFilter extends OncePerRequestFilter {
       @NotNull HttpServletResponse response,
       @NotNull FilterChain filterChain)
       throws IOException, ServletException {
-    // An empty certAlias implies that the upstream ExtractMetadataFilter did not find a matching
+    // An empty certAlias implies that the upstream ExtractMetadataFilter did not
+    // find a matching
     // certificate. For non-local requests, this means the request is not authorized
     final var certAlias = certificateUtil.getAliasAttribute(request).orElse("");
 
     var internalCerts = configuration.getInternalCertificateAliases();
     var disabledUris = configuration.getDisabledUris();
     var requestUri = request.getRequestURI();
-    var isUriDisabled =
-        disabledUris.stream().anyMatch(r -> requestUri.toLowerCase().startsWith(r.toLowerCase()));
+    final boolean isUriDisabled;
+    try {
+      isUriDisabled = isDisabled(requestUri, disabledUris);
+    } catch (IllegalArgumentException _) {
+      response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+      return;
+    }
     if (isUriDisabled) {
       LOGGER
           .atInfo()
@@ -61,5 +69,30 @@ public class AllowedUriFilter extends OncePerRequestFilter {
     }
 
     filterChain.doFilter(request, response);
+  }
+
+  private static boolean isDisabled(String requestUri, Set<String> disabledUris) {
+    if (disabledUris.isEmpty()) {
+      return false;
+    }
+
+    // Preserve literal restrictions and also check the decoded, nonblank tokens
+    // HAPI routes.
+    var tokens = new UrlPathTokenizer(requestUri);
+    var path = new StringBuilder();
+    while (tokens.hasMoreTokens()) {
+      path.append('/').append(tokens.nextTokenUnescapedAndSanitized());
+    }
+    if (requestUri.endsWith("/")) {
+      path.append('/');
+    }
+    var routedUri = path.toString();
+    return disabledUris.stream()
+        .anyMatch(
+            prefix ->
+                // checks if the request URI or the routed URI starts with the disabled prefix
+                // (case-insensitive)
+                requestUri.regionMatches(true, 0, prefix, 0, prefix.length())
+                    || routedUri.regionMatches(true, 0, prefix, 0, prefix.length()));
   }
 }
