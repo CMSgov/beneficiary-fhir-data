@@ -1,11 +1,4 @@
 locals {
-  falcon_image_repository_name = "bfd-platform-crowdstrike-falcon"
-  falcon_init_name             = "crowdstrike-falcon-init-container"
-
-  falcon_volume_name            = "crowdstrike-falcon-volume"
-  falcon_mount_path             = "/tmp/CrowdStrike"
-  falcon_private_container_path = "/tmp/CrowdStrike-private"
-
   wrapped_container_names = concat(
     [var.container_name],
     [for sidecar in var.sidecars : sidecar.name]
@@ -25,6 +18,12 @@ locals {
   tmp_volume_names = {
     for name in local.wrapped_container_names : name => "tmp-${name}"
   }
+  falcon_image_repository_name = "bfd-platform-crowdstrike-falcon"
+  falcon_init_name             = "crowdstrike-falcon-init-container"
+
+  falcon_volume_name            = "crowdstrike-falcon-volume"
+  falcon_mount_path             = "/tmp/CrowdStrike"
+  falcon_private_container_path = "/tmp/CrowdStrike-private"
 
   # One private Falcon volume per wrapped container, mounted by the init container
   # at a per-container init path and by the wrapped container at /tmp/CrowdStrike-private.
@@ -40,6 +39,52 @@ locals {
     "/bfd/platform/common/sensitive/crowdstrike_falcon/",
     "provisioning_token",
   ])
+
+  # Environment variables the sensor uses.
+  falcon_env_cid   = "FALCONCTL_OPT_CID"
+  falcon_env_token = "FALCONCTL_OPT_PROVISIONING_TOKEN"
+  falcon_env_tags  = "FALCONCTL_OPT_TAGS"
+
+  # CMS requires <app>,<env>,<cluster>. We add the container name which is, typically,
+  # either the ECS Service or the Task Group name for further diambiguation.
+  falcon_tags = join(",", ["BFD", var.bfd_env, var.cluster_name, var.container_name])
+
+  # Falcon mounts for every wrapped container. Its own tmp volume at /tmp,
+  # the shared sensor volume read-only, and its private Falcon volume.
+  falcon_mount_points = {
+    for name in local.wrapped_container_names : name => [
+      {
+        sourceVolume  = local.tmp_volume_names[name]
+        containerPath = "/tmp"
+        readOnly      = false
+      },
+      {
+        sourceVolume  = local.falcon_volume_name
+        containerPath = local.falcon_mount_path
+        readOnly      = true
+      },
+      {
+        sourceVolume  = local.falcon_private_volume_names[name]
+        containerPath = local.falcon_private_container_path
+        readOnly      = false
+      },
+    ]
+  }
+
+  falcon_secrets = [
+    {
+      name      = local.falcon_env_cid
+      valueFrom = data.aws_ssm_parameter.falcon_cid.arn
+    },
+    {
+      name      = local.falcon_env_token
+      valueFrom = data.aws_ssm_parameter.falcon_provisioning_token.arn
+    },
+  ]
+
+  falcon_environment = [{ name = local.falcon_env_tags, value = local.falcon_tags }]
+
+  falcon_depends_on = [{ containerName = local.falcon_init_name, condition = "SUCCESS" }]
 
   falcon_init_command = join(" && ", concat(
     [
@@ -60,190 +105,6 @@ locals {
     "${local.falcon_mount_path}/rootfs/lib64",
     "${local.falcon_mount_path}/rootfs/bin/bash",
     "${local.falcon_mount_path}/rootfs/entrypoint-ecs.sh",
-  ]
-
-  # Environment variables the sensor uses.
-  falcon_env_cid   = "FALCONCTL_OPT_CID"
-  falcon_env_token = "FALCONCTL_OPT_PROVISIONING_TOKEN"
-  falcon_env_tags  = "FALCONCTL_OPT_TAGS"
-
-  # CMS requires <app>,<env>,<cluster>. We add the container name which is, typically,
-  # either the ECS Service or the Task Group name for further diambiguation.
-  falcon_tags = join(",", ["BFD", var.bfd_env, var.cluster_name, var.container_name])
-
-  container_image_config = jsondecode(data.external.app_image_config.result.json)
-  container_entrypoint   = local.container_image_config.entrypoint
-  container_command      = local.container_image_config.command
-
-  sidecar_image_configs = {
-    for name, config in data.external.sidecar_image_config : name => jsondecode(config.result.json)
-  }
-
-  # Image Cmd per sidecar, or null when the image declares none.
-  sidecar_image_cmds = {
-    for name, config in local.sidecar_image_configs :
-    name => length(config.command) > 0 ? config.command : null
-  }
-
-  # Resolved command per sidecar. A caller-supplied command takes precedence,
-  # otherwise the image's Cmd. ECS drops the image Cmd when entryPoint is set,
-  # so it must be reproduced here.
-  sidecar_cmds = {
-    for sidecar in var.sidecars :
-    sidecar.name => length(sidecar.command) > 0 ? sidecar.command : (
-      local.sidecar_image_cmds[sidecar.name]
-    )
-  }
-  wrapped_container_entrypoint = concat(
-    local.falcon_entrypoint_prefix,
-    local.container_entrypoint
-  )
-
-  firelens_buffer_limit = "2097152"
-
-  normalized_log_configurations = {
-    for entry in concat(
-      [{ name = var.container_name, config = var.log_configuration }],
-      [
-        for sidecar in var.sidecars :
-        { name = sidecar.name, config = sidecar.logConfiguration }
-        if sidecar.logConfiguration != null
-      ]
-    ) :
-    entry.name => merge(
-      { logDriver = entry.config.driver },
-      entry.config.driver == "awsfirelens" ? {
-        options = { "log-driver-buffer-limit" = local.firelens_buffer_limit }
-      } : {},
-      entry.config.driver == "awslogs" ? {
-        options = {
-          for key, value in {
-            "awslogs-group"         = entry.config.log_group
-            "awslogs-stream-prefix" = entry.config.stream_prefix
-            "awslogs-region"        = data.aws_region.current.region
-            "max-buffer-size"       = try(entry.config.buffer.max_buffer_size, null)
-            mode                    = try(entry.config.buffer.mode, null)
-          } : key => value if value != null
-        }
-      } : {}
-    )
-  }
-
-  normalized_port_mappings = [
-    for mapping in var.port_mappings : {
-      for key, value in mapping : key => value if value != null
-    }
-  ]
-
-  normalized_tmpfs = [
-    for tmpfs in var.tmpfs : {
-      for key, value in {
-        containerPath = tmpfs.containerPath
-        size          = tmpfs.size
-        mountOptions  = ["uid=1001", "gid=1001"]
-      } : key => value if value != null
-    }
-  ]
-
-  normalized_health_check = var.health_check != null ? {
-    for key, value in var.health_check : key => value if value != null
-  } : null
-
-  normalized_sidecars = [
-    for sidecar in var.sidecars : {
-      for key, value in {
-        name      = sidecar.name
-        image     = data.aws_ecr_image.sidecar[sidecar.name].image_uri
-        essential = sidecar.essential
-
-        entryPoint = concat(
-          local.falcon_entrypoint_prefix,
-          local.sidecar_image_configs[sidecar.name].entrypoint
-        )
-        command = local.sidecar_cmds[sidecar.name]
-
-        environment = concat(
-          sidecar.environment,
-          [{ name = local.falcon_env_tags, value = local.falcon_tags }]
-        )
-        secrets = concat(
-          sidecar.secrets,
-          [
-            {
-              name      = local.falcon_env_cid
-              valueFrom = data.aws_ssm_parameter.falcon_cid.arn
-            },
-            {
-              name      = local.falcon_env_token
-              valueFrom = data.aws_ssm_parameter.falcon_provisioning_token.arn
-            },
-          ]
-        )
-        mountPoints = concat(
-          sidecar.mountPoints,
-          [
-            {
-              sourceVolume  = local.tmp_volume_names[sidecar.name]
-              containerPath = "/tmp"
-              readOnly      = false
-            },
-            {
-              sourceVolume  = local.falcon_volume_name
-              containerPath = local.falcon_mount_path
-              readOnly      = true
-            },
-            {
-              sourceVolume  = local.falcon_private_volume_names[sidecar.name]
-              containerPath = local.falcon_private_container_path
-              readOnly      = false
-            },
-          ]
-        )
-        portMappings = []
-        # The init container must complete before any wrapped container starts.
-        dependsOn = concat(
-          [{ containerName = local.falcon_init_name, condition = "SUCCESS" }],
-          sidecar.dependsOn
-        )
-
-        readonlyRootFilesystem = sidecar.readonlyRootFilesystem
-
-        systemControls = []
-        volumesFrom    = []
-
-        user              = sidecar.user
-        cpu               = sidecar.cpu
-        memory            = sidecar.memory
-        memoryReservation = sidecar.memoryReservation
-
-        healthCheck = sidecar.healthCheck != null ? {
-          for health_key, health_value in sidecar.healthCheck :
-          health_key => health_value if health_value != null
-        } : null
-
-        firelensConfiguration = sidecar.firelensConfiguration
-
-        logConfiguration = sidecar.logConfiguration != null ? (
-          local.normalized_log_configurations[sidecar.name]
-        ) : null
-
-        linuxParameters = {
-          for key, value in {
-            # AWS adds an empty drop array when only add is set.
-            capabilities = { add = ["SYS_PTRACE"], drop = [] }
-            tmpfs = length(sidecar.tmpfs) > 0 ? [
-              for tmpfs in sidecar.tmpfs : {
-                for tmpfs_key, tmpfs_value in {
-                  containerPath = tmpfs.containerPath
-                  size          = tmpfs.size
-                  mountOptions  = tmpfs.mountOptions
-                } : tmpfs_key => tmpfs_value if tmpfs_value != null
-              }
-            ] : null
-          } : key => value if value != null
-        }
-      } : key => value if value != null
-    }
   ]
 
   # Fargate reserves the init container's CPU and memory reservations for the Task's entire
@@ -288,84 +149,177 @@ locals {
     volumesFrom    = []
   }
 
-  container_mount_points = concat(
-    var.mount_points,
-    [
+  image_configs = {
+    for name, config in data.external.image_config : name => jsondecode(config.result.json)
+  }
+
+  image_cmds = {
+    for name, config in local.image_configs :
+    name => length(config.command) > 0 ? config.command : null
+  }
+
+  # Uniform input shape for every wrapped container, built from the main
+  # container variables and the sidecar objects. The main container comes
+  # first, then the sidecars. A caller-supplied command takes precedence,
+  # otherwise the image's Cmd. ECS drops the image Cmd when entryPoint is set,
+  # so it must be reproduced here.
+  wrapped_container_inputs = [
+    for source in concat(
+      [{
+        name                     = var.container_name
+        essential                = true
+        command                  = []
+        environment              = var.environment
+        secrets                  = var.secrets
+        mount_points             = var.mount_points
+        depends_on               = var.container_depends_on
+        readonly_root_filesystem = true
+        user                     = null
+        cpu                      = try(var.container_resources.cpu, null)
+        memory                   = try(var.container_resources.memory, null)
+        memory_reservation       = try(var.container_resources.memory_reservation, null)
+        stop_timeout             = var.stop_timeout
+        health_check             = var.health_check
+        firelens_configuration   = null
+        log_configuration        = var.log_configuration
+        port_mappings            = var.port_mappings
+        tmpfs                    = var.tmpfs
+      }],
+      var.sidecars
+      ) : merge(
+      source,
       {
-        sourceVolume  = local.tmp_volume_names[var.container_name]
-        containerPath = "/tmp"
-        readOnly      = false
-      },
-      {
-        sourceVolume  = local.falcon_volume_name
-        containerPath = local.falcon_mount_path
-        readOnly      = true
-      },
-      {
-        sourceVolume  = local.falcon_private_volume_names[var.container_name]
-        containerPath = local.falcon_private_container_path
-        readOnly      = false
-      },
+        image_uri  = data.aws_ecr_image.container[source.name].image_uri
+        entrypoint = local.image_configs[source.name].entrypoint
+        command = length(source.command) > 0 ? source.command : (
+          local.image_cmds[source.name]
+        )
+        stop_timeout  = try(source.stop_timeout, null)
+        port_mappings = try(source.port_mappings, [])
+      }
+    )
+  ]
+
+  firelens_buffer_limit = "2097152"
+
+  normalized_log_configurations = {
+    for input in local.wrapped_container_inputs :
+    input.name => input.log_configuration != null ? merge(
+      { logDriver = input.log_configuration.driver },
+      input.log_configuration.driver == "awsfirelens" ? {
+        options = { "log-driver-buffer-limit" = local.firelens_buffer_limit }
+      } : {},
+      input.log_configuration.driver == "awslogs" ? {
+        options = {
+          for key, value in {
+            "awslogs-group"         = input.log_configuration.log_group
+            "awslogs-stream-prefix" = input.log_configuration.stream_prefix
+            "awslogs-region"        = data.aws_region.current.region
+            "max-buffer-size"       = try(input.log_configuration.buffer.max_buffer_size, null)
+            mode                    = try(input.log_configuration.buffer.mode, null)
+          } : key => value if value != null
+        }
+      } : {}
+    ) : null
+  }
+
+  normalized_port_mappings = {
+    for input in local.wrapped_container_inputs :
+    input.name => [
+      for mapping in input.port_mappings : {
+        for key, value in mapping : key => value if value != null
+      }
     ]
-  )
-
-  container_linux_parameters = {
-    for key, value in {
-      # AWS adds an empty drop array when only add is set.
-      capabilities = { add = ["SYS_PTRACE"], drop = [] }
-      tmpfs        = length(local.normalized_tmpfs) > 0 ? local.normalized_tmpfs : null
-    } : key => value if value != null
   }
 
-  main_container = {
-    for key, value in {
-      name      = var.container_name
-      image     = data.aws_ecr_image.app.image_uri
-      essential = true
-
-      entryPoint = local.wrapped_container_entrypoint
-
-      environment = concat(
-        var.environment,
-        [{ name = local.falcon_env_tags, value = local.falcon_tags }]
-      )
-      secrets = concat(
-        var.secrets,
-        [
-          {
-            name      = local.falcon_env_cid
-            valueFrom = data.aws_ssm_parameter.falcon_cid.arn
-          },
-          {
-            name      = local.falcon_env_token
-            valueFrom = data.aws_ssm_parameter.falcon_provisioning_token.arn
-          },
-        ]
-      )
-
-      portMappings = local.normalized_port_mappings
-      mountPoints  = local.container_mount_points
-
-      dependsOn = concat(
-        [{ containerName = local.falcon_init_name, condition = "SUCCESS" }],
-        var.container_depends_on
-      )
-
-      linuxParameters        = local.container_linux_parameters
-      readonlyRootFilesystem = true
-      logConfiguration       = local.normalized_log_configurations[var.container_name]
-
-      systemControls = []
-      volumesFrom    = []
-
-      command           = length(local.container_command) > 0 ? local.container_command : null
-      cpu               = try(var.container_resources.cpu, null)
-      memory            = try(var.container_resources.memory, null)
-      memoryReservation = try(var.container_resources.memoryReservation, null)
-      stopTimeout       = var.stop_timeout
-      healthCheck       = local.normalized_health_check
-    } : key => value if value != null
+  # Normalized tmpfs mounts per wrapped container.
+  normalized_tmpfs = {
+    for input in local.wrapped_container_inputs :
+    input.name => length(input.tmpfs) > 0 ? [
+      for tmpfs in input.tmpfs : {
+        for key, value in {
+          containerPath = tmpfs.containerPath
+          size          = tmpfs.size
+          mountOptions  = tmpfs.mountOptions
+        } : key => value if value != null
+      }
+    ] : null
   }
+
+  normalized_health_checks = {
+    for input in local.wrapped_container_inputs :
+    input.name => input.health_check != null ? {
+      for key, value in input.health_check : key => value if value != null
+    } : null
+  }
+
+  # Linux parameters for every wrapped container. SYS_PTRACE for the sensor
+  # and its tmpfs mounts, if any.
+  linux_parameters = {
+    for name in local.wrapped_container_names :
+    name => {
+      for key, value in {
+        # AWS adds an empty drop array when only add is set.
+        capabilities = { add = ["SYS_PTRACE"], drop = [] }
+        tmpfs        = local.normalized_tmpfs[name]
+      } : key => value if value != null
+    }
+  }
+
+  # One container definition per wrapped container, built from the uniform
+  # input shape. The main container comes first, then the sidecars.
+  wrapped_containers = [
+    for input in local.wrapped_container_inputs : {
+      for key, value in {
+        name      = input.name
+        image     = input.image_uri
+        essential = input.essential
+
+        entryPoint = concat(
+          local.falcon_entrypoint_prefix,
+          input.entrypoint
+        )
+        command = input.command
+
+        environment = concat(
+          input.environment,
+          local.falcon_environment
+        )
+        secrets = concat(
+          input.secrets,
+          local.falcon_secrets
+        )
+        mountPoints = concat(
+          input.mount_points,
+          local.falcon_mount_points[input.name]
+        )
+        portMappings = local.normalized_port_mappings[input.name]
+        # The init container must complete before any wrapped container starts.
+        dependsOn = concat(
+          local.falcon_depends_on,
+          input.depends_on
+        )
+
+        readonlyRootFilesystem = input.readonly_root_filesystem
+
+        systemControls = []
+        volumesFrom    = []
+
+        user              = input.user
+        cpu               = input.cpu
+        memory            = input.memory
+        memoryReservation = input.memory_reservation
+        stopTimeout       = input.stop_timeout
+        healthCheck       = local.normalized_health_checks[input.name]
+
+        firelensConfiguration = input.firelens_configuration
+
+        logConfiguration = local.normalized_log_configurations[input.name]
+
+        linuxParameters = local.linux_parameters[input.name]
+      } : key => value if value != null
+    }
+  ]
 
   volume_names = sort(distinct(concat(
     [local.falcon_volume_name],
@@ -418,7 +372,7 @@ resource "aws_ecs_task_definition" "task" {
   })
 
   container_definitions = jsonencode(concat(
-    [local.falcon_init_container, local.main_container],
-    local.normalized_sidecars
+    [local.falcon_init_container],
+    local.wrapped_containers
   ))
 }

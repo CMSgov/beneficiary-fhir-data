@@ -151,6 +151,7 @@ variable "tmpfs" {
   type = list(object({
     containerPath = string
     size          = optional(number)
+    mountOptions  = optional(list(string), ["uid=1001", "gid=1001"])
   }))
 }
 
@@ -170,9 +171,9 @@ variable "container_resources" {
   default     = { cpu = 0 }
   description = "Container-level CPU and memory settings for the main container."
   type = object({
-    cpu               = optional(number)
-    memory            = optional(number)
-    memoryReservation = optional(number)
+    cpu                = optional(number)
+    memory             = optional(number)
+    memory_reservation = optional(number)
   })
 }
 
@@ -205,16 +206,16 @@ variable "sidecars" {
   default     = []
   description = "Sidecar containers to run alongside the main container."
   type = list(object({
-    name                   = string
-    image_repository_name  = string
-    image_tag              = string
-    essential              = optional(bool, false)
-    command                = optional(list(string), [])
-    cpu                    = optional(number)
-    memory                 = optional(number)
-    memoryReservation      = optional(number)
-    user                   = optional(string)
-    readonlyRootFilesystem = optional(bool, true)
+    name                     = string
+    image_repository_name    = string
+    image_tag                = string
+    essential                = optional(bool, false)
+    command                  = optional(list(string), [])
+    cpu                      = optional(number)
+    memory                   = optional(number)
+    memory_reservation       = optional(number)
+    user                     = optional(string)
+    readonly_root_filesystem = optional(bool, true)
 
     environment = optional(list(object({
       name  = string
@@ -226,7 +227,7 @@ variable "sidecars" {
       valueFrom = string
     })), [])
 
-    mountPoints = optional(list(object({
+    mount_points = optional(list(object({
       sourceVolume  = string
       containerPath = string
       readOnly      = optional(bool, false)
@@ -238,12 +239,12 @@ variable "sidecars" {
       mountOptions  = optional(list(string), ["uid=1001", "gid=1001"])
     })), [])
 
-    dependsOn = optional(list(object({
+    depends_on = optional(list(object({
       containerName = string
       condition     = string
     })), [])
 
-    healthCheck = optional(object({
+    health_check = optional(object({
       command     = list(string)
       interval    = optional(number)
       timeout     = optional(number)
@@ -251,12 +252,12 @@ variable "sidecars" {
       startPeriod = optional(number)
     }))
 
-    firelensConfiguration = optional(object({
+    firelens_configuration = optional(object({
       type    = optional(string, "fluentbit")
       options = optional(map(string), {})
     }))
 
-    logConfiguration = optional(object({
+    log_configuration = optional(object({
       driver        = optional(string, "awslogs")
       log_group     = optional(string)
       stream_prefix = optional(string)

@@ -252,7 +252,7 @@ module "task_definition" {
         { name = "HEALTHCHECK_CERT_OUTPUT_PATH", value = local.server_healthcheck_pem_path },
         { name = "REGION", value = local.region },
       ]
-      logConfiguration = {
+      log_configuration = {
         driver        = "awslogs"
         log_group     = module.log_group_certstores_messages.name
         stream_prefix = "messages"
@@ -261,19 +261,19 @@ module "task_definition" {
           mode            = "non-blocking"
         }
       }
-      mountPoints = [{
+      mount_points = [{
         containerPath = "/data"
         readOnly      = false
         sourceVolume  = "certstores"
       }]
-      readonlyRootFilesystem = true
+      readonly_root_filesystem = true
     },
     {
       name                  = "adot-collector"
       image_repository_name = local.adot_collector_repository_name
       image_tag             = local.adot_collector_image_tag
       essential             = false
-      dependsOn = [{
+      depends_on = [{
         containerName = local.service
         condition     = "HEALTHY"
       }]
@@ -293,9 +293,9 @@ module "task_definition" {
           )
         },
       ]
-      command                = ["--config=env:ADOT_CONFIG"]
-      readonlyRootFilesystem = true
-      logConfiguration = {
+      command                  = ["--config=env:ADOT_CONFIG"]
+      readonly_root_filesystem = true
+      log_configuration = {
         driver        = "awslogs"
         log_group     = module.log_group_adot_messages.name
         stream_prefix = "messages"
@@ -307,7 +307,7 @@ module "task_definition" {
       image_tag             = local.log_router_image_tag
       essential             = true
       cpu                   = max(min(1024, floor(0.05 * local.server_cpu)), 256)
-      memoryReservation     = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory_reservation    = max(min(1024, floor(0.08 * local.server_memory)), 256)
       memory                = max(min(1024, floor(0.10 * local.server_memory)), 312)
       user                  = "0"
       environment = [
@@ -315,7 +315,7 @@ module "task_definition" {
         { name = "MESSAGES_LOG_GROUP", value = module.log_group_server_messages.name },
         { name = "ACCESS_LOG_GROUP", value = module.log_group_server_access.name },
       ]
-      firelensConfiguration = {
+      firelens_configuration = {
         type = "fluentbit"
         options = {
           "config-file-type"        = "file"
@@ -323,7 +323,7 @@ module "task_definition" {
           "enable-ecs-log-metadata" = "false"
         }
       }
-      logConfiguration = {
+      log_configuration = {
         driver        = "awslogs"
         log_group     = module.log_group_log_router_messages.name
         stream_prefix = "messages"
@@ -332,7 +332,7 @@ module "task_definition" {
           mode            = "non-blocking"
         }
       }
-      readonlyRootFilesystem = true
+      readonly_root_filesystem = true
     },
   ]
 }

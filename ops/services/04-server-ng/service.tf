@@ -189,7 +189,7 @@ module "server_task_definition" {
       image_tag             = local.log_router_image_tag
       essential             = true
       cpu                   = max(min(1024, floor(0.05 * local.server_cpu)), 256)
-      memoryReservation     = max(min(1024, floor(0.08 * local.server_memory)), 256)
+      memory_reservation    = max(min(1024, floor(0.08 * local.server_memory)), 256)
       memory                = max(min(1024, floor(0.10 * local.server_memory)), 312)
       user                  = "0"
       environment = [
@@ -198,7 +198,7 @@ module "server_task_definition" {
         { name = "HEALTHCHECK_LOG_GROUP", value = module.log_group_server_healthchecks.name },
         { name = "NONJSON_LOG_GROUP", value = module.log_group_server_nonjson.name },
       ]
-      firelensConfiguration = {
+      firelens_configuration = {
         type = "fluentbit"
         options = {
           "config-file-type"        = "file"
@@ -206,7 +206,7 @@ module "server_task_definition" {
           "enable-ecs-log-metadata" = "false"
         }
       }
-      logConfiguration = {
+      log_configuration = {
         driver        = "awslogs"
         log_group     = module.log_group_log_router_messages.name
         stream_prefix = "messages"
@@ -215,7 +215,7 @@ module "server_task_definition" {
           mode            = "non-blocking"
         }
       }
-      readonlyRootFilesystem = true
+      readonly_root_filesystem = true
     },
     {
       name                  = "datadog-agent"
@@ -239,7 +239,7 @@ module "server_task_definition" {
         name      = "DD_API_KEY"
         valueFrom = local.cdap_dd_api_key_secret_arn
       }]
-      logConfiguration = {
+      log_configuration = {
         driver        = "awslogs"
         log_group     = module.log_group_datadog_agent_messages.name
         stream_prefix = "messages"
@@ -248,14 +248,14 @@ module "server_task_definition" {
           mode            = "non-blocking"
         }
       }
-      healthCheck = {
+      health_check = {
         command     = ["CMD-SHELL", "agent health"]
         interval    = 30
         timeout     = 5
         retries     = 3
         startPeriod = 15
       }
-      mountPoints = [
+      mount_points = [
         {
           containerPath = "/var/run/datadog"
           readOnly      = false
@@ -268,7 +268,7 @@ module "server_task_definition" {
         },
         { containerPath = "/etc/datadog-agent", readOnly = false, sourceVolume = "datadog_etc" },
       ]
-      readonlyRootFilesystem = true
+      readonly_root_filesystem = true
     },
   ]
 }
